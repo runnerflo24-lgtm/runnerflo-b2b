@@ -24,13 +24,13 @@ export async function onRequest(context) {
 
   // Key detection
   const keys = {
-    openrouter: (env && (env.OPENROUTER_API_KEY || env.OPENROUTER_KEY)) || '',
-    fal: (env && (env.FAL_KEY || env.FAL_API_KEY)) || '',
-    replicate: (env && (env.REPLICATE_API_TOKEN || env.REPLICATE_KEY || env.REPLICATE_API_KEY)) || '',
-    wavespeed: (env && (env.WAVESPEED_API_KEY || env.WAVESPEED_KEY)) || '',
-    heygen: (env && (env.HEYGEN_API_KEY || env.HEYGEN_KEY)) || '',
+    openrouter: (env && (env.OPENROUTER_API_KEY || env.OPENROUTER_KEY || env.OPEN_ROUTER_KEY || env.OPENROUTER_TOKEN)) || '',
+    fal: (env && (env.FAL_KEY || env.FAL_API_KEY || env.FAL_AI_KEY || env.FALAI_API_KEY)) || '',
+    replicate: (env && (env.REPLICATE_API_TOKEN || env.REPLICATE_API_KEY || env.REPLICATE_KEY || env.REPLICATE_TOKEN)) || '',
+    wavespeed: (env && (env.WAVESPEED_API_KEY || env.WAVESPEED_KEY || env.WAVESPEED_AI_KEY || env.WAVESPEED_TOKEN)) || '',
+    heygen: (env && (env.HEYGEN_API_KEY || env.HEYGEN_KEY || env.HEYGEN_TOKEN)) || '',
     tripo3d: (env && (env.TRIPO3D_API_KEY || env.TRIPO_KEY || env.TRIPO_API_KEY)) || '',
-    trigger: (env && (env.TRIGGER_SECRET_KEY || env.TRIGGER_DEV_KEY || env.TRIGGER_API_KEY)) || ''
+    trigger: (env && (env.TRIGGER_SECRET_KEY || env.TRIGGER_DEV_KEY || env.TRIGGER_API_KEY || env.TRIGGER_KEY)) || ''
   };
 
   // High-fidelity curated catalog of premier AI models across all 4 aggregators
@@ -350,7 +350,6 @@ export async function onRequest(context) {
         });
         if (falRes.ok) {
           const falData = await falRes.json();
-          // Fal.ai uses falData.items
           const items = falData.items || falData.models || falData.data || [];
           const models = items.map(m => {
             const d = ((m.id || '') + ' ' + (m.title || '') + ' ' + (m.category || '')).toLowerCase();
@@ -383,60 +382,123 @@ export async function onRequest(context) {
       } catch (_) {}
     })(),
 
-    // 3. Replicate (with Token if configured, or popular models)
+    // 3. Replicate (Live fetch with Bearer token & pagination up to 5 pages / 500 models)
     (async () => {
       try {
-        let cursor = '';
-        for (let page = 0; page < 3; page++) {
-          const repUrl = `https://api.replicate.com/v1/models${cursor ? '?cursor=' + encodeURIComponent(cursor) : ''}`;
-          const repRes = await fetch(repUrl, {
-            headers: keys.replicate ? { 'Authorization': `Token ${keys.replicate}` } : {}
+        const repAuth = keys.replicate ? (keys.replicate.startsWith('r8_') ? `Bearer ${keys.replicate}` : `Token ${keys.replicate}`) : '';
+        let nextUrl = 'https://api.replicate.com/v1/models';
+
+        for (let page = 0; page < 5; page++) {
+          if (!nextUrl) break;
+          const repRes = await fetch(nextUrl, {
+            headers: {
+              ...(repAuth ? { 'Authorization': repAuth } : {}),
+              'User-Agent': 'Runnerflo-B2B/1.0'
+            }
           });
-          if (!repRes.ok) break;
+          if (!repRes.ok) {
+            // Try fallback with Token format if Bearer was rejected
+            if (repRes.status === 401 && repAuth.startsWith('Bearer ')) {
+              const altRes = await fetch(nextUrl, {
+                headers: {
+                  'Authorization': `Token ${keys.replicate}`,
+                  'User-Agent': 'Runnerflo-B2B/1.0'
+                }
+              });
+              if (altRes.ok) {
+                const altData = await altRes.json();
+                processReplicateBatch(altData.results || []);
+                nextUrl = altData.next || '';
+                continue;
+              }
+            }
+            break;
+          }
           const repData = await repRes.json();
-          const models = (repData.results || []).map(m => {
+          processReplicateBatch(repData.results || []);
+          nextUrl = repData.next || '';
+        }
+
+        function processReplicateBatch(results) {
+          const ids = new Set(allModels.map(m => m.id));
+          results.forEach(m => {
+            const modelId = `${m.owner}/${m.name}`;
+            if (ids.has(modelId)) return;
+            ids.add(modelId);
+
             const d = ((m.name || '') + ' ' + (m.description || '')).toLowerCase();
             let cat = 'image';
             if (d.includes('video') || d.includes('motion') || d.includes('animate')) cat = 'video';
             else if (d.includes('audio') || d.includes('voice') || d.includes('speech') || d.includes('music')) cat = 'audio';
             else if (d.includes('3d') || d.includes('mesh')) cat = '3d';
             else if (d.includes('llm') || d.includes('chat') || d.includes('code')) cat = 'llm';
-            return {
-              id: `${m.owner}/${m.name}`,
+
+            allModels.push({
+              id: modelId,
               name: m.name,
               provider: 'replicate',
               category: cat,
               icon: cat === 'video' ? '🎬' : (cat === 'audio' ? '🎵' : (cat === '3d' ? '🧊' : '🖼️')),
-              description: m.description ? m.description.slice(0, 160) : `Replicate ${m.name} model.`,
+              description: (m.description || `Replicate ${m.name} model.`).slice(0, 160),
               basePrice: { perRun: 0.02 },
               unit: 'per generation',
               live: true
-            };
+            });
           });
-          const ids = new Set(allModels.map(m => m.id));
-          models.forEach(lm => {
-            if (!ids.has(lm.id)) {
-              ids.add(lm.id);
-              allModels.push(lm);
-            }
-          });
-          if (!repData.next) break;
-          try {
-            const nextUrl = new URL(repData.next);
-            cursor = nextUrl.searchParams.get('cursor') || '';
-          } catch (_) { break; }
-          if (!cursor) break;
         }
       } catch (_) {}
     })(),
 
-    // 4. WaveSpeed (Official Model Catalog Suite)
+    // 4. WaveSpeed (Live fetch from official API v3/models + official curated suite)
     (async () => {
+      try {
+        if (keys.wavespeed) {
+          const wsRes = await fetch('https://api.wavespeed.ai/api/v3/models', {
+            headers: {
+              'Authorization': `Bearer ${keys.wavespeed}`,
+              'User-Agent': 'Runnerflo-B2B/1.0'
+            }
+          });
+          if (wsRes.ok) {
+            const wsData = await wsRes.json();
+            const items = wsData.data || wsData.models || wsData.items || (Array.isArray(wsData) ? wsData : []);
+            const ids = new Set(allModels.map(m => m.id));
+
+            items.forEach(m => {
+              const modelId = m.id || m.model_id || m.name;
+              if (!modelId || ids.has(modelId)) return;
+              ids.add(modelId);
+
+              const d = (modelId + ' ' + (m.name || '') + ' ' + (m.description || '')).toLowerCase();
+              let cat = 'video';
+              if (d.includes('image') || d.includes('flux') || d.includes('sdxl') || d.includes('seedream') || d.includes('z-image')) cat = 'image';
+              else if (d.includes('voice') || d.includes('audio') || d.includes('tts') || d.includes('sound')) cat = 'audio';
+              else if (d.includes('llm') || d.includes('chat') || d.includes('gpt') || d.includes('claude') || d.includes('deepseek')) cat = 'llm';
+
+              allModels.push({
+                id: modelId,
+                name: m.name || modelId,
+                provider: 'wavespeed',
+                category: cat,
+                icon: cat === 'video' ? '⚡🎬' : (cat === 'image' ? '⚡🖼️' : (cat === 'audio' ? '⚡🎵' : '⚡🧠')),
+                description: (m.description || 'WaveSpeed ultra-fast AI generation model.').slice(0, 160),
+                basePrice: { perRun: m.price || m.price_per_run || 0.015 },
+                unit: 'per generation',
+                live: true
+              });
+            });
+          }
+        }
+      } catch (_) {}
+
+      // Always ensure core WaveSpeed models are present in catalog
       const WAVESPEED_OFFICIAL = [
         { id: 'wavespeed/pixverse-v3.5', name: 'PixVerse V3.5 (Video)', category: 'video', icon: '⚡🎬', price: 0.025, desc: 'High-speed 1080p AI video generation with realistic physics and motion camera control.' },
         { id: 'wavespeed/minimax-video-01', name: 'MiniMax Hailuo Video-01', category: 'video', icon: '⚡🎬', price: 0.028, desc: 'Frontier 6-second video generation with cinema-quality textures and prompt fidelity.' },
         { id: 'wavespeed/wan-2.1-t2v-14b', name: 'Wan 2.1 (14B Video)', category: 'video', icon: '⚡🎬', price: 0.020, desc: 'Ultra-clear 720p/1080p video diffusion with advanced motion consistency.' },
+        { id: 'wavespeed/seedance-2.5', name: 'Seedance 2.5 (Fast Video)', category: 'video', icon: '⚡🎬', price: 0.018, desc: 'WaveSpeed edge-accelerated text and image to video generation.' },
         { id: 'wavespeed/flux-schnell', name: 'Flux.1 Schnell (Turbo)', category: 'image', icon: '⚡🖼️', price: 0.003, desc: 'Sub-second image synthesis matching midjourney quality at 4 steps.' },
+        { id: 'wavespeed/z-image-turbo', name: 'Z-Image Turbo', category: 'image', icon: '⚡🖼️', price: 0.004, desc: 'Ultra-fast edge photorealistic image generator with high typography accuracy.' },
         { id: 'wavespeed/voice-sync-v2', name: 'WaveSpeed Voice Sync', category: 'audio', icon: '⚡🎵', price: 0.005, desc: 'Real-time multilingual lip-sync and expressive neural voice generation.' }
       ];
       const ids = new Set(allModels.map(m => m.id));
