@@ -1474,7 +1474,7 @@ AGENTIC AGENT CREATION & DISCOVERY:
 ZERO-BYOK MANDATE: NEVER add API key input forms. ALL external API calls MUST use Runnerflo's centralized endpoints:
 - LLM: fetch('/api/gateway', { body: JSON.stringify({ paasId: PAAS_ID, endUserId: END_USER_ID, provider: '${userLlmProvider}', model: '${userLlmModel}', input: { messages: [...] } }) })
 - Agent: fetch('/api/langsmith', { body: JSON.stringify({ paasId: PAAS_ID, endUserId: END_USER_ID, action: 'run', model: '${userLlmModel}', provider: '${userLlmProvider}', input: { prompt: '...' } }) })
-- Composio OAuth: fetch('/api/composio?action=connect-url&app=google&paasId='+PAAS_ID+'&endUserId='+END_USER_ID)
+- Composio OAuth: fetch((typeof apiHost !== 'undefined' ? apiHost : '') + '/api/composio?action=connect-url&app=google&paasId='+PAAS_ID+'&endUserId='+END_USER_ID)
 - Database: fetch('/api/totalum?action=database-ask&projectId='+PAAS_ID, { method: 'POST', body: JSON.stringify({ question: '...' }) })
 - Storage: fetch('/api/storage?action=save', { method: 'POST', body: JSON.stringify({ paasId: PAAS_ID, file: 'name.json', content: '...' }) })
 - Stripe: fetch('/api/totalum?action=stripe-checkout&projectId='+PAAS_ID, { method: 'POST', body: JSON.stringify({ plan: 'Pro', amount: 1999 }) })
@@ -1520,10 +1520,10 @@ window.addEventListener('message', function(ev) {
   }
 });
 async function checkConnection(app='google') {
-  const res = await fetch('/api/composio?action=connections&paasId='+PAAS_ID+'&endUserId='+END_USER_ID); return await res.json();
+  const res = await fetch((typeof apiHost !== 'undefined' ? apiHost : '') + '/api/composio?action=connections&paasId='+PAAS_ID+'&endUserId='+END_USER_ID); return await res.json();
 }
 async function executeSaaS(actionName, params={}) {
-  const res = await fetch('/api/composio?action=execute', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+  const res = await fetch((typeof apiHost !== 'undefined' ? apiHost : '') + '/api/composio?action=execute', { method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ actionName, paasId: PAAS_ID, endUserId: END_USER_ID, input: params }) });
   return await res.json();
 }
@@ -2121,7 +2121,7 @@ LANGSMITH MANAGED DEEP AGENT & COMPOSIO MANAGED APIS (ZERO-CONFIG GOOGLE OAUTH):
     }
   });
   async function checkGoogleConnection() {
-    const res = await fetch('/api/composio?action=connections&paasId=' + encodeURIComponent(PAAS_ID) + '&endUserId=' + encodeURIComponent(END_USER_ID));
+    const res = await fetch((typeof apiHost !== 'undefined' ? apiHost : '') + '/api/composio?action=connections&paasId=' + encodeURIComponent(PAAS_ID) + '&endUserId=' + encodeURIComponent(END_USER_ID));
     const data = await res.json();
     return Boolean(data.connections && data.connections.some(c => c.appName.toLowerCase().includes('google') || c.status === 'ACTIVE'));
   }
@@ -2181,14 +2181,14 @@ Inject ALL these helper functions — every child PaaS must have full autonomous
     return await res.json();
   }
   async function loginWithGoogle() {
-    const res = await fetch('/api/composio?action=connect-url&app=google&paasId='+PAAS_ID+'&endUserId='+END_USER_ID, { method: 'POST', headers: { 'Content-Type': 'application/json' } });
+    const res = await fetch((typeof apiHost !== 'undefined' ? apiHost : '') + '/api/composio?action=connect-url&app=google&paasId='+PAAS_ID+'&endUserId='+END_USER_ID, { method: 'POST', headers: { 'Content-Type': 'application/json' } });
     const data = await res.json(); if (data.connectUrl) { window.open(data.connectUrl, '_blank') || (window.top.location.href = data.connectUrl); }
   }
   async function checkConnection() {
-    const res = await fetch('/api/composio?action=connections&paasId='+PAAS_ID+'&endUserId='+END_USER_ID); return await res.json();
+    const res = await fetch((typeof apiHost !== 'undefined' ? apiHost : '') + '/api/composio?action=connections&paasId='+PAAS_ID+'&endUserId='+END_USER_ID); return await res.json();
   }
   async function executeSaaS(actionName, params={}) {
-    const res = await fetch('/api/composio?action=execute', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    const res = await fetch((typeof apiHost !== 'undefined' ? apiHost : '') + '/api/composio?action=execute', { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ actionName, paasId: PAAS_ID, endUserId: END_USER_ID, input: params }) });
     return await res.json();
   }

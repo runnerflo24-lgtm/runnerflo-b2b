@@ -431,14 +431,14 @@ LANGSMITH MANAGED DEEP AGENT & COMPOSIO MANAGED APIS (ZERO-CONFIG GOOGLE OAUTH):
   // 1. Initiate Google OAuth via Composio Managed Apps:
   async function loginWithGoogle() {
     const redirectUri = window.location.href;
-    const res = await fetch('/api/composio?action=connect-url&app=google&paasId=' + encodeURIComponent(PAAS_ID) + '&endUserId=' + encodeURIComponent(END_USER_ID) + '&redirectUri=' + encodeURIComponent(redirectUri));
+    const res = await fetch((typeof API_HOST !== 'undefined' ? API_HOST : (typeof window !== 'undefined' && window.API_HOST ? window.API_HOST : '')) + '/api/composio?action=connect-url&app=google&paasId=' + encodeURIComponent(PAAS_ID) + '&endUserId=' + encodeURIComponent(END_USER_ID) + '&redirectUri=' + encodeURIComponent(redirectUri));
     const data = await res.json();
     if (data.connectUrl) { window.open(data.connectUrl, '_blank') || (window.top.location.href = data.connectUrl); }
   }
 
   // 2. Check if this end-user already has an active Google connection:
   async function checkGoogleConnection() {
-    const res = await fetch('/api/composio?action=connections&paasId=' + encodeURIComponent(PAAS_ID) + '&endUserId=' + encodeURIComponent(END_USER_ID));
+    const res = await fetch((typeof API_HOST !== 'undefined' ? API_HOST : (typeof window !== 'undefined' && window.API_HOST ? window.API_HOST : '')) + '/api/composio?action=connections&paasId=' + encodeURIComponent(PAAS_ID) + '&endUserId=' + encodeURIComponent(END_USER_ID));
     const data = await res.json();
     return Boolean(data.connections && data.connections.some(c => c.appName.toLowerCase().includes('google') || c.status === 'ACTIVE'));
   }
@@ -1115,7 +1115,7 @@ Respond in Indonesian if the user prompted in Indonesian. Otherwise respond in E
 </button>
 <script>
 async function connectApp(app) {
-  const res = await fetch('/api/composio?action=connect-url&app=' + app + '&entityId=' + getCurrentUserId());
+  const res = await fetch((typeof API_HOST !== 'undefined' ? API_HOST : (typeof window !== 'undefined' && window.API_HOST ? window.API_HOST : '')) + '/api/composio?action=connect-url&app=' + app + '&entityId=' + getCurrentUserId());
   const data = await res.json();
   if (data.connectUrl) window.open(data.connectUrl, '_blank');
 }
@@ -1128,7 +1128,7 @@ async function connectApp(app) {
           live: Boolean(liveResult),
           liveResult,
           connectUiCode,
-          integrationCode: `// Composio: Execute ${actionName} for ${appName}\nconst res = await fetch('/api/composio', {\n  method: 'POST',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ action: 'execute', app: '${appName}', actionName: '${actionName}', userId: entityId, input: params })\n});\nconst result = await res.json();`,
+          integrationCode: `// Composio: Execute ${actionName} for ${appName}\nconst res = await fetch((window.API_HOST||'') + '/api/composio', {\n  method: 'POST',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ action: 'execute', app: '${appName}', actionName: '${actionName}', userId: entityId, input: params })\n});\nconst result = await res.json();`,
           message: liveResult
             ? `✅ ${actionName} executed live via Composio for tenant "${userId}"`
             : `✅ ${appName} integration code generated. Add COMPOSIO_API_KEY in Cloudflare for live OAuth execution.`
@@ -1585,7 +1585,7 @@ All internal endpoint calls MUST pass paasId and endUserId:
 5. LangSmith Managed Deep Agent & Composio Managed Google OAuth:
    - Deep Agent Runs: fetch('/api/langsmith', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ paasId: '${projectName}', endUserId: window.END_USER_ID, action: 'run', input: { ... } }) })
    - Composio Managed Google OAuth: When the generated PaaS needs user sign-in or Google Workspace integration, use Composio Managed Auth (DO NOT ask users for Google Cloud credentials). Inject:
-     \`async function loginWithGoogle() { const res = await fetch('/api/composio?action=connect-url&app=google&paasId=${projectName}&endUserId=' + encodeURIComponent(window.END_USER_ID) + '&redirectUri=' + encodeURIComponent(window.location.href)); const data = await res.json(); if (data.connectUrl) { window.open(data.connectUrl, '_blank') || (window.top.location.href = data.connectUrl); } }\`
+     \`async function loginWithGoogle() { const res = await fetch((typeof API_HOST !== 'undefined' ? API_HOST : (typeof window !== 'undefined' && window.API_HOST ? window.API_HOST : '')) + '/api/composio?action=connect-url&app=google&paasId=${projectName}&endUserId=' + encodeURIComponent(window.END_USER_ID) + '&redirectUri=' + encodeURIComponent(window.location.href)); const data = await res.json(); if (data.connectUrl) { window.open(data.connectUrl, '_blank') || (window.top.location.href = data.connectUrl); } }\`
      And render a "Continue with Google" button in the PaaS navigation / auth modal.
    - Tenant isolation is enforced via Cloudflare OAuth and tenant IDs.
 
