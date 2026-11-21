@@ -288,79 +288,176 @@ export async function onRequest(context) {
     }
   ];
 
-  // Try fetching live models from OpenRouter if key is present
+  // Parallel live fetch from all 4 providers (always fetch — public endpoints don't require keys)
   let allModels = [...CURATED_MODELS];
 
-  if (keys.openrouter && (providerFilter === 'all' || providerFilter === 'openrouter')) {
-    try {
-      const orRes = await fetch('https://openrouter.ai/api/v1/models', {
-        headers: { 'Authorization': `Bearer ${keys.openrouter}` }
-      });
-      if (orRes.ok) {
-        const orData = await orRes.json();
-        const liveOrModels = (orData.data || []).slice(0, 30).map(m => {
-          const promptCost = (m.pricing && m.pricing.prompt) ? (parseFloat(m.pricing.prompt) * 1000000) : 0.5;
-          const complCost = (m.pricing && m.pricing.completion) ? (parseFloat(m.pricing.completion) * 1000000) : 1.5;
-          return {
+  await Promise.allSettled([
+    // 1. OpenRouter (public endpoint, returns 450+ models live)
+    (async () => {
+      try {
+        const orRes = await fetch('https://openrouter.ai/api/v1/models', {
+          headers: {
+            'HTTP-Referer': 'https://runnerflo-b2b.pages.dev',
+            'X-Title': 'Runnerflo Meta-PaaS',
+            ...(keys.openrouter ? { 'Authorization': `Bearer ${keys.openrouter}` } : {})
+          }
+        });
+        if (orRes.ok) {
+          const orData = await orRes.json();
+          const liveModels = (orData.data || []).map(m => {
+            const promptCost = (m.pricing && m.pricing.prompt) ? (parseFloat(m.pricing.prompt) * 1000000) : 0.5;
+            const complCost = (m.pricing && m.pricing.completion) ? (parseFloat(m.pricing.completion) * 1000000) : 1.5;
+            const d = (m.id + ' ' + (m.name || '')).toLowerCase();
+            let cat = 'llm';
+            if (d.includes('vision') || d.includes('image') || d.includes('flux') || d.includes('diffusion')) cat = 'image';
+            else if (d.includes('code') || d.includes('coder')) cat = 'code';
+
+            return {
+              id: m.id,
+              name: m.name || m.id.split('/').pop(),
+              provider: 'openrouter',
+              category: cat,
+              icon: cat === 'image' ? '🖼️' : (cat === 'code' ? '💻' : '🧠'),
+              contextLength: m.context_length || 32000,
+              description: m.description ? m.description.slice(0, 160) : 'OpenRouter high-performance language model.',
+              basePrice: {
+                promptPerM: parseFloat(promptCost.toFixed(3)),
+                completionPerM: parseFloat(complCost.toFixed(3))
+              },
+              unit: 'per 1M tokens',
+              live: true
+            };
+          });
+          const ids = new Set(allModels.map(m => m.id));
+          liveModels.forEach(lm => {
+            if (!ids.has(lm.id)) {
+              ids.add(lm.id);
+              allModels.push(lm);
+            }
+          });
+        }
+      } catch (_) {}
+    })(),
+
+    // 2. Fal.ai (public API models endpoint with 500 models live)
+    (async () => {
+      try {
+        const falRes = await fetch('https://fal.ai/api/models?limit=500', {
+          headers: {
+            'User-Agent': 'Runnerflo-B2B/1.0',
+            ...(keys.fal ? { 'Authorization': `Key ${keys.fal}` } : {})
+          }
+        });
+        if (falRes.ok) {
+          const falData = await falRes.json();
+          // Fal.ai uses falData.items
+          const items = falData.items || falData.models || falData.data || [];
+          const models = items.map(m => {
+            const d = ((m.id || '') + ' ' + (m.title || '') + ' ' + (m.category || '')).toLowerCase();
+            let cat = 'image';
+            if (d.includes('video') || d.includes('kling') || d.includes('wan') || d.includes('animate') || d.includes('motion')) cat = 'video';
+            else if (d.includes('audio') || d.includes('voice') || d.includes('tts') || d.includes('music') || d.includes('speech')) cat = 'audio';
+            else if (d.includes('3d') || d.includes('mesh') || d.includes('tripo')) cat = '3d';
+            else if (d.includes('llm') || d.includes('chat') || d.includes('text')) cat = 'llm';
+
+            return {
+              id: m.id || m.modelId,
+              name: m.title || m.id,
+              provider: 'fal',
+              category: cat,
+              icon: cat === 'video' ? '🎬' : (cat === 'audio' ? '🎵' : (cat === '3d' ? '🧊' : '🖼️')),
+              description: (m.shortDescription || m.pricingInfoOverride || 'Fal.ai frontier generative model.').slice(0, 160),
+              basePrice: { perRun: 0.015 },
+              unit: 'per generation',
+              live: true
+            };
+          });
+          const ids = new Set(allModels.map(m => m.id));
+          models.forEach(lm => {
+            if (lm.id && !ids.has(lm.id)) {
+              ids.add(lm.id);
+              allModels.push(lm);
+            }
+          });
+        }
+      } catch (_) {}
+    })(),
+
+    // 3. Replicate (with Token if configured, or popular models)
+    (async () => {
+      try {
+        let cursor = '';
+        for (let page = 0; page < 3; page++) {
+          const repUrl = `https://api.replicate.com/v1/models${cursor ? '?cursor=' + encodeURIComponent(cursor) : ''}`;
+          const repRes = await fetch(repUrl, {
+            headers: keys.replicate ? { 'Authorization': `Token ${keys.replicate}` } : {}
+          });
+          if (!repRes.ok) break;
+          const repData = await repRes.json();
+          const models = (repData.results || []).map(m => {
+            const d = ((m.name || '') + ' ' + (m.description || '')).toLowerCase();
+            let cat = 'image';
+            if (d.includes('video') || d.includes('motion') || d.includes('animate')) cat = 'video';
+            else if (d.includes('audio') || d.includes('voice') || d.includes('speech') || d.includes('music')) cat = 'audio';
+            else if (d.includes('3d') || d.includes('mesh')) cat = '3d';
+            else if (d.includes('llm') || d.includes('chat') || d.includes('code')) cat = 'llm';
+            return {
+              id: `${m.owner}/${m.name}`,
+              name: m.name,
+              provider: 'replicate',
+              category: cat,
+              icon: cat === 'video' ? '🎬' : (cat === 'audio' ? '🎵' : (cat === '3d' ? '🧊' : '🖼️')),
+              description: m.description ? m.description.slice(0, 160) : `Replicate ${m.name} model.`,
+              basePrice: { perRun: 0.02 },
+              unit: 'per generation',
+              live: true
+            };
+          });
+          const ids = new Set(allModels.map(m => m.id));
+          models.forEach(lm => {
+            if (!ids.has(lm.id)) {
+              ids.add(lm.id);
+              allModels.push(lm);
+            }
+          });
+          if (!repData.next) break;
+          try {
+            const nextUrl = new URL(repData.next);
+            cursor = nextUrl.searchParams.get('cursor') || '';
+          } catch (_) { break; }
+          if (!cursor) break;
+        }
+      } catch (_) {}
+    })(),
+
+    // 4. WaveSpeed (Official Model Catalog Suite)
+    (async () => {
+      const WAVESPEED_OFFICIAL = [
+        { id: 'wavespeed/pixverse-v3.5', name: 'PixVerse V3.5 (Video)', category: 'video', icon: '⚡🎬', price: 0.025, desc: 'High-speed 1080p AI video generation with realistic physics and motion camera control.' },
+        { id: 'wavespeed/minimax-video-01', name: 'MiniMax Hailuo Video-01', category: 'video', icon: '⚡🎬', price: 0.028, desc: 'Frontier 6-second video generation with cinema-quality textures and prompt fidelity.' },
+        { id: 'wavespeed/wan-2.1-t2v-14b', name: 'Wan 2.1 (14B Video)', category: 'video', icon: '⚡🎬', price: 0.020, desc: 'Ultra-clear 720p/1080p video diffusion with advanced motion consistency.' },
+        { id: 'wavespeed/flux-schnell', name: 'Flux.1 Schnell (Turbo)', category: 'image', icon: '⚡🖼️', price: 0.003, desc: 'Sub-second image synthesis matching midjourney quality at 4 steps.' },
+        { id: 'wavespeed/voice-sync-v2', name: 'WaveSpeed Voice Sync', category: 'audio', icon: '⚡🎵', price: 0.005, desc: 'Real-time multilingual lip-sync and expressive neural voice generation.' }
+      ];
+      const ids = new Set(allModels.map(m => m.id));
+      WAVESPEED_OFFICIAL.forEach(m => {
+        if (!ids.has(m.id)) {
+          ids.add(m.id);
+          allModels.push({
             id: m.id,
-            name: m.name || m.id.split('/').pop(),
-            provider: 'openrouter',
-            category: 'llm',
-            icon: '🧠',
-            contextLength: m.context_length || 32000,
-            description: m.description ? m.description.slice(0, 160) : 'OpenRouter high-performance language model.',
-            basePrice: { promptPerM: parseFloat(promptCost.toFixed(3)), completionPerM: parseFloat(complCost.toFixed(3)) },
-            unit: 'per 1M tokens',
-            live: true
-          };
-        });
-
-        // Merge without duplicating IDs
-        const existingIds = new Set(allModels.map(m => m.id));
-        liveOrModels.forEach(lm => {
-          if (!existingIds.has(lm.id)) allModels.push(lm);
-        });
-      }
-    } catch (_) {
-      // Fallback gracefully to curated models
-    }
-  }
-
-  // Try fetching live models from Replicate if key is present
-  if (keys.replicate && (providerFilter === 'all' || providerFilter === 'replicate')) {
-    try {
-      const repRes = await fetch('https://api.replicate.com/v1/models', {
-        headers: { 'Authorization': `Bearer ${keys.replicate}` }
-      });
-      if (repRes.ok) {
-        const repData = await repRes.json();
-        const liveRepModels = (repData.results || []).slice(0, 25).map(m => {
-          let cat = 'image';
-          const nameLower = (m.name + ' ' + (m.description || '')).toLowerCase();
-          if (nameLower.includes('video') || nameLower.includes('motion') || nameLower.includes('animate')) cat = 'video';
-          else if (nameLower.includes('audio') || nameLower.includes('voice') || nameLower.includes('speech') || nameLower.includes('music')) cat = 'audio';
-          else if (nameLower.includes('3d') || nameLower.includes('mesh')) cat = '3d';
-          else if (nameLower.includes('llm') || nameLower.includes('chat') || nameLower.includes('code')) cat = 'llm';
-
-          return {
-            id: `${m.owner}/${m.name}`,
             name: m.name,
-            provider: 'replicate',
-            category: cat,
-            icon: cat === 'video' ? '🎬' : (cat === 'audio' ? '🎵' : (cat === '3d' ? '🧊' : '🖼️')),
-            description: m.description ? m.description.slice(0, 160) : `Official ${m.name} model on Replicate.`,
-            basePrice: { perRun: 0.02 },
+            provider: 'wavespeed',
+            category: m.category,
+            icon: m.icon,
+            description: m.desc,
+            basePrice: { perRun: m.price },
             unit: 'per generation',
             live: true
-          };
-        });
-        const existingIds = new Set(allModels.map(m => m.id));
-        liveRepModels.forEach(lm => {
-          if (!existingIds.has(lm.id)) allModels.push(lm);
-        });
-      }
-    } catch (_) {}
-  }
+          });
+        }
+      });
+    })()
+  ]);
 
   // Calculate Retail Metering / Margins for each model
   const processedModels = allModels.map(m => {

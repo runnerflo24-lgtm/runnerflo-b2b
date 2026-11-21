@@ -1975,7 +1975,7 @@ body.ws-stage-2-active .topbar {
     };
   }
   function seed() {
-    var a = mkProject('video-editing-agency', 0);
+    var a = mkProject('ai-platform-studio', 0);
     a.msgs = [greet()];
     a.assets = [];
     var b = mkProject('salon-booking-platform', 2);
@@ -1986,7 +1986,7 @@ body.ws-stage-2-active .topbar {
     c.msgs = [{ role: 'user', text: 'build a brand identity & logo design service platform' }, { role: 'agent', text: 'Your brand studio platform is fully deployed! Includes agency portfolio showcase, pricing tiers, intake order form, and client dashboard.\n\nRadar AI identified 5 qualified inbound client opportunities this week. Open the Radar tab to review and send proposals!', steps: [{ label: 'Landing page + portfolio showcase', done: true }, { label: 'Pricing packages & intake order form', done: true }, { label: 'Client order & project dashboard', done: true }] }];
     c.suggest = ['Review leads in Radar', 'Activate Make.com workflow', 'Add client case studies'];
     c.updated = Date.now() - 3600e3 * 30;
-    return { projects: [a, b, c], open: [a.id], active: a.id, mode: 'Auto', build: 'Build', theme: '', engineMode: 'sim' };
+    return { projects: [a, b, c], open: [a.id], active: a.id, mode: 'Auto', build: 'Build', theme: '', engineMode: 'totalum' };
   }
   function load() {
     try {
@@ -2007,7 +2007,7 @@ body.ws-stage-2-active .topbar {
       if (!Array.isArray(s.open)) s.open = [];
       s.open = s.open.filter(function (x) { return x !== 'home'; });
       if (s.open.indexOf(s.active) < 0) s.open.unshift(s.active);
-      if (!s.engineMode) s.engineMode = 'sim';
+      if (!s.engineMode || s.engineMode === 'sim') s.engineMode = 'totalum';
       return s;
     } catch (e) { return null; }
   }
@@ -5773,37 +5773,33 @@ body.ws-stage-2-active .topbar {
   };
 
   function runAgent(p, text, attachedImg) {
-    if (state.engineMode === 'totalum') {
       if (p.totalumCreditsExhausted) {
         p.totalumCreditsExhausted = false;
         save();
       }
 
-      var hasCode = p.claudePreviewHtml || p.totalumProjectId || (p.projectCodeFiles && p.projectCodeFiles.length);
+      var hasCode = Boolean(p.claudePreviewHtml || p.totalumProjectId || (p.projectCodeFiles && p.projectCodeFiles.length));
       var wantsImmediateBuild = /🚀|\b(?:bangun sekarang|buatkan sekarang|build now|start building|generate sekarang|langsung buatkan|langsung bangun)\b/i.test(text);
 
+      // KONSULTASI WAJIB: Jika belum ada kode dan user belum memilih untuk langsung bangun, lakukan konsultasi turn-by-turn
       if (!hasCode && !wantsImmediateBuild) {
         runConsultationTurn(p, text, attachedImg);
         return;
       }
 
-      // If user clicked or typed to build now
+      // Jika user klik tombol 'Langsung Bangun Sekarang' setelah konsultasi
       if (!hasCode && wantsImmediateBuild) {
         var specsStr = '';
         if (p._consultSpecs) {
           specsStr = Object.keys(p._consultSpecs).map(function(k) { return k + ': ' + p._consultSpecs[k]; }).join('\n- ');
         }
-        text = text + (specsStr ? '\n\n[Blueprint Spesifikasi Otonom Hasil Konsultasi]:\n- ' + specsStr : '');
+        text = text + (specsStr ? '\n\n[Blueprint Spesifikasi Otonom Hasil Konsultasi 5 Pilar]:\n- ' + specsStr : '');
       }
 
       runTotalumAgent(p, text, attachedImg);
       return;
     }
-    // Demo/Sim mode fallback
-    runTotalumAgent(p, text, attachedImg);
-    return;
-  }
-  function renderIf(p) { if (cur() === p) renderThread(); }
+    function renderIf(p) { if (cur() === p) renderThread(); }
   function stopRun() {
     var p = cur(); if (!p || !p.busy) return;
     runId++; p.busy = false; p.suggest = [];
