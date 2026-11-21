@@ -385,7 +385,8 @@ export async function onRequest(context) {
     // 3. Replicate (Live fetch with Bearer token & pagination up to 5 pages / 500 models)
     (async () => {
       try {
-        const repAuth = keys.replicate ? (keys.replicate.startsWith('r8_') ? `Bearer ${keys.replicate}` : `Token ${keys.replicate}`) : '';
+        const rawRepKey = (keys.replicate || '').trim();
+        const repAuth = rawRepKey ? (rawRepKey.startsWith('r8_') ? `Bearer ${rawRepKey}` : `Token ${rawRepKey}`) : '';
         let nextUrl = 'https://api.replicate.com/v1/models';
 
         for (let page = 0; page < 5; page++) {
