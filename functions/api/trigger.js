@@ -19,14 +19,44 @@ export async function onRequest(context) {
   }
 
   const TRIGGER_KEY = (env && (env.TRIGGER_SECRET_KEY || env.TRIGGER_DEV_KEY || env.TRIGGER_API_KEY)) || '';
-  const TRIGGER_URL = (env && env.TRIGGER_API_URL) || 'https://api.trigger.dev/api/v3';
+  const TRIGGER_URL = (env && env.TRIGGER_API_URL) || 'https://api.trigger.dev/api/v1';
 
-  // GET: Health / Status check
-  if (request.method === 'GET' && action === 'info') {
+  // GET: Health / Status check & live connection verification
+  if (request.method === 'GET' && (action === 'info' || action === 'verify')) {
+    let liveConnected = false;
+    let liveStatus = null;
+    let liveMessage = 'TRIGGER_SECRET_KEY not set';
+    let keyPrefix = '';
+
+    if (TRIGGER_KEY) {
+      keyPrefix = TRIGGER_KEY.substring(0, 7) + '...';
+      try {
+        const pingRes = await fetch(`${TRIGGER_URL}/runs?limit=1`, {
+          headers: { 'Authorization': `Bearer ${TRIGGER_KEY}` }
+        });
+        liveStatus = pingRes.status;
+        if (pingRes.ok) {
+          liveConnected = true;
+          liveMessage = 'Successfully authenticated with Trigger.dev Cloud API';
+        } else {
+          const errText = await pingRes.text();
+          let errJson = {};
+          try { errJson = JSON.parse(errText); } catch(_) {}
+          liveMessage = errJson.message || errJson.error || `HTTP ${pingRes.status}: ${errText.slice(0, 200)}`;
+        }
+      } catch (err) {
+        liveMessage = `Network error: ${err.message}`;
+      }
+    }
+
     return new Response(JSON.stringify({
       ok: true,
       service: 'Runnerflo Trigger.dev Background Orchestrator',
       configured: Boolean(TRIGGER_KEY),
+      connected: liveConnected,
+      keyPrefix,
+      liveStatus,
+      liveMessage,
       triggerApiUrl: TRIGGER_URL,
       registeredTasks: [
         { id: 'heygen-avatar-6', provider: 'heygen', description: 'Async HeyGen Avatar 6 video rendering with motion prompt' },
@@ -36,7 +66,7 @@ export async function onRequest(context) {
         { id: 'fal-generation', provider: 'fal', description: 'Async Fal.ai Kling / Luma / Flux ultra-resolution generation' },
         { id: 'tripo3d-mesh', provider: 'tripo3d', description: 'Async Tripo 3D mesh reconstruction from image/text' }
       ],
-      actions: ['info', 'dispatch', 'status', 'cancel', 'batch']
+      actions: ['info', 'verify', 'dispatch', 'status', 'cancel', 'batch']
     }, null, 2), { status: 200, headers: corsHeaders });
   }
 
@@ -78,11 +108,14 @@ export async function onRequest(context) {
         })
       });
 
-      const trData = await trRes.json();
+      const trText = await trRes.text();
+      let trData = {};
+      try { trData = JSON.parse(trText); } catch(_) { trData = { raw: trText }; }
+
       if (!trRes.ok) {
         return new Response(JSON.stringify({
           ok: false,
-          error: trData.message || trData.error || `Trigger.dev HTTP ${trRes.status}`,
+          error: trData.message || trData.error || `Trigger.dev HTTP ${trRes.status}: ${trText.slice(0, 300)}`,
           taskId
         }), { status: trRes.status, headers: corsHeaders });
       }

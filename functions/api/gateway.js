@@ -127,7 +127,7 @@ export async function onRequest(context) {
     const model = body.model || body.modelId || '';
     const input = body.input || body.params || body.payload || {};
     const triggerKey = (env && (env.TRIGGER_SECRET_KEY || env.TRIGGER_DEV_KEY || env.TRIGGER_API_KEY)) || '';
-    const triggerApiUrl = (env && env.TRIGGER_API_URL) || 'https://api.trigger.dev/api/v3';
+    const triggerApiUrl = (env && env.TRIGGER_API_URL) || 'https://api.trigger.dev/api/v1';
     const useTrigger = body.useTrigger === true || body.async === true || request.headers.get('x-use-trigger') === 'true';
 
     if (!model && provider !== 'trigger') {

@@ -20,7 +20,7 @@ export async function onRequest(context) {
 
   const HEYGEN_KEY = (env && (env.HEYGEN_API_KEY || env.HEYGEN_KEY)) || '';
   const TRIGGER_KEY = (env && (env.TRIGGER_SECRET_KEY || env.TRIGGER_DEV_KEY || env.TRIGGER_API_KEY)) || '';
-  const TRIGGER_URL = (env && env.TRIGGER_API_URL) || 'https://api.trigger.dev/api/v3';
+  const TRIGGER_URL = (env && env.TRIGGER_API_URL) || 'https://api.trigger.dev/api/v1';
 
   // GET: Health / Capability Status
   if (request.method === 'GET' && action === 'info') {
