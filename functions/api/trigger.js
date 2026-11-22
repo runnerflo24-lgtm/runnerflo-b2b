@@ -18,8 +18,9 @@ export async function onRequest(context) {
     return new Response(null, { status: 204, headers: corsHeaders });
   }
 
-  const TRIGGER_KEY = (env && (env.TRIGGER_SECRET_KEY || env.TRIGGER_DEV_KEY || env.TRIGGER_API_KEY || '')) .trim();
-  const TRIGGER_URL = (env && env.TRIGGER_API_URL) || 'https://api.trigger.dev/api/v1';
+  const TRIGGER_KEY = (env && (env.TRIGGER_SECRET_KEY || env.TRIGGER_DEV_KEY || env.TRIGGER_API_KEY || '')).trim();
+  const TRIGGER_URL_V1 = (env && env.TRIGGER_API_URL) || 'https://api.trigger.dev/api/v1';
+  const TRIGGER_URL_V3 = 'https://api.trigger.dev/api/v3';
 
   // GET: Health / Status check & live connection verification
   if (request.method === 'GET' && (action === 'info' || action === 'verify')) {
@@ -31,8 +32,8 @@ export async function onRequest(context) {
     if (TRIGGER_KEY) {
       keyPrefix = TRIGGER_KEY.substring(0, 10) + '...';
       try {
-        // Trigger.dev v3 REST API: GET /api/v1/runs?limit=1
-        const pingRes = await fetch(`${TRIGGER_URL}/runs?limit=1`, {
+        // Trigger.dev v3 runs endpoint: GET /api/v1/runs?limit=1
+        const pingRes = await fetch(`${TRIGGER_URL_V1}/runs?limit=1`, {
           headers: {
             'Authorization': `Bearer ${TRIGGER_KEY}`
           }
@@ -69,7 +70,7 @@ export async function onRequest(context) {
       keyPrefix,
       liveStatus,
       liveMessage,
-      triggerApiUrl: TRIGGER_URL,
+      triggerApiUrl: TRIGGER_URL_V1,
       registeredTasks: [
         { id: 'heygen-avatar-6', provider: 'heygen', description: 'Async HeyGen Avatar 6 video rendering with motion prompt' },
         { id: 'heygen-video', provider: 'heygen', description: 'Async HeyGen talking avatar video generator' },
@@ -93,7 +94,6 @@ export async function onRequest(context) {
     const payload = body.payload || body.data || body;
     const paasId = body.paasId || request.headers.get('x-paas-id') || 'default-paas';
 
-    // If Trigger key is not configured, return informative simulated queued response
     if (!TRIGGER_KEY) {
       return new Response(JSON.stringify({
         ok: false,
@@ -105,7 +105,7 @@ export async function onRequest(context) {
     }
 
     try {
-      const trRes = await fetch(`${TRIGGER_URL}/tasks/${encodeURIComponent(taskId)}/trigger`, {
+      const trRes = await fetch(`${TRIGGER_URL_V1}/tasks/${encodeURIComponent(taskId)}/trigger`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${TRIGGER_KEY}`,
@@ -129,7 +129,7 @@ export async function onRequest(context) {
           ok: false,
           error: trData.message || trData.error || `Trigger.dev HTTP ${trRes.status}: ${trText.slice(0, 250)}`,
           taskId,
-          triggerApiUrl: TRIGGER_URL
+          triggerApiUrl: TRIGGER_URL_V1
         }), { status: trRes.status, headers: corsHeaders });
       }
 
@@ -166,24 +166,34 @@ export async function onRequest(context) {
     }
 
     try {
-      const res = await fetch(`${TRIGGER_URL}/runs/${encodeURIComponent(runId)}`, {
-        headers: {
-          'Authorization': `Bearer ${TRIGGER_KEY}`
-        }
+      // Trigger.dev v3 retrieves run status at /api/v3/runs/{runId}, falls back to /api/v1/runs/{runId}
+      let res = await fetch(`${TRIGGER_URL_V3}/runs/${encodeURIComponent(runId)}`, {
+        headers: { 'Authorization': `Bearer ${TRIGGER_KEY}` }
       });
-      const data = await res.json();
+
+      if (res.status === 404) {
+        res = await fetch(`${TRIGGER_URL_V1}/runs/${encodeURIComponent(runId)}`, {
+          headers: { 'Authorization': `Bearer ${TRIGGER_KEY}` }
+        });
+      }
+
+      const resText = await res.text();
+      let data = {};
+      try { data = JSON.parse(resText); } catch(_) { data = { raw: resText }; }
+
       return new Response(JSON.stringify({
         ok: res.ok,
         runId,
-        status: data.status,
+        status: data.status || (res.ok ? 'UNKNOWN' : 'ERROR'),
         output: data.output || null,
-        error: data.error || null,
+        error: data.error || (res.ok ? null : (data.message || resText.slice(0, 200))),
         isCompleted: data.status === 'COMPLETED',
-        isFailed: data.status === 'FAILED' || data.status === 'CRASHED',
-        isRunning: data.status === 'EXECUTING' || data.status === 'WAITING' || data.status === 'QUEUED'
+        isFailed: ['FAILED', 'CRASHED', 'SYSTEM_FAILURE', 'TIMED_OUT'].includes(data.status),
+        isRunning: ['EXECUTING', 'WAITING', 'QUEUED', 'DEQUEUED', 'PENDING_VERSION'].includes(data.status),
+        data: data
       }), { status: res.status, headers: corsHeaders });
     } catch (err) {
-      return new Response(JSON.stringify({ ok: false, error: err.message }), { status: 500, headers: corsHeaders });
+      return new Response(JSON.stringify({ ok: false, error: err.message, runId }), { status: 500, headers: corsHeaders });
     }
   }
 
@@ -196,13 +206,21 @@ export async function onRequest(context) {
     }
 
     try {
-      const res = await fetch(`${TRIGGER_URL}/runs/${encodeURIComponent(runId)}/cancel`, {
+      let res = await fetch(`${TRIGGER_URL_V3}/runs/${encodeURIComponent(runId)}/cancel`, {
         method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${TRIGGER_KEY}`
-        }
+        headers: { 'Authorization': `Bearer ${TRIGGER_KEY}` }
       });
-      const data = await res.json();
+      if (res.status === 404) {
+        res = await fetch(`${TRIGGER_URL_V1}/runs/${encodeURIComponent(runId)}/cancel`, {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${TRIGGER_KEY}` }
+        });
+      }
+
+      const resText = await res.text();
+      let data = {};
+      try { data = JSON.parse(resText); } catch(_) { data = { raw: resText }; }
+
       return new Response(JSON.stringify(data), { status: res.status, headers: corsHeaders });
     } catch (err) {
       return new Response(JSON.stringify({ ok: false, error: err.message }), { status: 500, headers: corsHeaders });
