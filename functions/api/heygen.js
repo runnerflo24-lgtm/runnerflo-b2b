@@ -102,13 +102,17 @@ export async function onRequest(context) {
         } catch (_) { /* fallback to standard async call */ }
       }
 
-      // Structure HeyGen Avatar 6 Model API payload
+      // Structure HeyGen Avatar 6 Model API payload with dynamic passthrough
       const model = body.model || 'heygen-avatar-6';
       const payload = {
         model,
         resolution: body.resolution || '1080p',
-        motion_prompt: body.motion_prompt || 'Natural engaging gestures, confident posture and friendly facial expression.'
+        motion_prompt: body.motion_prompt || 'Natural engaging gestures, confident posture and friendly facial expression.',
+        ...body // Dynamic passthrough: preserves ANY new parameters from child PaaS
       };
+      delete payload.useTrigger;
+      delete payload.paasId;
+      delete payload.endUserId;
 
       // Reference media: can be video or image
       if (body.reference_videos && Array.isArray(body.reference_videos)) {
@@ -201,24 +205,31 @@ export async function onRequest(context) {
           character: {
             type: 'avatar',
             avatar_id: body.avatar_id || 'Angela-inblackskirt-20220820',
-            avatar_style: body.avatar_style || 'normal'
+            avatar_style: body.avatar_style || 'normal',
+            ...(body.character || {})
           },
           voice: {
             type: body.voice_type || 'text',
             input_text: body.script || body.text || 'Halo, ini adalah video demo dari Runnerflo Avatar.',
             voice_id: body.voice_id || 'en-US-JennyNeural',
-            speed: typeof body.speed === 'number' ? body.speed : 1.0
+            speed: typeof body.speed === 'number' ? body.speed : 1.0,
+            ...(body.voice || {})
           },
           background: {
             type: 'color',
-            value: body.background_color || '#ffffff'
+            value: body.background_color || '#ffffff',
+            ...(body.background || {})
           }
         }],
         dimension: { width, height },
-        // HeyGen v2: duration in seconds is set via `duration` field (integer seconds, max 300)
         ...(durationSecs ? { duration: Math.min(Math.max(Math.round(Number(durationSecs)), 1), 300) } : {}),
-        title: body.title || 'Runnerflo AI Talking Avatar'
+        title: body.title || 'Runnerflo AI Talking Avatar',
+        ...body // Dynamic passthrough: preserves callback_url, test, caption, custom fields
       };
+      delete payload.video_id;
+      delete payload.useTrigger;
+      delete payload.paasId;
+      delete payload.endUserId;
 
       const res = await heygenFetch('/v2/video/generate', {
         method: 'POST',

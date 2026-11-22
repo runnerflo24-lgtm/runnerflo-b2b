@@ -128,7 +128,6 @@ export async function onRequest(context) {
     const input = body.input || body.params || body.payload || {};
     const triggerKey = (env && (env.TRIGGER_SECRET_KEY || env.TRIGGER_DEV_KEY || env.TRIGGER_API_KEY)) || '';
     const triggerApiUrl = (env && env.TRIGGER_API_URL) || 'https://api.trigger.dev/api/v1';
-    const useTrigger = body.useTrigger === true || body.async === true || request.headers.get('x-use-trigger') === 'true';
 
     if (!model && provider !== 'trigger') {
       return new Response(JSON.stringify({
@@ -140,7 +139,9 @@ export async function onRequest(context) {
     if (!provider) {
       if (model.includes('heygen') || model.includes('avatar-6')) {
         provider = 'heygen';
-      } else if (model.startsWith('fal-ai/') || model.includes('tripo3d') || model.includes('flux/')) {
+      } else if (model.includes('tripo3d') || model.includes('tripo')) {
+        provider = 'tripo3d';
+      } else if (model.startsWith('fal-ai/') || model.includes('flux/') || model.includes('trellis')) {
         provider = 'fal';
       } else if (model.includes('gemini') || model.startsWith('google/')) {
         provider = 'google';
@@ -154,6 +155,15 @@ export async function onRequest(context) {
         provider = 'google'; // default fallback to Gemini
       }
     }
+
+    // DEFAULT TO TRIGGER.DEV FOR HEAVY WORKLOADS:
+    // Video, 3D mesh, heavy media generation (Fal, Replicate, WaveSpeed, Tripo 3D, HeyGen)
+    // ALWAYS default to Trigger.dev async background dispatch when triggerKey is available,
+    // eliminating Cloudflare Worker 30s timeout completely.
+    // Exception: LLMs (OpenRouter, Gemini) which stream directly in seconds.
+    const isHeavyMedia = ['fal', 'replicate', 'wavespeed', 'tripo3d', 'heygen'].includes(provider);
+    const explicitlySync = body.useTrigger === false || body.sync === true;
+    const useTrigger = (triggerKey && isHeavyMedia && !explicitlySync) || body.useTrigger === true || body.async === true || request.headers.get('x-use-trigger') === 'true';
 
     // ─── 0. Google AI Studio / Gemini (Direct Frontier LLM) ───────────────────
     if (provider === 'google' || provider === 'gemini') {
@@ -522,8 +532,70 @@ export async function onRequest(context) {
       }), { status: wsRes.ok ? 200 : wsRes.status, headers: corsHeaders });
     }
 
+    // ─── 5. Tripo 3D (Text-to-3D, Image-to-3D, Mesh Reconstruction) ─────────
+    if (provider === 'tripo3d' || provider === 'tripo') {
+      const tripoKey = (env && (env.TRIPO3D_API_KEY || env.TRIPO_KEY || env.TRIPO_API_KEY)) || '';
+      if (!tripoKey) {
+        return new Response(JSON.stringify({
+          ok: false,
+          error: 'TRIPO_API_KEY belum disetel di Cloudflare Pages secrets.',
+          simulated: true,
+          provider: 'tripo3d',
+          model
+        }), { status: 503, headers: corsHeaders });
+      }
+
+      // Auto-dispatch to Trigger.dev background worker to prevent Cloudflare 30s timeout
+      if (useTrigger && triggerKey) {
+        try {
+          const trRes = await fetch(`${triggerApiUrl}/tasks/tripo3d-mesh/trigger`, {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${triggerKey}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ payload: { model, input, paasId, endUserId } })
+          });
+          const trData = await trRes.json();
+          return new Response(JSON.stringify({
+            ok: trRes.ok,
+            dispatchedToTrigger: true,
+            runId: trData.id,
+            status: 'QUEUED_IN_TRIGGER_DEV',
+            provider: 'tripo3d',
+            model,
+            message: 'Tripo 3D task queued in Trigger.dev background worker.'
+          }), { status: 202, headers: corsHeaders });
+        } catch (_) {}
+      }
+
+      // Live Tripo 3D API v2 OpenApi Task with 100% transparent passthrough of all parameters
+      const tripoUrl = 'https://api.tripo3d.ai/v2/openapi/task';
+      const tripoPayload = {
+        type: input.type || (input.file || input.image_url ? 'image_to_model' : 'text_to_model'),
+        ...input
+      };
+
+      const tRes = await fetch(tripoUrl, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${tripoKey}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(tripoPayload)
+      });
+
+      const tData = await tRes.json();
+      return new Response(JSON.stringify({
+        ok: tRes.ok,
+        tenantId: compositeId,
+        paasId,
+        endUserId,
+        provider: 'tripo3d',
+        model,
+        result: tData.data || tData
+      }), { status: tRes.ok ? 200 : tRes.status, headers: corsHeaders });
+    }
+
     // ─── 5. Custom API Proxy / LangSmith Deep Agent Dispatcher ──────────────
-    if (provider === 'custom' || provider === 'tripo3d' || provider === 'langsmith') {
+    if (provider === 'custom' || provider === 'langsmith') {
       const endpoint = body.endpoint || body.url || '';
       const method = (body.method || 'POST').toUpperCase();
       const customHeaders = body.headers || {};
@@ -607,17 +679,21 @@ export async function onRequest(context) {
         } catch (_) {}
       }
 
-      // Model API for Avatar 6 (v3/models/avatars)
+      // Model API for Avatar 6 (v3/models/avatars) or Video Generate (v2/video/generate)
       const isAvatar6 = model.includes('avatar-6') || body.action === 'avatar-6';
       const targetUrl = isAvatar6 ? 'https://api.heygen.com/v3/models/avatars' : 'https://api.heygen.com/v2/video/generate';
-      let payload = input;
-      if (isAvatar6 && !payload.model) {
-        payload = {
-          model: model || 'heygen-avatar-6',
-          resolution: body.resolution || '1080p',
-          motion_prompt: body.motion_prompt || 'Natural gestures, pleasant and confident expression.',
-          ...input
-        };
+      // Dynamic merge: keep structured defaults while preserving ANY extra dynamic parameters
+      let payload = { ...input, ...body };
+      delete payload.paasId;
+      delete payload.endUserId;
+      delete payload.provider;
+      delete payload.useTrigger;
+      delete payload.sync;
+
+      if (isAvatar6) {
+        payload.model = payload.model || model || 'heygen-avatar-6';
+        if (!payload.resolution) payload.resolution = body.resolution || '1080p';
+        if (!payload.motion_prompt) payload.motion_prompt = body.motion_prompt || 'Natural gestures, pleasant and confident expression.';
       }
 
       const hRes = await fetch(targetUrl, {
