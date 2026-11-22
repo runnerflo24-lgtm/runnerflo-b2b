@@ -18,34 +18,46 @@ export async function onRequest(context) {
     return new Response(null, { status: 204, headers: corsHeaders });
   }
 
-  const TRIGGER_KEY = (env && (env.TRIGGER_SECRET_KEY || env.TRIGGER_DEV_KEY || env.TRIGGER_API_KEY)) || '';
+  const TRIGGER_KEY = (env && (env.TRIGGER_SECRET_KEY || env.TRIGGER_DEV_KEY || env.TRIGGER_API_KEY || '')) .trim();
   const TRIGGER_URL = (env && env.TRIGGER_API_URL) || 'https://api.trigger.dev/api/v1';
 
   // GET: Health / Status check & live connection verification
   if (request.method === 'GET' && (action === 'info' || action === 'verify')) {
     let liveConnected = false;
     let liveStatus = null;
-    let liveMessage = 'TRIGGER_SECRET_KEY not set';
+    let liveMessage = 'TRIGGER_SECRET_KEY belum disetel di Cloudflare Pages.';
     let keyPrefix = '';
 
     if (TRIGGER_KEY) {
-      keyPrefix = TRIGGER_KEY.substring(0, 7) + '...';
+      keyPrefix = TRIGGER_KEY.substring(0, 10) + '...';
       try {
+        // Trigger.dev v3 REST API: GET /api/v1/runs?limit=1
         const pingRes = await fetch(`${TRIGGER_URL}/runs?limit=1`, {
-          headers: { 'Authorization': `Bearer ${TRIGGER_KEY}` }
+          headers: {
+            'Authorization': `Bearer ${TRIGGER_KEY}`
+          }
         });
         liveStatus = pingRes.status;
+        const pingText = await pingRes.text();
+        let pingJson = {};
+        try { pingJson = JSON.parse(pingText); } catch(_) {}
+
         if (pingRes.ok) {
           liveConnected = true;
-          liveMessage = 'Successfully authenticated with Trigger.dev Cloud API';
+          liveMessage = 'Tersambung LIVE ke Trigger.dev Cloud API (Status 200 OK)';
+        } else if (pingRes.status === 401) {
+          liveConnected = false;
+          liveMessage = '401 Unauthorized: TRIGGER_SECRET_KEY ditolak oleh Trigger.dev. Pastikan key adalah secret key (tr_dev_sk_... atau tr_prod_sk_...) dari dashboard Trigger.dev.';
+        } else if (pingRes.status === 403) {
+          liveConnected = false;
+          liveMessage = '403 Forbidden: API key tidak memiliki izin untuk mengakses resource runs.';
         } else {
-          const errText = await pingRes.text();
-          let errJson = {};
-          try { errJson = JSON.parse(errText); } catch(_) {}
-          liveMessage = errJson.message || errJson.error || `HTTP ${pingRes.status}: ${errText.slice(0, 200)}`;
+          liveConnected = false;
+          liveMessage = pingJson.message || pingJson.error || `HTTP ${pingRes.status}: ${pingText.slice(0, 200)}`;
         }
       } catch (err) {
-        liveMessage = `Network error: ${err.message}`;
+        liveConnected = false;
+        liveMessage = `Network error saat menghubungi Trigger.dev: ${err.message}`;
       }
     }
 
@@ -115,8 +127,9 @@ export async function onRequest(context) {
       if (!trRes.ok) {
         return new Response(JSON.stringify({
           ok: false,
-          error: trData.message || trData.error || `Trigger.dev HTTP ${trRes.status}: ${trText.slice(0, 300)}`,
-          taskId
+          error: trData.message || trData.error || `Trigger.dev HTTP ${trRes.status}: ${trText.slice(0, 250)}`,
+          taskId,
+          triggerApiUrl: TRIGGER_URL
         }), { status: trRes.status, headers: corsHeaders });
       }
 
@@ -197,6 +210,6 @@ export async function onRequest(context) {
   }
 
   return new Response(JSON.stringify({
-    error: `Unknown action: "${action}". Supported: info, dispatch, status, cancel.`
+    error: `Unknown action: "${action}". Supported: info, verify, dispatch, status, cancel.`
   }), { status: 400, headers: corsHeaders });
 }
