@@ -2303,13 +2303,33 @@ CRITICAL DIRECTIVE: CREATING NEW APPLICATION FROM ZERO
      * Voice / Language selector (Indonesian id-ID, English en-US, etc.).
    - MANDATORY TRIGGER.DEV ANTI-TIMEOUT DISPATCH:
      * Because video generation takes 1-3 minutes, Cloudflare Workers will timeout if called synchronously!
-     * The app MUST pass "useTrigger: true" or call "/api/heygen?action=avatar-6" / "/api/trigger?action=dispatch" with "useTrigger: true".
+     * The generate button MUST call "/api/heygen?action=generate-video" (talking avatar with script) or "/api/heygen?action=avatar-6" (motion from photo/video clip).
+     * ALWAYS pass "useTrigger: true" in the request body to route via Trigger.dev background worker.
+     * ALWAYS read ALL control values before the fetch call — NEVER hardcode values:
+       const durationVal = parseInt(document.getElementById('durationSlider').value) || 15;
+       const aspectVal = document.getElementById('aspectRatioSelect').value || '9:16';
+       const resVal = document.getElementById('resolutionSelect').value || '1080p';
+       const voiceVal = document.getElementById('voiceModelSelect').value || 'en-US-JennyNeural';
+       const scriptVal = document.getElementById('scriptTextarea').value || 'Demo AI Avatar video.';
+     * ALWAYS pass ALL settings in the fetch body:
+       fetch('/api/heygen?action=generate-video', {
+         method: 'POST', headers: { 'Content-Type': 'application/json' },
+         body: JSON.stringify({
+           useTrigger: true,
+           duration: durationVal,          // integer seconds from slider (1-300)
+           aspect_ratio: aspectVal,        // "9:16", "16:9", or "1:1"
+           resolution: resVal,             // "1080p" or "2k"
+           voice_id: voiceVal,
+           script: scriptVal,
+           title: 'AI Avatar Video - ' + new Date().toISOString()
+         })
+       })
      * Display an active progress bar with realistic stages: "1. Mengunggah sampel...", "2. Sinkronisasi audio dan ekspresi...", "3. Render HeyGen Avatar 6...".
-     * Poll "/api/heygen?action=video-status&id=..." or "/api/trigger?action=status&runId=..." every 3 seconds.
+     * After dispatch (Trigger.dev returns runId), poll "/api/trigger?action=status&runId={runId}" every 3 seconds until isCompleted === true.
      * When completed, render output video in a responsive <video controls autoplay> player with a working "Download Video (MP4)" button!
    - Real-time Video Gallery:
      * Bottom or side grid showing previously generated videos with play button and timestamps.
-   - ALL interactive buttons and file uploads must be fully functional in vanilla JavaScript!
+   - ALL interactive buttons, sliders, selectors, and file uploads MUST be fully functional in vanilla JavaScript — read their actual DOM values before EVERY API call. NEVER hardcode values!
 
 8. Output ONLY the complete HTML code inside a single html code block (wrapped in triple backticks with "html" language tag).
 

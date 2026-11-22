@@ -181,6 +181,21 @@ export async function onRequest(context) {
         } catch (_) {}
       }
 
+      // Map aspect ratio to dimension
+      let width = body.width || 1280;
+      let height = body.height || 720;
+      const aspectRatio = body.aspect_ratio || body.aspectRatio || '';
+      if (aspectRatio === '9:16' || aspectRatio === 'vertical' || aspectRatio === 'portrait') {
+        width = body.width || 720; height = body.height || 1280;
+      } else if (aspectRatio === '1:1' || aspectRatio === 'square') {
+        width = body.width || 720; height = body.height || 720;
+      } else if (aspectRatio === '16:9' || aspectRatio === 'landscape') {
+        width = body.width || 1280; height = body.height || 720;
+      }
+
+      // Map duration (seconds) to approximate script length hint
+      const durationSecs = body.duration || body.video_duration || body.durationSeconds || null;
+
       const payload = {
         video_inputs: [{
           character: {
@@ -199,10 +214,9 @@ export async function onRequest(context) {
             value: body.background_color || '#ffffff'
           }
         }],
-        dimension: {
-          width: body.width || 1280,
-          height: body.height || 720
-        },
+        dimension: { width, height },
+        // HeyGen v2: duration in seconds is set via `duration` field (integer seconds, max 300)
+        ...(durationSecs ? { duration: Math.min(Math.max(Math.round(Number(durationSecs)), 1), 300) } : {}),
         title: body.title || 'Runnerflo AI Talking Avatar'
       };
 
