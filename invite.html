@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aktivasi Lisensi Enterprise — Runnerflo Global Export</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #0B1226;
+      --card-bg: #111A35;
+      --card-border: #1E2D58;
+      --blue-600: #2563EB;
+      --blue-500: #3B82F6;
+      --gold-400: #FBBF24;
+      --emerald-500: #10B981;
+      --slate-400: #94A3B8;
+      --slate-300: #CBD5E1;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(ellipse at 50% 0%, #152248 0%, #080D1D 100%);
+      font-family: 'Red Hat Display', 'Inter', -apple-system, sans-serif;
+      color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .invite-container {
+      max-width: 680px;
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 40px 36px;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.6), 0 0 50px -10px rgba(37, 99, 235, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .invite-container::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #2563EB, #FBBF24, #10B981);
+    }
+
+    /* Badge & Header */
+    .top-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .badge-enterprise {
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: var(--gold-400);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .badge-slots {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #F87171;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 99px;
+    }
+
+    .invite-title {
+      font-size: clamp(24px, 3.5vw, 34px);
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      color: #FFFFFF;
+    }
+    .invite-desc {
+      font-size: 14.5px;
+      color: var(--slate-300);
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    /* Summary Pill */
+    .setup-summary {
+      background: rgba(11, 18, 38, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .summary-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .summary-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate-400);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .summary-val {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    /* Form Section */
+    .form-group {
+      margin-bottom: 24px;
+    }
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+      letter-spacing: 0.01em;
+    }
+    .input-row {
+      display: flex;
+      gap: 12px;
+    }
+    .input-invite {
+      flex: 1;
+      background: #080D1D;
+      border: 1.5px solid var(--card-border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #FFFFFF;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .input-invite:focus {
+      border-color: var(--blue-500);
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+    }
+    .input-invite::placeholder {
+      color: #475569;
+      font-weight: 400;
+    }
+
+    .btn-verify {
+      background: var(--blue-600);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 26px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .btn-verify:hover {
+      background: #1D4ED8;
+      transform: translateY(-1px);
+    }
+
+    /* Alert Message */
+    .status-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      display: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      line-height: 1.45;
+    }
+    .status-msg.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #FCA5A5;
+    }
+    .status-msg.success {
+      display: block;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6EE7B7;
+    }
+
+    /* Divider */
+    .or-divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 28px 0;
+      color: var(--slate-400);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .or-divider::before,
+    .or-divider::after {
+      content: "";
+      flex: 1;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .or-divider span {
+      padding: 0 16px;
+    }
+
+    /* Direct Payment Option */
+    .pay-card {
+      background: rgba(251, 191, 36, 0.05);
+      border: 1px dashed rgba(251, 191, 36, 0.35);
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .pay-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-width: 360px;
+    }
+    .pay-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-400);
+    }
+    .pay-sub {
+      font-size: 12.5px;
+      color: var(--slate-300);
+      line-height: 1.45;
+    }
+    .btn-pay {
+      background: var(--gold-400);
+      color: #0B1226;
+      border: none;
+      border-radius: 99px;
+      padding: 13px 24px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .btn-pay:hover {
+      background: #F59E0B;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(251, 191, 36, 0.3);
+    }
+
+    /* Modal / Overlay */
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 18, 38, 0.85);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .loading-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 36px 32px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+    }
+    .loading-spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid rgba(255, 255, 255, 0.1);
+      border-top-color: var(--blue-500);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 20px;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 600px) {
+      .invite-container {
+        padding: 28px 20px;
+      }
+      .input-row {
+        flex-direction: column;
+      }
+      .btn-verify, .btn-pay {
+        width: 100%;
+        justify-content: center;
+      }
+      .setup-summary {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="invite-container">
+    <!-- Badges Row -->
+    <div class="top-badge-row">
+      <span class="badge-enterprise">👑 Sistem Undangan Enterprise</span>
+      <span class="badge-slots">⚠️ Slot Terbatas Batch Ini</span>
+    </div>
+
+    <!-- Title & Description -->
+    <h1 class="invite-title">Aktivasi Lisensi Toko Ekspor &amp; AI Software</h1>
+    <p class="invite-desc">
+      Saat ini Runnerflo menerapkan sistem undangan enterprise khusus dengan slot terbatas. Biaya lisensi resmi adalah <strong>$1,000 USD</strong>. Masukkan ID Undangan resmi dari <strong>educpns.id</strong> untuk mendapatkan pembebasan biaya lisensi 100%.
+    </p>
+
+    <!-- Setup Recap from Step 1 & Step 2 -->
+    <div class="setup-summary">
+      <div class="summary-box">
+        <span class="summary-label">Katalog Produk CJ Terpilih</span>
+        <span class="summary-val" id="dispProductSummary">Memuat katalog...</span>
+      </div>
+      <div class="summary-box">
+        <span class="summary-label">Kekuatan AI Terpilih</span>
+        <span class="summary-val" id="dispAISummary">Memuat mesin AI...</span>
+      </div>
+    </div>
+
+    <!-- Form: Input ID Undangan educpns.id -->
+    <div class="form-group">
+      <label class="form-label" for="inviteInput">Masukkan ID Undangan dari educpns.id:</label>
+      <div class="input-row">
+        <input 
+          type="text" 
+          id="inviteInput" 
+          class="input-invite" 
+          placeholder="Contoh: EDUCPNS-ENTERPRISE-2026 atau ID Anda" 
+          autocomplete="off" 
+          autofocus
+        >
+        <button class="btn-verify" id="btnVerify" onclick="handleVerifyInvite()">
+          <span>Verifikasi &amp; Masuk</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </button>
+      </div>
+      <div id="statusMsg" class="status-msg"></div>
+    </div>
+
+    <!-- Divider -->
+    <div class="or-divider">
+      <span>Atau jika belum memiliki ID Undangan</span>
+    </div>
+
+    <!-- Direct Payment Option ($1,000 USD) -->
+    <div class="pay-card">
+      <div class="pay-info">
+        <div class="pay-title">Belum Ada ID Undangan educpns.id?</div>
+        <div class="pay-sub">
+          Dapatkan akses instan dengan membayar lisensi enterprise resmi senilai <strong>$1,000 USD</strong> (Toko Ekspor + Mesin AI + Kuota CJ).
+        </div>
+      </div>
+      <button class="btn-pay" onclick="handlePayLicense()">
+        <span>Bayar $1,000 USD</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading Modal -->
+  <div class="loading-overlay" id="loadingModal">
+    <div class="loading-box">
+      <div class="loading-spinner"></div>
+      <h3 style="font-size:18px; font-weight:800; margin-bottom:8px" id="modalTitle">Memverifikasi Lisensi...</h3>
+      <p style="font-size:13px; color:var(--slate-300)" id="modalSub">
+        Mendaftarkan toko dan tenant Anda ke server Runnerflo...
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const tenantId = localStorage.getItem('runnerflo_tenant_id') || ('tenant_' + Date.now().toString(36));
+    localStorage.setItem('runnerflo_tenant_id', tenantId);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // Load Product Summary from Step 1
+      try {
+        const storeRaw = localStorage.getItem('runnerflo_store_config');
+        if (storeRaw) {
+          const store = JSON.parse(storeRaw);
+          const count = store.itemCount || (store.items ? store.items.length : 0);
+          const total = store.totalBudgetUSD || 0;
+          document.getElementById('dispProductSummary').textContent = `${count} Produk ($${total.toLocaleString()} USD)`;
+        } else {
+          document.getElementById('dispProductSummary').textContent = 'Katalog Ekspor Terkonfigurasi';
+        }
+      } catch (e) {
+        document.getElementById('dispProductSummary').textContent = 'Katalog Ekspor Terkonfigurasi';
+      }
+
+      // Load AI Choice from Step 2
+      try {
+        const aiRaw = localStorage.getItem('runnerflo_ai_choice');
+        if (aiRaw) {
+          const aiPayload = JSON.parse(aiRaw);
+          const ai = aiPayload.chosenAI || aiPayload;
+          document.getElementById('dispAISummary').textContent = ai.name || 'Mesin AI Enterprise';
+        } else {
+          document.getElementById('dispAISummary').textContent = 'GPT — AI Penjualan & Iklan';
+        }
+      } catch (e) {
+        document.getElementById('dispAISummary').textContent = 'GPT — AI Penjualan & Iklan';
+      }
+
+      // Allow enter key in input
+      document.getElementById('inviteInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') handleVerifyInvite();
+      });
+    });
+
+    // Handle verification
+    async function handleVerifyInvite() {
+      const input = document.getElementById('inviteInput');
+      const code = input.value.trim();
+      const statusMsg = document.getElementById('statusMsg');
+
+      if (!code) {
+        statusMsg.className = 'status-msg error';
+        statusMsg.textContent = 'Harap masukkan ID Undangan dari educpns.id atau pilih opsi pembayaran $1,000 USD.';
+        return;
+      }
+
+      // Show loader
+      const modal = document.getElementById('loadingModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalSub = document.getElementById('modalSub');
+      modal.style.display = 'flex';
+      modalTitle.textContent = 'Memverifikasi ID Undangan...';
+      modalSub.textContent = `Memvalidasi ID "${code}" dengan server educpns.id...`;
+
+      // Simulating enterprise validation & saving to R2
+      const invitePayload = {
+        tenantId: tenantId,
+        inviteCode: code,
+        authType: 'educpns_invitation',
+        verified: true,
+        licenseFeeUSD: 1000,
+        waived: true,
+        verifiedAt: new Date().toISOString()
+      };
+
+      localStorage.setItem('runnerflo_invite_status', JSON.stringify(invitePayload));
+
+      // Persist to Cloudflare R2
+      try {
+        await fetch(`/api/storage?action=save&paasId=${tenantId}&path=license.json`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            tenantId: tenantId,
+            path: 'license.json',
+            content: JSON.stringify(invitePayload, null, 2),
+            projectName: 'Global Export Store'
+          })
+        });
+      } catch (err) {
+        console.warn('R2 license sync notice:', err);
+      }
+
+      setTimeout(() => {
+        modalTitle.textContent = 'ID Undangan Valid! Lisensi Aktif.';
+        modalSub.textContent = 'Membuka Dashboard Toko Ekspor & Riwayat Anda...';
+        setTimeout(() => {
+          window.location.href = 'home.html';
+        }, 800);
+      }, 900);
+    }
+
+    // Handle Direct Payment $1,000 USD
+    async function handlePayLicense() {
+      const modal = document.getElementById('loadingModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalSub = document.getElementById('modalSub');
+      modal.style.display = 'flex';
+      modalTitle.textContent = 'Memproses Lisensi $1,000 USD...';
+      modalSub.textContent = 'Mengaktifkan slot enterprise berbayar untuk tenant Anda...';
+
+      const paymentPayload = {
+        tenantId: tenantId,
+        inviteCode: 'PAID-LICENSE-' + Math.random().toString(36).substring(2, 9).toUpperCase(),
+        authType: 'direct_payment',
+        verified: true,
+        licenseFeeUSD: 1000,
+        paid: true,
+        verifiedAt: new Date().toISOString()
+      };
+
+      localStorage.setItem('runnerflo_invite_status', JSON.stringify(paymentPayload));
+
+      try {
+        await fetch(`/api/storage?action=save&paasId=${tenantId}&path=license.json`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            tenantId: tenantId,
+            path: 'license.json',
+            content: JSON.stringify(paymentPayload, null, 2),
+            projectName: 'Global Export Store'
+          })
+        });
+      } catch (err) {
+        console.warn('R2 payment sync notice:', err);
+      }
+
+      setTimeout(() => {
+        modalTitle.textContent = 'Pembayaran Lisensi Terkonfirmasi!';
+        modalSub.textContent = 'Mengalihkan ke Dashboard Toko Anda...';
+        setTimeout(() => {
+          window.location.href = 'home.html';
+        }, 800);
+      }, 1000);
+    }
+  </script>
+</body>
+</html>

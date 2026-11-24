@@ -684,6 +684,288 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 }
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* ===== Runnerflo Enterprise Tenant Dashboard & Gate Modal ===== */
+#rf-gate-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(6, 8, 15, 0.94);
+  backdrop-filter: blur(16px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.rf-gate-box {
+  max-width: 540px;
+  width: 100%;
+  background: #0E1322;
+  border: 1px solid #1E294A;
+  border-radius: 24px;
+  padding: 36px 32px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.8), 0 0 50px rgba(37,99,235,0.2);
+  position: relative;
+  overflow: hidden;
+}
+.rf-gate-box::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, #EF4444, #F59E0B, #3B82F6);
+}
+.rf-gate-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(239,68,68,0.15);
+  border: 1px solid rgba(239,68,68,0.4);
+  color: #F87171;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 99px;
+  margin-bottom: 16px;
+}
+.rf-gate-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-bottom: 10px;
+  line-height: 1.25;
+}
+.rf-gate-desc {
+  font-size: 14px;
+  color: #94A3B8;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+.rf-gate-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rf-gate-btn-primary {
+  background: #2563EB;
+  color: #FFFFFF;
+  text-decoration: none;
+  padding: 13px 20px;
+  border-radius: 99px;
+  font-weight: 800;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+.rf-gate-btn-primary:hover {
+  background: #1D4ED8;
+  transform: translateY(-1px);
+}
+.rf-gate-btn-gold {
+  background: #F59E0B;
+  color: #0B1226;
+  text-decoration: none;
+  padding: 13px 20px;
+  border-radius: 99px;
+  font-weight: 800;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+.rf-gate-btn-gold:hover {
+  background: #D97706;
+  transform: translateY(-1px);
+}
+.rf-gate-btn-sub {
+  color: #64748B;
+  text-decoration: none;
+  font-size: 12.5px;
+  margin-top: 6px;
+  display: inline-block;
+}
+.rf-gate-btn-sub:hover {
+  color: #94A3B8;
+}
+
+/* Dashboard Banner */
+#rf-enterprise-dashboard {
+  background: linear-gradient(180deg, rgba(17,24,39,0.98) 0%, rgba(11,18,38,0.99) 100%);
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  padding: 24px 20px 28px;
+  position: relative;
+  z-index: 45;
+  display: none;
+}
+.rf-db-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.rf-db-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.rf-db-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.rf-db-badge-active {
+  background: rgba(16,185,129,0.15);
+  border: 1px solid rgba(16,185,129,0.35);
+  color: #34D399;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 99px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.rf-db-badge-active b {
+  width: 6px; height: 6px; border-radius: 50%; background: #34D399; display: inline-block;
+}
+.rf-db-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+.rf-db-tenant {
+  font-size: 12.5px;
+  color: #94A3B8;
+  font-family: 'JetBrains Mono', monospace;
+}
+.rf-db-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 20px;
+}
+@media (max-width: 860px) {
+  .rf-db-grid { grid-template-columns: 1fr; }
+}
+.rf-db-card {
+  background: rgba(15,23,42,0.7);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  padding: 20px;
+}
+.rf-db-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.rf-db-card-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #94A3B8;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.rf-db-link {
+  font-size: 12px;
+  color: #60A5FA;
+  text-decoration: none;
+  font-weight: 600;
+}
+.rf-db-link:hover { text-decoration: underline; }
+
+.rf-ai-preview {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.rf-ai-thumb {
+  width: 80px;
+  height: 80px;
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.rf-ai-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.rf-ai-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+.rf-ai-sub {
+  font-size: 12.5px;
+  color: #94A3B8;
+  line-height: 1.4;
+}
+.rf-ai-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #38BDF8;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.rf-products-scroller {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-top: 10px;
+}
+.rf-product-mini {
+  flex: 0 0 160px;
+  background: rgba(30,41,59,0.5);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.rf-prod-mini-img {
+  width: 100%;
+  height: 90px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.rf-prod-mini-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #E2E8F0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rf-prod-mini-prices {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: #94A3B8;
+}
+.rf-prod-mini-price {
+  color: #F87171;
+  font-weight: 700;
+}
+.rf-prod-mini-margin {
+  color: #34D399;
+  font-weight: 700;
+}
 </style>
 </head>
 <body>
@@ -705,6 +987,71 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
     <a class="btn" href="#contact">Get Started</a>
   </div>
 </header>
+
+<!-- Runnerflo Enterprise Gate Modal (If Unverified) -->
+<div id="rf-gate-modal">
+  <div class="rf-gate-box">
+    <div class="rf-gate-badge">🔒 Akses Enterprise Terkunci</div>
+    <h2 class="rf-gate-title">Sistem Undangan Enterprise dengan Slot Terbatas</h2>
+    <p class="rf-gate-desc">
+      Dashboard Toko Ekspor &amp; AI ini memerlukan verifikasi ID Undangan resmi dari <strong>educpns.id</strong> atau pembayaran lisensi enterprise resmi senilai <strong>$1,000 USD</strong>.
+    </p>
+    <div class="rf-gate-actions">
+      <a href="invite.html" class="rf-gate-btn-primary">
+        <span>🔑 Masukkan ID Undangan educpns.id</span>
+      </a>
+      <a href="invite.html" class="rf-gate-btn-gold">
+        <span>💳 Bayar Lisensi $1,000 USD</span>
+      </a>
+      <a href="catalog.html" class="rf-gate-btn-sub">← Kembali ke Pemilihan Produk CJ</a>
+    </div>
+  </div>
+</div>
+
+<!-- Runnerflo Enterprise Tenant Dashboard (If Verified) -->
+<section id="rf-enterprise-dashboard">
+  <div class="rf-db-container">
+    <div class="rf-db-header">
+      <div class="rf-db-title-group">
+        <span class="rf-db-badge-active"><b></b> Lisensi Enterprise Aktif</span>
+        <h2 class="rf-db-title">Riwayat Konfigurasi Toko Ekspor &amp; AI Anda</h2>
+      </div>
+      <div class="rf-db-tenant" id="rf-db-tenant-id">Tenant ID: -</div>
+    </div>
+
+    <div class="rf-db-grid">
+      <!-- Kolom 1: Mesin AI Terpilih -->
+      <div class="rf-db-card">
+        <div class="rf-db-card-head">
+          <span class="rf-db-card-label">Mesin AI Terpilih</span>
+          <a href="ai-select.html" class="rf-db-link">Ganti AI →</a>
+        </div>
+        <div class="rf-ai-preview" id="rf-ai-box">
+          <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=400&q=80" alt="AI Engine" class="rf-ai-thumb" id="rf-ai-img">
+          <div class="rf-ai-meta">
+            <div class="rf-ai-name" id="rf-ai-title">GPT — AI Penjualan &amp; Iklan</div>
+            <div class="rf-ai-sub" id="rf-ai-subtitle">Spesialis Teks &amp; Penjualan Otomatis</div>
+            <div class="rf-ai-status-pill">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span id="rf-ai-status">Aktif Terhubung ke R2 Tenant</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kolom 2: Katalog Produk CJ Terpilih -->
+      <div class="rf-db-card">
+        <div class="rf-db-card-head">
+          <span class="rf-db-card-label" id="rf-products-label">Katalog Produk CJ ($0 / $1,000 USD)</span>
+          <a href="catalog.html" class="rf-db-link">Kelola Produk →</a>
+        </div>
+        <div class="rf-products-scroller" id="rf-products-list">
+          <div style="font-size:12px; color:#94A3B8; padding: 10px 0;">Memuat produk terpilih...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="hero" id="top">
   <canvas id="cv" role="img" aria-label="Over 3,500 application logos streaming data to a central AI agent"></canvas>
@@ -2040,6 +2387,101 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el))}catch(e){document.d
     });
   }
   setTimeout(updateSaasIframeScale, 150);
+})();
+</script>
+<script>
+// ===== RUNNERFLO ENTERPRISE INVITATION GATE & DASHBOARD CONTROLLER =====
+(function(){
+  window.addEventListener('DOMContentLoaded', function(){
+    const tenantId = localStorage.getItem('runnerflo_tenant_id') || ('tenant_' + Date.now().toString(36));
+    localStorage.setItem('runnerflo_tenant_id', tenantId);
+
+    // 1. Check Invitation / License Status
+    let isVerified = false;
+    try {
+      const inviteRaw = localStorage.getItem('runnerflo_invite_status');
+      if (inviteRaw) {
+        const invite = JSON.parse(inviteRaw);
+        if (invite && invite.verified) {
+          isVerified = true;
+        }
+      }
+    } catch (e) {
+      console.warn('Invite parse notice:', e);
+    }
+
+    const gateModal = document.getElementById('rf-gate-modal');
+    const enterpriseDb = document.getElementById('rf-enterprise-dashboard');
+
+    if (!isVerified) {
+      // Show Gate Overlay (Akses Terkunci)
+      if (gateModal) gateModal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      return;
+    }
+
+    // Access Granted: Show Enterprise Dashboard
+    if (enterpriseDb) enterpriseDb.style.display = 'block';
+    const tenantEl = document.getElementById('rf-db-tenant-id');
+    if (tenantEl) tenantEl.textContent = 'Tenant ID: ' + tenantId;
+
+    // 2. Load Chosen AI Configuration
+    try {
+      const aiRaw = localStorage.getItem('runnerflo_ai_choice');
+      if (aiRaw) {
+        const aiPayload = JSON.parse(aiRaw);
+        const ai = aiPayload.chosenAI || aiPayload;
+        if (ai) {
+          if (ai.name && document.getElementById('rf-ai-title')) document.getElementById('rf-ai-title').textContent = ai.name;
+          if (ai.subtitle && document.getElementById('rf-ai-subtitle')) document.getElementById('rf-ai-subtitle').textContent = ai.subtitle;
+          if (ai.image && document.getElementById('rf-ai-img')) document.getElementById('rf-ai-img').src = ai.image;
+          if (ai.badge && document.getElementById('rf-ai-status')) document.getElementById('rf-ai-status').textContent = ai.badge + ' • Terhubung ke R2 Tenant';
+        }
+      }
+    } catch (e) {
+      console.warn('AI config load notice:', e);
+    }
+
+    // 3. Load Selected CJ Dropshipping Products
+    try {
+      const storeRaw = localStorage.getItem('runnerflo_store_config');
+      const scroller = document.getElementById('rf-products-list');
+      if (storeRaw && scroller) {
+        const store = JSON.parse(storeRaw);
+        const items = store.items || [];
+        const total = store.totalBudgetUSD || 0;
+        const count = store.itemCount || items.length;
+
+        const label = document.getElementById('rf-products-label');
+        if (label) {
+          label.textContent = `Katalog Produk CJ ($${total.toLocaleString()} / $1,000 USD • ${count} Produk)`;
+        }
+
+        if (items.length > 0) {
+          scroller.innerHTML = items.map(function(item) {
+            const img = item.image || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=300&q=80';
+            const wholesale = item.priceUSD || 0;
+            const retail = item.retailPriceUSD || (wholesale * 1.8).toFixed(2);
+            const margin = item.marginPercent || 45;
+            return `
+              <div class="rf-product-mini">
+                <img src="${img}" alt="${item.title || 'Product'}" class="rf-prod-mini-img">
+                <div class="rf-prod-mini-title" title="${item.title || ''}">${item.title || 'Produk Ekspor'}</div>
+                <div class="rf-prod-mini-prices">
+                  <span>Modal: <b class="rf-prod-mini-price">$${wholesale}</b></span>
+                  <span>Margin: <b class="rf-prod-mini-margin">+${margin}%</b></span>
+                </div>
+              </div>
+            `;
+          }).join('');
+        } else {
+          scroller.innerHTML = '<div style="font-size:12px; color:#94A3B8; padding: 10px 0;">Belum ada produk yang disimpan dari katalog CJ. <a href="catalog.html" style="color:#60A5FA;">Buka Katalog</a></div>';
+        }
+      }
+    } catch (e) {
+      console.warn('Store products load notice:', e);
+    }
+  });
 })();
 </script>
 </body>
