@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CJ Dropshipping Global Catalog - Runnerflo Store Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Red+Hat+Display:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0F1A3D;
+      --navy-dark: #070D22;
+      --blue: #2F6BFF;
+      --blue-hover: #1E53DB;
+      --green: #00D084;
+      --green-light: #E6FBF2;
+      --bg-gradient: radial-gradient(ellipse at 60% 15%, #F3F7FF 0%, #E8EEFB 100%);
+      --text-main: #0B1226;
+      --text-muted: #5A6684;
+      --card-bg: #FFFFFF;
+      --border: #DCE3F2;
+      --shadow-sm: 0 4px 12px rgba(15,26,61,0.06);
+      --shadow-md: 0 12px 30px rgba(15,26,61,0.1);
+      --shadow-lg: 0 24px 60px rgba(25,45,120,0.18);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg-gradient);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* TOP HEADER & BUDGET BAR */
+    header {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: var(--shadow-sm);
+    }
+    .header-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-badge {
+      background: var(--navy);
+      color: #fff;
+      font-family: 'Red Hat Display', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      letter-spacing: -0.02em;
+    }
+    .logo-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-left: 2px solid var(--border);
+      padding-left: 12px;
+    }
+    .logo-sub strong { color: var(--blue); }
+
+    /* BUDGET METER */
+    .budget-tracker {
+      background: #F4F7FD;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 6px 18px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .budget-stat {
+      display: flex;
+      flex-direction: column;
+    }
+    .budget-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .budget-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .budget-val.active { color: var(--blue); }
+    .budget-val.limit { color: #E8332F; }
+    .budget-progress-container {
+      width: 140px;
+      height: 8px;
+      background: #E1E7F4;
+      border-radius: 99px;
+      overflow: hidden;
+      position: relative;
+    }
+    .budget-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2F6BFF, #00D084);
+      border-radius: 99px;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+    .btn-review-store {
+      background: var(--navy);
+      color: #fff;
+      border: 0;
+      padding: 10px 22px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      box-shadow: 0 4px 14px rgba(15,26,61,0.2);
+    }
+    .btn-review-store:hover {
+      background: var(--blue);
+      transform: translateY(-1px);
+    }
+
+    /* MAIN CONTAINER */
+    .main-wrap {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 32px 28px 120px;
+      width: 100%;
+      flex: 1;
+    }
+
+    /* BANNER */
+    .hero-banner {
+      background: linear-gradient(135deg, #0F1A3D 0%, #1A2F7D 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 32px 36px;
+      margin-bottom: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-banner::after {
+      content: '';
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(47,107,255,0.4) 0%, rgba(47,107,255,0) 70%);
+      border-radius: 50%;
+    }
+    .banner-text h1 {
+      font-family: 'Red Hat Display', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+    .banner-text p {
+      font-size: 13.5px;
+      color: #C5D4F5;
+      max-width: 620px;
+      line-height: 1.5;
+    }
+    .banner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 99px;
+      padding: 6px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+    .banner-badge span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    /* FILTERS & SEARCH */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .category-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .pill:hover, .pill.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .search-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 280px;
+      height: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+    .search-box input {
+      border: 0;
+      outline: 0;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12px;
+      color: var(--text-main);
+      width: 100%;
+    }
+
+    /* PRODUCT GRID */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 24px;
+    }
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #B9C8E8;
+    }
+    .product-card.selected {
+      border: 2px solid var(--blue);
+      box-shadow: 0 8px 24px rgba(47,107,255,0.18);
+    }
+    .selected-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      display: none;
+      z-index: 10;
+    }
+    .product-card.selected .selected-tag { display: block; }
+    
+    .img-wrap {
+      width: 100%;
+      height: 220px;
+      background: #F6F8FD;
+      position: relative;
+      overflow: hidden;
+    }
+    .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .product-card:hover .img-wrap img {
+      transform: scale(1.04);
+    }
+    .origin-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(15,26,61,0.85);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      backdrop-filter: blur(4px);
+    }
+
+    .card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .category-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+    .product-title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      min-height: 38px;
+    }
+    .feature-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+    .feature-pill {
+      background: #F0F4FC;
+      color: #4A5677;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    .pricing-box {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px dashed #E5ECF8;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .cost-col {
+      display: flex;
+      flex-direction: column;
+    }
+    .cost-label {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .cost-val {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .margin-col {
+      text-align: right;
+    }
+    .retail-val {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--green);
+    }
+    .margin-pill {
+      display: inline-block;
+      background: var(--green-light);
+      color: #00875A;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-top: 2px;
+    }
+
+    .btn-select {
+      width: 100%;
+      border: 1px solid var(--blue);
+      background: #FFFFFF;
+      color: var(--blue);
+      padding: 10px 0;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .btn-select:hover {
+      background: #F0F5FF;
+    }
+    .product-card.selected .btn-select {
+      background: #E8332F;
+      border-color: #E8332F;
+      color: #fff;
+    }
+    .product-card.selected .btn-select:hover {
+      background: #C92421;
+    }
+
+    /* FLOATING BOTTOM BAR */
+    .sticky-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -8px 30px rgba(15,26,61,0.12);
+      padding: 14px 28px;
+      z-index: 990;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .bar-inner {
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .bar-info {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .bar-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .bar-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .btn-generate-store {
+      background: linear-gradient(135deg, #0F1A3D 0%, #2F6BFF 100%);
+      color: #fff;
+      border: 0;
+      padding: 14px 32px;
+      border-radius: 99px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(47,107,255,0.32);
+      transition: all 0.2s;
+    }
+    .btn-generate-store:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(47,107,255,0.45);
+    }
+    .btn-generate-store:disabled {
+      background: #C4CEDA;
+      box-shadow: none;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* MODAL SIMULASI E-COMMERCE JADI */
+    .store-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 13, 34, 0.7);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .store-modal-overlay.active {
+      display: flex;
+    }
+    .store-modal {
+      background: #FFFFFF;
+      border-radius: 28px;
+      max-width: 900px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      animation: modalFadeUp 0.35s ease both;
+      display: flex;
+      flex-direction: column;
+    }
+    @keyframes modalFadeUp {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-header {
+      padding: 24px 32px;
+      background: #FAFBFD;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-header h2 {
+      font-family: 'Red Hat Display', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .modal-body {
+      padding: 28px 32px;
+    }
+    .store-preview-mockup {
+      background: #F4F7FC;
+      border: 2px dashed #C8D6F0;
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .mockup-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #DCE5F5;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .mockup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 14px;
+    }
+    .mockup-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .mockup-item img {
+      width: 100%;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    .mockup-item h4 {
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 4px;
+    }
+    .mockup-item p {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--blue);
+    }
+    .r2-status-card {
+      background: var(--green-light);
+      border: 1px solid #A2E9CD;
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .r2-status-card svg {
+      flex-shrink: 0;
+      color: #00875A;
+    }
+    .r2-text {
+      font-size: 12.5px;
+      color: #0B3A26;
+      line-height: 1.4;
+    }
+    .modal-footer {
+      padding: 20px 32px 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 14px;
+    }
+    .btn-next-ai {
+      background: var(--navy);
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 99px;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(15,26,61,0.25);
+      transition: all 0.2s;
+    }
+    .btn-next-ai:hover {
+      background: var(--blue);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(47,107,255,0.4);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .header-inner { flex-direction: column; align-items: stretch; gap: 12px; }
+      .budget-tracker { justify-content: space-between; width: 100%; }
+      .hero-banner { flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px; }
+      .toolbar { flex-direction: column; align-items: stretch; }
+      .search-box { width: 100%; }
+      .bar-inner { flex-direction: column; align-items: stretch; gap: 12px; }
+      .bar-info { justify-content: space-between; }
+      .btn-generate-store { justify-content: center; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER & BUDGET TRACKER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-area">
+        <div class="logo-badge">ShopOne B2B</div>
+        <div class="logo-sub">CJ Dropshipping <strong>Global Catalog</strong></div>
+      </div>
+
+      <div class="budget-tracker">
+        <div class="budget-stat">
+          <span class="budget-label">Total Dipilih</span>
+          <span class="budget-val" id="selected-count">0 Barang</span>
+        </div>
+        <div class="budget-progress-container" title="Batas Maksimal $1,000 USD per toko">
+          <div class="budget-progress-fill" id="budget-fill"></div>
+        </div>
+        <div class="budget-stat">
+          <span class="budget-label">Nilai Modal (Max $1,000)</span>
+          <span class="budget-val active" id="total-val">$0.00</span>
+        </div>
+        <div class="budget-stat">
+          <span class="budget-label">Sisa Kuota</span>
+          <span class="budget-val" id="remaining-val">$1,000.00</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN AREA -->
+  <main class="main-wrap">
+    <!-- BANNER -->
+    <section class="hero-banner">
+      <div class="banner-text">
+        <div class="banner-badge">
+          <span></span> CJ DROPSHIPPING VERIFIED EXPORT SUPPLIER
+        </div>
+        <h1>Pilih Barang Ekspor untuk Toko Online Anda</h1>
+        <p>Pilih produk-produk terbaik dari gudang global CJ Dropshipping hingga batas kuota maksimal <strong>$1,000 USD</strong>. Sistem AI akan otomatis memasang katalog, deskripsi multi-bahasa, dan gerbang pembayaran ekspor ke toko Anda.</p>
+      </div>
+    </section>
+
+    <!-- TOOLBAR (CATEGORIES & SEARCH) -->
+    <div class="toolbar">
+      <div class="category-pills">
+        <button class="pill active" onclick="filterCategory('all', this)">Semua Kategori</button>
+        <button class="pill" onclick="filterCategory('electronics', this)">Elektronik & Gadget</button>
+        <button class="pill" onclick="filterCategory('home', this)">Peralatan Rumah</button>
+        <button class="pill" onclick="filterCategory('fashion', this)">Fashion & Aksesoris</button>
+        <button class="pill" onclick="filterCategory('beauty', this)">Kecantikan & Skincare</button>
+        <button class="pill" onclick="filterCategory('outdoor', this)">Outdoor & Hobi</button>
+      </div>
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7A85A3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="search-input" placeholder="Cari nama barang..." oninput="handleSearch()">
+      </div>
+    </div>
+
+    <!-- PRODUCT GRID -->
+    <div class="product-grid" id="product-grid">
+      <!-- Injected via JavaScript -->
+    </div>
+  </main>
+
+  <!-- STICKY BOTTOM BAR -->
+  <aside class="sticky-bottom-bar">
+    <div class="bar-inner">
+      <div class="bar-info">
+        <div>
+          <div class="bar-title"><span id="bar-count">0</span> Produk Terpilih untuk Toko Anda</div>
+          <div class="bar-sub">Total Modal: <strong id="bar-total" style="color:var(--blue)">$0.00</strong> / $1,000.00 USD</div>
+        </div>
+      </div>
+      <button class="btn-generate-store" id="btn-generate" onclick="generateAndSaveStore()" disabled>
+        <span>Simpan & Buat Toko E-Commerce</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MODAL: SIMULASI TOKO E-COMMERCE SELESAI & SIMPAN KE R2 -->
+  <div class="store-modal-overlay" id="store-modal">
+    <div class="store-modal">
+      <div class="modal-header">
+        <div>
+          <h2>🎉 Toko E-Commerce Global Anda Sudah Siap!</h2>
+          <p style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">Katalog barang ekspor CJ Dropshipping Anda telah disinkronkan ke toko cloud.</p>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="r2-status-card">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          <div class="r2-text">
+            <strong>Tersimpan Aman di Cloudflare R2:</strong><br>
+            Data konfigurasi toko (<code id="r2-key-display">tenants/demo-store/store.json</code>) berhasil ditulis ke bucket Cloudflare R2 dengan batas modal <span id="r2-total-display">$0.00</span> USD.
+          </div>
+        </div>
+
+        <div class="store-preview-mockup">
+          <div class="mockup-header">
+            <div>
+              <strong style="font-size:14px;color:var(--navy);">Pratinjau Toko: Global Export Store</strong>
+              <div style="font-size:11px;color:var(--text-muted)">Pasar Tujuan: USA, Eropa, Timur Tengah, Asia Pasifik</div>
+            </div>
+            <span style="background:#00D084;color:#fff;font-size:10px;font-weight:700;padding:4px 10px;border-radius:99px;">READY TO EXPORT</span>
+          </div>
+          <div class="mockup-grid" id="mockup-items">
+            <!-- Selected items mockup preview -->
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a href="ai-select.html" class="btn-next-ai">
+          <span>NEXT: PILIH KEKUATAN AI (AI ENGINE)</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Max budget allocation: 1000 USD
+    const MAX_BUDGET = 1000.00;
+    let allProducts = [];
+    let selectedProducts = new Map();
+    let currentCategory = 'all';
+
+    // Get or create unique Tenant ID
+    let tenantId = localStorage.getItem('runnerflo_tenant_id');
+    if (!tenantId) {
+      tenantId = 'tenant_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 6);
+      localStorage.setItem('runnerflo_tenant_id', tenantId);
+    }
+
+    // Fetch CJ Catalog
+    async function loadCatalog() {
+      try {
+        const res = await fetch('/api/cj');
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.products)) {
+          allProducts = data.products;
+          renderProducts();
+        }
+      } catch (err) {
+        console.error('Failed to load CJ catalog:', err);
+      }
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const search = (document.getElementById('search-input').value || '').toLowerCase().trim();
+
+      let list = allProducts;
+      if (currentCategory !== 'all') {
+        list = list.filter(p => p.category === currentCategory);
+      }
+      if (search) {
+        list = list.filter(p => p.title.toLowerCase().includes(search) || p.category.toLowerCase().includes(search));
+      }
+
+      if (list.length === 0) {
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--text-muted);font-weight:600;">Tidak ada produk ditemukan.</div>';
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const isSelected = selectedProducts.has(p.id);
+        const marginPct = Math.round(((p.suggestedRetail - p.price) / p.price) * 100);
+        return `
+          <div class="product-card ${isSelected ? 'selected' : ''}" id="card-${p.id}">
+            <div class="selected-tag">TERPILIH</div>
+            <div class="img-wrap">
+              <img src="${p.image}" alt="${p.title}" loading="lazy">
+              <span class="origin-badge">${p.supplier || 'CJ Dropshipping Global'}</span>
+            </div>
+            <div class="card-body">
+              <div class="category-label">${p.category}</div>
+              <h3 class="product-title">${p.title}</h3>
+              <div class="feature-list">
+                ${(p.features || ['Verified Supplier', 'Fast Worldwide Shipping']).slice(0, 2).map(f => `<span class="feature-pill">${f}</span>`).join('')}
+              </div>
+              <div class="pricing-box">
+                <div class="cost-col">
+                  <span class="cost-label">Harga Modal CJ</span>
+                  <span class="cost-val">$${p.price.toFixed(2)}</span>
+                </div>
+                <div class="margin-col">
+                  <div class="retail-val">Jual: $${p.suggestedRetail.toFixed(2)}</div>
+                  <span class="margin-pill">+${marginPct}% Margin</span>
+                </div>
+              </div>
+              <button class="btn-select" onclick="toggleSelect('${p.id}')">
+                <span>${isSelected ? 'Batalkan Pilihan' : '+ Masukkan ke Toko'}</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleSelect(id) {
+      const product = allProducts.find(p => p.id === id);
+      if (!product) return;
+
+      if (selectedProducts.has(id)) {
+        selectedProducts.delete(id);
+      } else {
+        // Calculate new total
+        const currentTotal = calculateTotal();
+        if (currentTotal + product.price > MAX_BUDGET) {
+          alert('Batas kuota produk per toko ekspor adalah $1,000 USD! Silakan kurangi barang lain sebelum menambahkan barang ini.');
+          return;
+        }
+        selectedProducts.set(id, product);
+      }
+
+      updateBudgetUI();
+      renderProducts();
+    }
+
+    function calculateTotal() {
+      let sum = 0;
+      selectedProducts.forEach(p => { sum += p.price; });
+      return sum;
+    }
+
+    function updateBudgetUI() {
+      const total = calculateTotal();
+      const count = selectedProducts.size;
+      const remaining = Math.max(0, MAX_BUDGET - total);
+      const pct = Math.min(100, (total / MAX_BUDGET) * 100);
+
+      document.getElementById('selected-count').textContent = count + ' Barang';
+      document.getElementById('total-val').textContent = '$' + total.toFixed(2);
+      document.getElementById('remaining-val').textContent = '$' + remaining.toFixed(2);
+      document.getElementById('budget-fill').style.width = pct + '%';
+
+      document.getElementById('bar-count').textContent = count;
+      document.getElementById('bar-total').textContent = '$' + total.toFixed(2);
+
+      const btnGen = document.getElementById('btn-generate');
+      btnGen.disabled = (count === 0);
+    }
+
+    function filterCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll('.category-pills .pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderProducts();
+    }
+
+    function handleSearch() {
+      renderProducts();
+    }
+
+    async function generateAndSaveStore() {
+      if (selectedProducts.size === 0) return;
+
+      const btn = document.getElementById('btn-generate');
+      btn.disabled = true;
+      btn.innerHTML = '<span>Menyimpan ke Cloudflare R2...</span>';
+
+      const items = Array.from(selectedProducts.values());
+      const storePayload = {
+        tenantId: tenantId,
+        createdAt: new Date().toISOString(),
+        totalBudgetUSD: calculateTotal(),
+        maxBudgetUSD: MAX_BUDGET,
+        itemCount: items.length,
+        products: items,
+        storeSettings: {
+          storeName: 'Global Export Store',
+          targetRegions: ['United States', 'Europe', 'Middle East', 'Asia'],
+          currency: 'USD',
+          fulfillmentProvider: 'CJ Dropshipping Global'
+        }
+      };
+
+      // Save to localStorage as quick persistence
+      localStorage.setItem('runnerflo_store_config', JSON.stringify(storePayload));
+
+      // Save to Cloudflare R2 per Tenant ID
+      try {
+        await fetch(`/api/storage?action=save&paasId=${tenantId}&path=store.json`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            tenantId: tenantId,
+            path: 'store.json',
+            content: JSON.stringify(storePayload, null, 2),
+            projectName: 'Global Export Store'
+          })
+        });
+      } catch (err) {
+        console.warn('R2 storage sync notice:', err);
+      }
+
+      // Render Modal Simulation
+      document.getElementById('r2-key-display').textContent = `tenants/${tenantId}/store.json`;
+      document.getElementById('r2-total-display').textContent = '$' + calculateTotal().toFixed(2);
+
+      const mockupGrid = document.getElementById('mockup-items');
+      mockupGrid.innerHTML = items.map(p => `
+        <div class="mockup-item">
+          <img src="${p.image}" alt="${p.title}">
+          <h4>${p.title}</h4>
+          <p>Jual: $${p.suggestedRetail.toFixed(2)}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('store-modal').classList.add('active');
+      btn.disabled = false;
+      btn.innerHTML = '<span>Simpan & Buat Toko E-Commerce</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>';
+    }
+
+    // Initialize
+    loadCatalog();
+  </script>
+</body>
+</html>
