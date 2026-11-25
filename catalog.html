@@ -294,7 +294,7 @@ button { cursor: pointer; }
 .bento-card {
   position: relative;
   border-radius: 16px;
-  padding: 18px;
+  padding: 15px 16px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -302,15 +302,15 @@ button { cursor: pointer; }
   box-shadow: var(--shadow-sm);
   border: 1px solid rgba(15,23,42,.06);
   transition: transform .18s, box-shadow .18s;
-  min-height: 112px;
+  min-height: 98px;
 }
 .bento-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
 
 .bento-hero {
   background: linear-gradient(135deg, #0047c7 0%, #2563eb 52%, #4f46e5 100%);
   color: #fff;
-  padding: 22px 24px;
-  min-height: 236px;
+  padding: 18px 22px;
+  min-height: 208px;
 }
 .bento-hero::after {
   content: "";
@@ -609,6 +609,8 @@ button { cursor: pointer; }
   box-shadow: var(--shadow-sm);
   transition: transform .16s, box-shadow .16s, border-color .16s;
   position: relative;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
 }
 .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: #cbd5e1; }
 .card.sel { border-color: var(--brand); box-shadow: 0 0 0 2px rgba(0,83,226,.22), var(--shadow-md); }
@@ -1319,7 +1321,7 @@ button { cursor: pointer; }
     </div>
 
     <div class="load-more-wrap" id="loadMoreWrap" style="display:none">
-      <button type="button" class="btn-more" id="btnMore" onclick="loadNextPage()">Muat +200 Barang Berikutnya &darr;</button>
+      <button type="button" class="btn-more" id="btnMore" onclick="loadNextPage()">Muat +80 Barang Berikutnya &darr;</button>
     </div>
     <div id="scrollSentinel" style="height:8px"></div>
   </section>
@@ -1495,11 +1497,25 @@ button { cursor: pointer; }
     return out;
   }
 
+  async function fetchJsonRetry(url, retries) {
+    let lastErr;
+    for (let i = 0; i <= retries; i++) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return await res.json();
+      } catch (err) {
+        lastErr = err;
+        if (i < retries) await new Promise(r => setTimeout(r, 1100));
+      }
+    }
+    throw lastErr;
+  }
+
   // ===== LOAD REAL CJ CATEGORIES (ALL 14 LV1, 89 LV2, 578 LV3) =====
   async function loadCategories() {
     try {
-      const r = await fetch('/api/cj?action=categories');
-      const d = await r.json();
+      const d = await fetchJsonRetry('/api/cj?action=categories', 2);
       if (d && d.ok && Array.isArray(d.categories) && d.categories.length > 0) {
         cjCategories = d.categories;
         const lv2Total = cjCategories.reduce((s, c) => s + (c.subGroups ? c.subGroups.length : 0), 0);
@@ -1892,14 +1908,13 @@ button { cursor: pointer; }
     try {
       const params = new URLSearchParams();
       params.set('page', String(page));
-      params.set('size', '200');
+      params.set('size', '80');
       if (activeQuery) params.set('q', activeQuery);
       if (activeLv2) params.set('lv2', activeLv2);
       if (activeLv3) params.set('lv3', activeLv3);
       if (activeLv3 && activeLv3.split(',').length === 1) params.set('categoryId', activeLv3);
 
-      const res = await fetch('/api/cj?' + params.toString());
-      const d = await res.json();
+      const d = await fetchJsonRetry('/api/cj?' + params.toString(), 2);
       if (tokenId !== fetchToken) return;
 
       const incoming = (d && d.ok && Array.isArray(d.products)) ? d.products : [];
@@ -1932,16 +1947,9 @@ button { cursor: pointer; }
       }
 
       updateHeaderCounts();
-
-      // Background preload pages 1-5 politely (1.25s delay respects CJ QPS=1)
-      if (autoContinue && hasMore && page < 5 && tokenId === fetchToken) {
-        bgTimer = setTimeout(function(){
-          if (tokenId === fetchToken) fetchPage(page + 1, tokenId, true);
-        }, 1250);
-      }
     } catch(e) {
       if (page === 1 && tokenId === fetchToken) {
-        document.getElementById('grid').innerHTML = '<div class="state-box">Koneksi ke gudang terputus sementara. Silakan muat ulang halaman.</div>';
+        document.getElementById('grid').innerHTML = '<div class="state-box">Koneksi ke gudang terputus sementara. <button type="button" class="hero-btn-primary" style="margin:12px auto 0;display:inline-flex" onclick="location.reload()">Coba Muat Ulang</button></div>';
       }
     } finally {
       if (tokenId === fetchToken) {
@@ -2273,11 +2281,12 @@ button { cursor: pointer; }
     return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   }
 
-  // Boot
+  // Boot (sequence categories then page 1 so initial requests never collide on CJ rate limit)
   renderCategoryIconsGrid();
   updateBudget();
-  loadCategories();
-  resetAndLoad();
+  loadCategories().finally(function(){
+    resetAndLoad();
+  });
 })();
 </script>
 </body>
