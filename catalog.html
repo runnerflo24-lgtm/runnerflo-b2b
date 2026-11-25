@@ -3,223 +3,1329 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Katalog Barang Ekspor | Runnerflo Global Store</title>
+<title>Katalog Barang Ekspor | Runnerflo Marketplace Global</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
 :root {
-  --bg:#fff; --panel:#f6f6f8; --ink:#111114; --text:#3a3a42; --muted:#7b7b85;
-  --line:#d6d6dc; --ls:#111114; --accent:#5b4cf0; --ad:#4538c9; --soft:#ecebff;
-  --runs:#e5432a; --ok:#0b7a5a;
-  --sans:"Archivo",Arial,ui-sans-serif,system-ui,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --sh:0 12px 28px -16px rgba(17,17,20,.28);
-  --g:max(clamp(12px,3vw,48px),env(safe-area-inset-left,0px));
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-soft: #f8fafc;
+  --ink: #0f172a;
+  --text: #334155;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --brand: #0053e2;
+  --brand-dark: #003ea8;
+  --brand-soft: #eff6ff;
+  --accent: #4f46e5;
+  --amber: #f59e0b;
+  --amber-soft: #fef3c7;
+  --rose: #e11d48;
+  --rose-soft: #fff1f2;
+  --ok: #059669;
+  --ok-soft: #ecfdf5;
+  --shadow-sm: 0 1px 3px rgba(15,23,42,.06), 0 1px 2px rgba(15,23,42,.04);
+  --shadow-md: 0 8px 24px -8px rgba(15,23,42,.12), 0 2px 6px -1px rgba(15,23,42,.05);
+  --shadow-lg: 0 20px 44px -12px rgba(15,23,42,.22);
+  --font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --pad: clamp(12px, 3vw, 32px);
 }
-*{box-sizing:border-box;margin:0;padding:0;border-radius:0!important}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:13.5px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;cursor:pointer}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13.5px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 98px;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
 
-/* NAV */
-.nav{position:sticky;top:0;z-index:200;border-bottom:1px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 var(--g);height:54px}
-.brand{font-weight:700;font-size:16px;letter-spacing:-.02em;color:var(--ink);display:flex;align-items:center;gap:8px;white-space:nowrap}
-.brand em{font-style:normal;font-family:var(--mono);font-size:10px;background:var(--panel);border:1px solid var(--line);padding:2px 6px;color:var(--muted)}
-.steps{display:flex;border:1px solid var(--line)}
-.step{padding:5px 12px;font-family:var(--mono);font-size:11px;color:var(--muted);border-right:1px solid var(--line);white-space:nowrap}
-.step:last-child{border-right:none}
-.step.on{background:var(--accent);color:#fff;font-weight:600}
+/* TOP ANNOUNCEMENT & STEP BAR */
+.top-strip {
+  background: linear-gradient(90deg, #0f172a 0%, #1e1b4b 55%, #003ea8 100%);
+  color: #e2e8f0;
+  font-size: 11.5px;
+  padding: 7px var(--pad);
+}
+.top-strip-in {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.strip-info { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+.strip-badge {
+  background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.18);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #fde047;
+  letter-spacing: .02em;
+}
+.steps-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.step-item {
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: rgba(255,255,255,.07);
+  transition: background .15s, color .15s;
+}
+.step-item:hover { background: rgba(255,255,255,.16); color: #fff; }
+.step-item.on { background: #ffc220; color: #0f172a; font-weight: 800; }
 
-/* INTRO */
-.intro{padding:28px var(--g) 22px;border-bottom:1px solid var(--line);background:var(--panel)}
-.intro-in{max-width:1400px;margin:0 auto}
-.ey{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
-.h1{font-size:clamp(22px,3vw,34px);font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1.12;margin-bottom:6px}
-.lead{max-width:74ch;font-size:14px;line-height:1.55;color:var(--text);margin-bottom:16px}
-.fbar{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);background:var(--bg)}
-.fbar span{padding:7px 13px;font-family:var(--mono);font-size:11.5px;color:var(--muted);border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:-1px}
-.fbar span:last-child{border-right:none}
-.fbar b{color:var(--ink);font-weight:600}
-.fbar .live{color:var(--ok);font-weight:600}
+/* MARKETPLACE MAIN HEADER (WALMART / TOKOPEDIA STYLE) */
+.header-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 220;
+  background: linear-gradient(135deg, #0053e2 0%, #0b47c4 100%);
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(0, 48, 135, .22);
+}
+.hdr-main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 11px var(--pad);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #ffc220;
+  color: #0f172a;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 17px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.18);
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-name { font-size: 16px; font-weight: 800; letter-spacing: -.02em; }
+.brand-sub { font-size: 10.5px; color: #bfdbfe; font-weight: 600; }
 
-/* TOOLBAR */
-.tb{border-bottom:1px solid var(--line);background:var(--bg);padding:12px var(--g)}
-.tb-in{max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
-.tb-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.cats{display:flex;flex-wrap:wrap;border:1px solid var(--line);background:var(--bg)}
-.catb{height:34px;padding:0 12px;border:none;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:-1px;background:var(--bg);color:var(--text);font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;transition:background .15s,color .15s}
-.catb:hover{background:var(--panel);color:var(--ink)}
-.catb.on{background:var(--ink);color:#fff;font-weight:600}
-.sub-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.sub-sel{height:36px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-family:var(--mono);font-size:11.5px;color:var(--ink);min-width:210px;outline:none}
-.sub-sel:focus{border-color:var(--accent)}
-.search-wrap{flex:1;min-width:220px;max-width:440px;display:flex}
-.sinput{flex:1;height:36px;border:1px solid var(--line);border-right:none;padding:0 12px;font-family:var(--mono);font-size:12px;color:var(--ink);background:var(--bg);outline:none}
-.sinput:focus{border-color:var(--accent)}
-.sbtn{height:36px;padding:0 16px;border:1px solid var(--ls);background:var(--ls);color:#fff;font-family:var(--mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
-.sbtn:hover{background:var(--accent);border-color:var(--accent)}
+.btn-dept {
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(255,255,255,.24);
+  background: rgba(255,255,255,.13);
+  color: #fff;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background .15s;
+}
+.btn-dept:hover, .btn-dept.active { background: rgba(255,255,255,.24); }
+.btn-dept .cnt-pill {
+  background: #ffc220;
+  color: #0f172a;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
 
-/* PRODUCTS */
-.prods{padding:20px var(--g) 40px;max-width:1400px;margin:0 auto}
-.ph{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.ph h2{font-size:15px;font-weight:700;color:var(--ink);text-transform:uppercase;letter-spacing:.02em}
-.pmeta{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.search-box {
+  flex: 1;
+  min-width: 180px;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 999px;
+  padding: 3px 4px 3px 16px;
+  box-shadow: 0 2px 10px rgba(15,23,42,.12);
+}
+.search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+.search-input::placeholder { color: #94a3b8; }
+.search-clear {
+  border: none;
+  background: none;
+  color: #94a3b8;
+  padding: 0 8px;
+  font-size: 15px;
+  display: none;
+}
+.search-clear.show { display: inline-flex; align-items: center; }
+.search-submit {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: none;
+  background: #ffc220;
+  color: #0f172a;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform .12s, background .15s;
+}
+.search-submit:hover { background: #f59e0b; transform: scale(1.03); }
 
-/* COMPACT DENSE GRID */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px}
+.hdr-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.shop-code-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-right: 4px;
+  font-size: 11px;
+  line-height: 1.25;
+}
+.shop-code-pill span { color: #bfdbfe; font-size: 10px; }
+.shop-code-pill b { font-weight: 700; color: #fff; }
 
-.card{border:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;position:relative;transition:border-color .15s,box-shadow .15s}
-.card:hover{border-color:var(--ink);box-shadow:var(--sh)}
-.card.sel{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:-1px}
+.cart-pill {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.28);
+  background: rgba(15,23,42,.26);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 12.5px;
+  white-space: nowrap;
+  transition: background .15s;
+}
+.cart-pill:hover { background: rgba(15,23,42,.42); }
+.cart-badge {
+  background: #ffc220;
+  color: #0f172a;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+}
 
-.card-art{position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:var(--panel);border-bottom:1px solid var(--line)}
-.card-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
-.card:hover .card-art img{transform:scale(1.04)}
-.art-pill{position:absolute;bottom:6px;left:6px;font-family:var(--mono);font-size:9.5px;background:rgba(17,17,20,.82);color:#fff;padding:2px 6px;letter-spacing:.02em;max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sel-tag{position:absolute;top:6px;right:6px;background:var(--accent);color:#fff;font-family:var(--mono);font-size:9.5px;font-weight:600;padding:2px 6px;display:none}
-.card.sel .sel-tag{display:block}
+/* SUB-HEADER QUICK DEPARTMENT LINKS */
+.subhdr {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+}
+.subhdr-in {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--pad);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  height: 40px;
+}
+.subhdr-in::-webkit-scrollbar { display: none; }
+.quick-link {
+  border: none;
+  background: transparent;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  transition: background .15s, color .15s;
+}
+.quick-link:hover { background: var(--brand-soft); color: var(--brand); }
+.quick-link.on { background: var(--brand); color: #fff; }
 
-.card-body{padding:9px 10px 10px;display:flex;flex-direction:column;flex:1;gap:6px}
-.ccat{font-family:var(--mono);font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ctitle{font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:32.5px}
+/* MAIN CONTAINER */
+.wrap {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px var(--pad) 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
 
-.prow{border-top:1px solid var(--line);padding-top:6px;display:flex;flex-direction:column;gap:2px}
-.pspec{display:flex;justify-content:space-between;align-items:center}
-.plabel{font-family:var(--mono);font-size:10px;color:var(--muted)}
-.pval{font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--ink)}
-.pval.red{color:var(--runs)}
-.pval.grn{color:var(--ok)}
+/* HERO BENTO GRID (WALMART + WEBSLAMT + SHOPLINE) */
+.bento {
+  display: grid;
+  grid-template-columns: 1.1fr 1.8fr 1.1fr;
+  gap: 12px;
+}
+.bento-col { display: flex; flex-direction: column; gap: 12px; }
+.bento-card {
+  position: relative;
+  border-radius: 16px;
+  padding: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(15,23,42,.06);
+  transition: transform .18s, box-shadow .18s;
+  min-height: 112px;
+}
+.bento-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
 
-.qty-row{display:flex;align-items:center;justify-content:space-between;gap:4px;border-top:1px solid var(--line);padding-top:6px;margin-top:auto}
-.qty-ctrl{display:flex;border:1px solid var(--line)}
-.qty-btn{width:24px;height:24px;border:none;background:var(--panel);font-size:14px;line-height:1;font-weight:600;display:grid;place-items:center}
-.qty-btn:hover{background:var(--ink);color:#fff}
-.qty-val{width:34px;height:24px;border:none;border-left:1px solid var(--line);border-right:1px solid var(--line);background:var(--bg);text-align:center;font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink);-moz-appearance:textfield}
-.qty-val::-webkit-inner-spin-button,.qty-val::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.qty-sub{font-family:var(--mono);font-size:10.5px;color:var(--runs);font-weight:600;text-align:right;white-space:nowrap}
+.bento-hero {
+  background: linear-gradient(135deg, #0047c7 0%, #2563eb 52%, #4f46e5 100%);
+  color: #fff;
+  padding: 22px 24px;
+  min-height: 236px;
+}
+.bento-hero::after {
+  content: "";
+  position: absolute;
+  right: -35px;
+  bottom: -45px;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,194,32,.34) 0%, rgba(255,194,32,0) 70%);
+  pointer-events: none;
+}
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,.16);
+  backdrop-filter: blur(4px);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fef08a;
+  width: fit-content;
+  margin-bottom: 10px;
+}
+.hero-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+.hero-title {
+  font-size: clamp(20px, 2.2vw, 27px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -.02em;
+  margin-bottom: 8px;
+  max-width: 26ch;
+}
+.hero-sub {
+  font-size: 12.5px;
+  color: #dbeafe;
+  max-width: 48ch;
+  margin-bottom: 14px;
+}
+.hero-cta-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; position: relative; z-index: 2; }
+.hero-btn-primary {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: none;
+  background: #ffc220;
+  color: #0f172a;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+}
+.hero-btn-primary:hover { background: #f59e0b; }
+.hero-btn-ghost {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.35);
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hero-btn-ghost:hover { background: rgba(255,255,255,.22); }
 
-.btn-add{height:32px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;display:grid;place-items:center;transition:background .15s,color .15s}
-.btn-add:hover{background:var(--ink);color:#fff}
-.card.sel .btn-add{background:var(--accent);border-color:var(--accent);color:#fff}
-.card.sel .btn-add:hover{background:var(--ad);border-color:var(--ad)}
+/* PASTEL BENTO PROMO CARDS */
+.bento-mint { background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); color: #064e3b; }
+.bento-sky { background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%); color: #0c4a6e; }
+.bento-amber { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); color: #78350f; }
+.bento-dark { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #fff; }
+.bento-split { flex-direction: row; align-items: center; gap: 10px; text-align: left; }
+.bento-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; }
+.bento-thumb {
+  width: 74px;
+  height: 74px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 6px 14px rgba(15,23,42,.15);
+  border: 2px solid rgba(255,255,255,.85);
+  background: #fff;
+  transform: rotate(2deg);
+}
+.bento-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bc-tag { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; opacity: .82; }
+.bc-title { font-size: 14px; font-weight: 800; line-height: 1.24; margin: 2px 0 4px; }
+.bc-link { font-size: 11.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; width: fit-content; }
+.wallet-stats { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.14); }
+.ws-num { font-size: 16px; font-weight: 800; color: #ffc220; }
+.ws-lbl { font-size: 10.5px; color: #cbd5e1; }
 
-.state-box{grid-column:1/-1;border:1px solid var(--line);background:var(--panel);padding:38px 18px;text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted)}
-.load-more-wrap{margin-top:20px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
-.btn-more{height:40px;padding:0 22px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
-.btn-more:hover{background:var(--ink);color:#fff}
-.btn-more:disabled{opacity:.5;cursor:wait}
+/* VISUAL CATEGORY ICON SHORTCUT SECTION (TOKOPEDIA / SHOPEE STYLE) */
+.cat-section {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--line);
+}
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.sec-title-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sec-title { font-size: 15px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; }
+.sec-pill {
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.btn-see-all {
+  border: 1px solid var(--line-strong);
+  background: var(--surface-soft);
+  color: var(--brand);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background .15s, border-color .15s;
+}
+.btn-see-all:hover { background: var(--brand-soft); border-color: var(--brand); }
 
-/* DOCK */
-.dock{position:fixed;bottom:0;left:0;right:0;border-top:2px solid var(--ink);background:var(--bg);z-index:300;padding:9px var(--g)}
-.dock-in{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between}
-.dock-stats{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
-.dock-grp{display:flex;flex-direction:column}
-.dk-label{font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-.dk-val{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--ink)}
-.prog-wrap{width:110px;height:5px;border:1px solid var(--line);background:var(--panel);margin-top:3px}
-.prog-fill{height:100%;background:var(--accent);width:0%;transition:width .2s}
-.btn-save{height:42px;padding:0 22px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;display:inline-flex;align-items:center;gap:8px}
-.btn-save:hover:not(:disabled){background:var(--ad);border-color:var(--ad)}
-.btn-save:disabled{opacity:.4;cursor:not-allowed;background:var(--panel);border-color:var(--line);color:var(--muted)}
+/* HORIZONTAL / MULTI-COL VISUAL ICON TILES */
+.cat-icons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+}
+.cat-tile {
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  border-radius: 12px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  transition: transform .14s, border-color .14s, background .14s, box-shadow .14s;
+}
+.cat-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+.cat-tile.on {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  box-shadow: 0 0 0 2px rgba(0,83,226,.16);
+}
+.cat-icon-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.cat-tile-name {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cat-tile-cnt {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+}
 
-/* MODAL - SINGLE SCROLLBAR, NEVER CLIPPED TOP/BOTTOM */
-.modal-wrap{position:fixed;inset:0;z-index:9999;background:rgba(17,17,20,.76);backdrop-filter:blur(5px);display:none;padding:24px 16px;overflow-y:auto}
-.modal-wrap.open{display:flex}
-.modal-box{max-width:740px;width:100%;margin:auto;background:var(--bg);border:1px solid var(--ink);padding:26px;box-shadow:var(--sh)}
-.mey{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
-.mt{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:-.015em;margin-bottom:6px}
-.md{font-size:13.5px;color:var(--text);line-height:1.55;margin-bottom:14px}
-.mfacts{display:flex;flex-wrap:wrap;border:1px solid var(--line);background:var(--panel);margin-bottom:16px}
-.mfacts span{padding:7px 12px;font-family:var(--mono);font-size:11px;color:var(--muted);border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:-1px}
-.mfacts b{color:var(--ink);font-weight:600}
-.mprev-label{font-family:var(--mono);font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:block;margin-bottom:8px}
-.mprev{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;max-height:260px;overflow-y:auto;padding:2px;margin-bottom:16px}
-.mi-card{border:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column}
-.mi-thumb{width:100%;height:92px;overflow:hidden;background:var(--panel);border-bottom:1px solid var(--line);flex:none}
-.mi-img{width:100%;height:100%;object-fit:cover;display:block}
-.mi-det{padding:7px 8px;display:flex;flex-direction:column;gap:2px}
-.mi-name{font-size:11px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mi-price{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
-.mi-qty{font-family:var(--mono);font-size:10.5px;color:var(--runs);font-weight:600}
-.mfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line);flex-wrap:wrap}
-.m-next{height:42px;padding:0 22px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;display:inline-flex;align-items:center;gap:8px}
-.m-next:hover{background:var(--ad)}
-.m-close{font-family:var(--mono);font-size:11.5px;color:var(--muted);background:none;border:1px solid var(--line);height:42px;padding:0 16px}
-.m-close:hover{color:var(--ink);border-color:var(--ink)}
+/* LEVEL 2 & LEVEL 3 SUB-CATEGORY EXPLORER STRIP */
+.sub-strip-wrap {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sub-strip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sub-strip-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.sub-chips {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.schip {
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  color: var(--text);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: all .14s;
+}
+.schip:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
+.schip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.schip.more-btn { background: #fef3c7; border-color: #f59e0b; color: #92400e; font-weight: 700; }
+.schip-badge {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: var(--muted);
+}
+.schip.on .schip-badge { background: rgba(255,255,255,.2); color: #fff; }
 
-@media(max-width:680px){
-  .steps{display:none}
-  .dock-in{flex-direction:column;align-items:stretch;gap:8px}
-  .dock-stats{justify-content:space-between;gap:10px}
-  .btn-save{width:100%;justify-content:center}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .m-next,.m-close{width:100%;justify-content:center}
-  .modal-box{padding:18px 16px}
+.lv3-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+.lv3-chip {
+  border: 1px solid transparent;
+  background: #fff;
+  color: var(--text);
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(15,23,42,.04);
+}
+.lv3-chip:hover { border-color: var(--brand); color: var(--brand); }
+.lv3-chip.on { background: var(--brand); color: #fff; }
+
+/* PRODUCT FEED SECTION */
+.feed-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.feed-title-grp { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.feed-title { font-size: 18px; font-weight: 800; color: var(--ink); letter-spacing: -.015em; }
+.pmeta { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+
+/* DENSE E-COMMERCE GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 13px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform .16s, box-shadow .16s, border-color .16s;
+  position: relative;
+}
+.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: #cbd5e1; }
+.card.sel { border-color: var(--brand); box-shadow: 0 0 0 2px rgba(0,83,226,.22), var(--shadow-md); }
+
+.card-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background: #f8fafc;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+.card-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .35s ease;
+}
+.card:hover .card-art img { transform: scale(1.04); }
+.margin-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(234,88,12,.3);
+}
+.art-pill {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background: rgba(15,23,42,.74);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  max-width: calc(100% - 16px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sel-tag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--ok);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  display: none;
+  box-shadow: 0 2px 6px rgba(5,150,105,.35);
+}
+.card.sel .sel-tag { display: block; }
+
+.card-body {
+  padding: 10px 11px 12px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 6px;
+}
+.ccat {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--brand);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ctitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.32;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 34.3px;
+}
+.price-block {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 2px;
+}
+.price-main { font-size: 16px; font-weight: 800; color: var(--ink); }
+.price-unit { font-size: 10.5px; font-weight: 500; color: var(--muted); }
+.price-retail { font-size: 11px; color: var(--ok); font-weight: 700; }
+
+.qty-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.qty-ctrl {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+.qty-btn {
+  width: 26px;
+  height: 26px;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+}
+.qty-btn:hover { background: var(--line); }
+.qty-val {
+  width: 32px;
+  height: 26px;
+  border: none;
+  background: #fff;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink);
+  outline: none;
+  -moz-appearance: textfield;
+}
+.qty-val::-webkit-inner-spin-button, .qty-val::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.qty-sub { font-size: 11.5px; font-weight: 800; color: var(--rose); white-space: nowrap; }
+
+.btn-add {
+  height: 36px;
+  border: none;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  transition: background .15s, transform .1s;
+}
+.btn-add:hover { background: var(--brand-dark); }
+.card.sel .btn-add { background: var(--ok); }
+.card.sel .btn-add:hover { background: #047857; }
+
+.state-box {
+  grid-column: 1 / -1;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 42px 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.load-more-wrap { display: flex; justify-content: center; margin-top: 8px; }
+.btn-more {
+  height: 42px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+.btn-more:hover { border-color: var(--brand); color: var(--brand); }
+.btn-more:disabled { opacity: .55; cursor: wait; }
+
+/* MEGA MENU OVERLAY (ALL 14 LV1 -> 89 LV2 -> 578 LV3 CJ CATEGORIES) */
+.mega-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: rgba(15,23,42,.56);
+  backdrop-filter: blur(4px);
+  display: none;
+  padding: 20px;
+  overflow-y: auto;
+}
+.mega-backdrop.open { display: flex; }
+.mega-panel {
+  max-width: 1120px;
+  width: 100%;
+  margin: auto;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 86vh;
+}
+.mega-head {
+  padding: 14px 20px;
+  background: #0f172a;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.mega-title-box h3 { font-size: 16px; font-weight: 800; }
+.mega-title-box p { font-size: 11.5px; color: #94a3b8; }
+.mega-search-wrap {
+  flex: 1;
+  min-width: 200px;
+  max-width: 340px;
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 999px;
+  padding: 0 14px;
+  height: 36px;
+}
+.mega-search {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  font-size: 12.5px;
+}
+.mega-search::placeholder { color: #cbd5e1; }
+.mega-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.1);
+  color: #fff;
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+}
+.mega-body {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  flex: 1;
+  min-height: 340px;
+  overflow: hidden;
+}
+.mega-lv1-list {
+  background: var(--surface-soft);
+  border-right: 1px solid var(--line);
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mega-lv1-btn {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 9px 12px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+.mega-lv1-btn:hover { background: #e2e8f0; color: var(--ink); }
+.mega-lv1-btn.on { background: var(--brand); color: #fff; }
+.mega-lv1-cnt {
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(15,23,42,.08);
+  color: var(--muted);
+}
+.mega-lv1-btn.on .mega-lv1-cnt { background: rgba(255,255,255,.22); color: #fff; }
+
+.mega-right {
+  padding: 16px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.mega-right-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.mega-right-top h4 { font-size: 16px; font-weight: 800; color: var(--ink); }
+.mega-go-lv1 {
+  border: none;
+  background: var(--brand-soft);
+  color: var(--brand);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.mega-go-lv1:hover { background: var(--brand); color: #fff; }
+.mega-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+}
+.mega-grp {
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mega-lv2-title {
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.mega-lv2-title:hover { color: var(--brand); }
+.mega-lv3-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
+.mega-lv3-btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--text);
+  padding: 4px 9px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: left;
+}
+.mega-lv3-btn:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
+
+/* STICKY BOTTOM DOCK */
+.dock {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 300;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line-strong);
+  box-shadow: 0 -8px 28px rgba(15,23,42,.1);
+  padding: 10px var(--pad);
+}
+.dock-in {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.dock-stats { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.dock-grp { display: flex; flex-direction: column; }
+.dk-label { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.dk-val { font-size: 14.5px; font-weight: 800; color: var(--ink); }
+.prog-wrap { width: 120px; height: 6px; border-radius: 999px; background: #e2e8f0; margin-top: 3px; overflow: hidden; }
+.prog-fill { height: 100%; background: linear-gradient(90deg, #0053e2, #4f46e5); width: 0%; transition: width .25s ease; border-radius: 999px; }
+.btn-save {
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #0053e2 0%, #4f46e5 100%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 6px 16px rgba(0,83,226,.28);
+  transition: transform .12s, box-shadow .15s;
+}
+.btn-save:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0,83,226,.35); }
+.btn-save:disabled { background: #e2e8f0; color: #94a3b8; box-shadow: none; cursor: not-allowed; }
+
+/* PREVIEW MODAL (SINGLE SCROLLBAR, NEVER CLIPPED) */
+.modal-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15,23,42,.72);
+  backdrop-filter: blur(5px);
+  display: none;
+  padding: 20px 14px;
+  overflow-y: auto;
+}
+.modal-wrap.open { display: flex; }
+.modal-box {
+  max-width: 740px;
+  width: 100%;
+  margin: auto;
+  background: #fff;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: var(--shadow-lg);
+}
+.mhead { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.mey { display: inline-block; font-size: 11px; font-weight: 800; color: var(--ok); background: var(--ok-soft); padding: 3px 10px; border-radius: 999px; margin-bottom: 6px; }
+.mt { font-size: 20px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+.mx { width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-soft); color: var(--muted); font-size: 18px; display: grid; place-items: center; flex-shrink: 0; }
+.md { font-size: 13px; color: var(--text); margin-bottom: 14px; }
+.mfacts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.mfact {
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.mfact span { display: block; font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+.mfact b { font-size: 13px; font-weight: 800; color: var(--ink); }
+.mprev-label { font-size: 11.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; display: block; margin-bottom: 8px; }
+.mprev {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+  gap: 10px;
+  max-height: 250px;
+  overflow-y: auto;
+  padding: 2px;
+  margin-bottom: 16px;
+}
+.mi-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+.mi-thumb { width: 100%; height: 92px; background: var(--surface-soft); border-bottom: 1px solid var(--line); flex: none; overflow: hidden; }
+.mi-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mi-det { padding: 7px 9px; display: flex; flex-direction: column; gap: 2px; }
+.mi-name { font-size: 11.5px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mi-price { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+.mi-qty { font-size: 11px; color: var(--rose); font-weight: 800; }
+.mfoot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.m-close { height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line-strong); background: #fff; color: var(--text); font-weight: 700; font-size: 12.5px; }
+.m-next { height: 42px; padding: 0 22px; border-radius: 999px; background: var(--brand); color: #fff; font-weight: 800; font-size: 12.5px; display: inline-flex; align-items: center; gap: 6px; }
+.m-next:hover { background: var(--brand-dark); }
+
+/* MOBILE / HP RESPONSIVE (SHOPEE / TOKOPEDIA / WALMART MOBILE) */
+@media (max-width: 960px) {
+  .bento { grid-template-columns: 1fr; }
+  .bento-col { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .bento-hero { min-height: 175px; padding: 18px; }
+  .mega-body { grid-template-columns: 1fr; max-height: 75vh; }
+  .mega-lv1-list {
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    padding: 8px;
+    flex-shrink: 0;
+  }
+  .mega-lv1-btn { width: auto; white-space: nowrap; padding: 7px 12px; }
+}
+
+@media (max-width: 680px) {
+  body { padding-bottom: 128px; }
+  .top-strip { padding: 5px 12px; }
+  .steps-pill { display: none; }
+  .hdr-main { flex-wrap: wrap; padding: 10px 12px; gap: 8px; }
+  .brand-link { order: 1; }
+  .hdr-actions { order: 2; margin-left: auto; }
+  .shop-code-pill { display: none; }
+  .btn-dept { order: 3; height: 38px; padding: 0 12px; font-size: 12px; }
+  .search-box { order: 4; flex: 1 1 55%; height: 38px; padding: 2px 3px 2px 12px; }
+  .bento-col { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .bento-card { padding: 11px; min-height: 86px; border-radius: 13px; }
+  .bento-thumb { width: 46px; height: 46px; border-radius: 9px; }
+  .bc-title { font-size: 12px; }
+  .hero-title { font-size: 18px; }
+  .cat-section { padding: 12px; border-radius: 14px; }
+  /* Horizontal 2-row app shortcut icons on HP just like Tokopedia/Shopee! */
+  .cat-icons-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(2, 1fr);
+    grid-auto-columns: 84px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 8px;
+    padding-bottom: 4px;
+  }
+  .cat-icons-grid::-webkit-scrollbar { display: none; }
+  .cat-tile { padding: 8px 4px; border-radius: 11px; }
+  .cat-icon-box { width: 34px; height: 34px; border-radius: 10px; }
+  .cat-tile-name { font-size: 10.5px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .card { border-radius: 12px; }
+  .card-body { padding: 8px 9px 10px; }
+  .ctitle { font-size: 12px; min-height: 31px; }
+  .price-main { font-size: 14.5px; }
+  .qty-btn { width: 23px; height: 24px; }
+  .qty-val { width: 26px; height: 24px; font-size: 11px; }
+  .dock { padding: 9px 12px; }
+  .dock-in { flex-direction: column; align-items: stretch; gap: 8px; }
+  .dock-stats { justify-content: space-between; gap: 8px; }
+  .dock-grp:nth-child(4) { display: none; }
+  .prog-wrap { width: 88px; }
+  .btn-save { width: 100%; justify-content: center; height: 42px; }
+  .m-close, .m-next { width: 100%; justify-content: center; }
+  .modal-box { padding: 18px 14px; }
 }
 </style>
 </head>
 <body>
 
-<header class="nav">
-  <div class="brand"><em>RUNNERFLO</em> Toko Ekspor Global</div>
-  <nav class="steps">
-    <div class="step on">01 PILIH BARANG</div>
-    <a class="step" href="ai-select.html">02 PILIH AI</a>
-    <a class="step" href="invite.html">03 AKTIVASI</a>
-  </nav>
+<div class="top-strip">
+  <div class="top-strip-in">
+    <div class="strip-info">
+      <span class="strip-badge">GUDANG EKSPOR GLOBAL</span>
+      <span id="topWarehouseStatus">Terhubung ke 14 Departemen &middot; 89 Grup &middot; 578 Sub-Kategori</span>
+    </div>
+    <nav class="steps-pill" aria-label="Tahapan Pembuatan Toko">
+      <div class="step-item on">1. Pilih Barang</div>
+      <a class="step-item" href="ai-select.html">2. Pilih Asisten AI</a>
+      <a class="step-item" href="invite.html">3. Aktivasi Toko</a>
+    </nav>
+  </div>
+</div>
+
+<header class="header-sticky">
+  <div class="hdr-main">
+    <a class="brand-link" href="#top" onclick="selectCategoryKey('all');return false;">
+      <div class="brand-mark">R</div>
+      <div class="brand-text">
+        <span class="brand-name">Runnerflo Mall</span>
+        <span class="brand-sub" id="fSrc">Memuat Katalog...</span>
+      </div>
+    </a>
+
+    <button type="button" class="btn-dept" id="btnMegaOpen" onclick="openMegaMenu()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Kategori</span>
+      <span class="cnt-pill" id="megaCntPill">578+</span>
+    </button>
+
+    <form class="search-box" onsubmit="doSearch(event)">
+      <input type="text" class="search-input" id="searchInput" placeholder="Cari barang apa saja (tas, sepatu, jam, gadget, lampu)..." oninput="toggleSearchClear()">
+      <button type="button" class="search-clear" id="searchClear" aria-label="Hapus pencarian" onclick="clearSearch()">&times;</button>
+      <button type="submit" class="search-submit" aria-label="Cari barang">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></svg>
+      </button>
+    </form>
+
+    <div class="hdr-actions">
+      <div class="shop-code-pill">
+        <span>Kode Toko</span>
+        <b id="fTenant">-</b>
+      </div>
+      <button type="button" class="cart-pill" id="hdrCartBtn" onclick="openCartPreviewOrScroll()">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span id="hdrTotal">$0.00</span>
+        <span class="cart-badge" id="hdrUnits">0</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="subhdr">
+    <div class="subhdr-in" id="subHeaderLinks">
+      <button type="button" class="quick-link on" data-key="all" onclick="selectCategoryKey('all')">Semua Barang</button>
+      <button type="button" class="quick-link" onclick="openMegaMenu()">Lihat Semua 578 Kategori &#9662;</button>
+    </div>
+  </div>
 </header>
 
-<section class="intro">
-  <div class="intro-in">
-    <span class="ey">Gudang Pemasok Global &middot; Langkah 1 dari 3</span>
-    <h1 class="h1">Pilih Barang untuk Toko Ekspor Anda</h1>
-    <p class="lead">
-      Semua produk terhubung langsung dengan gudang pemasok internasional. Pilih jenis barang serta tentukan jumlah stok yang ingin Anda jual (contoh: 10 pcs &times; harga barang). Total keseluruhan maksimal <strong>$1,000 USD</strong>.
-    </p>
-    <div class="fbar">
-      <span>KODE TOKO: <b id="fTenant">-</b></span>
-      <span>BATAS BELANJA: <b>$1,000 USD</b></span>
-      <span>DIPILIH: <b id="fCount">0 Barang (0 pcs)</b></span>
-      <span>TOTAL MODAL: <b id="fTotal">$0.00</b></span>
-      <span>KATALOG GUDANG: <b id="fSrc" class="live">Memuat katalog...</b></span>
-    </div>
-  </div>
-</section>
+<main class="wrap" id="top">
 
-<div class="tb">
-  <div class="tb-in">
-    <div class="cats" id="catBar">
-      <button type="button" class="catb on" data-key="all">Semua Barang</button>
+  <!-- MARKETPLACE BENTO SHOWCASE (DESKTOP 3-COL / MOBILE COMPACT) -->
+  <section class="bento" aria-label="Sorotan Etalase Ekspor">
+    <div class="bento-col">
+      <button type="button" class="bento-card bento-mint bento-split" onclick="selectByKeyword('bag')">
+        <div class="bento-copy">
+          <span class="bc-tag">Permintaan Tinggi</span>
+          <div class="bc-title">Tas, Dompet &amp; Fashion</div>
+          <span class="bc-link">Lihat Koleksi &rarr;</span>
+        </div>
+        <div class="bento-thumb">
+          <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=220&q=80" alt="Tas & Fashion">
+        </div>
+      </button>
+      <button type="button" class="bento-card bento-amber bento-split" onclick="selectByNameMatch(/electronics|phone/i)">
+        <div class="bento-copy">
+          <span class="bc-tag">Favorit Ekspor</span>
+          <div class="bc-title">Elektronik &amp; Smart Watch</div>
+          <span class="bc-link">Telusuri Barang &rarr;</span>
+        </div>
+        <div class="bento-thumb">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=220&q=80" alt="Smart Gadget">
+        </div>
+      </button>
     </div>
-    <div class="tb-top">
-      <div class="sub-row">
-        <select id="subCatSelect" class="sub-sel" aria-label="Pilih Sub-Kategori">
-          <option value="">Semua Sub-Kategori (Muat otomatis...)</option>
-        </select>
+
+    <div class="bento-card bento-hero">
+      <div>
+        <div class="hero-kicker"><span class="hero-dot"></span> Katalog Gudang Pemasok Internasional Live</div>
+        <h1 class="hero-title">Stok Jutaan Barang Siap Jual ke Seluruh Dunia</h1>
+        <p class="hero-sub">Pilih barang langsung dari 14 departemen, 89 grup &amp; 578 sub-kategori pemasok global. Atur jumlah stok tiap item hingga kuota modal $1,000 USD.</p>
       </div>
-      <form class="search-wrap" onsubmit="doSearch(event)">
-        <input type="text" class="sinput" id="searchInput" placeholder="Cari barang apa saja (cth: bag, watch, shoes, lamp)...">
-        <button type="submit" class="sbtn">Cari Barang</button>
-      </form>
+      <div class="hero-cta-row">
+        <button type="button" class="hero-btn-primary" onclick="openMegaMenu()">
+          Jelajahi 578 Kategori &rarr;
+        </button>
+        <button type="button" class="hero-btn-ghost" onclick="selectCategoryKey('fashion_tas')">
+          Fashion &amp; Tas Populer
+        </button>
+      </div>
     </div>
-  </div>
-</div>
 
-<div class="prods">
-  <div class="ph">
-    <h2 id="catTitle">Semua Barang Ekspor</h2>
-    <div class="pmeta" id="pmeta">Memuat produk...</div>
-  </div>
-  <div class="grid" id="grid">
-    <div class="state-box">Menarik daftar produk dari gudang global...</div>
-  </div>
-  <div class="load-more-wrap" id="loadMoreWrap" style="display:none">
-    <button type="button" class="btn-more" id="btnMore" onclick="loadNextPage()">Muat +200 Barang Berikutnya &darr;</button>
-  </div>
-  <div id="scrollSentinel" style="height:8px"></div>
-</div>
+    <div class="bento-col">
+      <button type="button" class="bento-card bento-sky bento-split" onclick="selectByNameMatch(/home|garden|furniture/i)">
+        <div class="bento-copy">
+          <span class="bc-tag">Kategori Rumah</span>
+          <div class="bc-title">Rumah Tangga &amp; Dekorasi</div>
+          <span class="bc-link">Buka Kategori &rarr;</span>
+        </div>
+        <div class="bento-thumb">
+          <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=220&q=80" alt="Rumah & Dekorasi">
+        </div>
+      </button>
+      <div class="bento-card bento-dark">
+        <div class="bc-tag" style="color:#93c5fd">Kuota Modal Toko Anda</div>
+        <div class="wallet-stats">
+          <div>
+            <div class="ws-num" id="heroTotal">$0.00</div>
+            <div class="ws-lbl">Terpakai dari $1,000</div>
+          </div>
+          <div style="text-align:right">
+            <div class="ws-num" style="color:#fff" id="heroCount">0 Item</div>
+            <div class="ws-lbl" id="heroUnits">0 pcs dipilih</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- ALL CJ CATEGORIES VISUAL GRID + LEVEL 2 & LEVEL 3 CHIPS -->
+  <section class="cat-section" aria-label="Kategori Barang">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <h2 class="sec-title">Semua Kategori Gudang Global</h2>
+        <span class="sec-pill" id="catCountsBadge">14 Departemen &middot; 89 Grup &middot; 578 Sub-Kategori</span>
+      </div>
+      <button type="button" class="btn-see-all" onclick="openMegaMenu()">
+        Buka Direktori 578 Kategori &rarr;
+      </button>
+    </div>
+
+    <div class="cat-icons-grid" id="catIconsGrid">
+      <!-- Populated cleanly with all 14+ CJ Departments with vector icons & counts -->
+    </div>
+
+    <div class="sub-strip-wrap" id="subStripWrap">
+      <div class="sub-strip-head">
+        <span class="sub-strip-label" id="subStripTitle">Grup Sub-Kategori Populer (Klik untuk filter langsung)</span>
+        <span style="font-size:11.5px;color:var(--muted)" id="subStripHint">Menampilkan sebagian dari 89 grup &amp; 578 sub-kategori CJ</span>
+      </div>
+      <div class="sub-chips" id="lv2ChipsBar"></div>
+      <div class="lv3-chips" id="lv3ChipsBar" style="display:none"></div>
+    </div>
+  </section>
+
+  <!-- PRODUCT FEED -->
+  <section aria-label="Daftar Barang Katalog">
+    <div class="feed-head" style="margin-bottom:12px">
+      <div class="feed-title-grp">
+        <h2 class="feed-title" id="catTitle">Semua Barang Ekspor</h2>
+        <span class="pmeta" id="pmeta">Memuat produk...</span>
+      </div>
+    </div>
+
+    <div class="grid" id="grid">
+      <div class="state-box">Menghubungkan ke gudang &amp; menarik daftar barang...</div>
+    </div>
+
+    <div class="load-more-wrap" id="loadMoreWrap" style="display:none">
+      <button type="button" class="btn-more" id="btnMore" onclick="loadNextPage()">Muat +200 Barang Berikutnya &darr;</button>
+    </div>
+    <div id="scrollSentinel" style="height:8px"></div>
+  </section>
+</main>
+
+<!-- STICKY BOTTOM CHECKOUT BAR -->
 <footer class="dock">
   <div class="dock-in">
     <div class="dock-stats">
@@ -232,8 +1338,8 @@ button{font:inherit;color:inherit;cursor:pointer}
         <span class="dk-val" id="dkUnits">0 pcs</span>
       </div>
       <div class="dock-grp">
-        <span class="dk-label">Total Modal Belanja</span>
-        <span class="dk-val"><span id="dkTotal" style="color:var(--runs)">$0.00</span> / $1,000</span>
+        <span class="dk-label">Modal Belanja</span>
+        <span class="dk-val"><span id="dkTotal" style="color:var(--brand)">$0.00</span> / $1,000</span>
         <div class="prog-wrap"><div class="prog-fill" id="dkProg"></div></div>
       </div>
       <div class="dock-grp">
@@ -242,26 +1348,52 @@ button{font:inherit;color:inherit;cursor:pointer}
       </div>
     </div>
     <button type="button" class="btn-save" id="btnSave" onclick="openModal()" disabled>
-      NEXT: SIMPAN &amp; BUAT TOKO &rarr;
+      NEXT: SIMPAN &amp; PILIH AI &rarr;
     </button>
   </div>
 </footer>
 
+<!-- FULL 578-CATEGORY MEGA MENU MODAL (WALMART / TOKOPEDIA DIRECTORY) -->
+<div class="mega-backdrop" id="megaModal" onclick="if(event.target===this)closeMegaMenu()">
+  <div class="mega-panel" role="dialog" aria-modal="true" aria-label="Semua Kategori Gudang CJ">
+    <div class="mega-head">
+      <div class="mega-title-box">
+        <h3>Direktori Lengkap Kategori Gudang</h3>
+        <p id="megaSubtitle">Pilih dari 14 Departemen, 89 Grup Kategori, dan 578 Sub-Kategori CJ</p>
+      </div>
+      <div class="mega-search-wrap">
+        <input type="text" class="mega-search" id="megaSearchInput" placeholder="Cari kategori (cth: Shoes, Pet, Watch, Lamp)..." oninput="renderMegaRight()">
+      </div>
+      <button type="button" class="mega-close" onclick="closeMegaMenu()" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="mega-body">
+      <div class="mega-lv1-list" id="megaLv1List"></div>
+      <div class="mega-right" id="megaRight"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SELECTED CART PREVIEW MODAL -->
 <div class="modal-wrap" id="modal" onclick="if(event.target===this)closeModal()">
-  <div class="modal-box">
-    <span class="mey">Toko Ekspor Siap &middot; Tersimpan Otomatis</span>
-    <h2 class="mt">Toko E-Commerce Anda Sudah Siap!</h2>
-    <p class="md">Daftar barang beserta jumlah stok pilihan Anda berhasil dimasukkan ke etalase toko ekspor. Selanjutnya pilih asisten AI yang akan membantu menjalankan toko.</p>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-label="Pratinjau Toko Siap">
+    <div class="mhead">
+      <div>
+        <span class="mey">Tersimpan Otomatis &middot; Siap Ekspor</span>
+        <h2 class="mt">Toko E-Commerce Anda Sudah Siap!</h2>
+      </div>
+      <button type="button" class="mx" onclick="closeModal()" aria-label="Tutup">&times;</button>
+    </div>
+    <p class="md">Daftar barang beserta jumlah stok pilihan Anda berhasil dimasukkan ke etalase toko ekspor. Langkah selanjutnya, pilih asisten AI yang akan membantu operasional toko Anda.</p>
 
     <div class="mfacts">
-      <span>KODE TOKO: <b id="mCode">-</b></span>
-      <span>BARANG: <b id="mCount">-</b></span>
-      <span>TOTAL STOK: <b id="mUnits">-</b></span>
-      <span>TOTAL MODAL: <b id="mTotal">-</b></span>
-      <span>STATUS: <b style="color:var(--ok)">SIAP EKSPOR</b></span>
+      <div class="mfact"><span>Kode Toko</span><b id="mCode">-</b></div>
+      <div class="mfact"><span>Jenis Barang</span><b id="mCount">-</b></div>
+      <div class="mfact"><span>Total Stok</span><b id="mUnits">-</b></div>
+      <div class="mfact"><span>Total Modal</span><b id="mTotal">-</b></div>
+      <div class="mfact"><span>Status</span><b style="color:var(--ok)">SIAP EKSPOR</b></div>
     </div>
 
-    <span class="mprev-label">Barang &amp; Stok yang Dipilih untuk Toko Anda:</span>
+    <span class="mprev-label">Barang &amp; Stok yang Dipilih:</span>
     <div class="mprev" id="mPrev"></div>
 
     <div class="mfoot">
@@ -276,10 +1408,15 @@ button{font:inherit;color:inherit;cursor:pointer}
   const MAX = 1000;
   let products = [];
   let seenIds = new Set();
-  let selected = {}; // id -> { product, qty }
+  let selected = {};
 
-  let cjCategories = []; // Real tree from /api/cj?action=categories
+  let cjCategories = [];
   let activeCatKey = 'all';
+  let activeLv1Idx = -1;
+  let activeLv2GroupId = '';
+  let activeLv3ChildId = '';
+  let megaFocusedIdx = -1; // -1 = Tampilkan Semua / Populer, >=0 = index di cjCategories
+
   let activeQuery = '';
   let activeLv2 = '';
   let activeLv3 = '';
@@ -290,7 +1427,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   let fetchToken = 0;
   let bgTimer = null;
 
-  // Store code (human friendly display)
+  // Store code
   let rawTenant = localStorage.getItem('runnerflo_tenant_id');
   if (!rawTenant) {
     rawTenant = 'rf-' + Date.now().toString(36) + Math.random().toString(36).slice(2,5);
@@ -309,7 +1446,11 @@ button{font:inherit;color:inherit;cursor:pointer}
         p.items.forEach(function(it){
           const price = Number(it.priceUSD || it.price || 15);
           selected[String(it.id)] = {
-            product: Object.assign({}, it, { id: String(it.id), price: price, suggestedRetail: Number(it.retailPriceUSD || it.suggestedRetail || price * 2.5) }),
+            product: Object.assign({}, it, {
+              id: String(it.id),
+              price: price,
+              suggestedRetail: Number(it.retailPriceUSD || it.suggestedRetail || price * 2.5)
+            }),
             qty: Number(it.qty || 1)
           };
         });
@@ -317,25 +1458,30 @@ button{font:inherit;color:inherit;cursor:pointer}
     }
   } catch(e){}
 
-  // Category translation helpers (keeps CJ real IDs intact!)
-  const LV1_LABELS = {
-    "Women's Clothing": "Fashion Wanita",
-    "Men's Clothing": "Fashion Pria",
-    "Bags & Shoes": "Tas & Sepatu",
-    "Jewelry & Watches": "Jam & Perhiasan",
-    "Consumer Electronics": "Elektronik",
-    "Home, Garden & Furniture": "Rumah & Dapur",
-    "Health, Beauty & Hair": "Kecantikan & Kesehatan",
-    "Sports & Outdoors": "Olahraga & Outdoor",
-    "Pet Supplies": "Perlengkapan Hewan",
-    "Computer & Office": "Komputer & Kantor",
-    "Phones & Accessories": "HP & Aksesoris",
-    "Phones & Telecommunications": "HP & Aksesoris",
-    "Toys, Kids & Babies": "Mainan & Bayi",
-    "Automobiles & Motorcycles": "Otomotif",
-    "Lights & Lighting": "Lampu & Dekorasi",
-    "Home Improvement": "Perkakas Rumah"
-  };
+  const LV1_META = [
+    { match: /all/i, label: 'Semua Barang', bg: '#eff6ff', fg: '#0053e2', svg: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>' },
+    { match: /women/i, label: 'Fashion Wanita', bg: '#fdf2f8', fg: '#db2777', svg: '<path d="M12 3a3 3 0 0 0-3 3c0 1.4-2 2-3 5l-2 10h16l-2-10c-1-3-3-3.6-3-5a3 3 0 0 0-3-3Z"/>' },
+    { match: /men's cloth/i, label: 'Fashion Pria', bg: '#eff6ff', fg: '#2563eb', svg: '<path d="M6 4 2 8l3 2 2-2v12h10V8l2 2 3-2-4-4-3 1.5a4 4 0 0 1-6 0L6 4Z"/>' },
+    { match: /bag|shoe/i, label: 'Tas & Sepatu', bg: '#fff7ed', fg: '#ea580c', svg: '<path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/>' },
+    { match: /jewel|watch/i, label: 'Jam & Perhiasan', bg: '#fefce8', fg: '#ca8a04', svg: '<circle cx="12" cy="12" r="6"/><path d="M12 9v3l2 1M9 3h6M9 21h6"/>' },
+    { match: /consumer elect/i, label: 'Elektronik', bg: '#ecfeff', fg: '#0891b2', svg: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>' },
+    { match: /home, garden|furniture/i, label: 'Rumah & Dapur', bg: '#f0fdf4', fg: '#16a34a', svg: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10Z"/><path d="M9 21V12h6v9"/>' },
+    { match: /health|beauty|hair/i, label: 'Kecantikan & Kesehatan', bg: '#fff1f2', fg: '#e11d48', svg: '<path d="M12 21c4.5-3.5 8-7 8-11a4.5 4.5 0 0 0-8-2.8A4.5 4.5 0 0 0 4 10c0 4 3.5 7.5 8 11Z"/>' },
+    { match: /sport|outdoor/i, label: 'Olahraga & Outdoor', bg: '#ecfdf5', fg: '#059669', svg: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6a14 14 0 0 0 12.8 0M5.6 18.4a14 14 0 0 1 12.8 0M12 3v18"/>' },
+    { match: /pet/i, label: 'Hewan Peliharaan', bg: '#fef3c7', fg: '#d97706', svg: '<circle cx="7" cy="8" r="2"/><circle cx="17" cy="8" r="2"/><circle cx="5" cy="13" r="1.8"/><circle cx="19" cy="13" r="1.8"/><path d="M12 11c-3 0-5 2.5-5 5.2C7 18.5 9.2 19 12 19s5-.5 5-2.8C17 13.5 15 11 12 11Z"/>' },
+    { match: /computer|office/i, label: 'Komputer & Kantor', bg: '#eef2ff', fg: '#4f46e5', svg: '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M2 20h20"/>' },
+    { match: /phone|telecom/i, label: 'HP & Aksesoris', bg: '#f5f3ff', fg: '#7c3aed', svg: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/>' },
+    { match: /toy|kid|bab/i, label: 'Mainan & Bayi', bg: '#fdf4ff', fg: '#c026d3', svg: '<path d="M9 12h.01M15 12h.01M10 16c.6.6 1.3.9 2 .9s1.4-.3 2-.9"/><circle cx="12" cy="12" r="9"/>' },
+    { match: /auto|motor/i, label: 'Otomotif', bg: '#f1f5f9', fg: '#334155', svg: '<path d="M5 11 7 5h10l2 6"/><rect x="3" y="11" width="18" height="6" rx="2"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/>' },
+    { match: /home improv|light/i, label: 'Perkakas & Lampu', bg: '#fefce8', fg: '#b45309', svg: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.7.5 1.2 1.3 1.5 2.1h4c.3-.8.8-1.6 1.5-2.1A6 6 0 0 0 12 3Z"/>' }
+  ];
+
+  function getMetaForLv1(name) {
+    for (let i = 1; i < LV1_META.length; i++) {
+      if (LV1_META[i].match.test(name || '')) return LV1_META[i];
+    }
+    return { label: name || 'Lainnya', bg: '#f1f5f9', fg: '#334155', svg: LV1_META[0].svg };
+  }
 
   function interleaveIds(arrays, limit) {
     const out = [];
@@ -349,91 +1495,181 @@ button{font:inherit;color:inherit;cursor:pointer}
     return out;
   }
 
-  function labelLv1(name) {
-    return LV1_LABELS[name] || name;
-  }
-
-  // ===== LOAD REAL CJ CATEGORIES =====
+  // ===== LOAD REAL CJ CATEGORIES (ALL 14 LV1, 89 LV2, 578 LV3) =====
   async function loadCategories() {
     try {
       const r = await fetch('/api/cj?action=categories');
       const d = await r.json();
       if (d && d.ok && Array.isArray(d.categories) && d.categories.length > 0) {
         cjCategories = d.categories;
-        renderCategoryBar();
+        const lv2Total = cjCategories.reduce((s, c) => s + (c.subGroups ? c.subGroups.length : 0), 0);
+        const lv3Total = cjCategories.reduce((s, c) => s + (c.lv3Ids ? c.lv3Ids.length : 0), 0);
+        document.getElementById('megaCntPill').textContent = lv3Total + '+';
+        document.getElementById('topWarehouseStatus').textContent =
+          'Terhubung ke ' + cjCategories.length + ' Departemen \u00B7 ' + lv2Total + ' Grup \u00B7 ' + lv3Total + ' Sub-Kategori';
+        document.getElementById('catCountsBadge').textContent =
+          cjCategories.length + ' Departemen \u00B7 ' + lv2Total + ' Grup \u00B7 ' + lv3Total + ' Sub-Kategori';
+        document.getElementById('megaSubtitle').textContent =
+          'Jelajahi ' + cjCategories.length + ' Departemen, ' + lv2Total + ' Grup Kategori, dan ' + lv3Total + ' Sub-Kategori CJ';
+
+        renderCategoryUI();
       }
     } catch(e) {}
   }
 
-  function renderCategoryBar() {
-    const bar = document.getElementById('catBar');
-    const subSel = document.getElementById('subCatSelect');
-
-    // Find fashion & bags categories so "Fashion & Tas" combines ALL fashion/bag/shoes Lv2+Lv3 IDs!
-    const fashionGroup = cjCategories.filter(c => /cloth|bag|shoe|apparel|fashion/i.test(c.name));
-    const fashionLv2 = fashionGroup.flatMap(c => c.lv2Ids || []);
-    const fashionLv3 = fashionGroup.flatMap(c => c.lv3Ids || []);
-
-    let html = `<button type="button" class="catb ${activeCatKey==='all'?'on':''}" data-key="all">Semua Barang</button>`;
-
-    if (fashionLv2.length || fashionLv3.length) {
-      html += `<button type="button" class="catb ${activeCatKey==='fashion_tas'?'on':''}" data-key="fashion_tas">Fashion &amp; Tas</button>`;
-    }
-
-    cjCategories.forEach(function(c, idx){
-      if (/cloth|bag|shoe/i.test(c.name) && idx < 4) {
-        // Also expose individual ones or skip duplicate if desired — keep all distinct ones so user sees everything!
-      }
-      const key = 'lv1_' + idx;
-      html += `<button type="button" class="catb ${activeCatKey===key?'on':''}" data-key="${key}">${esc(labelLv1(c.name))}</button>`;
-    });
-
-    bar.innerHTML = html;
-
-    // Bind clicks
-    bar.querySelectorAll('.catb').forEach(function(btn){
-      btn.addEventListener('click', function(){
-        const key = btn.getAttribute('data-key');
-        selectCategoryKey(key);
-      });
-    });
-
-    // Populate sub-category dropdown with ALL level-2/level-3 CJ categories
-    let subHtml = '<option value="">Semua Sub-Kategori CJ</option>';
-    cjCategories.forEach(function(lv1){
-      (lv1.subGroups || []).forEach(function(sg){
-        if (sg.children && sg.children.length > 0) {
-          subHtml += `<optgroup label="${esc(labelLv1(lv1.name))} — ${esc(sg.name)}">`;
-          sg.children.forEach(function(ch){
-            subHtml += `<option value="${esc(ch.id)}">${esc(ch.name)}</option>`;
-          });
-          subHtml += '</optgroup>';
-        }
-      });
-    });
-    subSel.innerHTML = subHtml;
+  function renderCategoryUI() {
+    renderSubHeaderLinks();
+    renderCategoryIconsGrid();
+    renderInlineSubChips();
   }
 
-  document.getElementById('subCatSelect').addEventListener('change', function(){
-    const lv3Id = this.value;
-    if (!lv3Id) {
-      selectCategoryKey('all');
+  function renderSubHeaderLinks() {
+    const box = document.getElementById('subHeaderLinks');
+    let html = `<button type="button" class="quick-link ${activeCatKey==='all'?'on':''}" onclick="selectCategoryKey('all')">Semua Barang</button>`;
+    html += `<button type="button" class="quick-link ${activeCatKey==='fashion_tas'?'on':''}" onclick="selectCategoryKey('fashion_tas')">Fashion &amp; Tas</button>`;
+    cjCategories.forEach(function(c, idx){
+      const meta = getMetaForLv1(c.name);
+      const key = 'lv1_' + idx;
+      html += `<button type="button" class="quick-link ${activeCatKey===key?'on':''}" onclick="selectCategoryKey('${key}')">${esc(meta.label)}</button>`;
+    });
+    box.innerHTML = html;
+  }
+
+  function renderCategoryIconsGrid() {
+    const grid = document.getElementById('catIconsGrid');
+    const lv3Total = cjCategories.reduce((s, c) => s + (c.lv3Ids ? c.lv3Ids.length : 0), 0);
+
+    let html = `
+      <button type="button" class="cat-tile ${activeCatKey==='all'?'on':''}" onclick="selectCategoryKey('all')">
+        <div class="cat-icon-box" style="background:#eff6ff;color:#0053e2">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">${LV1_META[0].svg}</svg>
+        </div>
+        <span class="cat-tile-name">Semua Barang</span>
+        <span class="cat-tile-cnt">1,7 Juta+</span>
+      </button>
+      <button type="button" class="cat-tile ${activeCatKey==='fashion_tas'?'on':''}" onclick="selectCategoryKey('fashion_tas')">
+        <div class="cat-icon-box" style="background:#fff1f2;color:#e11d48">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        </div>
+        <span class="cat-tile-name">Fashion &amp; Tas</span>
+        <span class="cat-tile-cnt">Koleksi Pilihan</span>
+      </button>
+    `;
+
+    cjCategories.forEach(function(c, idx){
+      const meta = getMetaForLv1(c.name);
+      const key = 'lv1_' + idx;
+      const subCnt = c.lv3Ids ? c.lv3Ids.length : 0;
+      html += `
+        <button type="button" class="cat-tile ${activeCatKey===key?'on':''}" onclick="selectCategoryKey('${key}')">
+          <div class="cat-icon-box" style="background:${meta.bg};color:${meta.fg}">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">${meta.svg}</svg>
+          </div>
+          <span class="cat-tile-name">${esc(meta.label)}</span>
+          <span class="cat-tile-cnt">${subCnt} sub</span>
+        </button>
+      `;
+    });
+
+    html += `
+      <button type="button" class="cat-tile" onclick="openMegaMenu()" style="border-style:dashed;border-color:#0053e2;background:#f0f7ff">
+        <div class="cat-icon-box" style="background:#0053e2;color:#fff">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></svg>
+        </div>
+        <span class="cat-tile-name" style="color:#0053e2">Semua ${lv3Total} Kategori</span>
+        <span class="cat-tile-cnt">Buka Daftar</span>
+      </button>
+    `;
+    grid.innerHTML = html;
+  }
+
+  function renderInlineSubChips() {
+    const wrap = document.getElementById('subStripWrap');
+    const titleEl = document.getElementById('subStripTitle');
+    const hintEl = document.getElementById('subStripHint');
+    const lv2Bar = document.getElementById('lv2ChipsBar');
+    const lv3Bar = document.getElementById('lv3ChipsBar');
+
+    if (!cjCategories.length) {
+      wrap.style.display = 'none';
       return;
     }
-    activeCatKey = 'custom_sub';
-    activeLv2 = '';
-    activeLv3 = lv3Id;
-    activeQuery = document.getElementById('searchInput').value.trim();
-    const label = this.options[this.selectedIndex] ? this.options[this.selectedIndex].textContent : 'Kategori Terpilih';
-    document.getElementById('catTitle').textContent = label;
-    document.querySelectorAll('.catb').forEach(b => b.classList.remove('on'));
-    resetAndLoad();
-  });
+    wrap.style.display = 'flex';
 
-  function selectCategoryKey(key) {
+    let groupsToShow = [];
+    if (activeLv1Idx >= 0 && cjCategories[activeLv1Idx]) {
+      const cat = cjCategories[activeLv1Idx];
+      titleEl.textContent = 'Sub-Kategori ' + getMetaForLv1(cat.name).label + ' (' + (cat.subGroups || []).length + ' Grup)';
+      hintEl.textContent = 'Klik grup untuk membuka sub-kategori detail';
+      groupsToShow = (cat.subGroups || []).map(sg => ({ sg, catIdx: activeLv1Idx }));
+    } else if (activeCatKey === 'fashion_tas') {
+      titleEl.textContent = 'Grup Fashion, Sepatu & Tas';
+      hintEl.textContent = 'Menampilkan semua grup pakaian, sepatu & tas';
+      cjCategories.forEach(function(cat, idx){
+        if (/cloth|bag|shoe|apparel|fashion/i.test(cat.name)) {
+          (cat.subGroups || []).forEach(sg => groupsToShow.push({ sg, catIdx: idx }));
+        }
+      });
+    } else {
+      titleEl.textContent = 'Grup Sub-Kategori Populer (Dari Total 89 Grup CJ)';
+      hintEl.textContent = 'Klik departemen atau tombol Lihat Semua 578 untuk daftar lengkap';
+      // Pick 2 groups per Lv1 so users immediately see wide variety across all CJ verticals
+      cjCategories.forEach(function(cat, idx){
+        (cat.subGroups || []).slice(0, 2).forEach(sg => groupsToShow.push({ sg, catIdx: idx }));
+      });
+    }
+
+    let lv2Html = '';
+    groupsToShow.forEach(function(entry){
+      const sg = entry.sg;
+      const isOn = activeLv2GroupId && activeLv2GroupId === sg.id;
+      const cnt = sg.children ? sg.children.length : 0;
+      lv2Html += `<button type="button" class="schip ${isOn?'on':''}" onclick="selectLv2Group('${esc(sg.id)}', ${entry.catIdx})">${esc(sg.name)} <span class="schip-badge">${cnt}</span></button>`;
+    });
+    lv2Html += `<button type="button" class="schip more-btn" onclick="openMegaMenu(${activeLv1Idx >= 0 ? activeLv1Idx : 0})">+ Semua 578 Sub-Kategori &rarr;</button>`;
+    lv2Bar.innerHTML = lv2Html;
+
+    // Show Lv3 children chips if a Lv2 group is active
+    let activeGroup = null;
+    if (activeLv2GroupId) {
+      const found = groupsToShow.find(e => e.sg.id === activeLv2GroupId);
+      if (found) activeGroup = found.sg;
+      else {
+        for (const cat of cjCategories) {
+          const hit = (cat.subGroups || []).find(s => s.id === activeLv2GroupId);
+          if (hit) { activeGroup = hit; break; }
+        }
+      }
+    }
+
+    if (activeGroup && activeGroup.children && activeGroup.children.length > 0) {
+      lv3Bar.style.display = 'flex';
+      lv3Bar.innerHTML = activeGroup.children.map(function(ch){
+        const on = activeLv3ChildId === ch.id;
+        return `<button type="button" class="lv3-chip ${on?'on':''}" data-lv3="${esc(ch.id)}" data-name="${esc(ch.name)}" data-lv2="${esc(activeGroup.id)}" onclick="pickLv3El(this)">${esc(ch.name)}</button>`;
+      }).join('');
+    } else {
+      lv3Bar.style.display = 'none';
+      lv3Bar.innerHTML = '';
+    }
+  }
+
+  window.pickLv3El = function(el) {
+    const catIdxRaw = el.getAttribute('data-catidx');
+    const catIdx = catIdxRaw !== null ? parseInt(catIdxRaw, 10) : undefined;
+    selectLv3Child(
+      el.getAttribute('data-lv3') || '',
+      el.getAttribute('data-name') || '',
+      el.getAttribute('data-lv2') || '',
+      catIdx
+    );
+  };
+
+  window.selectCategoryKey = function(key) {
     activeCatKey = key;
-    document.querySelectorAll('.catb').forEach(b => b.classList.toggle('on', b.getAttribute('data-key') === key));
-    document.getElementById('subCatSelect').value = '';
+    activeLv2GroupId = '';
+    activeLv3ChildId = '';
+    activeLv1Idx = -1;
 
     if (key === 'all') {
       activeLv2 = '';
@@ -441,22 +1677,197 @@ button{font:inherit;color:inherit;cursor:pointer}
       document.getElementById('catTitle').textContent = activeQuery ? ('Hasil Pencarian: "' + activeQuery + '"') : 'Semua Barang Ekspor';
     } else if (key === 'fashion_tas') {
       const fashionGroup = cjCategories.filter(c => /cloth|bag|shoe|apparel|fashion/i.test(c.name));
-      // Put Bags & Shoes first when interleaving so Bags + Apparel both appear on page 1
       fashionGroup.sort((a, b) => (/bag|shoe/i.test(b.name) ? 1 : 0) - (/bag|shoe/i.test(a.name) ? 1 : 0));
       activeLv2 = interleaveIds(fashionGroup.map(c => c.lv2Ids || []), 20).join(',');
-      activeLv3 = interleaveIds(fashionGroup.map(c => c.lv3Ids || []), 40).join(',');
-      document.getElementById('catTitle').textContent = 'Fashion & Tas (Katalog Lengkap)';
+      activeLv3 = interleaveIds(fashionGroup.map(c => c.lv3Ids || []), 30).join(',');
+      document.getElementById('catTitle').textContent = 'Fashion, Sepatu & Tas';
     } else if (key.startsWith('lv1_')) {
       const idx = parseInt(key.replace('lv1_', ''), 10);
       const c = cjCategories[idx];
       if (c) {
+        activeLv1Idx = idx;
         activeLv2 = (c.lv2Ids || []).slice(0, 20).join(',');
-        activeLv3 = (c.lv3Ids || []).slice(0, 40).join(',');
-        document.getElementById('catTitle').textContent = labelLv1(c.name);
+        activeLv3 = (c.lv3Ids || []).slice(0, 30).join(',');
+        document.getElementById('catTitle').textContent = getMetaForLv1(c.name).label;
       }
     }
+    renderCategoryUI();
     resetAndLoad();
+  };
+
+  window.selectLv2Group = function(lv2Id, catIdx) {
+    if (catIdx >= 0 && cjCategories[catIdx]) {
+      activeLv1Idx = catIdx;
+      activeCatKey = 'lv1_' + catIdx;
+    }
+    activeLv2GroupId = lv2Id;
+    activeLv3ChildId = '';
+
+    let targetSg = null;
+    if (activeLv1Idx >= 0 && cjCategories[activeLv1Idx]) {
+      targetSg = (cjCategories[activeLv1Idx].subGroups || []).find(s => s.id === lv2Id);
+    }
+    activeLv2 = lv2Id;
+    activeLv3 = targetSg && targetSg.children ? targetSg.children.map(c => c.id).slice(0, 30).join(',') : '';
+    document.getElementById('catTitle').textContent = targetSg ? targetSg.name : 'Sub-Kategori Terpilih';
+
+    renderCategoryUI();
+    resetAndLoad();
+  };
+
+  window.selectLv3Child = function(lv3Id, lv3Name, parentLv2Id, catIdx) {
+    if (typeof catIdx === 'number' && catIdx >= 0 && cjCategories[catIdx]) {
+      activeLv1Idx = catIdx;
+      activeCatKey = 'lv1_' + catIdx;
+    }
+    activeLv2GroupId = parentLv2Id || activeLv2GroupId;
+    activeLv3ChildId = lv3Id;
+    activeLv2 = '';
+    activeLv3 = lv3Id;
+    document.getElementById('catTitle').textContent = lv3Name || 'Kategori Terpilih';
+    closeMegaMenu();
+    renderCategoryUI();
+    resetAndLoad();
+  };
+
+  window.selectByNameMatch = function(regex) {
+    const idx = cjCategories.findIndex(c => regex.test(c.name));
+    if (idx >= 0) selectCategoryKey('lv1_' + idx);
+    else selectCategoryKey('all');
+  };
+
+  window.selectByKeyword = function(kw) {
+    document.getElementById('searchInput').value = kw;
+    toggleSearchClear();
+    doSearch();
+  };
+
+  // ===== MEGA MENU MODAL LOGIC =====
+  window.openMegaMenu = function(preIdx) {
+    if (typeof preIdx === 'number' && preIdx >= 0) {
+      megaFocusedIdx = preIdx;
+    } else if (megaFocusedIdx < 0) {
+      megaFocusedIdx = activeLv1Idx >= 0 ? activeLv1Idx : 0;
+    }
+    document.getElementById('megaSearchInput').value = '';
+    renderMegaLeft();
+    renderMegaRight();
+    document.body.style.overflow = 'hidden';
+    document.getElementById('megaModal').classList.add('open');
+  };
+
+  window.closeMegaMenu = function() {
+    document.getElementById('megaModal').classList.remove('open');
+    if (!document.getElementById('modal').classList.contains('open')) {
+      document.body.style.overflow = '';
+    }
+  };
+
+  window.focusMegaLv1 = function(idx) {
+    megaFocusedIdx = idx;
+    document.getElementById('megaSearchInput').value = '';
+    renderMegaLeft();
+    renderMegaRight();
+  };
+
+  function renderMegaLeft() {
+    const left = document.getElementById('megaLv1List');
+    if (!cjCategories.length) {
+      left.innerHTML = '<div style="padding:12px;color:var(--muted);font-size:12px">Memuat daftar departemen...</div>';
+      return;
+    }
+    left.innerHTML = cjCategories.map(function(c, idx){
+      const meta = getMetaForLv1(c.name);
+      const cnt = c.lv3Ids ? c.lv3Ids.length : 0;
+      return `
+        <button type="button" class="mega-lv1-btn ${idx===megaFocusedIdx?'on':''}" onclick="focusMegaLv1(${idx})">
+          <span>${esc(meta.label)}</span>
+          <span class="mega-lv1-cnt">${cnt}</span>
+        </button>
+      `;
+    }).join('');
   }
+
+  window.renderMegaRight = function() {
+    const right = document.getElementById('megaRight');
+    const q = (document.getElementById('megaSearchInput').value || '').trim().toLowerCase();
+
+    if (!cjCategories.length) {
+      right.innerHTML = '<div style="padding:20px;color:var(--muted)">Menarik data kategori dari server...</div>';
+      return;
+    }
+
+    if (q) {
+      // Search across ALL 14 Lv1 -> 89 Lv2 -> 578 Lv3 instantly
+      const hits = [];
+      cjCategories.forEach(function(cat, catIdx){
+        const meta = getMetaForLv1(cat.name);
+        (cat.subGroups || []).forEach(function(sg){
+          const sgMatch = sg.name.toLowerCase().includes(q);
+          const childHits = (sg.children || []).filter(ch => sgMatch || ch.name.toLowerCase().includes(q));
+          if (sgMatch || childHits.length > 0) {
+            hits.push({ catLabel: meta.label, catIdx, sg, children: childHits.length ? childHits : (sg.children || []) });
+          }
+        });
+      });
+
+      if (!hits.length) {
+        right.innerHTML = '<div class="state-box">Tidak ada kategori yang cocok dengan kata "' + esc(q) + '".</div>';
+        return;
+      }
+
+      right.innerHTML = `
+        <div class="mega-right-top">
+          <h4>Hasil Pencarian Kategori "${esc(q)}" (${hits.length} grup cocok)</h4>
+        </div>
+        <div class="mega-groups">
+          ${hits.map(h => `
+            <div class="mega-grp">
+              <button type="button" class="mega-lv2-title" onclick="closeMegaMenu();selectLv2Group('${esc(h.sg.id)}',${h.catIdx})">
+                <span>${esc(h.sg.name)}</span>
+                <span style="font-size:10.5px;color:var(--brand)">${esc(h.catLabel)}</span>
+              </button>
+              <div class="mega-lv3-wrap">
+                ${h.children.map(ch => `
+                  <button type="button" class="mega-lv3-btn" data-lv3="${esc(ch.id)}" data-name="${esc(ch.name)}" data-lv2="${esc(h.sg.id)}" data-catidx="${h.catIdx}" onclick="pickLv3El(this)">${esc(ch.name)}</button>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      return;
+    }
+
+    const cat = cjCategories[megaFocusedIdx] || cjCategories[0];
+    const meta = getMetaForLv1(cat.name);
+    const groups = cat.subGroups || [];
+    right.innerHTML = `
+      <div class="mega-right-top">
+        <div>
+          <h4>${esc(meta.label)} <span style="font-weight:500;color:var(--muted);font-size:13px">(${esc(cat.name)})</span></h4>
+        </div>
+        <button type="button" class="mega-go-lv1" onclick="closeMegaMenu();selectCategoryKey('lv1_${megaFocusedIdx}')">
+          Tampilkan Semua ${cat.lv3Ids ? cat.lv3Ids.length : 0} Sub-Kategori &rarr;
+        </button>
+      </div>
+      <div class="mega-groups">
+        ${groups.map(sg => `
+          <div class="mega-grp">
+            <button type="button" class="mega-lv2-title" onclick="closeMegaMenu();selectLv2Group('${esc(sg.id)}',${megaFocusedIdx})">
+              <span>${esc(sg.name)}</span>
+              <span style="font-size:11px;color:var(--brand)">Semua &rsaquo;</span>
+            </button>
+            <div class="mega-lv3-wrap">
+              ${(sg.children || []).map(ch => `
+                <button type="button" class="mega-lv3-btn" data-lv3="${esc(ch.id)}" data-name="${esc(ch.name)}" data-lv2="${esc(sg.id)}" data-catidx="${megaFocusedIdx}" onclick="pickLv3El(this)">${esc(ch.name)}</button>
+              `).join('')}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  };
 
   // ===== LOAD PRODUCTS FROM CJ (STREAMING PAGES) =====
   function resetAndLoad() {
@@ -467,7 +1878,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     currentPage = 1;
     totalRemote = 0;
     hasMore = true;
-    document.getElementById('grid').innerHTML = '<div class="state-box">Menghubungkan ke gudang &amp; menarik seluruh barang...</div>';
+    document.getElementById('grid').innerHTML = '<div class="state-box">Menghubungkan ke gudang &amp; menarik daftar barang...</div>';
     document.getElementById('loadMoreWrap').style.display = 'none';
     fetchPage(1, fetchToken, true);
   }
@@ -489,7 +1900,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
       const res = await fetch('/api/cj?' + params.toString());
       const d = await res.json();
-      if (tokenId !== fetchToken) return; // stale request superseded
+      if (tokenId !== fetchToken) return;
 
       const incoming = (d && d.ok && Array.isArray(d.products)) ? d.products : [];
       const isMultiSub = d && d.endpoint !== 'listV2' && ((activeLv3 && activeLv3.split(',').length > 1) || Boolean(activeLv2));
@@ -522,7 +1933,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
       updateHeaderCounts();
 
-      // Automatically fetch first 5 pages (~500–1,000 items) politely in background (1.2s interval respects CJ QPS=1)
+      // Background preload pages 1-5 politely (1.25s delay respects CJ QPS=1)
       if (autoContinue && hasMore && page < 5 && tokenId === fetchToken) {
         bgTimer = setTimeout(function(){
           if (tokenId === fetchToken) fetchPage(page + 1, tokenId, true);
@@ -553,10 +1964,10 @@ button{font:inherit;color:inherit;cursor:pointer}
     const pmeta = document.getElementById('pmeta');
     const totalLabel = totalRemote > products.length ? totalRemote.toLocaleString('id-ID') : products.length.toLocaleString('id-ID');
     if (products.length > 0) {
-      src.textContent = totalLabel + '+ Barang Gudang Aktif';
+      src.textContent = totalLabel + '+ Barang Gudang';
       pmeta.textContent = 'Menampilkan ' + products.length.toLocaleString('id-ID') + ' dari ' + totalLabel + '+ barang';
     } else {
-      src.textContent = 'Terhubung ke Gudang';
+      src.textContent = 'Gudang Global Aktif';
       pmeta.textContent = '0 barang ditemukan';
     }
   }
@@ -569,19 +1980,19 @@ button{font:inherit;color:inherit;cursor:pointer}
     const marginPct = Math.round(((p.suggestedRetail - p.price) / p.price) * 100);
 
     return `
-      <div class="card${sel?' sel':''}" id="card-${p.id}">
+      <article class="card${sel?' sel':''}" id="card-${esc(p.id)}">
         <div class="card-art">
           <img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80'">
+          <span class="margin-badge">+${marginPct}%</span>
           <div class="art-pill">${esc(p.origin || 'Gudang Global')}</div>
           <div class="sel-tag">&#10003; DIPILIH (${qty})</div>
         </div>
         <div class="card-body">
           <div class="ccat">${esc(p.category)}</div>
           <div class="ctitle" title="${esc(p.title)}">${esc(p.title)}</div>
-          <div class="prow">
-            <div class="pspec"><span class="plabel">Modal</span><span class="pval red">$${p.price.toFixed(2)}/pcs</span></div>
-            <div class="pspec"><span class="plabel">Harga Jual</span><span class="pval">$${p.suggestedRetail.toFixed(2)}</span></div>
-            <div class="pspec"><span class="plabel">Untung</span><span class="pval grn">+${marginPct}%</span></div>
+          <div class="price-block">
+            <div><span class="price-main">$${p.price.toFixed(2)}</span><span class="price-unit">/pcs</span></div>
+            <span class="price-retail">Jual ~$${p.suggestedRetail.toFixed(2)}</span>
           </div>
           <div class="qty-row">
             <div class="qty-ctrl">
@@ -592,10 +2003,10 @@ button{font:inherit;color:inherit;cursor:pointer}
             <span class="qty-sub" id="sub-${esc(p.id)}">$${subtotal.toFixed(2)}</span>
           </div>
           <button type="button" class="btn-add" onclick="toggleSelect('${esc(p.id)}')">
-            ${sel ? '&#10003; TERPILIH &mdash; BATAL' : '+ PILIH BARANG'}
+            ${sel ? '&#10003; Terpilih &mdash; Hapus' : '+ Pilih ke Toko'}
           </button>
         </div>
-      </div>
+      </article>
     `;
   }
 
@@ -717,12 +2128,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 
     const tag = card.querySelector('.sel-tag');
     if (tag) {
-      tag.textContent = '✓ DIPILIH (' + qty + ')';
+      tag.textContent = '\u2713 DIPILIH (' + qty + ')';
       tag.style.display = sel ? 'block' : 'none';
     }
 
     const btn = card.querySelector('.btn-add');
-    if (btn) btn.innerHTML = sel ? '&#10003; TERPILIH &mdash; BATAL' : '+ PILIH BARANG';
+    if (btn) btn.innerHTML = sel ? '&#10003; Terpilih &mdash; Hapus' : '+ Pilih ke Toko';
   }
 
   function calcTotal() {
@@ -744,8 +2155,11 @@ button{font:inherit;color:inherit;cursor:pointer}
     const left = Math.max(0, MAX - total);
     const pct = Math.min(100, (total / MAX) * 100);
 
-    document.getElementById('fCount').textContent = count + ' Barang (' + units + ' pcs)';
-    document.getElementById('fTotal').textContent = '$' + total.toFixed(2);
+    document.getElementById('hdrTotal').textContent = '$' + total.toFixed(2);
+    document.getElementById('hdrUnits').textContent = units;
+    document.getElementById('heroTotal').textContent = '$' + total.toFixed(2);
+    document.getElementById('heroCount').textContent = count + ' Item';
+    document.getElementById('heroUnits').textContent = units + ' pcs dipilih';
 
     document.getElementById('dkCount').textContent = count + ' Jenis';
     document.getElementById('dkUnits').textContent = units + ' pcs';
@@ -755,7 +2169,25 @@ button{font:inherit;color:inherit;cursor:pointer}
     document.getElementById('btnSave').disabled = (count === 0);
   }
 
+  window.openCartPreviewOrScroll = function() {
+    if (Object.keys(selected).length > 0) openModal();
+    else document.getElementById('grid').scrollIntoView({ behavior: 'smooth' });
+  };
+
   // ===== SEARCH =====
+  window.toggleSearchClear = function() {
+    const v = document.getElementById('searchInput').value;
+    document.getElementById('searchClear').classList.toggle('show', Boolean(v));
+  };
+
+  window.clearSearch = function() {
+    document.getElementById('searchInput').value = '';
+    toggleSearchClear();
+    activeQuery = '';
+    document.getElementById('catTitle').textContent = 'Semua Barang Ekspor';
+    resetAndLoad();
+  };
+
   window.doSearch = function(e) {
     if (e) e.preventDefault();
     activeQuery = document.getElementById('searchInput').value.trim();
@@ -763,7 +2195,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     resetAndLoad();
   };
 
-  // ===== MODAL (NO DOUBLE SCROLLBAR, NEVER CLIPPED, PLAIN LANGUAGE) =====
+  // ===== CART PREVIEW MODAL =====
   window.openModal = function() {
     const total = calcTotal();
     const units = calcUnits();
@@ -825,11 +2257,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 
   window.closeModal = function() {
     document.getElementById('modal').classList.remove('open');
-    document.body.style.overflow = '';
+    if (!document.getElementById('megaModal').classList.contains('open')) {
+      document.body.style.overflow = '';
+    }
   };
 
   document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape') closeModal();
+    if (e.key === 'Escape') {
+      closeModal();
+      closeMegaMenu();
+    }
   });
 
   function esc(s) {
@@ -837,6 +2274,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   }
 
   // Boot
+  renderCategoryIconsGrid();
   updateBudget();
   loadCategories();
   resetAndLoad();
