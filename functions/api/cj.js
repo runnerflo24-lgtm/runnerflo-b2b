@@ -243,6 +243,57 @@ export async function onRequest(context) {
     }
 
     // ─── ACTION: LIST / SEARCH PRODUCTS ───────────────────────────────────────
+    const isDebug = url.searchParams.get('debug') === '1';
+    const noCache = url.searchParams.get('nocache') === '1';
+    const cacheSig = `${pageNum}|${pageSize}|${query}|${categoryId}|${lv2}|${lv3}`;
+    let qHash = 2166136261;
+    for (let i = 0; i < cacheSig.length; i++) {
+      qHash ^= cacheSig.charCodeAt(i);
+      qHash = Math.imul(qHash, 16777619);
+    }
+    const pageCacheKey = `_system/cj_page_${(qHash >>> 0).toString(16)}.json`;
+
+    if (r2 && !isDebug && !noCache && pageNum <= 5) {
+      try {
+        const cachedObj = await r2.get(pageCacheKey);
+        if (cachedObj) {
+          const parsedCache = await cachedObj.json();
+          if (
+            parsedCache &&
+            Array.isArray(parsedCache.products) &&
+            parsedCache.products.length > 0 &&
+            Date.now() - Number(parsedCache.savedAt || 0) < 300_000
+          ) {
+            return new Response(JSON.stringify({
+              ok: true,
+              source: 'cj_live_cache',
+              endpoint: parsedCache.endpoint || 'v1_list',
+              page: pageNum,
+              pageSize,
+              count: parsedCache.products.length,
+              total: parsedCache.total || parsedCache.products.length,
+              products: parsedCache.products
+            }), {
+              status: 200,
+              headers: { ...corsHeaders, 'Cache-Control': 'public, max-age=120' }
+            });
+          }
+        }
+      } catch {}
+    }
+
+    async function cjFetchJson(targetUrl, accessToken) {
+      let resp = await fetch(targetUrl, { headers: { 'CJ-Access-Token': accessToken } });
+      let data = await resp.json();
+      const msgLower = String(data?.message || '').toLowerCase();
+      if (Number(data?.code) === 1600200 || resp.status === 429 || msgLower.includes('too many') || msgLower.includes('qps')) {
+        await new Promise(r => setTimeout(r, 1150));
+        resp = await fetch(targetUrl, { headers: { 'CJ-Access-Token': accessToken } });
+        data = await resp.json();
+      }
+      return data;
+    }
+
     async function fetchProductsFromCJ(accessToken) {
       const useV2 = Boolean(lv2 || lv3 || query);
       let v2Info = null;
@@ -259,8 +310,7 @@ export async function onRequest(context) {
           v2Url.searchParams.set('lv3categoryList', lv3.split(',').filter(Boolean).slice(0, 30).join(','));
         }
 
-        const r = await fetch(v2Url.toString(), { headers: { 'CJ-Access-Token': accessToken } });
-        const d = await r.json();
+        const d = await cjFetchJson(v2Url.toString(), accessToken);
         if (isTokenError(d)) return { tokenInvalid: true, data: d };
 
         const parsed = extractListAndTotal(d);
@@ -286,8 +336,7 @@ export async function onRequest(context) {
       if (chosenCat) v1Url.searchParams.set('categoryId', chosenCat);
       if (query) v1Url.searchParams.set('productNameEn', query);
 
-      const r1 = await fetch(v1Url.toString(), { headers: { 'CJ-Access-Token': accessToken } });
-      const d1 = await r1.json();
+      const d1 = await cjFetchJson(v1Url.toString(), accessToken);
       if (isTokenError(d1)) return { tokenInvalid: true, data: d1 };
 
       const parsed1 = extractListAndTotal(d1);
@@ -298,8 +347,7 @@ export async function onRequest(context) {
         v1Fallback.searchParams.set('pageNum', String(pageNum));
         v1Fallback.searchParams.set('pageSize', String(pageSize));
         v1Fallback.searchParams.set('productName', query);
-        const rf = await fetch(v1Fallback.toString(), { headers: { 'CJ-Access-Token': accessToken } });
-        const df = await rf.json();
+        const df = await cjFetchJson(v1Fallback.toString(), accessToken);
         const pf = extractListAndTotal(df);
         return { endpoint: 'v1_fallback', rawList: pf.rawList, total: pf.total, v2Info, v1Info: { code: df.code, msg: df.message }, data: df };
       }
@@ -321,6 +369,17 @@ export async function onRequest(context) {
     }
 
     const products = (result.rawList || []).map(normalizeCJProduct);
+    if (r2 && products.length > 0 && pageNum <= 5 && !isDebug) {
+      try {
+        await r2.put(pageCacheKey, JSON.stringify({
+          endpoint: result.endpoint,
+          total: result.total || products.length,
+          products,
+          savedAt: Date.now()
+        }), { httpMetadata: { contentType: 'application/json' } });
+      } catch {}
+    }
+
     return new Response(JSON.stringify({
       ok: true,
       source: 'cj_live_api',
@@ -329,11 +388,11 @@ export async function onRequest(context) {
       pageSize,
       count: products.length,
       total: result.total || products.length,
-      diag: url.searchParams.get('debug') === '1' ? { v2Info: result.v2Info, v1Info: result.v1Info } : undefined,
+      diag: isDebug ? { v2Info: result.v2Info, v1Info: result.v1Info } : undefined,
       products
     }), {
       status: 200,
-      headers: { ...corsHeaders, 'Cache-Control': 'public, max-age=120' }
+      headers: { ...corsHeaders, 'Cache-Control': products.length > 0 ? 'public, max-age=120' : 'no-store' }
     });
 
   } catch (err) {
