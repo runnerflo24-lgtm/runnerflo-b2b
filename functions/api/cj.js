@@ -1,6 +1,118 @@
 // Cloudflare Pages Function: /api/cj
-// Unified CJ Dropshipping Global Export Catalog API
-// Supports official CJ API v2 authentication & high-margin curated export product fallback
+// Full CJ Dropshipping Catalog API Integration (Categories, Search, Multi-Page Listing)
+
+let memoryToken = null;
+let memoryTokenTime = 0;
+
+function parseCJPrice(raw) {
+  if (typeof raw === 'number' && !isNaN(raw)) return raw;
+  const m = String(raw || '').match(/[\d]+(?:\.[\d]+)?/);
+  const val = m ? parseFloat(m[0]) : 15.0;
+  return (isNaN(val) || val <= 0) ? 15.0 : val;
+}
+
+function getR2(env) {
+  return (env && (env.PROJECTS_BUCKET || env.runnerflo_projects || env.BUCKET)) || null;
+}
+
+async function getCJAccessToken(env, cjEmail, cjApiKey, forceRefresh = false) {
+  const now = Date.now();
+  const twelveHours = 12 * 60 * 60 * 1000;
+
+  if (!forceRefresh && memoryToken && (now - memoryTokenTime < twelveHours)) {
+    return memoryToken;
+  }
+
+  const r2 = getR2(env);
+  const tokenKey = '_system/cj_auth_cache.json';
+
+  if (!forceRefresh && r2) {
+    try {
+      const obj = await r2.get(tokenKey);
+      if (obj) {
+        const cached = await obj.json();
+        if (cached && cached.token && cached.email === cjEmail && (now - cached.savedAt < twelveHours)) {
+          memoryToken = cached.token;
+          memoryTokenTime = cached.savedAt;
+          return cached.token;
+        }
+      }
+    } catch {}
+  }
+
+  const authRes = await fetch('https://developers.cjdropshipping.com/api2.0/v1/authentication/getAccessToken', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: cjEmail, apiKey: cjApiKey })
+  });
+  const authData = await authRes.json();
+
+  if (authData && authData.result && authData.data && authData.data.accessToken) {
+    const token = authData.data.accessToken;
+    memoryToken = token;
+    memoryTokenTime = now;
+    if (r2) {
+      try {
+        await r2.put(tokenKey, JSON.stringify({ token, email: cjEmail, savedAt: now }), {
+          httpMetadata: { contentType: 'application/json' }
+        });
+      } catch {}
+    }
+    return token;
+  }
+
+  throw new Error((authData && authData.message) || 'CJ authentication failed');
+}
+
+function isTokenError(data) {
+  if (!data) return false;
+  const code = Number(data.code);
+  const msg = String(data.message || '');
+  return code === 1600001 || code === 1600002 || code === 1600003 || /token|auth|unauthorized/i.test(msg);
+}
+
+function normalizeCJProduct(p) {
+  const wholesale = parseCJPrice(p.sellPrice || p.productPrice || p.nowPrice);
+  const retail = parseFloat((wholesale * 2.5).toFixed(2));
+  return {
+    id: String(p.pid || p.id || p.productId || p.productSku || Math.random().toString(36).slice(2)),
+    title: p.productNameEn || p.nameEn || p.productName || p.name || 'Produk Ekspor CJ',
+    category: p.categoryName || p.threeCategoryName || p.twoCategoryName || p.oneCategoryName || 'Global Ekspor',
+    categoryId: p.categoryId || p.threeCategoryId || '',
+    image: p.productImage || p.bigImage || p.img || p.image || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80',
+    price: wholesale,
+    suggestedRetail: retail,
+    sku: p.productSku || p.sku || '',
+    origin: p.sourceFrom === 0 ? 'Gudang CJ Global' : 'Gudang CJ Internasional'
+  };
+}
+
+function extractListAndTotal(data) {
+  if (!data || !data.data) return { rawList: [], total: 0 };
+  const d = data.data;
+
+  // Format A: v1/product/list -> { total, list: [...] }
+  if (Array.isArray(d.list)) {
+    return { rawList: d.list, total: Number(d.total || d.totalRecords || d.list.length) };
+  }
+
+  // Format B: v1/product/listV2 -> { content: [{ productList: [...], totalRecords }] } or { content: { productList: [...] }, totalRecords }
+  if (Array.isArray(d.content)) {
+    const first = d.content[0] || {};
+    const list = Array.isArray(first.productList) ? first.productList : (Array.isArray(d.content) && first.id ? d.content : []);
+    const total = Number(d.totalRecords || first.totalRecords || d.total || list.length);
+    return { rawList: list, total };
+  }
+
+  if (d.content && Array.isArray(d.content.productList)) {
+    return {
+      rawList: d.content.productList,
+      total: Number(d.content.totalRecords || d.totalRecords || d.total || d.content.productList.length)
+    };
+  }
+
+  return { rawList: [], total: 0 };
+}
 
 export async function onRequest(context) {
   const { request, env } = context;
@@ -17,234 +129,198 @@ export async function onRequest(context) {
   }
 
   const url = new URL(request.url);
-  const category = (url.searchParams.get('category') || 'all').toLowerCase();
-  const query = (url.searchParams.get('q') || '').toLowerCase().trim();
+  const action = url.searchParams.get('action') || 'list';
+  const query = (url.searchParams.get('q') || '').trim();
+  const categoryId = (url.searchParams.get('categoryId') || '').trim();
+  const lv2 = (url.searchParams.get('lv2') || '').trim();
+  const lv3 = (url.searchParams.get('lv3') || '').trim();
+  const pageNum = Math.max(1, parseInt(url.searchParams.get('page') || '1', 10) || 1);
+  const pageSize = Math.min(200, Math.max(20, parseInt(url.searchParams.get('size') || '200', 10) || 200));
 
-  // CJ API Credentials (env vars or header/query)
-  const cjApiKey = (env && env.CJ_API_KEY) || request.headers.get('x-cj-api-key') || url.searchParams.get('apiKey') || '';
-  const cjEmail = (env && env.CJ_EMAIL) || request.headers.get('x-cj-email') || url.searchParams.get('email') || '';
+  const cjApiKey = (env && env.CJ_API_KEY) || request.headers.get('x-cj-api-key') || '';
+  const cjEmail  = (env && env.CJ_EMAIL)   || request.headers.get('x-cj-email')   || '';
 
-  // 1. Try Live CJ Dropshipping API if credentials are provided
-  if (cjApiKey && cjEmail) {
-    try {
-      // Step A: Request Access Token
-      const authRes = await fetch('https://developers.cjdropshipping.com/api2.0/v1/authentication/getAccessToken', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: cjEmail, apiKey: cjApiKey })
+  if (!cjApiKey || !cjEmail) {
+    return new Response(JSON.stringify({
+      ok: false,
+      source: 'no_credentials',
+      count: 0,
+      total: 0,
+      products: [],
+      message: 'Kunci akses supplier CJ belum diatur.'
+    }), { status: 200, headers: corsHeaders });
+  }
+
+  try {
+    let token = await getCJAccessToken(env, cjEmail, cjApiKey, false);
+
+    // ─── ACTION: GET CATEGORIES TREE ──────────────────────────────────────────
+    if (action === 'categories') {
+      const r2 = getR2(env);
+      const catCacheKey = '_system/cj_categories_cache_v2.json';
+      const oneDay = 24 * 60 * 60 * 1000;
+
+      if (r2) {
+        try {
+          const obj = await r2.get(catCacheKey);
+          if (obj) {
+            const cached = await obj.json();
+            if (cached && Array.isArray(cached.categories) && cached.categories.length > 0 && (Date.now() - cached.savedAt < oneDay)) {
+              return new Response(JSON.stringify({ ok: true, cached: true, categories: cached.categories }), {
+                status: 200,
+                headers: { ...corsHeaders, 'Cache-Control': 'public, max-age=3600' }
+              });
+            }
+          }
+        } catch {}
+      }
+
+      let catRes = await fetch('https://developers.cjdropshipping.com/api2.0/v1/product/getCategory', {
+        headers: { 'CJ-Access-Token': token }
       });
-      const authData = await authRes.json();
-      
-      if (authData.result && authData.data && authData.data.accessToken) {
-        const token = authData.data.accessToken;
-        
-        // Step B: Query Product List
-        const productUrl = new URL('https://developers.cjdropshipping.com/api2.0/v1/product/list');
-        productUrl.searchParams.set('pageNum', '1');
-        productUrl.searchParams.set('pageSize', '30');
-        if (query) productUrl.searchParams.set('productName', query);
+      let catData = await catRes.json();
 
-        const prodRes = await fetch(productUrl.toString(), {
+      if (isTokenError(catData)) {
+        token = await getCJAccessToken(env, cjEmail, cjApiKey, true);
+        catRes = await fetch('https://developers.cjdropshipping.com/api2.0/v1/product/getCategory', {
           headers: { 'CJ-Access-Token': token }
         });
-        const prodData = await prodRes.json();
+        catData = await catRes.json();
+      }
 
-        if (prodData.result && prodData.data && Array.isArray(prodData.data.list)) {
-          const liveProducts = prodData.data.list.map(p => ({
-            id: p.pid || p.productSku || String(Math.random()),
-            title: p.productNameEn || p.productName || 'Export Product',
-            category: p.categoryName || 'General',
-            image: p.productImage || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80',
-            price: parseFloat(p.sellPrice || p.productPrice || '25.00'),
-            suggestedRetail: parseFloat((parseFloat(p.sellPrice || '25.00') * 2.8).toFixed(2)),
-            rating: 4.8,
-            reviews: 142,
-            stock: p.productWeight || 500,
-            origin: 'CJ Global Warehouses (US/EU/CN)'
-          }));
+      const rawTree = Array.isArray(catData && catData.data) ? catData.data : [];
+      const categories = rawTree.map(lv1 => {
+        const lv2List = [];
+        const lv3List = [];
+        const subGroups = (lv1.categoryFirstList || []).map(sec => {
+          if (sec.categorySecondId) lv2List.push(sec.categorySecondId);
+          const children = (sec.categorySecondList || []).map(trd => {
+            if (trd.categoryId) lv3List.push(trd.categoryId);
+            return {
+              id: trd.categoryId,
+              name: trd.categoryName
+            };
+          }).filter(x => x.id);
+          return {
+            id: sec.categorySecondId || '',
+            name: sec.categorySecondName,
+            children
+          };
+        });
+        return {
+          id: lv1.categoryFirstId || lv1.categoryFirstName,
+          name: lv1.categoryFirstName,
+          lv2Ids: lv2List,
+          lv3Ids: lv3List,
+          subGroups
+        };
+      });
 
-          return new Response(JSON.stringify({
-            ok: true,
-            source: 'cj_live_api',
-            count: liveProducts.length,
-            products: liveProducts
-          }), { status: 200, headers: corsHeaders });
+      if (r2 && categories.length > 0) {
+        try {
+          await r2.put(catCacheKey, JSON.stringify({ categories, savedAt: Date.now() }), {
+            httpMetadata: { contentType: 'application/json' }
+          });
+        } catch {}
+      }
+
+      return new Response(JSON.stringify({
+        ok: true,
+        cached: false,
+        count: categories.length,
+        categories
+      }), {
+        status: 200,
+        headers: { ...corsHeaders, 'Cache-Control': 'public, max-age=3600' }
+      });
+    }
+
+    // ─── ACTION: LIST / SEARCH PRODUCTS ───────────────────────────────────────
+    async function fetchProductsFromCJ(accessToken) {
+      // Decide whether to use listV2 (great for lv2/lv3/keyword/Elasticsearch total) or v1/product/list (up to 200 per page)
+      const useV2 = Boolean(lv2 || lv3 || query);
+
+      if (useV2) {
+        const v2Url = new URL('https://developers.cjdropshipping.com/api2.0/v1/product/listV2');
+        v2Url.searchParams.set('page', String(pageNum));
+        v2Url.searchParams.set('size', String(Math.min(100, pageSize)));
+        if (query) v2Url.searchParams.set('keyWord', query);
+        if (categoryId) v2Url.searchParams.set('categoryId', categoryId);
+        if (lv2) {
+          lv2.split(',').filter(Boolean).slice(0, 10).forEach(id => v2Url.searchParams.append('lv2categoryList', id.trim()));
+        }
+        if (lv3) {
+          lv3.split(',').filter(Boolean).slice(0, 15).forEach(id => v2Url.searchParams.append('lv3categoryList', id.trim()));
+        }
+
+        const r = await fetch(v2Url.toString(), { headers: { 'CJ-Access-Token': accessToken } });
+        const d = await r.json();
+        if (isTokenError(d)) return { tokenInvalid: true, data: d };
+
+        const parsed = extractListAndTotal(d);
+        if (parsed.rawList.length > 0) {
+          return { endpoint: 'listV2', rawList: parsed.rawList, total: parsed.total, data: d };
         }
       }
-    } catch (err) {
-      console.warn('CJ Live API fallback to curated catalog:', err.message);
+
+      // v1/product/list allows pageSize=200 & categoryId or productNameEn
+      const v1Url = new URL('https://developers.cjdropshipping.com/api2.0/v1/product/list');
+      v1Url.searchParams.set('pageNum', String(pageNum));
+      v1Url.searchParams.set('pageSize', String(pageSize));
+      if (categoryId) v1Url.searchParams.set('categoryId', categoryId);
+      else if (lv3) v1Url.searchParams.set('categoryId', lv3.split(',')[0].trim());
+      if (query) v1Url.searchParams.set('productNameEn', query);
+
+      const r1 = await fetch(v1Url.toString(), { headers: { 'CJ-Access-Token': accessToken } });
+      const d1 = await r1.json();
+      if (isTokenError(d1)) return { tokenInvalid: true, data: d1 };
+
+      const parsed1 = extractListAndTotal(d1);
+
+      // Final fallback if v1 had query on productNameEn returning 0 -> try productName
+      if (parsed1.rawList.length === 0 && query) {
+        const v1Fallback = new URL('https://developers.cjdropshipping.com/api2.0/v1/product/list');
+        v1Fallback.searchParams.set('pageNum', String(pageNum));
+        v1Fallback.searchParams.set('pageSize', String(pageSize));
+        v1Fallback.searchParams.set('productName', query);
+        const rf = await fetch(v1Fallback.toString(), { headers: { 'CJ-Access-Token': accessToken } });
+        const df = await rf.json();
+        const pf = extractListAndTotal(df);
+        return { endpoint: 'v1_fallback', rawList: pf.rawList, total: pf.total, data: df };
+      }
+
+      return { endpoint: 'v1_list', rawList: parsed1.rawList, total: parsed1.total, data: d1 };
     }
-  }
 
-  // 2. High-Yield Curated CJ Dropshipping Global Export Catalog
-  // Pre-vetted high-margin winning products ready for instant export deployment
-  const CURATED_CJ_PRODUCTS = [
-    {
-      id: 'CJ-TECH-001',
-      title: 'Active Noise Cancelling Wireless Over-Ear Headphones Pro',
-      category: 'electronics',
-      image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700&auto=format&fit=crop&q=80',
-      price: 38.50,
-      suggestedRetail: 119.00,
-      rating: 4.9,
-      reviews: 582,
-      supplier: 'CJ Shenzhen Tech Hub',
-      features: ['Hybrid Active ANC', '40H Battery Life', 'High-Res Audio Certified', 'Fast Global Fulfillment']
-    },
-    {
-      id: 'CJ-TECH-002',
-      title: 'Smart Health & Fitness Tracker Watch with AMOLED Display',
-      category: 'electronics',
-      image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700&auto=format&fit=crop&q=80',
-      price: 24.80,
-      suggestedRetail: 79.99,
-      rating: 4.8,
-      reviews: 940,
-      supplier: 'CJ Ningbo Electronics',
-      features: ['SpO2 & Heart Monitoring', '14-Day Battery', 'Waterproof 5ATM', 'iOS & Android Sync']
-    },
-    {
-      id: 'CJ-TECH-003',
-      title: 'Foldable 4K HDR Camera Drone with Optical Flow Sensor',
-      category: 'electronics',
-      image: 'https://images.unsplash.com/photo-1527977966376-1c8408f9f108?w=700&auto=format&fit=crop&q=80',
-      price: 68.00,
-      suggestedRetail: 189.00,
-      rating: 4.9,
-      reviews: 312,
-      supplier: 'CJ Guangdong Aviation',
-      features: ['4K UHD Video', 'GPS Auto-Return', 'Level-5 Wind Resistance', '30 Min Flight Time']
-    },
-    {
-      id: 'CJ-TECH-004',
-      title: 'Magnetic 3-in-1 Fast Wireless Charging Station for Apple/Android',
-      category: 'electronics',
-      image: 'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=700&auto=format&fit=crop&q=80',
-      price: 16.50,
-      suggestedRetail: 54.00,
-      rating: 4.7,
-      reviews: 420,
-      supplier: 'CJ Dongguan Power Co',
-      features: ['15W MagSafe Fast Charge', 'Foldable Travel Design', 'Overcharge Protection']
-    },
-    {
-      id: 'CJ-HOME-001',
-      title: 'Minimalist Ultrasonic Flame Aroma Diffuser & Ambient Lamp',
-      category: 'home',
-      image: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=700&auto=format&fit=crop&q=80',
-      price: 18.20,
-      suggestedRetail: 49.90,
-      rating: 4.9,
-      reviews: 1240,
-      supplier: 'CJ Hangzhou Home Studio',
-      features: ['Realistic Flame Visual Effect', 'Whisper-Quiet 20dB', 'Auto Shut-Off Safety']
-    },
-    {
-      id: 'CJ-HOME-002',
-      title: 'Nordic Ceramic Manual Coffee Grinder & Pour-Over Set',
-      category: 'home',
-      image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=700&auto=format&fit=crop&q=80',
-      price: 26.00,
-      suggestedRetail: 72.00,
-      rating: 4.8,
-      reviews: 388,
-      supplier: 'CJ Yiwu Craftware',
-      features: ['CNC Stainless Steel Burr', 'Borosilicate Glass Server', 'Precision Micron Adjustment']
-    },
-    {
-      id: 'CJ-HOME-003',
-      title: 'Smart UV-C Sanitizing Automatic Water Dispenser Pet Fountain',
-      category: 'home',
-      image: 'https://images.unsplash.com/photo-1548767797-d8c844163c4c?w=700&auto=format&fit=crop&q=80',
-      price: 29.50,
-      suggestedRetail: 78.00,
-      rating: 4.8,
-      reviews: 610,
-      supplier: 'CJ Pet Care Labs',
-      features: ['Quadruple Carbon Filtration', 'UV-C Bacteria Defense', 'Ultra-Quiet Pump']
-    },
-    {
-      id: 'CJ-FASH-001',
-      title: 'Italian Leather Minimalist Slim RFID-Blocking Travel Wallet',
-      category: 'fashion',
-      image: 'https://images.unsplash.com/photo-1627123424574-724758594e93?w=700&auto=format&fit=crop&q=80',
-      price: 14.50,
-      suggestedRetail: 45.00,
-      rating: 4.9,
-      reviews: 870,
-      supplier: 'CJ Leather Guild Guangzhou',
-      features: ['Top-Grain Full Cowhide', 'Military-Grade RFID Armor', 'Quick Card Pop-Up Action']
-    },
-    {
-      id: 'CJ-FASH-002',
-      title: 'Polarized Aviator Sunglasses with Titanium Alloy Frame',
-      category: 'fashion',
-      image: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=700&auto=format&fit=crop&q=80',
-      price: 15.00,
-      suggestedRetail: 48.00,
-      rating: 4.7,
-      reviews: 430,
-      supplier: 'CJ Wenzhou Eyewear',
-      features: ['UV400 TAC Polarized Lens', 'Ultralight 18g Weight', 'Anti-Glare Mirror Coating']
-    },
-    {
-      id: 'CJ-BEAU-001',
-      title: 'LED Photon Light Therapy Face & Neck Rejuvenation Mask',
-      category: 'beauty',
-      image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=700&auto=format&fit=crop&q=80',
-      price: 42.00,
-      suggestedRetail: 129.00,
-      rating: 4.9,
-      reviews: 1102,
-      supplier: 'CJ Medical Beauty Device Co',
-      features: ['7-Wavelength Color Spectrum', 'Collagen Stimulation Tech', 'Cordless Rechargeable']
-    },
-    {
-      id: 'CJ-BEAU-002',
-      title: 'Sonic Facial Cleansing Brush with Heated Rose Quartz Massager',
-      category: 'beauty',
-      image: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=700&auto=format&fit=crop&q=80',
-      price: 19.80,
-      suggestedRetail: 59.99,
-      rating: 4.8,
-      reviews: 740,
-      supplier: 'CJ Beauty Care Shenzhen',
-      features: ['12,000 Sonic Pulsations/min', 'IPX7 Waterproof', 'Food-Grade Antibacterial Silicone']
-    },
-    {
-      id: 'CJ-OUTD-001',
-      title: 'Double-Layer Automatic Quick-Opening Waterproof Camping Tent',
-      category: 'outdoor',
-      image: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=700&auto=format&fit=crop&q=80',
-      price: 52.00,
-      suggestedRetail: 149.00,
-      rating: 4.9,
-      reviews: 350,
-      supplier: 'CJ Shaoxing Outdoor Co',
-      features: ['Hydraulic 3-Second Setup', '3000mm Waterproof PU', 'UV Sun-Block Coating', 'High Ventilation Mesh']
+    let result = await fetchProductsFromCJ(token);
+    if (result.tokenInvalid) {
+      token = await getCJAccessToken(env, cjEmail, cjApiKey, true);
+      result = await fetchProductsFromCJ(token);
     }
-  ];
 
-  // Filtering
-  let filtered = CURATED_CJ_PRODUCTS;
-  if (category !== 'all') {
-    filtered = filtered.filter(p => p.category === category);
-  }
-  if (query) {
-    filtered = filtered.filter(p =>
-      p.title.toLowerCase().includes(query) ||
-      p.category.toLowerCase().includes(query) ||
-      (p.features && p.features.some(f => f.toLowerCase().includes(query)))
-    );
-  }
+    const products = (result.rawList || []).map(normalizeCJProduct);
+    return new Response(JSON.stringify({
+      ok: true,
+      source: 'cj_live_api',
+      endpoint: result.endpoint,
+      page: pageNum,
+      pageSize,
+      count: products.length,
+      total: result.total || products.length,
+      products
+    }), {
+      status: 200,
+      headers: { ...corsHeaders, 'Cache-Control': 'public, max-age=120' }
+    });
 
-  return new Response(JSON.stringify({
-    ok: true,
-    source: 'cj_dropshipping_catalog',
-    totalAvailable: filtered.length,
-    currency: 'USD',
-    budgetLimit: 1000,
-    categories: ['all', 'electronics', 'home', 'fashion', 'beauty', 'outdoor'],
-    products: filtered
-  }, null, 2), { status: 200, headers: corsHeaders });
+  } catch (err) {
+    return new Response(JSON.stringify({
+      ok: false,
+      source: 'error',
+      count: 0,
+      total: 0,
+      products: [],
+      message: err.message || 'Gagal terhubung ke gudang CJ.'
+    }), { status: 200, headers: corsHeaders });
+  }
 }

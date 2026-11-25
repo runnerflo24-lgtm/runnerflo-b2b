@@ -29,7 +29,7 @@
   --gutr: max(clamp(16px, 4vw, 56px), env(safe-area-inset-right, 0px));
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0 !important; }
 body {
   background: var(--bg);
   color: var(--text);
@@ -357,13 +357,13 @@ button { font: inherit; color: inherit; }
   <header class="top-header">
     <div class="header-in">
       <a href="index.html" class="brand-link">
-        Runnerflo <span>B2B EXPORT</span>
+        Runnerflo <span>TOKO EKSPOR</span>
       </a>
 
       <nav class="step-tracker">
-        <div class="step-item done">✓ 01 PRODUK CJ</div>
-        <div class="step-item done">✓ 02 MESIN AI</div>
-        <div class="step-item active">03 LISENSI ENTERPRISE</div>
+        <a href="catalog.html" class="step-item done">&#10003; 01 BARANG TOKO</a>
+        <a href="ai-select.html" class="step-item done">&#10003; 02 PILIH AI</a>
+        <div class="step-item active">03 AKTIVASI</div>
       </nav>
     </div>
   </header>
@@ -372,17 +372,17 @@ button { font: inherit; color: inherit; }
   <main class="gateway-band">
     <div class="gateway-card">
       <div class="gateway-head">
-        <span class="eyebrow">Enterprise Gateway &middot; Step 03 of 03</span>
-        <h1 class="gateway-title">Aktivasi Lisensi Toko Ekspor &amp; AI Software</h1>
+        <span class="eyebrow">Aktivasi Toko Ekspor &middot; Langkah 3 dari 3</span>
+        <h1 class="gateway-title">Aktivasi Lisensi Toko Ekspor &amp; Asisten AI</h1>
         <p class="gateway-desc">
-          Saat ini Runnerflo menerapkan sistem undangan enterprise dengan slot terbatas. Biaya lisensi resmi adalah <strong>$1,000 USD</strong>. Masukkan ID Undangan resmi dari <strong>educpns.id</strong> untuk pembebasan biaya lisensi 100%.
+          Saat ini Runnerflo menerapkan sistem undangan dengan slot terbatas. Biaya lisensi resmi adalah <strong>$1,000 USD</strong>. Masukkan ID Undangan resmi dari <strong>educpns.id</strong> untuk pembebasan biaya lisensi 100%.
         </p>
       </div>
 
       <div class="facts-row">
-        <span>TENANT: <b id="dispTenant">-</b></span>
-        <span>PRODUK CJ: <b id="dispProducts">-</b></span>
-        <span>MODEL AI: <b id="dispAI">-</b></span>
+        <span>KODE TOKO: <b id="dispTenant">-</b></span>
+        <span>BARANG TOKO: <b id="dispProducts">-</b></span>
+        <span>KEKUATAN AI: <b id="dispAI">-</b></span>
         <span>LISENSI: <b>$1,000 USD</b></span>
       </div>
 
@@ -395,7 +395,7 @@ button { font: inherit; color: inherit; }
               type="text" 
               id="inviteCodeInput" 
               class="input-code" 
-              placeholder="Contoh: EDUCPNS-ENTERPRISE-2026 atau ID Anda" 
+              placeholder="Contoh: EDUCPNS-2026 atau ID Anda" 
               autocomplete="off"
             >
             <button type="button" class="btn-verify" onclick="verifyInvitation()">
@@ -413,7 +413,7 @@ button { font: inherit; color: inherit; }
         <div class="alt-pay-box">
           <div class="alt-pay-info">
             <h4>Belum Memiliki ID Undangan educpns.id?</h4>
-            <p>Aktifkan lisensi enterprise secara langsung dengan biaya $1,000 USD untuk membuka dashboard dan runtime AI.</p>
+            <p>Aktifkan lisensi toko secara langsung dengan biaya $1,000 USD untuk membuka halaman riwayat toko dan asisten AI Anda.</p>
           </div>
           <button type="button" class="btn-pay-direct" onclick="payLicenseDirect()">
             BAYAR LISENSI $1,000 USD
@@ -427,24 +427,26 @@ button { font: inherit; color: inherit; }
   <div class="modal-overlay" id="loadingModal">
     <div class="modal-card">
       <h3 id="modalTitle">Memverifikasi Lisensi</h3>
-      <p id="modalSub">Memvalidasi ID Undangan ke server educpns.id...</p>
+      <p id="modalSub">Memeriksa ID Undangan dari educpns.id...</p>
     </div>
   </div>
 
   <script>
-    const tenantId = localStorage.getItem('runnerflo_tenant_id') || ('tenant_' + Date.now().toString(36));
+    const tenantId = localStorage.getItem('runnerflo_tenant_id') || ('rf-' + Date.now().toString(36));
     localStorage.setItem('runnerflo_tenant_id', tenantId);
+    const friendlyCode = tenantId.toUpperCase().replace(/^TENANT_/, 'RF-').slice(0, 12);
 
     window.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('dispTenant').textContent = tenantId;
+      document.getElementById('dispTenant').textContent = friendlyCode;
 
       try {
         const storeRaw = localStorage.getItem('runnerflo_store_config');
         if (storeRaw) {
           const store = JSON.parse(storeRaw);
           const count = store.itemCount || (store.items ? store.items.length : 0);
+          const units = store.totalUnits || count;
           const total = store.totalBudgetUSD || 0;
-          document.getElementById('dispProducts').textContent = `${count} Item ($${total.toLocaleString()} USD)`;
+          document.getElementById('dispProducts').textContent = `${count} Jenis (${units} pcs · $${Number(total).toLocaleString()} USD)`;
         }
       } catch (e) {}
 
@@ -452,7 +454,8 @@ button { font: inherit; color: inherit; }
         const aiRaw = localStorage.getItem('runnerflo_ai_choice');
         if (aiRaw) {
           const ai = JSON.parse(aiRaw);
-          document.getElementById('dispAI').textContent = ai.name || 'AI Engine';
+          const chosen = ai.chosenAI || ai;
+          document.getElementById('dispAI').textContent = chosen.name || 'Asisten AI';
         }
       } catch (e) {}
 

@@ -3,1165 +3,824 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Katalog Produk CJ Dropshipping | Runnerflo Global Export</title>
+<title>Katalog Barang Ekspor | Runnerflo Global Store</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/global-header-footer.css">
 <style>
 :root {
-  color-scheme: light;
-  --bg: #ffffff;
-  --panel: #f6f6f8;
-  --ink: #111114;
-  --text: #3a3a42;
-  --muted: #7b7b85;
-  --line: #d6d6dc;
-  --line-strong: #111114;
-  --accent: #5b4cf0;
-  --accent-dark: #4538c9;
-  --accent-soft: #ecebff;
-  --runs: #e5432a;
-  --success: #0b7a5a;
-  --sans: "Archivo", "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --shadow: 0 14px 34px -18px rgba(17,17,20,.35);
-  --gut: max(clamp(16px, 4vw, 56px), env(safe-area-inset-left, 0px));
-  --gutr: max(clamp(16px, 4vw, 56px), env(safe-area-inset-right, 0px));
+  --bg:#fff; --panel:#f6f6f8; --ink:#111114; --text:#3a3a42; --muted:#7b7b85;
+  --line:#d6d6dc; --ls:#111114; --accent:#5b4cf0; --ad:#4538c9; --soft:#ecebff;
+  --runs:#e5432a; --ok:#0b7a5a;
+  --sans:"Archivo",Arial,ui-sans-serif,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sh:0 12px 28px -16px rgba(17,17,20,.28);
+  --g:max(clamp(12px,3vw,48px),env(safe-area-inset-left,0px));
 }
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:13.5px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:84px;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
 
-* { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0 !important; }
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--sans);
-  font-size: 14.5px;
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-  padding-bottom: 100px;
-}
+/* NAV */
+.nav{position:sticky;top:0;z-index:200;border-bottom:1px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 var(--g);height:54px}
+.brand{font-weight:700;font-size:16px;letter-spacing:-.02em;color:var(--ink);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand em{font-style:normal;font-family:var(--mono);font-size:10px;background:var(--panel);border:1px solid var(--line);padding:2px 6px;color:var(--muted)}
+.steps{display:flex;border:1px solid var(--line)}
+.step{padding:5px 12px;font-family:var(--mono);font-size:11px;color:var(--muted);border-right:1px solid var(--line);white-space:nowrap}
+.step:last-child{border-right:none}
+.step.on{background:var(--accent);color:#fff;font-weight:600}
 
-a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; }
+/* INTRO */
+.intro{padding:28px var(--g) 22px;border-bottom:1px solid var(--line);background:var(--panel)}
+.intro-in{max-width:1400px;margin:0 auto}
+.ey{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.h1{font-size:clamp(22px,3vw,34px);font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1.12;margin-bottom:6px}
+.lead{max-width:74ch;font-size:14px;line-height:1.55;color:var(--text);margin-bottom:16px}
+.fbar{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);background:var(--bg)}
+.fbar span{padding:7px 13px;font-family:var(--mono);font-size:11.5px;color:var(--muted);border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:-1px}
+.fbar span:last-child{border-right:none}
+.fbar b{color:var(--ink);font-weight:600}
+.fbar .live{color:var(--ok);font-weight:600}
 
-/* Top Header */
-.top-header {
-  border-bottom: 1px solid var(--line);
-  background: var(--bg);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-.header-in {
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: 14px var(--gut) 14px var(--gutr);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-.brand-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 700;
-  font-size: 18px;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-.brand-link span {
-  font-family: var(--mono);
-  font-size: 11px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  padding: 2px 6px;
-  color: var(--muted);
-  font-weight: 500;
-}
+/* TOOLBAR */
+.tb{border-bottom:1px solid var(--line);background:var(--bg);padding:12px var(--g)}
+.tb-in{max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.tb-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cats{display:flex;flex-wrap:wrap;border:1px solid var(--line);background:var(--bg)}
+.catb{height:34px;padding:0 12px;border:none;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:-1px;background:var(--bg);color:var(--text);font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;transition:background .15s,color .15s}
+.catb:hover{background:var(--panel);color:var(--ink)}
+.catb.on{background:var(--ink);color:#fff;font-weight:600}
+.sub-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sub-sel{height:36px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-family:var(--mono);font-size:11.5px;color:var(--ink);min-width:210px;outline:none}
+.sub-sel:focus{border-color:var(--accent)}
+.search-wrap{flex:1;min-width:220px;max-width:440px;display:flex}
+.sinput{flex:1;height:36px;border:1px solid var(--line);border-right:none;padding:0 12px;font-family:var(--mono);font-size:12px;color:var(--ink);background:var(--bg);outline:none}
+.sinput:focus{border-color:var(--accent)}
+.sbtn{height:36px;padding:0 16px;border:1px solid var(--ls);background:var(--ls);color:#fff;font-family:var(--mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.sbtn:hover{background:var(--accent);border-color:var(--accent)}
 
-.step-tracker {
-  display: inline-flex;
-  border: 1px solid var(--line);
-  background: var(--bg);
-}
-.step-item {
-  padding: 6px 14px;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  color: var(--muted);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.step-item + .step-item {
-  border-left: 1px solid var(--line);
-}
-.step-item.active {
-  background: var(--accent);
-  color: #ffffff;
-  font-weight: 600;
-}
-.step-item.done {
-  color: var(--success);
-  font-weight: 500;
-}
+/* PRODUCTS */
+.prods{padding:20px var(--g) 40px;max-width:1400px;margin:0 auto}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.ph h2{font-size:15px;font-weight:700;color:var(--ink);text-transform:uppercase;letter-spacing:.02em}
+.pmeta{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
 
-/* Intro Section */
-.intro-band {
-  border-bottom: 1px solid var(--line);
-  background: var(--panel);
-  padding: 44px var(--gut) 36px var(--gutr);
-}
-.intro-in {
-  max-width: 1360px;
-  margin: 0 auto;
-}
-.eyebrow {
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 10px;
-  display: block;
-}
-.intro-title {
-  font-size: clamp(26px, 3.8vw, 40px);
-  line-height: 1.1;
-  letter-spacing: -.025em;
-  font-weight: 700;
-  color: var(--ink);
-  margin-bottom: 10px;
-}
-.intro-p {
-  max-width: 78ch;
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--text);
-  margin-bottom: 22px;
-}
+/* COMPACT DENSE GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px}
 
-/* Formal Facts Bar */
-.facts-bar {
-  display: inline-flex;
-  flex-wrap: wrap;
-  border: 1px solid var(--line);
-  background: var(--bg);
-}
-.facts-bar span {
-  padding: 9px 16px;
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--muted);
-  border-right: 1px solid var(--line);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.facts-bar span:last-child {
-  border-right: none;
-}
-.facts-bar b {
-  color: var(--ink);
-  font-weight: 600;
-}
-.facts-bar .api-badge {
-  color: var(--success);
-  font-weight: 600;
-}
+.card{border:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;position:relative;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:var(--ink);box-shadow:var(--sh)}
+.card.sel{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:-1px}
 
-/* Filter & Search Toolbar */
-.toolbar-band {
-  border-bottom: 1px solid var(--line);
-  background: var(--bg);
-  padding: 16px var(--gut) 16px var(--gutr);
-}
-.toolbar-in {
-  max-width: 1360px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-.category-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  border: 1px solid var(--line);
-}
-.cat-btn {
-  height: 42px;
-  padding: 0 16px;
-  border: none;
-  border-right: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--mono);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  transition: background .2s, color .2s;
-}
-.cat-btn:last-child {
-  border-right: none;
-}
-.cat-btn:hover {
-  background: var(--panel);
-  color: var(--ink);
-}
-.cat-btn.active {
-  background: var(--ink);
-  color: #ffffff;
-  font-weight: 600;
-}
-.search-row {
-  display: flex;
-  gap: 8px;
-  flex: 1;
-  max-width: 480px;
-}
-.search-input {
-  flex: 1;
-  height: 42px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  padding: 0 14px;
-  font-family: var(--mono);
-  font-size: 13px;
-  color: var(--ink);
-  outline: none;
-  transition: border-color .2s;
-}
-.search-input:focus {
-  border-color: var(--accent);
-}
-.search-btn {
-  height: 42px;
-  padding: 0 18px;
-  border: 1px solid var(--ink);
-  background: var(--ink);
-  color: #ffffff;
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background .2s;
-}
-.search-btn:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-}
+.card-art{position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:var(--panel);border-bottom:1px solid var(--line)}
+.card-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.card:hover .card-art img{transform:scale(1.04)}
+.art-pill{position:absolute;bottom:6px;left:6px;font-family:var(--mono);font-size:9.5px;background:rgba(17,17,20,.82);color:#fff;padding:2px 6px;letter-spacing:.02em;max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sel-tag{position:absolute;top:6px;right:6px;background:var(--accent);color:#fff;font-family:var(--mono);font-size:9.5px;font-weight:600;padding:2px 6px;display:none}
+.card.sel .sel-tag{display:block}
 
-/* Products Section */
-.products-band {
-  padding: 36px var(--gut) 60px var(--gutr);
-}
-.products-in {
-  max-width: 1360px;
-  margin: 0 auto;
-}
-.sec-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 24px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--line);
-}
-.sec-head h2 {
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--ink);
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-}
-.sec-meta {
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--muted);
-}
+.card-body{padding:9px 10px 10px;display:flex;flex-direction:column;flex:1;gap:6px}
+.ccat{font-family:var(--mono);font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctitle{font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:32.5px}
 
-/* Product Grid */
-.products-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-  gap: 24px;
-}
-.product-card {
-  border: 1px solid var(--line);
-  background: var(--bg);
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  transition: border-color .2s, transform .2s, box-shadow .2s;
-}
-.product-card:hover {
-  border-color: var(--ink);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
-}
-.product-card.selected {
-  border-color: var(--accent);
-  outline: 2px solid var(--accent);
-}
+.prow{border-top:1px solid var(--line);padding-top:6px;display:flex;flex-direction:column;gap:2px}
+.pspec{display:flex;justify-content:space-between;align-items:center}
+.plabel{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.pval{font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--ink)}
+.pval.red{color:var(--runs)}
+.pval.grn{color:var(--ok)}
 
-.product-art {
-  position: relative;
-  aspect-ratio: 16/10;
-  overflow: hidden;
-  background: var(--panel);
-  border-bottom: 1px solid var(--line);
-}
-.product-art img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform .4s;
-}
-.product-card:hover .product-art img {
-  transform: scale(1.04);
-}
-.product-art .art-pill {
-  position: absolute;
-  left: 10px;
-  bottom: 10px;
-  font-family: var(--mono);
-  font-size: 11px;
-  background: rgba(17, 17, 20, 0.85);
-  color: #ffffff;
-  padding: 4px 8px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  letter-spacing: 0.04em;
-}
-.product-art .status-tag {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  background: var(--accent);
-  color: #ffffff;
-  padding: 3px 8px;
-  display: none;
-}
-.product-card.selected .status-tag {
-  display: block;
-}
+.qty-row{display:flex;align-items:center;justify-content:space-between;gap:4px;border-top:1px solid var(--line);padding-top:6px;margin-top:auto}
+.qty-ctrl{display:flex;border:1px solid var(--line)}
+.qty-btn{width:24px;height:24px;border:none;background:var(--panel);font-size:14px;line-height:1;font-weight:600;display:grid;place-items:center}
+.qty-btn:hover{background:var(--ink);color:#fff}
+.qty-val{width:34px;height:24px;border:none;border-left:1px solid var(--line);border-right:1px solid var(--line);background:var(--bg);text-align:center;font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink);-moz-appearance:textfield}
+.qty-val::-webkit-inner-spin-button,.qty-val::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.qty-sub{font-family:var(--mono);font-size:10.5px;color:var(--runs);font-weight:600;text-align:right;white-space:nowrap}
 
-.product-body {
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-.product-cat {
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: 6px;
-}
-.product-title {
-  font-size: 15.5px;
-  font-weight: 700;
-  color: var(--ink);
-  line-height: 1.35;
-  margin-bottom: 14px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  min-height: 42px;
-}
+.btn-add{height:32px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;display:grid;place-items:center;transition:background .15s,color .15s}
+.btn-add:hover{background:var(--ink);color:#fff}
+.card.sel .btn-add{background:var(--accent);border-color:var(--accent);color:#fff}
+.card.sel .btn-add:hover{background:var(--ad);border-color:var(--ad)}
 
-.spec-dl {
-  border-top: 1px solid var(--line);
-  padding-top: 12px;
-  margin-bottom: 18px;
-  display: grid;
-  gap: 6px;
-  font-size: 13px;
-}
-.spec-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.spec-label {
-  font-family: var(--mono);
-  font-size: 11.5px;
-  color: var(--muted);
-  text-transform: uppercase;
-}
-.spec-val {
-  font-family: var(--mono);
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ink);
-}
-.spec-val.modal {
-  color: var(--runs);
-}
-.spec-val.profit {
-  color: var(--success);
-}
+.state-box{grid-column:1/-1;border:1px solid var(--line);background:var(--panel);padding:38px 18px;text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.load-more-wrap{margin-top:20px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn-more{height:40px;padding:0 22px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.btn-more:hover{background:var(--ink);color:#fff}
+.btn-more:disabled{opacity:.5;cursor:wait}
 
-.btn-toggle-select {
-  margin-top: auto;
-  height: 44px;
-  border: 1px solid var(--ink);
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--sans);
-  font-weight: 600;
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  transition: background .2s, color .2s, border-color .2s;
-}
-.btn-toggle-select:hover {
-  background: var(--ink);
-  color: #ffffff;
-}
-.product-card.selected .btn-toggle-select {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
-}
-.product-card.selected .btn-toggle-select:hover {
-  background: var(--accent-dark);
-  border-color: var(--accent-dark);
-}
+/* DOCK */
+.dock{position:fixed;bottom:0;left:0;right:0;border-top:2px solid var(--ink);background:var(--bg);z-index:300;padding:9px var(--g)}
+.dock-in{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between}
+.dock-stats{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.dock-grp{display:flex;flex-direction:column}
+.dk-label{font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.dk-val{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--ink)}
+.prog-wrap{width:110px;height:5px;border:1px solid var(--line);background:var(--panel);margin-top:3px}
+.prog-fill{height:100%;background:var(--accent);width:0%;transition:width .2s}
+.btn-save{height:42px;padding:0 22px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;display:inline-flex;align-items:center;gap:8px}
+.btn-save:hover:not(:disabled){background:var(--ad);border-color:var(--ad)}
+.btn-save:disabled{opacity:.4;cursor:not-allowed;background:var(--panel);border-color:var(--line);color:var(--muted)}
 
-/* Empty / Loading State */
-.loading-box {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: 60px 20px;
-  border: 1px solid var(--line);
-  background: var(--panel);
-  font-family: var(--mono);
-  font-size: 13px;
-  color: var(--muted);
-}
+/* MODAL - SINGLE SCROLLBAR, NEVER CLIPPED TOP/BOTTOM */
+.modal-wrap{position:fixed;inset:0;z-index:9999;background:rgba(17,17,20,.76);backdrop-filter:blur(5px);display:none;padding:24px 16px;overflow-y:auto}
+.modal-wrap.open{display:flex}
+.modal-box{max-width:740px;width:100%;margin:auto;background:var(--bg);border:1px solid var(--ink);padding:26px;box-shadow:var(--sh)}
+.mey{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.mt{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:-.015em;margin-bottom:6px}
+.md{font-size:13.5px;color:var(--text);line-height:1.55;margin-bottom:14px}
+.mfacts{display:flex;flex-wrap:wrap;border:1px solid var(--line);background:var(--panel);margin-bottom:16px}
+.mfacts span{padding:7px 12px;font-family:var(--mono);font-size:11px;color:var(--muted);border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:-1px}
+.mfacts b{color:var(--ink);font-weight:600}
+.mprev-label{font-family:var(--mono);font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:block;margin-bottom:8px}
+.mprev{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;max-height:260px;overflow-y:auto;padding:2px;margin-bottom:16px}
+.mi-card{border:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column}
+.mi-thumb{width:100%;height:92px;overflow:hidden;background:var(--panel);border-bottom:1px solid var(--line);flex:none}
+.mi-img{width:100%;height:100%;object-fit:cover;display:block}
+.mi-det{padding:7px 8px;display:flex;flex-direction:column;gap:2px}
+.mi-name{font-size:11px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi-price{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.mi-qty{font-family:var(--mono);font-size:10.5px;color:var(--runs);font-weight:600}
+.mfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--line);flex-wrap:wrap}
+.m-next{height:42px;padding:0 22px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;display:inline-flex;align-items:center;gap:8px}
+.m-next:hover{background:var(--ad)}
+.m-close{font-family:var(--mono);font-size:11.5px;color:var(--muted);background:none;border:1px solid var(--line);height:42px;padding:0 16px}
+.m-close:hover{color:var(--ink);border-color:var(--ink)}
 
-/* Sticky Bottom Dock */
-.bottom-dock {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: var(--bg);
-  border-top: 1px solid var(--line-strong);
-  z-index: 99;
-  box-shadow: 0 -8px 24px rgba(17,17,20,0.08);
-}
-.dock-in {
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: 12px var(--gut);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-.dock-stats {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-.dock-stat-group {
-  display: flex;
-  flex-direction: column;
-}
-.dock-stat-label {
-  font-family: var(--mono);
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--muted);
-}
-.dock-stat-val {
-  font-family: var(--mono);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--ink);
-}
-.dock-progress-wrap {
-  width: 140px;
-  height: 8px;
-  border: 1px solid var(--line);
-  background: var(--panel);
-  position: relative;
-  margin-top: 4px;
-}
-.dock-progress-fill {
-  height: 100%;
-  background: var(--accent);
-  width: 0%;
-  transition: width .25s ease;
-}
-.btn-save-store {
-  height: 46px;
-  padding: 0 28px;
-  border: 1px solid var(--accent);
-  background: var(--accent);
-  color: #ffffff;
-  font-family: var(--sans);
-  font-weight: 700;
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  transition: background .2s, opacity .2s;
-}
-.btn-save-store:hover:not(:disabled) {
-  background: var(--accent-dark);
-}
-.btn-save-store:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-  border-color: var(--line);
-  background: var(--panel);
-  color: var(--muted);
-}
-
-/* Formal R2 Simulation Modal */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: rgba(17, 17, 20, 0.76);
-  backdrop-filter: blur(8px);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 24px 16px;
-  overflow-y: auto;
-}
-.modal-box {
-  max-width: 760px;
-  width: 100%;
-  background: #ffffff;
-  border: 1px solid #111114;
-  padding: 36px 32px;
-  color: #111114;
-  box-shadow: 0 20px 48px rgba(17, 17, 20, 0.25);
-  position: relative;
-}
-.modal-eyebrow {
-  display: inline-block;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 8px;
-}
-.modal-title {
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--ink);
-  letter-spacing: -0.015em;
-  margin-bottom: 8px;
-}
-.modal-desc {
-  font-size: 14px;
-  color: var(--text);
-  line-height: 1.55;
-  margin-bottom: 20px;
-}
-.modal-facts {
-  display: flex;
-  flex-wrap: wrap;
-  border: 1px solid var(--line);
-  background: var(--panel);
-  margin-bottom: 20px;
-}
-.modal-facts span {
-  padding: 8px 14px;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  color: var(--muted);
-  border-right: 1px solid var(--line);
-}
-.modal-facts span:last-child {
-  border-right: none;
-}
-.modal-facts b {
-  color: var(--ink);
-  font-weight: 600;
-}
-.modal-preview-label {
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  margin-bottom: 10px;
-  display: block;
-}
-.modal-preview-scroll {
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  padding-bottom: 8px;
-  margin-bottom: 24px;
-}
-.modal-mini-card {
-  flex: 0 0 160px;
-  border: 1px solid var(--line);
-  background: var(--panel);
-  display: flex;
-  flex-direction: column;
-}
-.modal-mini-img {
-  width: 100%;
-  aspect-ratio: 16/10;
-  object-fit: cover;
-  border-bottom: 1px solid var(--line);
-}
-.modal-mini-det {
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-.modal-mini-title {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--ink);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.modal-mini-price {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--runs);
-  font-weight: 600;
-}
-.modal-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-}
-.modal-btn-next {
-  height: 46px;
-  padding: 0 24px;
-  border: 1px solid var(--accent);
-  background: var(--accent);
-  color: #ffffff;
-  font-family: var(--sans);
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  text-decoration: none;
-  transition: background .2s;
-}
-.modal-btn-next:hover {
-  background: var(--accent-dark);
-}
-.modal-close-btn {
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--muted);
-  background: none;
-  border: none;
-  cursor: pointer;
-}
-.modal-close-btn:hover {
-  color: var(--ink);
-  text-decoration: underline;
-}
-
-@media (max-width: 768px) {
-  .header-in { flex-direction: column; align-items: flex-start; gap: 10px; }
-  .toolbar-in { flex-direction: column; align-items: stretch; }
-  .category-tabs { width: 100%; overflow-x: auto; }
-  .search-row { max-width: none; }
-  .dock-in { flex-direction: column; align-items: stretch; gap: 12px; }
-  .dock-stats { justify-content: space-between; }
-  .btn-save-store { width: 100%; justify-content: center; }
-  .modal-actions { flex-direction: column-reverse; align-items: stretch; }
-  .modal-btn-next { width: 100%; justify-content: center; }
+@media(max-width:680px){
+  .steps{display:none}
+  .dock-in{flex-direction:column;align-items:stretch;gap:8px}
+  .dock-stats{justify-content:space-between;gap:10px}
+  .btn-save{width:100%;justify-content:center}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .m-next,.m-close{width:100%;justify-content:center}
+  .modal-box{padding:18px 16px}
 }
 </style>
 </head>
 <body>
 
-<!-- TOP HEADER -->
-<header class="top-header">
-  <div class="header-in">
-    <a href="/catalog.html" class="brand-link">
-      <span>RUNNERFLO B2B</span>
-      CJ Dropshipping Store Builder
-    </a>
-    <nav class="step-tracker" aria-label="Alur Aktivasi">
-      <div class="step-item active">01 KATALOG CJ</div>
-      <a href="ai-select.html" class="step-item">02 PILIH MESIN AI</a>
-      <a href="invite.html" class="step-item">03 VERIFIKASI LISENSI</a>
-    </nav>
-  </div>
+<header class="nav">
+  <div class="brand"><em>RUNNERFLO</em> Toko Ekspor Global</div>
+  <nav class="steps">
+    <div class="step on">01 PILIH BARANG</div>
+    <a class="step" href="ai-select.html">02 PILIH AI</a>
+    <a class="step" href="invite.html">03 AKTIVASI</a>
+  </nav>
 </header>
 
-<!-- INTRO BAND -->
-<section class="intro-band">
+<section class="intro">
   <div class="intro-in">
-    <span class="eyebrow">CJ DROPSHIPPING GLOBAL EXPORT &middot; STEP 01</span>
-    <h1 class="intro-title">Pilih Barang Ekspor untuk Toko Online Anda</h1>
-    <p class="intro-p">
-      Tentukan produk-produk pemenang dari gudang global CJ Dropshipping dengan batas alokasi modal maksimal <strong>$1,000 USD</strong>. Setelah Anda memilih barang, sistem otomatis membentuk toko e-commerce global, menyimpannya ke Cloudflare R2, dan melanjutkan ke konfigurasi mesin AI.
+    <span class="ey">Gudang Pemasok Global &middot; Langkah 1 dari 3</span>
+    <h1 class="h1">Pilih Barang untuk Toko Ekspor Anda</h1>
+    <p class="lead">
+      Semua produk terhubung langsung dengan gudang pemasok internasional. Pilih jenis barang serta tentukan jumlah stok yang ingin Anda jual (contoh: 10 pcs &times; harga barang). Total keseluruhan maksimal <strong>$1,000 USD</strong>.
     </p>
-
-    <!-- Formal Facts Bar -->
-    <div class="facts-bar">
-      <span>TENANT: <b id="factTenant">-</b></span>
-      <span>BATAS MODAL: <b>$1,000 USD</b></span>
-      <span>DIPILIH: <b id="factCount">0 PRODUK</b></span>
-      <span>TOTAL MODAL: <b id="factTotal">$0.00</b></span>
-      <span>SISA KUOTA: <b id="factRemaining">$1,000.00</b></span>
-      <span>SUMBER DATA: <b id="factSource" class="api-badge">MENGHUBUNGKAN KE CJ API...</b></span>
+    <div class="fbar">
+      <span>KODE TOKO: <b id="fTenant">-</b></span>
+      <span>BATAS BELANJA: <b>$1,000 USD</b></span>
+      <span>DIPILIH: <b id="fCount">0 Barang (0 pcs)</b></span>
+      <span>TOTAL MODAL: <b id="fTotal">$0.00</b></span>
+      <span>KATALOG GUDANG: <b id="fSrc" class="live">Memuat katalog...</b></span>
     </div>
   </div>
 </section>
 
-<!-- TOOLBAR (CATEGORIES & SEARCH) -->
-<section class="toolbar-band">
-  <div class="toolbar-in">
-    <div class="category-tabs" id="cat-tabs">
-      <button type="button" class="cat-btn active" onclick="filterCategory('all', this)">Semua Kategori</button>
-      <button type="button" class="cat-btn" onclick="filterCategory('fashion', this)">Fashion &amp; Tas</button>
-      <button type="button" class="cat-btn" onclick="filterCategory('electronics', this)">Elektronik</button>
-      <button type="button" class="cat-btn" onclick="filterCategory('watch', this)">Smartwatch &amp; Gadget</button>
-      <button type="button" class="cat-btn" onclick="filterCategory('home', this)">Peralatan Rumah</button>
-      <button type="button" class="cat-btn" onclick="filterCategory('beauty', this)">Kecantikan</button>
+<div class="tb">
+  <div class="tb-in">
+    <div class="cats" id="catBar">
+      <button type="button" class="catb on" data-key="all">Semua Barang</button>
     </div>
-
-    <form class="search-row" onsubmit="handleSearch(event)">
-      <input type="text" id="searchInput" class="search-input" placeholder="Cari nama barang di CJ Dropshipping..." autocomplete="off">
-      <button type="submit" class="search-btn">CARI DI CJ &rarr;</button>
-    </form>
-  </div>
-</section>
-
-<!-- PRODUCTS GRID -->
-<main class="products-band">
-  <div class="products-in">
-    <div class="sec-head">
-      <h2>Katalog Produk Pilihan CJ Dropshipping</h2>
-      <div class="sec-meta" id="secMeta">Menampilkan 0 produk</div>
-    </div>
-
-    <div class="products-grid" id="productsGrid">
-      <div class="loading-box">
-        Menghubungkan ke API CJ Dropshipping &amp; memuat katalog produk live...
+    <div class="tb-top">
+      <div class="sub-row">
+        <select id="subCatSelect" class="sub-sel" aria-label="Pilih Sub-Kategori">
+          <option value="">Semua Sub-Kategori (Muat otomatis...)</option>
+        </select>
       </div>
+      <form class="search-wrap" onsubmit="doSearch(event)">
+        <input type="text" class="sinput" id="searchInput" placeholder="Cari barang apa saja (cth: bag, watch, shoes, lamp)...">
+        <button type="submit" class="sbtn">Cari Barang</button>
+      </form>
     </div>
   </div>
-</main>
+</div>
 
-<!-- STICKY BOTTOM DOCK -->
-<aside class="bottom-dock">
+<div class="prods">
+  <div class="ph">
+    <h2 id="catTitle">Semua Barang Ekspor</h2>
+    <div class="pmeta" id="pmeta">Memuat produk...</div>
+  </div>
+  <div class="grid" id="grid">
+    <div class="state-box">Menarik daftar produk dari gudang global...</div>
+  </div>
+  <div class="load-more-wrap" id="loadMoreWrap" style="display:none">
+    <button type="button" class="btn-more" id="btnMore" onclick="loadNextPage()">Muat +200 Barang Berikutnya &darr;</button>
+  </div>
+  <div id="scrollSentinel" style="height:8px"></div>
+</div>
+
+<footer class="dock">
   <div class="dock-in">
     <div class="dock-stats">
-      <div class="dock-stat-group">
-        <span class="dock-stat-label">Barang Dipilih</span>
-        <span class="dock-stat-val" id="dockCount">0 Barang</span>
+      <div class="dock-grp">
+        <span class="dk-label">Jenis Barang</span>
+        <span class="dk-val" id="dkCount">0 Jenis</span>
       </div>
-      <div class="dock-stat-group">
-        <span class="dock-stat-label">Alokasi Modal</span>
-        <span class="dock-stat-val"><span id="dockTotal" style="color:var(--runs);">$0.00</span> / $1,000.00 USD</span>
-        <div class="dock-progress-wrap">
-          <div class="dock-progress-fill" id="dockProgress"></div>
-        </div>
+      <div class="dock-grp">
+        <span class="dk-label">Total Stok</span>
+        <span class="dk-val" id="dkUnits">0 pcs</span>
       </div>
-      <div class="dock-stat-group">
-        <span class="dock-stat-label">Sisa Kuota Modal</span>
-        <span class="dock-stat-val" id="dockRemaining">$1,000.00</span>
+      <div class="dock-grp">
+        <span class="dk-label">Total Modal Belanja</span>
+        <span class="dk-val"><span id="dkTotal" style="color:var(--runs)">$0.00</span> / $1,000</span>
+        <div class="prog-wrap"><div class="prog-fill" id="dkProg"></div></div>
+      </div>
+      <div class="dock-grp">
+        <span class="dk-label">Sisa Kuota</span>
+        <span class="dk-val" id="dkLeft">$1,000.00</span>
       </div>
     </div>
-
-    <button type="button" class="btn-save-store" id="btnSaveStore" onclick="generateAndSaveStore()" disabled>
-      SIMPAN &amp; BUAT TOKO EKSPOR &rarr;
+    <button type="button" class="btn-save" id="btnSave" onclick="openModal()" disabled>
+      NEXT: SIMPAN &amp; BUAT TOKO &rarr;
     </button>
   </div>
-</aside>
+</footer>
 
-<!-- FORMAL R2 MOCKUP & SIMULATION MODAL -->
-<div class="modal-overlay" id="storeModal">
+<div class="modal-wrap" id="modal" onclick="if(event.target===this)closeModal()">
   <div class="modal-box">
-    <span class="modal-eyebrow">CLOUDFLARE R2 SYNC &middot; TOKO GLOBAL EKSPOR SIAP</span>
-    <h2 class="modal-title">Toko E-Commerce Global Anda Berhasil Dibuat</h2>
-    <p class="modal-desc">
-      Katalog barang ekspor CJ Dropshipping terpilih telah disinkronkan ke tenant cloud storage. Alokasi modal dan produk tersimpan rapi untuk diproses oleh kecerdasan buatan.
-    </p>
+    <span class="mey">Toko Ekspor Siap &middot; Tersimpan Otomatis</span>
+    <h2 class="mt">Toko E-Commerce Anda Sudah Siap!</h2>
+    <p class="md">Daftar barang beserta jumlah stok pilihan Anda berhasil dimasukkan ke etalase toko ekspor. Selanjutnya pilih asisten AI yang akan membantu menjalankan toko.</p>
 
-    <div class="modal-facts">
-      <span>TENANT ID: <b id="mTenant">-</b></span>
-      <span>FILE R2: <b id="mPath">tenants/.../store.json</b></span>
-      <span>TOTAL MODAL: <b id="mTotal">$0.00</b></span>
-      <span>STATUS: <b style="color:var(--success);">AKTIF SIAP EKSPOR</b></span>
+    <div class="mfacts">
+      <span>KODE TOKO: <b id="mCode">-</b></span>
+      <span>BARANG: <b id="mCount">-</b></span>
+      <span>TOTAL STOK: <b id="mUnits">-</b></span>
+      <span>TOTAL MODAL: <b id="mTotal">-</b></span>
+      <span>STATUS: <b style="color:var(--ok)">SIAP EKSPOR</b></span>
     </div>
 
-    <span class="modal-preview-label">Daftar Produk Ekspor yang Disimpan:</span>
-    <div class="modal-preview-scroll" id="modalItems"></div>
+    <span class="mprev-label">Barang &amp; Stok yang Dipilih untuk Toko Anda:</span>
+    <div class="mprev" id="mPrev"></div>
 
-    <div class="modal-actions">
-      <button type="button" class="modal-close-btn" onclick="closeStoreModal()">Tutup &amp; Edit Produk</button>
-      <a href="ai-select.html" class="modal-btn-next">
-        LANJUTKAN KE STEP 2: PILIH MESIN AI &rarr;
-      </a>
+    <div class="mfoot">
+      <button type="button" class="m-close" onclick="closeModal()">Kembali &amp; Ubah Barang</button>
+      <a href="ai-select.html" class="m-next">NEXT: PILIH KEKUATAN AI &rarr;</a>
     </div>
   </div>
 </div>
 
 <script>
-// ===== RUNNERFLO B2B: CJ DROPSHIPPING CATALOG CONTROLLER (FORMAL) =====
 (function(){
-  const MAX_BUDGET = 1000.00;
-  let allProducts = [];
-  let selectedProducts = new Map();
-  let currentCategory = 'all';
+  const MAX = 1000;
+  let products = [];
+  let seenIds = new Set();
+  let selected = {}; // id -> { product, qty }
 
-  // Tenant ID management
-  let tenantId = localStorage.getItem('runnerflo_tenant_id');
-  if (!tenantId) {
-    tenantId = 'tenant_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 6);
-    localStorage.setItem('runnerflo_tenant_id', tenantId);
+  let cjCategories = []; // Real tree from /api/cj?action=categories
+  let activeCatKey = 'all';
+  let activeQuery = '';
+  let activeLv2 = '';
+  let activeLv3 = '';
+  let currentPage = 1;
+  let totalRemote = 0;
+  let isLoading = false;
+  let hasMore = true;
+  let fetchToken = 0;
+  let bgTimer = null;
+
+  // Store code (human friendly display)
+  let rawTenant = localStorage.getItem('runnerflo_tenant_id');
+  if (!rawTenant) {
+    rawTenant = 'rf-' + Date.now().toString(36) + Math.random().toString(36).slice(2,5);
+    localStorage.setItem('runnerflo_tenant_id', rawTenant);
   }
-  const factTenant = document.getElementById('factTenant');
-  if (factTenant) factTenant.textContent = tenantId.slice(0, 16);
+  const friendlyCode = rawTenant.toUpperCase().replace(/^TENANT_/, 'RF-').slice(0, 12);
+  document.getElementById('fTenant').textContent = friendlyCode;
+  document.getElementById('mCode').textContent = friendlyCode;
 
-  // Restore previous selection if any
+  // Restore saved cart
   try {
-    const saved = localStorage.getItem('runnerflo_store_config');
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (parsed && Array.isArray(parsed.items)) {
-        parsed.items.forEach(function(item) {
-          selectedProducts.set(item.id, item);
+    const s = localStorage.getItem('runnerflo_store_config');
+    if (s) {
+      const p = JSON.parse(s);
+      if (p && Array.isArray(p.items)) {
+        p.items.forEach(function(it){
+          const price = Number(it.priceUSD || it.price || 15);
+          selected[String(it.id)] = {
+            product: Object.assign({}, it, { id: String(it.id), price: price, suggestedRetail: Number(it.retailPriceUSD || it.suggestedRetail || price * 2.5) }),
+            qty: Number(it.qty || 1)
+          };
         });
       }
     }
   } catch(e){}
 
-  // Load Catalog from /api/cj
-  async function loadCatalog(query) {
-    const grid = document.getElementById('productsGrid');
-    const factSource = document.getElementById('factSource');
-    const secMeta = document.getElementById('secMeta');
+  // Category translation helpers (keeps CJ real IDs intact!)
+  const LV1_LABELS = {
+    "Women's Clothing": "Fashion Wanita",
+    "Men's Clothing": "Fashion Pria",
+    "Bags & Shoes": "Fashion & Tas / Sepatu",
+    "Jewelry & Watches": "Jam & Perhiasan",
+    "Consumer Electronics": "Elektronik",
+    "Home, Garden & Furniture": "Rumah & Dapur",
+    "Health, Beauty & Hair": "Kecantikan",
+    "Sports & Outdoors": "Olahraga & Outdoor",
+    "Computer & Office": "Komputer & Kantor",
+    "Phones & Telecommunications": "HP & Aksesoris",
+    "Toys, Kids & Babies": "Mainan & Anak",
+    "Automobiles & Motorcycles": "Otomotif",
+    "Lights & Lighting": "Lampu & Dekorasi",
+    "Home Improvement": "Perkakas Rumah"
+  };
 
-    if (grid) {
-      grid.innerHTML = '<div class="loading-box">Menghubungkan ke API CJ Dropshipping &amp; memuat produk real-time...</div>';
-    }
-
-    try {
-      let endpoint = '/api/cj';
-      if (query && query.trim()) {
-        endpoint += '?q=' + encodeURIComponent(query.trim());
-      }
-      const res = await fetch(endpoint);
-      const data = await res.json();
-
-      if (data && data.ok && Array.isArray(data.products) && data.products.length > 0) {
-        allProducts = data.products.map(function(p){
-          return {
-            id: String(p.id || p.pid || Math.random()),
-            title: p.title || p.productName || 'Export Product',
-            category: p.category || 'General',
-            image: p.image || p.productImage || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80',
-            price: parseFloat(p.price || 25.00),
-            suggestedRetail: parseFloat(p.suggestedRetail || (parseFloat(p.price || 25.00) * 2.8).toFixed(2)),
-            supplier: p.origin || p.supplier || 'CJ Global Warehouses (US/EU/CN)'
-          };
-        });
-
-        if (factSource) {
-          if (data.source === 'cj_live_api') {
-            factSource.textContent = `● CJ LIVE API AKTIF (${allProducts.length} PRODUK REAL-TIME)`;
-            factSource.className = 'api-badge';
-          } else {
-            factSource.textContent = `● KATALOG EKSPOR CJ (${allProducts.length} PRODUK)`;
-          }
-        }
-      } else {
-        if (grid) {
-          grid.innerHTML = '<div class="loading-box">Tidak ada produk ditemukan dari CJ Dropshipping. Silakan cari kata kunci lain.</div>';
-        }
-        if (secMeta) secMeta.textContent = '0 produk ditemukan';
-        return;
-      }
-    } catch(err) {
-      console.warn('Load catalog notice:', err);
-      if (grid) {
-        grid.innerHTML = '<div class="loading-box">Gagal memuat produk dari CJ. Silakan refresh halaman.</div>';
-      }
-    }
-
-    updateBudgetUI();
-    renderProducts();
+  function labelLv1(name) {
+    return LV1_LABELS[name] || name;
   }
 
-  // Render Product Cards
-  function renderProducts() {
-    const grid = document.getElementById('productsGrid');
-    const secMeta = document.getElementById('secMeta');
-    const searchVal = (document.getElementById('searchInput') ? document.getElementById('searchInput').value : '').toLowerCase().trim();
+  // ===== LOAD REAL CJ CATEGORIES =====
+  async function loadCategories() {
+    try {
+      const r = await fetch('/api/cj?action=categories');
+      const d = await r.json();
+      if (d && d.ok && Array.isArray(d.categories) && d.categories.length > 0) {
+        cjCategories = d.categories;
+        renderCategoryBar();
+      }
+    } catch(e) {}
+  }
 
-    let list = allProducts;
-    if (currentCategory !== 'all') {
-      list = list.filter(function(p){
-        const cat = (p.category || '').toLowerCase();
-        const title = (p.title || '').toLowerCase();
-        if (currentCategory === 'fashion') return cat.includes('fashion') || cat.includes('bag') || cat.includes('clothing') || title.includes('bag') || title.includes('leather');
-        if (currentCategory === 'electronics') return cat.includes('electronic') || cat.includes('tech') || title.includes('electronic') || title.includes('drone') || title.includes('headphone');
-        if (currentCategory === 'watch') return cat.includes('watch') || cat.includes('smart') || title.includes('watch') || title.includes('band');
-        if (currentCategory === 'home') return cat.includes('home') || cat.includes('kitchen') || title.includes('lamp') || title.includes('home');
-        if (currentCategory === 'beauty') return cat.includes('beauty') || cat.includes('health') || title.includes('skin') || title.includes('care');
-        return cat.includes(currentCategory);
+  function renderCategoryBar() {
+    const bar = document.getElementById('catBar');
+    const subSel = document.getElementById('subCatSelect');
+
+    // Find fashion & bags categories so "Fashion & Tas" combines ALL fashion/bag/shoes Lv2+Lv3 IDs!
+    const fashionGroup = cjCategories.filter(c => /cloth|bag|shoe|apparel|fashion/i.test(c.name));
+    const fashionLv2 = fashionGroup.flatMap(c => c.lv2Ids || []);
+    const fashionLv3 = fashionGroup.flatMap(c => c.lv3Ids || []);
+
+    let html = `<button type="button" class="catb ${activeCatKey==='all'?'on':''}" data-key="all">Semua Barang</button>`;
+
+    if (fashionLv2.length || fashionLv3.length) {
+      html += `<button type="button" class="catb ${activeCatKey==='fashion_tas'?'on':''}" data-key="fashion_tas">Fashion &amp; Tas</button>`;
+    }
+
+    cjCategories.forEach(function(c, idx){
+      if (/cloth|bag|shoe/i.test(c.name) && idx < 4) {
+        // Also expose individual ones or skip duplicate if desired — keep all distinct ones so user sees everything!
+      }
+      const key = 'lv1_' + idx;
+      html += `<button type="button" class="catb ${activeCatKey===key?'on':''}" data-key="${key}">${esc(labelLv1(c.name))}</button>`;
+    });
+
+    bar.innerHTML = html;
+
+    // Bind clicks
+    bar.querySelectorAll('.catb').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        const key = btn.getAttribute('data-key');
+        selectCategoryKey(key);
       });
-    }
+    });
 
-    if (searchVal) {
-      list = list.filter(function(p){
-        return p.title.toLowerCase().includes(searchVal) || p.category.toLowerCase().includes(searchVal);
+    // Populate sub-category dropdown with ALL level-2/level-3 CJ categories
+    let subHtml = '<option value="">Semua Sub-Kategori CJ</option>';
+    cjCategories.forEach(function(lv1){
+      (lv1.subGroups || []).forEach(function(sg){
+        if (sg.children && sg.children.length > 0) {
+          subHtml += `<optgroup label="${esc(labelLv1(lv1.name))} — ${esc(sg.name)}">`;
+          sg.children.forEach(function(ch){
+            subHtml += `<option value="${esc(ch.id)}">${esc(ch.name)}</option>`;
+          });
+          subHtml += '</optgroup>';
+        }
       });
+    });
+    subSel.innerHTML = subHtml;
+  }
+
+  document.getElementById('subCatSelect').addEventListener('change', function(){
+    const lv3Id = this.value;
+    if (!lv3Id) {
+      selectCategoryKey('all');
+      return;
+    }
+    activeCatKey = 'custom_sub';
+    activeLv2 = '';
+    activeLv3 = lv3Id;
+    activeQuery = document.getElementById('searchInput').value.trim();
+    const label = this.options[this.selectedIndex] ? this.options[this.selectedIndex].textContent : 'Kategori Terpilih';
+    document.getElementById('catTitle').textContent = label;
+    document.querySelectorAll('.catb').forEach(b => b.classList.remove('on'));
+    resetAndLoad();
+  });
+
+  function selectCategoryKey(key) {
+    activeCatKey = key;
+    document.querySelectorAll('.catb').forEach(b => b.classList.toggle('on', b.getAttribute('data-key') === key));
+    document.getElementById('subCatSelect').value = '';
+
+    if (key === 'all') {
+      activeLv2 = '';
+      activeLv3 = '';
+      document.getElementById('catTitle').textContent = activeQuery ? ('Hasil Pencarian: "' + activeQuery + '"') : 'Semua Barang Ekspor';
+    } else if (key === 'fashion_tas') {
+      const fashionGroup = cjCategories.filter(c => /cloth|bag|shoe|apparel|fashion/i.test(c.name));
+      activeLv2 = fashionGroup.flatMap(c => c.lv2Ids || []).slice(0, 10).join(',');
+      activeLv3 = fashionGroup.flatMap(c => c.lv3Ids || []).slice(0, 15).join(',');
+      document.getElementById('catTitle').textContent = 'Fashion & Tas (Katalog Lengkap)';
+    } else if (key.startsWith('lv1_')) {
+      const idx = parseInt(key.replace('lv1_', ''), 10);
+      const c = cjCategories[idx];
+      if (c) {
+        activeLv2 = (c.lv2Ids || []).slice(0, 10).join(',');
+        activeLv3 = (c.lv3Ids || []).slice(0, 15).join(',');
+        document.getElementById('catTitle').textContent = labelLv1(c.name);
+      }
+    }
+    resetAndLoad();
+  }
+
+  // ===== LOAD PRODUCTS FROM CJ (STREAMING PAGES) =====
+  function resetAndLoad() {
+    if (bgTimer) { clearTimeout(bgTimer); bgTimer = null; }
+    fetchToken++;
+    products = [];
+    seenIds.clear();
+    currentPage = 1;
+    totalRemote = 0;
+    hasMore = true;
+    document.getElementById('grid').innerHTML = '<div class="state-box">Menghubungkan ke gudang &amp; menarik seluruh barang...</div>';
+    document.getElementById('loadMoreWrap').style.display = 'none';
+    fetchPage(1, fetchToken, true);
+  }
+
+  async function fetchPage(page, tokenId, autoContinue) {
+    if (isLoading && !autoContinue) return;
+    isLoading = true;
+    const btnMore = document.getElementById('btnMore');
+    if (btnMore) btnMore.disabled = true;
+
+    try {
+      const params = new URLSearchParams();
+      params.set('page', String(page));
+      params.set('size', '200');
+      if (activeQuery) params.set('q', activeQuery);
+      if (activeLv2) params.set('lv2', activeLv2);
+      if (activeLv3 && !activeLv2) params.set('lv3', activeLv3);
+      else if (activeLv3 && activeLv3.split(',').length === 1) params.set('categoryId', activeLv3);
+
+      const res = await fetch('/api/cj?' + params.toString());
+      const d = await res.json();
+      if (tokenId !== fetchToken) return; // stale request superseded
+
+      const incoming = (d && d.ok && Array.isArray(d.products)) ? d.products : [];
+      if (d && d.total) totalRemote = Math.max(totalRemote, Number(d.total));
+
+      const fresh = [];
+      incoming.forEach(function(p){
+        const pid = String(p.id);
+        if (!seenIds.has(pid)) {
+          seenIds.add(pid);
+          products.push(p);
+          fresh.push(p);
+        }
+      });
+
+      if (page === 1) {
+        renderAll();
+      } else if (fresh.length > 0) {
+        appendCards(fresh);
+      }
+
+      if (incoming.length === 0 || (totalRemote > 0 && products.length >= totalRemote)) {
+        hasMore = false;
+      } else {
+        currentPage = page + 1;
+        hasMore = true;
+      }
+
+      updateHeaderCounts();
+
+      // Automatically fetch first 5 pages (~500–1,000 items) politely in background (1.2s interval respects CJ QPS=1)
+      if (autoContinue && hasMore && page < 5 && tokenId === fetchToken) {
+        bgTimer = setTimeout(function(){
+          if (tokenId === fetchToken) fetchPage(page + 1, tokenId, true);
+        }, 1250);
+      }
+    } catch(e) {
+      if (page === 1 && tokenId === fetchToken) {
+        document.getElementById('grid').innerHTML = '<div class="state-box">Koneksi ke gudang terputus sementara. Silakan muat ulang halaman.</div>';
+      }
+    } finally {
+      if (tokenId === fetchToken) {
+        isLoading = false;
+        const wrap = document.getElementById('loadMoreWrap');
+        if (wrap) wrap.style.display = hasMore ? 'flex' : 'none';
+        if (btnMore) btnMore.disabled = false;
+      }
+    }
+  }
+
+  window.loadNextPage = function() {
+    if (!isLoading && hasMore) {
+      fetchPage(currentPage, fetchToken, false);
+    }
+  };
+
+  function updateHeaderCounts() {
+    const src = document.getElementById('fSrc');
+    const pmeta = document.getElementById('pmeta');
+    const totalLabel = totalRemote > products.length ? totalRemote.toLocaleString('id-ID') : products.length.toLocaleString('id-ID');
+    if (products.length > 0) {
+      src.textContent = totalLabel + '+ Barang Gudang Aktif';
+      pmeta.textContent = 'Menampilkan ' + products.length.toLocaleString('id-ID') + ' dari ' + totalLabel + '+ barang';
+    } else {
+      src.textContent = 'Terhubung ke Gudang';
+      pmeta.textContent = '0 barang ditemukan';
+    }
+  }
+
+  function cardHTML(p) {
+    const selObj = selected[p.id];
+    const sel = !!selObj;
+    const qty = sel ? selObj.qty : 1;
+    const subtotal = p.price * qty;
+    const marginPct = Math.round(((p.suggestedRetail - p.price) / p.price) * 100);
+
+    return `
+      <div class="card${sel?' sel':''}" id="card-${p.id}">
+        <div class="card-art">
+          <img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80'">
+          <div class="art-pill">${esc(p.origin || 'Gudang Global')}</div>
+          <div class="sel-tag">&#10003; DIPILIH (${qty})</div>
+        </div>
+        <div class="card-body">
+          <div class="ccat">${esc(p.category)}</div>
+          <div class="ctitle" title="${esc(p.title)}">${esc(p.title)}</div>
+          <div class="prow">
+            <div class="pspec"><span class="plabel">Modal</span><span class="pval red">$${p.price.toFixed(2)}/pcs</span></div>
+            <div class="pspec"><span class="plabel">Harga Jual</span><span class="pval">$${p.suggestedRetail.toFixed(2)}</span></div>
+            <div class="pspec"><span class="plabel">Untung</span><span class="pval grn">+${marginPct}%</span></div>
+          </div>
+          <div class="qty-row">
+            <div class="qty-ctrl">
+              <button class="qty-btn" type="button" aria-label="Kurangi stok" onclick="changeQty('${esc(p.id)}',-1)">&minus;</button>
+              <input class="qty-val" type="number" min="1" value="${qty}" id="qty-${esc(p.id)}" aria-label="Jumlah stok" onchange="onQtyInput('${esc(p.id)}',this.value)">
+              <button class="qty-btn" type="button" aria-label="Tambah stok" onclick="changeQty('${esc(p.id)}',1)">+</button>
+            </div>
+            <span class="qty-sub" id="sub-${esc(p.id)}">$${subtotal.toFixed(2)}</span>
+          </div>
+          <button type="button" class="btn-add" onclick="toggleSelect('${esc(p.id)}')">
+            ${sel ? '&#10003; TERPILIH &mdash; BATAL' : '+ PILIH BARANG'}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderAll() {
+    const grid = document.getElementById('grid');
+    if (products.length === 0) {
+      grid.innerHTML = '<div class="state-box">Barang tidak ditemukan untuk kategori/kata kunci ini. Coba kata kunci lain atau pilih "Semua Barang".</div>';
+      return;
+    }
+    grid.innerHTML = products.map(cardHTML).join('');
+  }
+
+  function appendCards(list) {
+    const grid = document.getElementById('grid');
+    if (!grid) return;
+    grid.insertAdjacentHTML('beforeend', list.map(cardHTML).join(''));
+  }
+
+  // Infinite Scroll observer
+  const sentinel = document.getElementById('scrollSentinel');
+  if (sentinel && 'IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(function(entries){
+      if (entries[0] && entries[0].isIntersecting && !isLoading && hasMore && products.length > 0) {
+        fetchPage(currentPage, fetchToken, false);
+      }
+    }, { rootMargin: '500px' });
+    obs.observe(sentinel);
+  }
+
+  // ===== QTY × PRICE & $1,000 LIMIT LOGIC =====
+  function totalWithout(excludeId) {
+    let sum = 0;
+    Object.values(selected).forEach(function(s){
+      if (s.product.id !== excludeId) sum += s.product.price * s.qty;
+    });
+    return sum;
+  }
+
+  function applyQtyUpdate(id, newQty) {
+    const p = products.find(x => x.id === id) || (selected[id] && selected[id].product);
+    if (!p) return;
+    let qty = Math.max(1, parseInt(newQty, 10) || 1);
+
+    if (selected[id]) {
+      const otherTotal = totalWithout(id);
+      if (otherTotal + (p.price * qty) > MAX) {
+        const maxAllow = Math.floor((MAX - otherTotal) / p.price);
+        if (maxAllow < 1) {
+          alert('Batas maksimal belanja keseluruhan adalah $1,000 USD!');
+          qty = selected[id].qty;
+        } else {
+          alert('Maksimal stok yang muat di kuota $1,000 USD untuk barang ini adalah ' + maxAllow + ' pcs.');
+          qty = maxAllow;
+        }
+      }
+      selected[id].qty = qty;
+      updateBudget();
     }
 
-    if (secMeta) {
-      secMeta.textContent = `Menampilkan ${list.length} dari ${allProducts.length} produk`;
-    }
+    refreshCard(id, p, qty);
+  }
 
-    if (list.length === 0) {
-      grid.innerHTML = '<div class="loading-box">Tidak ada barang yang cocok dengan filter. Silakan pilih "Semua Kategori" atau bersihkan pencarian.</div>';
+  window.changeQty = function(id, delta) {
+    const inp = document.getElementById('qty-' + id);
+    const cur = inp ? (parseInt(inp.value, 10) || 1) : 1;
+    applyQtyUpdate(id, Math.max(1, cur + delta));
+  };
+
+  window.onQtyInput = function(id, val) {
+    applyQtyUpdate(id, val);
+  };
+
+  window.toggleSelect = function(id) {
+    const p = products.find(x => x.id === id) || (selected[id] && selected[id].product);
+    if (!p) return;
+
+    if (selected[id]) {
+      delete selected[id];
+      updateBudget();
+      refreshCard(id, p, 1);
       return;
     }
 
-    grid.innerHTML = list.map(function(p){
-      const isSelected = selectedProducts.has(p.id);
-      const wholesale = p.price;
-      const retail = p.suggestedRetail;
-      const marginPct = Math.round(((retail - wholesale) / wholesale) * 100);
+    const inp = document.getElementById('qty-' + id);
+    let qty = Math.max(1, (inp ? parseInt(inp.value, 10) : 1) || 1);
+    const curTotal = calcTotal();
 
-      return `
-        <article class="product-card ${isSelected ? 'selected' : ''}" id="card-${p.id}">
-          <div class="status-tag">&#10003; TERPILIH</div>
-          <div class="product-art">
-            <img src="${p.image}" alt="${p.title}" loading="lazy">
-            <div class="art-pill">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
-              <span>${p.supplier}</span>
-            </div>
-          </div>
-          <div class="product-body">
-            <div class="product-cat">${p.category}</div>
-            <h3 class="product-title" title="${p.title}">${p.title}</h3>
-
-            <div class="spec-dl">
-              <div class="spec-row">
-                <span class="spec-label">Harga Modal CJ:</span>
-                <span class="spec-val modal">$${wholesale.toFixed(2)}</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-label">Saran Harga Jual:</span>
-                <span class="spec-val">$${retail.toFixed(2)}</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-label">Estimasi Profit:</span>
-                <span class="spec-val profit">+${marginPct}% Margin</span>
-              </div>
-            </div>
-
-            <button type="button" class="btn-toggle-select" onclick="window.toggleProductSelect('${p.id}')">
-              ${isSelected ? '&#10003; TERPILIH DI TOKO' : '+ MASUKKAN KE TOKO'}
-            </button>
-          </div>
-        </article>
-      `;
-    }).join('');
-  }
-
-  // Toggle selection
-  window.toggleProductSelect = function(id) {
-    const item = allProducts.find(function(p){ return p.id === id; });
-    if (!item) return;
-
-    if (selectedProducts.has(id)) {
-      selectedProducts.delete(id);
-    } else {
-      let currentTotal = 0;
-      selectedProducts.forEach(function(p){ currentTotal += p.price; });
-      if (currentTotal + item.price > MAX_BUDGET) {
-        alert(`Batas kuota pemilihan produk adalah $1,000 USD per toko ekspor!\n\nSaat ini total pilihan Anda sudah mencapai $${currentTotal.toFixed(2)} USD. Silakan batalkan salah satu produk lain untuk memasukkan barang ini.`);
+    if (curTotal + (p.price * qty) > MAX) {
+      const left = MAX - curTotal;
+      const maxQty = Math.floor(left / p.price);
+      if (maxQty < 1) {
+        alert('Total belanja sudah mencapai batas maksimal $1,000 USD! Kurangi stok atau batalkan barang lain terlebih dahulu.');
         return;
       }
-      selectedProducts.set(id, item);
+      alert('Sisa kuota hanya $' + left.toFixed(2) + ' USD. Stok disesuaikan menjadi ' + maxQty + ' pcs.');
+      qty = maxQty;
     }
 
-    updateBudgetUI();
-    renderProducts();
+    selected[id] = { product: p, qty: qty };
+    updateBudget();
+    refreshCard(id, p, qty);
   };
 
-  function updateBudgetUI() {
-    let total = 0;
-    selectedProducts.forEach(function(p){ total += p.price; });
-    const count = selectedProducts.size;
-    const remaining = Math.max(0, MAX_BUDGET - total);
-    const pct = Math.min(100, (total / MAX_BUDGET) * 100);
+  function refreshCard(id, p, fallbackQty) {
+    const selObj = selected[id];
+    const sel = !!selObj;
+    const qty = sel ? selObj.qty : fallbackQty;
+    const sub = p.price * qty;
 
-    // Intro facts
-    const factCount = document.getElementById('factCount');
-    const factTotal = document.getElementById('factTotal');
-    const factRemaining = document.getElementById('factRemaining');
-    if (factCount) factCount.textContent = `${count} PRODUK`;
-    if (factTotal) factTotal.textContent = `$${total.toFixed(2)}`;
-    if (factRemaining) factRemaining.textContent = `$${remaining.toFixed(2)}`;
+    const card = document.getElementById('card-' + id);
+    if (!card) return;
+    card.className = 'card' + (sel ? ' sel' : '');
 
-    // Dock stats
-    const dockCount = document.getElementById('dockCount');
-    const dockTotal = document.getElementById('dockTotal');
-    const dockRemaining = document.getElementById('dockRemaining');
-    const dockProgress = document.getElementById('dockProgress');
-    const btnSaveStore = document.getElementById('btnSaveStore');
+    const inp = document.getElementById('qty-' + id);
+    if (inp) inp.value = qty;
 
-    if (dockCount) dockCount.textContent = `${count} Barang`;
-    if (dockTotal) dockTotal.textContent = `$${total.toFixed(2)}`;
-    if (dockRemaining) dockRemaining.textContent = `$${remaining.toFixed(2)}`;
-    if (dockProgress) dockProgress.style.width = pct + '%';
-    if (btnSaveStore) btnSaveStore.disabled = (count === 0);
+    const subEl = document.getElementById('sub-' + id);
+    if (subEl) subEl.textContent = '$' + sub.toFixed(2);
+
+    const tag = card.querySelector('.sel-tag');
+    if (tag) {
+      tag.textContent = '✓ DIPILIH (' + qty + ')';
+      tag.style.display = sel ? 'block' : 'none';
+    }
+
+    const btn = card.querySelector('.btn-add');
+    if (btn) btn.innerHTML = sel ? '&#10003; TERPILIH &mdash; BATAL' : '+ PILIH BARANG';
   }
 
-  // Filter Category
-  window.filterCategory = function(cat, btn) {
-    currentCategory = cat;
-    document.querySelectorAll('.cat-btn').forEach(function(b){ b.classList.remove('active'); });
-    if (btn) btn.classList.add('active');
-    renderProducts();
+  function calcTotal() {
+    let t = 0;
+    Object.values(selected).forEach(s => { t += s.product.price * s.qty; });
+    return t;
+  }
+
+  function calcUnits() {
+    let u = 0;
+    Object.values(selected).forEach(s => { u += s.qty; });
+    return u;
+  }
+
+  function updateBudget() {
+    const total = calcTotal();
+    const count = Object.keys(selected).length;
+    const units = calcUnits();
+    const left = Math.max(0, MAX - total);
+    const pct = Math.min(100, (total / MAX) * 100);
+
+    document.getElementById('fCount').textContent = count + ' Barang (' + units + ' pcs)';
+    document.getElementById('fTotal').textContent = '$' + total.toFixed(2);
+
+    document.getElementById('dkCount').textContent = count + ' Jenis';
+    document.getElementById('dkUnits').textContent = units + ' pcs';
+    document.getElementById('dkTotal').textContent = '$' + total.toFixed(2);
+    document.getElementById('dkLeft').textContent = '$' + left.toFixed(2);
+    document.getElementById('dkProg').style.width = pct + '%';
+    document.getElementById('btnSave').disabled = (count === 0);
+  }
+
+  // ===== SEARCH =====
+  window.doSearch = function(e) {
+    if (e) e.preventDefault();
+    activeQuery = document.getElementById('searchInput').value.trim();
+    document.getElementById('catTitle').textContent = activeQuery ? ('Hasil Pencarian: "' + activeQuery + '"') : 'Semua Barang Ekspor';
+    resetAndLoad();
   };
 
-  // Search
-  window.handleSearch = function(e) {
-    if (e && e.preventDefault) e.preventDefault();
-    const query = (document.getElementById('searchInput') ? document.getElementById('searchInput').value : '').trim();
-    if (query) {
-      loadCatalog(query);
-    } else {
-      renderProducts();
-    }
-  };
+  // ===== MODAL (NO DOUBLE SCROLLBAR, NEVER CLIPPED, PLAIN LANGUAGE) =====
+  window.openModal = function() {
+    const total = calcTotal();
+    const units = calcUnits();
+    const count = Object.keys(selected).length;
 
-  // Save Store Config & Show Modal
-  window.generateAndSaveStore = async function() {
-    if (selectedProducts.size === 0) return;
+    document.getElementById('mCount').textContent = count + ' Jenis';
+    document.getElementById('mUnits').textContent = units + ' pcs';
+    document.getElementById('mTotal').textContent = '$' + total.toFixed(2) + ' USD';
 
-    const items = [];
-    let total = 0;
-    selectedProducts.forEach(function(p){
-      items.push({
-        id: p.id,
-        title: p.title,
-        priceUSD: p.price,
-        retailPriceUSD: p.suggestedRetail,
-        marginPercent: Math.round(((p.suggestedRetail - p.price) / p.price) * 100),
-        image: p.image,
-        category: p.category
-      });
-      total += p.price;
+    const items = Object.values(selected).map(function(s){
+      return {
+        id: s.product.id,
+        title: s.product.title,
+        priceUSD: s.product.price,
+        retailPriceUSD: s.product.suggestedRetail,
+        marginPercent: Math.round(((s.product.suggestedRetail - s.product.price) / s.product.price) * 100),
+        qty: s.qty,
+        totalCostUSD: parseFloat((s.product.price * s.qty).toFixed(2)),
+        image: s.product.image,
+        category: s.product.category
+      };
     });
 
     const payload = {
-      tenantId: tenantId,
-      projectName: 'Global Export Store',
-      itemCount: items.length,
+      tenantId: rawTenant,
+      projectName: 'Toko Ekspor Global',
+      itemCount: count,
+      totalUnits: units,
       totalBudgetUSD: parseFloat(total.toFixed(2)),
-      maxBudgetUSD: MAX_BUDGET,
+      maxBudgetUSD: MAX,
       items: items,
       createdAt: new Date().toISOString()
     };
 
-    // Save to localStorage
     localStorage.setItem('runnerflo_store_config', JSON.stringify(payload));
 
-    // Save to Cloudflare R2
-    try {
-      fetch('/api/storage?action=save&paasId=' + encodeURIComponent(tenantId) + '&path=store.json', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          tenantId: tenantId,
-          path: 'store.json',
-          content: JSON.stringify(payload),
-          projectName: 'Global Export Store'
-        })
-      }).catch(function(err){ console.warn('R2 sync error:', err); });
-    } catch(e){}
+    fetch('/api/storage?action=save&paasId=' + encodeURIComponent(rawTenant) + '&path=store.json', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ tenantId: rawTenant, path: 'store.json', content: JSON.stringify(payload), projectName: 'Toko Ekspor Global' })
+    }).catch(function(){});
 
-    // Populate Modal
-    const mTenant = document.getElementById('mTenant');
-    const mPath = document.getElementById('mPath');
-    const mTotal = document.getElementById('mTotal');
-    const modalItems = document.getElementById('modalItems');
-
-    if (mTenant) mTenant.textContent = tenantId.slice(0, 16);
-    if (mPath) mPath.textContent = `tenants/${tenantId.slice(0, 12)}/store.json`;
-    if (mTotal) mTotal.textContent = `$${total.toFixed(2)} USD (${items.length} Barang)`;
-
-    if (modalItems) {
-      modalItems.innerHTML = items.map(function(item){
-        return `
-          <div class="modal-mini-card">
-            <img src="${item.image}" alt="${item.title}" class="modal-mini-img">
-            <div class="modal-mini-det">
-              <div class="modal-mini-title">${item.title}</div>
-              <div class="modal-mini-price">$${item.priceUSD.toFixed(2)}</div>
-            </div>
+    document.getElementById('mPrev').innerHTML = items.map(function(it){
+      return `
+        <div class="mi-card">
+          <div class="mi-thumb"><img class="mi-img" src="${esc(it.image)}" alt="${esc(it.title)}"></div>
+          <div class="mi-det">
+            <div class="mi-name" title="${esc(it.title)}">${esc(it.title)}</div>
+            <div class="mi-price">$${Number(it.priceUSD).toFixed(2)} &times; ${it.qty} pcs</div>
+            <div class="mi-qty">Total: $${Number(it.totalCostUSD).toFixed(2)}</div>
           </div>
-        `;
-      }).join('');
-    }
+        </div>
+      `;
+    }).join('');
 
-    const modal = document.getElementById('storeModal');
-    if (modal) modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    document.getElementById('modal').classList.add('open');
   };
 
-  window.closeStoreModal = function() {
-    const modal = document.getElementById('storeModal');
-    if (modal) modal.style.display = 'none';
+  window.closeModal = function() {
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow = '';
   };
 
-  // Initial load
-  loadCatalog();
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') closeModal();
+  });
+
+  function esc(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  // Boot
+  updateBudget();
+  loadCategories();
+  resetAndLoad();
 })();
 </script>
 </body>

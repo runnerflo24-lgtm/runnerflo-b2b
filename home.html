@@ -692,8 +692,6 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   background: rgba(17, 17, 20, 0.76);
   backdrop-filter: blur(8px);
   display: none;
-  align-items: center;
-  justify-content: center;
   padding: 24px 16px;
   overflow-y: auto;
   font-family: "Archivo", ui-sans-serif, system-ui, sans-serif;
@@ -701,9 +699,10 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 .rf-gate-box {
   max-width: 680px;
   width: 100%;
+  margin: auto;
   background: #ffffff;
   border: 1px solid #111114;
-  padding: 36px 32px;
+  padding: 32px 28px;
   color: #111114;
   box-shadow: 0 20px 48px rgba(17, 17, 20, 0.2);
   position: relative;
@@ -964,7 +963,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   width: 6px;
   height: 6px;
   background: #047857;
-  border-radius: 50%;
+  border-radius: 0;
 }
 .rf-db-tag {
   font-family: "JetBrains Mono", monospace;
@@ -1021,6 +1020,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   height: 72px;
   object-fit: cover;
   border: 1px solid #d6d6dc;
+  background: #f6f6f8;
   flex-shrink: 0;
 }
 .rf-ai-info-name {
@@ -1058,8 +1058,10 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 }
 .rf-prod-img {
   width: 100%;
-  aspect-ratio: 16/10;
+  height: 100px;
   object-fit: cover;
+  display: block;
+  flex: none;
   border-bottom: 1px solid #d6d6dc;
 }
 .rf-prod-det {
@@ -1116,20 +1118,20 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 <div id="rf-gate-modal">
   <div class="rf-gate-box">
     <div class="rf-gate-head">
-      <span class="rf-gate-eyebrow">Enterprise Gateway &middot; Verifikasi Lisensi</span>
-      <h2 class="rf-gate-title">Aktivasi Lisensi Toko Ekspor &amp; AI Software</h2>
-      <p class="rf-gate-desc">Runnerflo menerapkan sistem undangan enterprise dengan slot terbatas. Biaya lisensi resmi adalah <strong>$1,000 USD</strong>. Masukkan ID Undangan dari <strong>educpns.id</strong> untuk pembebasan biaya 100% dan membuka dashboard.</p>
+      <span class="rf-gate-eyebrow">Aktivasi Lisensi &middot; Akses Terbatas</span>
+      <h2 class="rf-gate-title">Aktivasi Lisensi Toko Ekspor &amp; Asisten AI</h2>
+      <p class="rf-gate-desc">Runnerflo menerapkan sistem undangan resmi dengan slot terbatas. Biaya lisensi resmi adalah <strong>$1,000 USD</strong>. Masukkan ID Undangan dari <strong>educpns.id</strong> untuk pembebasan biaya 100% dan membuka dashboard toko.</p>
     </div>
     <div class="rf-gate-facts">
-      <span>TENANT: <b id="gTenant">-</b></span>
-      <span>PRODUK CJ: <b id="gProducts">-</b></span>
-      <span>MODEL AI: <b id="gAI">-</b></span>
+      <span>KODE TOKO: <b id="gTenant">-</b></span>
+      <span>BARANG TOKO: <b id="gProducts">-</b></span>
+      <span>KEKUATAN AI: <b id="gAI">-</b></span>
       <span>LISENSI: <b>$1,000 USD</b></span>
     </div>
     <div class="rf-gate-body">
       <label class="rf-gate-label" for="gCode">ID Undangan Resmi Dari educpns.id</label>
       <div class="rf-gate-input-row">
-        <input type="text" id="gCode" class="rf-gate-input" placeholder="Contoh: EDUCPNS-ENTERPRISE-2026" autocomplete="off">
+        <input type="text" id="gCode" class="rf-gate-input" placeholder="Contoh: EDUCPNS-2026" autocomplete="off">
         <button type="button" class="rf-gate-btn-verify" onclick="rfVerify()">VERIFIKASI &amp; AKTIFKAN &rarr;</button>
       </div>
       <div id="gStatus" class="rf-gate-status"></div>
@@ -1137,11 +1139,11 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
       <div class="rf-gate-pay-box">
         <div class="rf-gate-pay-info">
           <h4>Belum Memiliki ID Undangan educpns.id?</h4>
-          <p>Aktifkan lisensi enterprise langsung dengan biaya resmi $1,000 USD.</p>
+          <p>Aktifkan lisensi toko secara langsung dengan biaya resmi $1,000 USD.</p>
         </div>
         <button type="button" class="rf-gate-btn-pay" onclick="rfPayDirect()">BAYAR LISENSI $1,000 USD</button>
       </div>
-      <a href="catalog.html" class="rf-gate-back-link">&larr; Kembali ke Pemilihan Produk CJ</a>
+      <a href="catalog.html" class="rf-gate-back-link">&larr; Kembali ke Pemilihan Barang Toko</a>
     </div>
   </div>
 </div>
@@ -1152,35 +1154,35 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
     <div class="rf-db-top">
       <h2>Riwayat Konfigurasi Toko Ekspor &amp; AI Anda</h2>
       <div class="rf-db-top-right">
-        <span class="rf-db-active-pill">LISENSI ENTERPRISE AKTIF</span>
-        <span class="rf-db-tag" id="rfDbTenant">TENANT: -</span>
+        <span class="rf-db-active-pill">LISENSI TOKO AKTIF</span>
+        <span class="rf-db-tag" id="rfDbTenant">KODE TOKO: -</span>
       </div>
     </div>
     <div class="rf-db-grid">
-      <!-- Mesin AI Terpilih -->
+      <!-- Kekuatan AI Terpilih -->
       <div class="rf-db-panel">
         <div class="rf-db-panel-label">
-          <span>MESIN AI TERPILIH</span>
-          <a href="ai-select.html">Ganti Model &rarr;</a>
+          <span>KEKUATAN AI TERPILIH</span>
+          <a href="ai-select.html">Ganti AI &rarr;</a>
         </div>
         <div class="rf-ai-row">
-          <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=400&q=80" alt="AI Engine" class="rf-ai-thumb" id="rfAiImg">
+          <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=400&q=80" alt="Asisten AI" class="rf-ai-thumb" id="rfAiImg">
           <div>
             <div class="rf-ai-info-name" id="rfAiName">GPT &mdash; AI Penjualan &amp; Iklan</div>
-            <div class="rf-ai-info-sub" id="rfAiEngine">OPENAI GPT-4o ENGINE</div>
-            <div class="rf-ai-info-active">&#10003; TERHUBUNG KE R2 TENANT</div>
+            <div class="rf-ai-info-sub" id="rfAiEngine">ASISTEN PENJUALAN OTOMATIS</div>
+            <div class="rf-ai-info-active">&#10003; AKTIF DI TOKO ANDA</div>
           </div>
         </div>
       </div>
 
-      <!-- Katalog Produk CJ Terpilih -->
+      <!-- Katalog Produk Terpilih -->
       <div class="rf-db-panel">
         <div class="rf-db-panel-label">
-          <span id="rfProdLabel">KATALOG PRODUK CJ ($0 / $1,000 USD &middot; 0 PRODUK)</span>
-          <a href="catalog.html">Kelola Produk &rarr;</a>
+          <span id="rfProdLabel">BARANG TOKO EKSPOR ($0 / $1,000 USD &middot; 0 JENIS)</span>
+          <a href="catalog.html">Kelola Barang &rarr;</a>
         </div>
         <div class="rf-prod-scroll" id="rfProdScroll">
-          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#7b7b85;padding:12px 0;">Memuat produk terpilih...</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#7b7b85;padding:12px 0;">Memuat daftar barang Anda...</div>
         </div>
       </div>
     </div>
@@ -2527,8 +2529,9 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el))}catch(e){document.d
 // ===== RUNNERFLO ENTERPRISE INVITATION GATE & DASHBOARD CONTROLLER (FORMAL) =====
 (function(){
   window.addEventListener('DOMContentLoaded', function(){
-    const tenantId = localStorage.getItem('runnerflo_tenant_id') || ('tenant_' + Date.now().toString(36));
+    const tenantId = localStorage.getItem('runnerflo_tenant_id') || ('rf-' + Date.now().toString(36));
     localStorage.setItem('runnerflo_tenant_id', tenantId);
+    const friendlyCode = tenantId.toUpperCase().replace(/^TENANT_/, 'RF-').slice(0, 12);
 
     // Read store config and AI choice for facts / dashboard
     let storeConfig = null;
@@ -2547,18 +2550,19 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el))}catch(e){document.d
 
     // Populate Gate Facts
     const gTenant = document.getElementById('gTenant');
-    if (gTenant) gTenant.textContent = tenantId.slice(0, 14);
+    if (gTenant) gTenant.textContent = friendlyCode;
 
     const gProducts = document.getElementById('gProducts');
     if (gProducts) {
       const count = storeConfig && storeConfig.items ? storeConfig.items.length : 0;
+      const units = storeConfig && storeConfig.totalUnits ? storeConfig.totalUnits : count;
       const total = storeConfig && storeConfig.totalBudgetUSD ? storeConfig.totalBudgetUSD : 0;
-      gProducts.textContent = `${count} ITEM ($${total.toLocaleString()})`;
+      gProducts.textContent = `${count} Jenis (${units} pcs · $${Number(total).toLocaleString()})`;
     }
 
     const gAI = document.getElementById('gAI');
     if (gAI) {
-      gAI.textContent = aiChoice && aiChoice.name ? aiChoice.name.split('—')[0].trim() : 'GPT-4o';
+      gAI.textContent = aiChoice && aiChoice.name ? aiChoice.name : 'GPT-6.1 Terra';
     }
 
     // Check Verification Status
@@ -2592,14 +2596,14 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el))}catch(e){document.d
 
     function renderDashboard() {
       const dbTenant = document.getElementById('rfDbTenant');
-      if (dbTenant) dbTenant.textContent = 'TENANT: ' + tenantId;
+      if (dbTenant) dbTenant.textContent = 'KODE TOKO: ' + friendlyCode;
 
       if (aiChoice) {
         const aiName = document.getElementById('rfAiName');
         const aiEngine = document.getElementById('rfAiEngine');
         const aiImg = document.getElementById('rfAiImg');
         if (aiName && aiChoice.name) aiName.textContent = aiChoice.name;
-        if (aiEngine && (aiChoice.badge || aiChoice.subtitle)) aiEngine.textContent = (aiChoice.badge || aiChoice.subtitle).toUpperCase();
+        if (aiEngine && (aiChoice.subtitle || aiChoice.badge)) aiEngine.textContent = (aiChoice.subtitle || aiChoice.badge).toUpperCase();
         if (aiImg && aiChoice.image) aiImg.src = aiChoice.image;
       }
 
@@ -2609,29 +2613,36 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el))}catch(e){document.d
         const items = storeConfig.items || [];
         const total = storeConfig.totalBudgetUSD || 0;
         const count = items.length;
+        const units = storeConfig.totalUnits || count;
         if (prodLabel) {
-          prodLabel.textContent = `KATALOG PRODUK CJ ($${total.toLocaleString()} / $1,000 USD · ${count} PRODUK)`;
+          prodLabel.textContent = `BARANG TOKO EKSPOR ($${Number(total).toLocaleString()} / $1,000 USD · ${count} JENIS · ${units} PCS)`;
         }
         if (items.length > 0) {
           prodScroll.innerHTML = items.map(function(item) {
             const img = item.image || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=300&q=80';
-            const cost = item.priceUSD || 0;
+            const unitCost = Number(item.priceUSD || item.price || 0);
+            const qty = Number(item.qty || 1);
+            const sub = Number(item.totalCostUSD || (unitCost * qty));
             const margin = item.marginPercent || 45;
             return `
               <div class="rf-prod-item">
-                <img src="${img}" alt="${item.title || 'Product'}" class="rf-prod-img">
+                <img src="${img}" alt="${item.title || 'Barang'}" class="rf-prod-img" onerror="this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=300&q=80'">
                 <div class="rf-prod-det">
-                  <div class="rf-prod-title" title="${item.title || ''}">${item.title || 'Produk Ekspor'}</div>
+                  <div class="rf-prod-title" title="${item.title || ''}">${item.title || 'Barang Ekspor'}</div>
                   <div class="rf-prod-nums">
-                    <span>MODAL: <b class="rf-prod-cost">$${cost}</b></span>
-                    <span>MARGIN: <b class="rf-prod-profit">+${margin}%</b></span>
+                    <span>${qty} pcs &times; $${unitCost.toFixed(2)}</span>
+                    <b class="rf-prod-cost">$${sub.toFixed(2)}</b>
+                  </div>
+                  <div class="rf-prod-nums">
+                    <span>EST. UNTUNG</span>
+                    <b class="rf-prod-profit">+${margin}%</b>
                   </div>
                 </div>
               </div>
             `;
           }).join('');
         } else {
-          prodScroll.innerHTML = '<div style="font-family:\'JetBrains Mono\',monospace;font-size:12px;color:#7b7b85;padding:12px 0;">Belum ada produk tersimpan dari katalog CJ. <a href="catalog.html" style="color:#5b4cf0;">Buka Katalog &rarr;</a></div>';
+          prodScroll.innerHTML = '<div style="font-family:\'JetBrains Mono\',monospace;font-size:12px;color:#7b7b85;padding:12px 0;">Belum ada barang tersimpan. <a href="catalog.html" style="color:#5b4cf0;">Buka Katalog &rarr;</a></div>';
         }
       }
     }
