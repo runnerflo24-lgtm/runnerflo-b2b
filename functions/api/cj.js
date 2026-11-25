@@ -96,12 +96,19 @@ function extractListAndTotal(data) {
     return { rawList: d.list, total: Number(d.total || d.totalRecords || d.list.length) };
   }
 
-  // Format B: v1/product/listV2 -> { content: [{ productList: [...], totalRecords }] } or { content: { productList: [...] }, totalRecords }
+  // Format B: v1/product/listV2 -> { content: [{ productList: [...] }], totalRecords } OR { content: { productList: [...] } }
   if (Array.isArray(d.content)) {
-    const first = d.content[0] || {};
-    const list = Array.isArray(first.productList) ? first.productList : (Array.isArray(d.content) && first.id ? d.content : []);
-    const total = Number(d.totalRecords || first.totalRecords || d.total || list.length);
-    return { rawList: list, total };
+    const combined = [];
+    let recTotal = Number(d.totalRecords || d.total || 0);
+    for (const block of d.content) {
+      if (block && Array.isArray(block.productList)) {
+        combined.push(...block.productList);
+        if (!recTotal && block.totalRecords) recTotal = Number(block.totalRecords);
+      } else if (block && (block.id || block.pid || block.nameEn || block.productNameEn)) {
+        combined.push(block);
+      }
+    }
+    return { rawList: combined, total: recTotal || combined.length };
   }
 
   if (d.content && Array.isArray(d.content.productList)) {
@@ -237,8 +244,8 @@ export async function onRequest(context) {
 
     // ─── ACTION: LIST / SEARCH PRODUCTS ───────────────────────────────────────
     async function fetchProductsFromCJ(accessToken) {
-      // Decide whether to use listV2 (great for lv2/lv3/keyword/Elasticsearch total) or v1/product/list (up to 200 per page)
       const useV2 = Boolean(lv2 || lv3 || query);
+      let v2Info = null;
 
       if (useV2) {
         const v2Url = new URL('https://developers.cjdropshipping.com/api2.0/v1/product/listV2');
@@ -247,10 +254,9 @@ export async function onRequest(context) {
         if (query) v2Url.searchParams.set('keyWord', query);
         if (categoryId) v2Url.searchParams.set('categoryId', categoryId);
         if (lv2) {
-          lv2.split(',').filter(Boolean).slice(0, 10).forEach(id => v2Url.searchParams.append('lv2categoryList', id.trim()));
-        }
-        if (lv3) {
-          lv3.split(',').filter(Boolean).slice(0, 15).forEach(id => v2Url.searchParams.append('lv3categoryList', id.trim()));
+          v2Url.searchParams.set('lv2categoryList', lv2.split(',').filter(Boolean).slice(0, 10).join(','));
+        } else if (lv3) {
+          v2Url.searchParams.set('lv3categoryList', lv3.split(',').filter(Boolean).slice(0, 15).join(','));
         }
 
         const r = await fetch(v2Url.toString(), { headers: { 'CJ-Access-Token': accessToken } });
@@ -258,17 +264,26 @@ export async function onRequest(context) {
         if (isTokenError(d)) return { tokenInvalid: true, data: d };
 
         const parsed = extractListAndTotal(d);
+        v2Info = { code: d.code, msg: d.message, keys: d.data ? Object.keys(d.data) : [], total: parsed.total, count: parsed.rawList.length };
         if (parsed.rawList.length > 0) {
-          return { endpoint: 'listV2', rawList: parsed.rawList, total: parsed.total, data: d };
+          return { endpoint: 'listV2', rawList: parsed.rawList, total: parsed.total, v2Info, data: d };
         }
       }
 
-      // v1/product/list allows pageSize=200 & categoryId or productNameEn
+      // v1/product/list allows pageSize=200 & categoryId (Lv3 or rotate across lv3 list by page!)
       const v1Url = new URL('https://developers.cjdropshipping.com/api2.0/v1/product/list');
-      v1Url.searchParams.set('pageNum', String(pageNum));
+      const lv3Array = lv3 ? lv3.split(',').map(x => x.trim()).filter(Boolean) : [];
+      let v1Page = pageNum;
+      let chosenCat = categoryId;
+      if (!chosenCat && lv3Array.length > 0) {
+        // Pick Lv3 category cleanly or spread across subcategories per page so user sees rich variety
+        chosenCat = lv3Array[(pageNum - 1) % lv3Array.length];
+        v1Page = Math.floor((pageNum - 1) / lv3Array.length) + 1;
+      }
+
+      v1Url.searchParams.set('pageNum', String(v1Page));
       v1Url.searchParams.set('pageSize', String(pageSize));
-      if (categoryId) v1Url.searchParams.set('categoryId', categoryId);
-      else if (lv3) v1Url.searchParams.set('categoryId', lv3.split(',')[0].trim());
+      if (chosenCat) v1Url.searchParams.set('categoryId', chosenCat);
       if (query) v1Url.searchParams.set('productNameEn', query);
 
       const r1 = await fetch(v1Url.toString(), { headers: { 'CJ-Access-Token': accessToken } });
@@ -286,10 +301,17 @@ export async function onRequest(context) {
         const rf = await fetch(v1Fallback.toString(), { headers: { 'CJ-Access-Token': accessToken } });
         const df = await rf.json();
         const pf = extractListAndTotal(df);
-        return { endpoint: 'v1_fallback', rawList: pf.rawList, total: pf.total, data: df };
+        return { endpoint: 'v1_fallback', rawList: pf.rawList, total: pf.total, v2Info, v1Info: { code: df.code, msg: df.message }, data: df };
       }
 
-      return { endpoint: 'v1_list', rawList: parsed1.rawList, total: parsed1.total, data: d1 };
+      return {
+        endpoint: 'v1_list',
+        rawList: parsed1.rawList,
+        total: parsed1.total,
+        v2Info,
+        v1Info: { code: d1.code, msg: d1.message, chosenCat },
+        data: d1
+      };
     }
 
     let result = await fetchProductsFromCJ(token);
@@ -307,6 +329,7 @@ export async function onRequest(context) {
       pageSize,
       count: products.length,
       total: result.total || products.length,
+      diag: url.searchParams.get('debug') === '1' ? { v2Info: result.v2Info, v1Info: result.v1Info } : undefined,
       products
     }), {
       status: 200,

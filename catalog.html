@@ -321,19 +321,33 @@ button{font:inherit;color:inherit;cursor:pointer}
   const LV1_LABELS = {
     "Women's Clothing": "Fashion Wanita",
     "Men's Clothing": "Fashion Pria",
-    "Bags & Shoes": "Fashion & Tas / Sepatu",
+    "Bags & Shoes": "Tas & Sepatu",
     "Jewelry & Watches": "Jam & Perhiasan",
     "Consumer Electronics": "Elektronik",
     "Home, Garden & Furniture": "Rumah & Dapur",
-    "Health, Beauty & Hair": "Kecantikan",
+    "Health, Beauty & Hair": "Kecantikan & Kesehatan",
     "Sports & Outdoors": "Olahraga & Outdoor",
+    "Pet Supplies": "Perlengkapan Hewan",
     "Computer & Office": "Komputer & Kantor",
+    "Phones & Accessories": "HP & Aksesoris",
     "Phones & Telecommunications": "HP & Aksesoris",
-    "Toys, Kids & Babies": "Mainan & Anak",
+    "Toys, Kids & Babies": "Mainan & Bayi",
     "Automobiles & Motorcycles": "Otomotif",
     "Lights & Lighting": "Lampu & Dekorasi",
     "Home Improvement": "Perkakas Rumah"
   };
+
+  function interleaveIds(arrays, limit) {
+    const out = [];
+    let maxLen = 0;
+    arrays.forEach(a => { if (a.length > maxLen) maxLen = a.length; });
+    for (let i = 0; i < maxLen && out.length < limit; i++) {
+      for (const a of arrays) {
+        if (i < a.length && out.length < limit) out.push(a[i]);
+      }
+    }
+    return out;
+  }
 
   function labelLv1(name) {
     return LV1_LABELS[name] || name;
@@ -427,15 +441,17 @@ button{font:inherit;color:inherit;cursor:pointer}
       document.getElementById('catTitle').textContent = activeQuery ? ('Hasil Pencarian: "' + activeQuery + '"') : 'Semua Barang Ekspor';
     } else if (key === 'fashion_tas') {
       const fashionGroup = cjCategories.filter(c => /cloth|bag|shoe|apparel|fashion/i.test(c.name));
-      activeLv2 = fashionGroup.flatMap(c => c.lv2Ids || []).slice(0, 10).join(',');
-      activeLv3 = fashionGroup.flatMap(c => c.lv3Ids || []).slice(0, 15).join(',');
+      // Put Bags & Shoes first when interleaving so Bags + Apparel both appear on page 1
+      fashionGroup.sort((a, b) => (/bag|shoe/i.test(b.name) ? 1 : 0) - (/bag|shoe/i.test(a.name) ? 1 : 0));
+      activeLv2 = interleaveIds(fashionGroup.map(c => c.lv2Ids || []), 12).join(',');
+      activeLv3 = interleaveIds(fashionGroup.map(c => c.lv3Ids || []), 40).join(',');
       document.getElementById('catTitle').textContent = 'Fashion & Tas (Katalog Lengkap)';
     } else if (key.startsWith('lv1_')) {
       const idx = parseInt(key.replace('lv1_', ''), 10);
       const c = cjCategories[idx];
       if (c) {
-        activeLv2 = (c.lv2Ids || []).slice(0, 10).join(',');
-        activeLv3 = (c.lv3Ids || []).slice(0, 15).join(',');
+        activeLv2 = (c.lv2Ids || []).slice(0, 12).join(',');
+        activeLv3 = (c.lv3Ids || []).slice(0, 40).join(',');
         document.getElementById('catTitle').textContent = labelLv1(c.name);
       }
     }
@@ -468,15 +484,18 @@ button{font:inherit;color:inherit;cursor:pointer}
       params.set('size', '200');
       if (activeQuery) params.set('q', activeQuery);
       if (activeLv2) params.set('lv2', activeLv2);
-      if (activeLv3 && !activeLv2) params.set('lv3', activeLv3);
-      else if (activeLv3 && activeLv3.split(',').length === 1) params.set('categoryId', activeLv3);
+      if (activeLv3) params.set('lv3', activeLv3);
+      if (activeLv3 && activeLv3.split(',').length === 1) params.set('categoryId', activeLv3);
 
       const res = await fetch('/api/cj?' + params.toString());
       const d = await res.json();
       if (tokenId !== fetchToken) return; // stale request superseded
 
       const incoming = (d && d.ok && Array.isArray(d.products)) ? d.products : [];
-      if (d && d.total) totalRemote = Math.max(totalRemote, Number(d.total));
+      const isMultiSub = (activeLv3 && activeLv3.split(',').length > 1) || Boolean(activeLv2);
+      if (d && d.total) {
+        totalRemote = isMultiSub ? (totalRemote + Number(d.total)) : Math.max(totalRemote, Number(d.total));
+      }
 
       const fresh = [];
       incoming.forEach(function(p){
@@ -494,7 +513,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         appendCards(fresh);
       }
 
-      if (incoming.length === 0 || (totalRemote > 0 && products.length >= totalRemote)) {
+      if (incoming.length === 0 || (!isMultiSub && totalRemote > 0 && products.length >= totalRemote)) {
         hasMore = false;
       } else {
         currentPage = page + 1;
