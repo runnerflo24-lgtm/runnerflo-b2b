@@ -159,11 +159,11 @@ export async function onRequest(context) {
   }
 
   try {
+    const r2 = getR2(env);
     let token = await getCJAccessToken(env, cjEmail, cjApiKey, false);
 
     // ─── ACTION: GET CATEGORIES TREE ──────────────────────────────────────────
     if (action === 'categories') {
-      const r2 = getR2(env);
       const catCacheKey = '_system/cj_categories_cache_v2.json';
       const oneDay = 24 * 60 * 60 * 1000;
 
@@ -403,6 +403,6 @@ export async function onRequest(context) {
       total: 0,
       products: [],
       message: err.message || 'Gagal terhubung ke gudang CJ.'
-    }), { status: 200, headers: corsHeaders });
+    }), { status: 200, headers: { ...corsHeaders, 'Cache-Control': 'no-store' } });
   }
 }
