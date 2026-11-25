@@ -254,9 +254,9 @@ export async function onRequest(context) {
         if (query) v2Url.searchParams.set('keyWord', query);
         if (categoryId) v2Url.searchParams.set('categoryId', categoryId);
         if (lv2) {
-          v2Url.searchParams.set('lv2categoryList', lv2.split(',').filter(Boolean).slice(0, 10).join(','));
+          v2Url.searchParams.set('lv2categoryList', lv2.split(',').filter(Boolean).slice(0, 20).join(','));
         } else if (lv3) {
-          v2Url.searchParams.set('lv3categoryList', lv3.split(',').filter(Boolean).slice(0, 15).join(','));
+          v2Url.searchParams.set('lv3categoryList', lv3.split(',').filter(Boolean).slice(0, 30).join(','));
         }
 
         const r = await fetch(v2Url.toString(), { headers: { 'CJ-Access-Token': accessToken } });

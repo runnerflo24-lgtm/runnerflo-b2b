@@ -443,14 +443,14 @@ button{font:inherit;color:inherit;cursor:pointer}
       const fashionGroup = cjCategories.filter(c => /cloth|bag|shoe|apparel|fashion/i.test(c.name));
       // Put Bags & Shoes first when interleaving so Bags + Apparel both appear on page 1
       fashionGroup.sort((a, b) => (/bag|shoe/i.test(b.name) ? 1 : 0) - (/bag|shoe/i.test(a.name) ? 1 : 0));
-      activeLv2 = interleaveIds(fashionGroup.map(c => c.lv2Ids || []), 12).join(',');
+      activeLv2 = interleaveIds(fashionGroup.map(c => c.lv2Ids || []), 20).join(',');
       activeLv3 = interleaveIds(fashionGroup.map(c => c.lv3Ids || []), 40).join(',');
       document.getElementById('catTitle').textContent = 'Fashion & Tas (Katalog Lengkap)';
     } else if (key.startsWith('lv1_')) {
       const idx = parseInt(key.replace('lv1_', ''), 10);
       const c = cjCategories[idx];
       if (c) {
-        activeLv2 = (c.lv2Ids || []).slice(0, 12).join(',');
+        activeLv2 = (c.lv2Ids || []).slice(0, 20).join(',');
         activeLv3 = (c.lv3Ids || []).slice(0, 40).join(',');
         document.getElementById('catTitle').textContent = labelLv1(c.name);
       }
@@ -492,7 +492,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       if (tokenId !== fetchToken) return; // stale request superseded
 
       const incoming = (d && d.ok && Array.isArray(d.products)) ? d.products : [];
-      const isMultiSub = (activeLv3 && activeLv3.split(',').length > 1) || Boolean(activeLv2);
+      const isMultiSub = d && d.endpoint !== 'listV2' && ((activeLv3 && activeLv3.split(',').length > 1) || Boolean(activeLv2));
       if (d && d.total) {
         totalRemote = isMultiSub ? (totalRemote + Number(d.total)) : Math.max(totalRemote, Number(d.total));
       }
