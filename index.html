@@ -542,6 +542,259 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .strip-card h3 { font-size: 13.5px; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
 .strip-card p { font-size: 12px; color: var(--muted); line-height: 1.45; }
 
+/* PLAYABLE AI SOFTWARE & 3D CARD ARENA SHOWCASE (FASE 2) */
+.arcade-section {
+  background: rgba(255, 255, 255, .94);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(16px, 2.5vw, 26px);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  opacity: 0;
+  transform: translateY(18px);
+}
+.play .arcade-section { animation: textRise .75s cubic-bezier(.16, 1, .3, 1) 2.55s forwards; }
+.arcade-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.arcade-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--brand);
+  background: #eff6ff;
+  border: 1px solid #d5e2ff;
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.arcade-title {
+  font-size: clamp(20px, 2.4vw, 28px);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: var(--ink);
+  line-height: 1.18;
+  margin-bottom: 4px;
+}
+.arcade-sub { font-size: 13.5px; color: var(--text); max-width: 66ch; line-height: 1.5; }
+.arcade-modes { display: flex; flex-wrap: wrap; gap: 6px; }
+.mode-btn {
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #f8fafc;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  transition: all .15s;
+}
+.mode-btn:hover { border-color: var(--brand); color: var(--brand); }
+.mode-btn.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+.arcade-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.arcade-grid.focus-single { grid-template-columns: 1fr; }
+.game-frame-card {
+  background: #0b1120;
+  border: 1px solid #1e293b;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 18px 40px -14px rgba(15, 23, 42, .28);
+}
+.game-frame-card.is-hidden { display: none; }
+.gfc-head {
+  padding: 12px 16px;
+  background: linear-gradient(90deg, #0f172a, #172554);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.gfc-title-grp { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.gfc-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, .18);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, .35);
+}
+.gfc-live i { width: 6px; height: 6px; border-radius: 50%; background: #34d399; }
+.gfc-title { font-size: 14.5px; font-weight: 800; }
+.gfc-btns { display: flex; align-items: center; gap: 6px; }
+.gfc-act {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .22);
+  background: rgba(255, 255, 255, .1);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.gfc-act:hover { background: rgba(255, 255, 255, .22); }
+.gfc-act.pri { background: #ffc220; border-color: #ffc220; color: #0f172a; font-weight: 800; }
+.gfc-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(430px, 56vh, 560px);
+  background: #060913;
+}
+.arcade-grid.focus-single .gfc-stage { height: clamp(500px, 68vh, 660px); }
+.gfc-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #060913;
+}
+.gfc-foot {
+  padding: 10px 16px;
+  background: #111827;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  color: #cbd5e1;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.gfc-foot strong { color: #fde047; }
+
+/* FINAL NEXT TRANSITION GATE TO RUNNERFLO WAREHOUSE */
+.final-next-banner {
+  background: linear-gradient(135deg, #0f172a 0%, #003ea8 55%, #0053e2 100%);
+  color: #fff;
+  border-radius: 22px;
+  padding: clamp(20px, 3vw, 30px) clamp(18px, 3vw, 34px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  box-shadow: 0 22px 48px -16px rgba(0, 62, 168, .48);
+  opacity: 0;
+  transform: translateY(18px);
+}
+.play .final-next-banner { animation: textRise .75s cubic-bezier(.16, 1, .3, 1) 2.75s forwards; }
+.fnb-copy { max-width: 60ch; }
+.fnb-tag {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #fde047;
+  margin-bottom: 6px;
+}
+.fnb-copy h2 { font-size: clamp(20px, 2.2vw, 28px); font-weight: 800; line-height: 1.2; margin-bottom: 6px; }
+.fnb-copy p { font-size: 13.5px; color: #dbeafe; line-height: 1.5; }
+.btn-warehouse-big {
+  height: 54px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: #ffc220;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .28);
+  transition: transform .15s, background .15s;
+  flex-shrink: 0;
+}
+.btn-warehouse-big:hover { background: #f59e0b; transform: translateY(-2px); }
+.btn-demos-link {
+  height: 52px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .9);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: border-color .15s, background .15s;
+}
+.btn-demos-link:hover { border-color: var(--brand); color: var(--brand); background: #fff; }
+
+/* FULLSCREEN PLAYABLE IFRAME MODAL */
+.fs-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(6, 9, 19, .9);
+  backdrop-filter: blur(8px);
+  display: none;
+  flex-direction: column;
+  padding: 14px;
+}
+.fs-modal.open { display: flex; }
+.fs-bar {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #fff;
+}
+.fs-bar h3 { font-size: 16px; font-weight: 800; }
+.fs-close {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .25);
+  background: rgba(255, 255, 255, .14);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.fs-frame-wrap {
+  max-width: 1400px;
+  width: 100%;
+  flex: 1;
+  margin: 0 auto;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .18);
+  background: #060913;
+}
+.fs-frame { width: 100%; height: 100%; border: 0; display: block; }
+
 /* RESPONSIVE DESKTOP/TABLET/MOBILE */
 @media (max-width: 980px) {
   .stage-grid { grid-template-columns: 1fr; min-height: auto; }
@@ -555,6 +808,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   }
   .ship-wrap { right: 50%; margin-right: -170px; width: 340px; }
   .intro-strip { grid-template-columns: 1fr; }
+  .arcade-grid { grid-template-columns: 1fr; }
+  .gfc-stage { height: 460px; }
 }
 
 @media (max-width: 640px) {
@@ -570,8 +825,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .port-3 { top: 172px; right: auto; left: 46%; }
   .port-4 { top: 205px; right: 16px; }
   .ship-wrap { width: 290px; margin-right: -145px; bottom: 18px; }
-  .btn-next-warehouse { width: 100%; justify-content: space-between; padding: 0 18px; }
+  .btn-next-warehouse, .btn-demos-link, .btn-warehouse-big { width: 100%; justify-content: space-between; padding: 0 18px; }
   .bd-result { flex-direction: column; align-items: flex-start; }
+  .gfc-stage { height: 420px; }
 }
 </style>
 </head>
@@ -623,12 +879,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
       <div class="cta-row anim-text-4">
         <a class="btn-next-warehouse" href="catalog.html">
-          <span>NEXT: OPEN RUNNERFLO WAREHOUSE</span>
+          <span>NEXT: ENTER RUNNERFLO WAREHOUSE</span>
           <span class="btn-next-circle">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </span>
         </a>
-        <span class="cta-note">Choose wholesale stock from 1.7M+ global items</span>
+        <a class="btn-demos-link" href="#liveArcade">
+          <span>Try Playable AI Quiz &amp; Card Arena 3D &darr;</span>
+        </a>
       </div>
     </div>
 
@@ -740,7 +998,102 @@ button { font: inherit; color: inherit; cursor: pointer; }
       </div>
     </div>
   </section>
+  <!-- LIVE PLAYABLE AI QUIZ & 3D CARD ARENA IFRAMES (FASE 2) -->
+  <section class="arcade-section" id="liveArcade" aria-label="Playable AI Bundle Showcases">
+    <div class="arcade-head">
+      <div>
+        <div class="arcade-kicker">Interactive AI Bundle Examples &middot; Directly Playable</div>
+        <h2 class="arcade-title">SaaS Game Quiz &amp; Card Arena 3D Live Preview</h2>
+        <p class="arcade-sub">
+          Because your global export store comes <strong>bundled with AI software</strong> (for example, choosing medical gear paired with an <strong>AI Food &amp; Calorie Analyzer</strong>), explore and play both live AI &amp; 3D web experiences directly inside the frames below before entering <strong>Runnerflo Warehouse</strong>.
+        </p>
+      </div>
+      <div class="arcade-modes" role="group" aria-label="View Mode">
+        <button type="button" class="mode-btn on" onclick="setArcadeMode('both', this)">Show Both</button>
+        <button type="button" class="mode-btn" onclick="setArcadeMode('quiz', this)">Focus SaaS Quiz</button>
+        <button type="button" class="mode-btn" onclick="setArcadeMode('arena', this)">Focus Card Arena 3D</button>
+      </div>
+    </div>
+
+    <div class="arcade-grid" id="arcadeGrid">
+      <!-- IFRAME 1: SAAS AI QUIZ GAME GENERATOR -->
+      <article class="game-frame-card" id="cardQuiz">
+        <div class="gfc-head">
+          <div class="gfc-title-grp">
+            <span class="gfc-live"><i></i> Playable Live</span>
+            <h3 class="gfc-title">SaaS AI Quiz &amp; 3D Studio</h3>
+          </div>
+          <div class="gfc-btns">
+            <button type="button" class="gfc-act" onclick="reloadIframe('iframeQuiz')">&#8635; Reload</button>
+            <button type="button" class="gfc-act pri" onclick="openGameFs('https://kuis-game-3d-console.pages.dev/', 'SaaS AI Quiz & 3D Studio')">&#9974; Fullscreen</button>
+          </div>
+        </div>
+        <div class="gfc-stage">
+          <iframe
+            id="iframeQuiz"
+            class="gfc-iframe"
+            src="https://kuis-game-3d-console.pages.dev/"
+            title="SaaS AI Quiz Game Generator Live Playable Iframe"
+            allow="autoplay; fullscreen; xr-spatial-tracking; clipboard-write"
+          ></iframe>
+        </div>
+        <div class="gfc-foot">
+          <span><strong>Store + AI Example:</strong> Pair educational goods, health gear, or kids&rsquo; products with a built-in SaaS AI Quiz platform.</span>
+        </div>
+      </article>
+
+      <!-- IFRAME 2: CARD ARENA 3D -->
+      <article class="game-frame-card" id="cardArena">
+        <div class="gfc-head">
+          <div class="gfc-title-grp">
+            <span class="gfc-live"><i></i> Playable 3D</span>
+            <h3 class="gfc-title">Card Arena 3D</h3>
+          </div>
+          <div class="gfc-btns">
+            <button type="button" class="gfc-act" onclick="reloadIframe('iframeArena')">&#8635; Reload</button>
+            <button type="button" class="gfc-act pri" onclick="openGameFs('/game/card-arena.html', 'Card Arena 3D')">&#9974; Fullscreen</button>
+          </div>
+        </div>
+        <div class="gfc-stage">
+          <iframe
+            id="iframeArena"
+            class="gfc-iframe"
+            src="/game/card-arena.html"
+            title="Card Arena 3D Live Playable Iframe"
+            allow="autoplay; fullscreen; xr-spatial-tracking"
+          ></iframe>
+        </div>
+        <div class="gfc-foot">
+          <span><strong>Store + AI Example:</strong> Tap <em>START GAME</em> right inside this frame — combine hobby or gadget exports with interactive 3D gaming.</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- NEXT STEP GATEWAY TO RUNNERFLO WAREHOUSE -->
+  <section class="final-next-banner" aria-label="Proceed to Runnerflo Warehouse">
+    <div class="fnb-copy">
+      <span class="fnb-tag">Step 1 Introduction Complete &middot; Next Stage</span>
+      <h2>Ready to Choose Products in Runnerflo Warehouse?</h2>
+      <p>Enter <strong>Runnerflo Warehouse</strong> to source from 1.72M+ wholesale products across 14 departments &amp; 578 sub-categories, then select your store&rsquo;s AI models on the next step.</p>
+    </div>
+    <a class="btn-warehouse-big" href="catalog.html">
+      <span>NEXT: ENTER RUNNERFLO WAREHOUSE</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </section>
 </main>
+
+<!-- FULLSCREEN GAME MODAL -->
+<div class="fs-modal" id="gameFsModal" onclick="if(event.target===this)closeGameFs()">
+  <div class="fs-bar">
+    <h3 id="fsTitle">Interactive Preview</h3>
+    <button type="button" class="fs-close" onclick="closeGameFs()">&times; Close Fullscreen</button>
+  </div>
+  <div class="fs-frame-wrap">
+    <iframe id="fsIframe" class="fs-frame" src="about:blank" title="Fullscreen Playable Preview" allow="autoplay; fullscreen; xr-spatial-tracking"></iframe>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -892,6 +1245,52 @@ button { font: inherit; color: inherit; cursor: pointer; }
     rot += 0.0042;
     requestAnimationFrame(drawGlobe);
   }
+
+  window.setArcadeMode = function(mode, btn) {
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('on'));
+    if (btn) btn.classList.add('on');
+    const grid = document.getElementById('arcadeGrid');
+    const quiz = document.getElementById('cardQuiz');
+    const arena = document.getElementById('cardArena');
+    if (mode === 'quiz') {
+      grid.classList.add('focus-single');
+      quiz.classList.remove('is-hidden');
+      arena.classList.add('is-hidden');
+    } else if (mode === 'arena') {
+      grid.classList.add('focus-single');
+      arena.classList.remove('is-hidden');
+      quiz.classList.add('is-hidden');
+    } else {
+      grid.classList.remove('focus-single');
+      quiz.classList.remove('is-hidden');
+      arena.classList.remove('is-hidden');
+    }
+  };
+
+  window.reloadIframe = function(id) {
+    const f = document.getElementById(id);
+    if (f) {
+      const s = f.getAttribute('src');
+      f.setAttribute('src', s);
+    }
+  };
+
+  window.openGameFs = function(url, title) {
+    document.getElementById('fsTitle').textContent = title || 'Interactive Preview';
+    document.getElementById('fsIframe').setAttribute('src', url);
+    document.body.style.overflow = 'hidden';
+    document.getElementById('gameFsModal').classList.add('open');
+  };
+
+  window.closeGameFs = function() {
+    document.getElementById('gameFsModal').classList.remove('open');
+    document.getElementById('fsIframe').setAttribute('src', 'about:blank');
+    document.body.style.overflow = '';
+  };
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeGameFs();
+  });
 
   runBeatLabels();
   requestAnimationFrame(drawGlobe);
