@@ -103,6 +103,8 @@ async function fetchReplicateBatch(repKey, startUrl, maxPages, diag) {
   let nextUrl = startUrl || 'https://api.replicate.com/v1/models';
   const schemes = repKey ? [`Bearer ${repKey}`, `Token ${repKey}`] : [''];
   let activeSchemeIdx = 0;
+  let authOk = false;
+  let lastStatus = 0;
 
   for (let page = 0; page < maxPages; page++) {
     if (!nextUrl) break;
@@ -125,17 +127,20 @@ async function fetchReplicateBatch(repKey, startUrl, maxPages, diag) {
       });
     }
 
+    lastStatus = res.status;
     if (diag && page === 0) {
       diag.replicate = { status: res.status, ok: res.ok, schemeTried: schemes[activeSchemeIdx] ? schemes[activeSchemeIdx].split(' ')[0] : 'none' };
     }
 
     if (!res.ok) {
+      nextUrl = '';
       if (diag && page === 0) {
         try { diag.replicate.err = (await res.text()).slice(0, 200); } catch {}
       }
       break;
     }
 
+    authOk = true;
     const data = await res.json();
     const results = Array.isArray(data.results) ? data.results : [];
     if (diag && page === 0 && results[0]) {
@@ -165,7 +170,7 @@ async function fetchReplicateBatch(repKey, startUrl, maxPages, diag) {
     nextUrl = data.next || '';
   }
 
-  return { models: out, nextUrl };
+  return { models: out, nextUrl, authOk, status: lastStatus };
 }
 
 export async function onRequest(context) {
@@ -208,6 +213,7 @@ export async function onRequest(context) {
 
   let baseModels = null;
   let replicateNextUrl = '';
+  let replicateStatus = { ok: false, status: 0 };
   let fromCache = false;
 
   // 1. Check R2 cached multi-thousand catalog first (unless ?refresh=1 or ?debug=1)
@@ -224,6 +230,7 @@ export async function onRequest(context) {
         ) {
           baseModels = cached.models;
           replicateNextUrl = cached.replicateNextUrl || '';
+          if (cached.replicateStatus) replicateStatus = cached.replicateStatus;
           fromCache = true;
         }
       }
@@ -244,11 +251,13 @@ export async function onRequest(context) {
       }
     }
     replicateNextUrl = repExtra.nextUrl || '';
+    replicateStatus = { ok: repExtra.authOk, status: repExtra.status };
     if (r2 && addedCount > 0) {
       try {
         await r2.put(CATALOG_CACHE_KEY, JSON.stringify({
           savedAt: Date.now(),
           replicateNextUrl,
+          replicateStatus,
           models: baseModels
         }), { httpMetadata: { contentType: 'application/json' } });
       } catch {}
@@ -361,6 +370,7 @@ export async function onRequest(context) {
         try {
           const repRes = await fetchReplicateBatch(keys.replicate, 'https://api.replicate.com/v1/models', 24, diag);
           replicateNextUrl = repRes.nextUrl || '';
+          replicateStatus = { ok: repRes.authOk, status: repRes.status };
           for (const m of repRes.models) collected.push(m);
         } catch (err) {
           if (diag) diag.repErr = err.message;
@@ -399,7 +409,7 @@ export async function onRequest(context) {
                   icon: cat === 'video' ? '🎬' : (cat === 'image' ? '🖼️' : (cat === 'audio' ? '🎵' : '🧠')),
                   image: img || undefined,
                   description: (m.description || 'WaveSpeed high-speed AI model.').slice(0, 180),
-                  basePrice: { perRun: Number(m.price || m.price_per_run || 0.015) },
+                  basePrice: { perRun: Number(m.base_price ?? m.price ?? m.price_per_run ?? 0.015) },
                   unit: 'per generation',
                   live: true
                 });
@@ -428,6 +438,7 @@ export async function onRequest(context) {
         await r2.put(CATALOG_CACHE_KEY, JSON.stringify({
           savedAt: Date.now(),
           replicateNextUrl,
+          replicateStatus,
           models: baseModels
         }), { httpMetadata: { contentType: 'application/json' } });
       } catch {}
@@ -505,6 +516,12 @@ export async function onRequest(context) {
     totalWithImages,
     hasMoreReplicate: Boolean(replicateNextUrl && keys.replicate),
     providerCounts,
+    providerStatus: {
+      openrouter: { ok: providerCounts.openrouter > 10 },
+      fal: { ok: providerCounts.fal > 10 },
+      wavespeed: { ok: providerCounts.wavespeed > 10 },
+      replicate: replicateStatus
+    },
     activeKeys: {
       openrouter: Boolean(keys.openrouter),
       fal: Boolean(keys.fal),
