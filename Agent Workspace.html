@@ -1470,6 +1470,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
           <button type="button" data-m="workflow" aria-pressed="false"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.8l6.8-4M8.6 13.2l6.8 4"/></svg>Workflow</button>
         </div>
         <span class="spacer"></span>
+        <button class="rf-hitl-btn" id="rfHitlSbarBtn" type="button" title="Status Verifikasi Human-in-the-Loop 7 Hari" style="border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700;cursor:pointer">Human-in-the-Loop &middot; Hari 1/7</button>
         <button class="rf-publish-btn" id="btnPublish" type="button" title="Publish Website Live">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09zM12 15l-3-3M22 2l-7.5 7.5M9.5 14.5L14 10M17 7l2 2"/></svg>
           <span>Publish</span>
@@ -7763,6 +7764,8 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
     var btnDetail = document.getElementById('rfHitlBtnDetail');
     var btnClose = document.getElementById('rfHitlModalClose');
     var btnHide = document.getElementById('rfHitlBtnHide');
+    var sbarBtn = document.getElementById('rfHitlSbarBtn');
+    if (sbarBtn) { sbarBtn.textContent = (elapsedDay >= 7 ? 'Verifikasi Selesai · 7/7' : 'Review Tim · Hari ' + elapsedDay + '/7') + ' · Detail'; sbarBtn.addEventListener('click', function() { renderModalData(); if (modal) modal.hidden = false; }); }
     if (btnDetail) btnDetail.addEventListener('click', function() { renderModalData(); if (modal) modal.hidden = false; });
     if (btnClose) btnClose.addEventListener('click', function() { if (modal) modal.hidden = true; });
     if (modal) modal.addEventListener('click', function(e) { if (e.target === modal) modal.hidden = true; });
