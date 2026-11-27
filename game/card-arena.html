@@ -859,6 +859,8 @@ function boot(){
     requestAnimationFrame(animate);
     $('startBtn').onclick=startGame;
     let auto=false;try{auto=sessionStorage.getItem('kk_auto')==='1';sessionStorage.removeItem('kk_auto');}catch(e){}
+    if(!auto&&/[?&]auto=1/.test(location.search))auto=true;
+    window.addEventListener('message',function(e){if(e&&e.data==='START_ARENA'&&!G.running)startGame();});
     if(auto)startGame();
   }catch(err){
     $('startErr').textContent='Failed to start (WebGL/Three.js unavailable): '+err.message;

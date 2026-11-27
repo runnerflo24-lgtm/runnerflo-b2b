@@ -29,19 +29,19 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 body {
-  background-color: #090B10;
+  background-color: #EEF1F7;
   background-image:
-    radial-gradient(circle at 18% 18%, rgba(99, 102, 241, 0.20) 0%, transparent 42%),
-    radial-gradient(circle at 82% 84%, rgba(16, 185, 129, 0.14) 0%, transparent 40%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+    linear-gradient(122deg, #4338CA 0%, #4F46E5 34%, transparent 34.1%),
+    linear-gradient(302deg, #FACC15 0%, #FACC15 24%, transparent 24.1%),
+    linear-gradient(to right, rgba(15, 23, 42, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 52px 52px, 52px 52px;
   display: grid;
   place-items: center;
   overflow: hidden;
   position: relative;
 }
-/* Architectural sharp geometric backdrop accents (non-blue studio grid frame) */
+/* Architectural studio gallery framing panels (sharp Swiss edges behind showcase) */
 body::before, body::after {
   content: "";
   position: fixed;
@@ -49,19 +49,20 @@ body::before, body::after {
   z-index: 0;
 }
 body::before {
-  top: 7%;
-  left: 6%;
-  width: 240px;
-  height: 240px;
-  border: 1px dashed rgba(255, 255, 255, 0.12);
+  top: 6%;
+  left: 5%;
+  width: 280px;
+  height: 190px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px dashed rgba(255, 255, 255, 0.45);
 }
 body::after {
-  bottom: 8%;
-  right: 7%;
+  bottom: 6%;
+  right: 5%;
   width: 320px;
-  height: 180px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.015);
+  height: 200px;
+  background: rgba(255, 255, 255, 0.48);
+  border: 2px solid #0F172A;
 }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -74,40 +75,44 @@ button { font: inherit; color: inherit; cursor: pointer; }
   z-index: 40;
   width: 48px;
   height: 68px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(15, 23, 42, 0.92);
-  color: #FFFFFF;
+  border: 2px solid #0F172A;
+  background: #FFFFFF;
+  color: #0F172A;
   display: grid;
   place-items: center;
-  transition: background 0.16s, border-color 0.16s, transform 0.16s;
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+  transition: background 0.16s, color 0.16s, opacity 0.16s;
+  box-shadow: 5px 5px 0 #0F172A;
 }
 .edge-arrow:hover {
-  background: #FFFFFF;
-  color: #090B10;
-  border-color: #FFFFFF;
+  background: #0F172A;
+  color: #FFFFFF;
+}
+.edge-arrow:disabled {
+  opacity: 0.32;
+  cursor: default;
+  pointer-events: none;
 }
 .edge-arrow.prev { left: clamp(10px, 1.8vw, 28px); }
 .edge-arrow.next { right: clamp(10px, 1.8vw, 28px); }
 .edge-arrow svg { width: 22px; height: 22px; display: block; }
 
-/* SINGLE SHARP SQUARE APP WINDOW */
+/* SINGLE SHARP SQUARE APP WINDOW (transform-free so fixed fullscreen never gets trapped) */
 .portal-win {
   position: relative;
   z-index: 2;
-  width: min(1160px, calc(100vw - 136px));
-  height: min(690px, 88dvh);
+  width: min(1060px, calc(100vw - 144px));
+  height: min(620px, 82dvh);
   background: var(--card);
-  border: 1px solid #1E293B;
-  box-shadow: 0 36px 96px rgba(0, 0, 0, 0.65);
+  border: 2px solid #0F172A;
+  box-shadow: 12px 12px 0 #0F172A, 0 28px 70px rgba(15, 23, 42, 0.25);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  animation: winEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: winEnter 0.45s ease both;
 }
 @keyframes winEnter {
-  from { opacity: 0; transform: translateY(14px) scale(0.985); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 /* MINIMAL TOP STRIP (NO EXTRA BADGES/BUTTONS) */
@@ -156,28 +161,33 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .slide {
   position: absolute;
   inset: 0;
+  left: 28px;
+  right: -28px;
   opacity: 0;
   visibility: hidden;
-  transform: translateX(36px);
   transition:
-    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0s linear 0.5s;
+    opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    left 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    right 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.42s;
   pointer-events: none;
 }
 .slide.active {
   opacity: 1;
   visibility: visible;
-  transform: translateX(0);
+  left: 0;
+  right: 0;
   pointer-events: auto;
   z-index: 3;
   transition:
-    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    left 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    right 0.42s cubic-bezier(0.22, 1, 0.36, 1),
     visibility 0s linear 0s;
 }
 .slide.exit-left {
-  transform: translateX(-36px);
+  left: -28px;
+  right: 28px;
 }
 
 /* SLIDE 1: CORE INTRO + EXACT ORIGINAL EARTH GLOBE & CARGO SHIP */
@@ -246,52 +256,52 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .orig-hero-svg {
   width: 100%;
-  height: 100%;
-  max-width: 500px;
+  height: auto;
+  aspect-ratio: 490 / 510;
+  max-width: 470px;
   max-height: 100%;
   display: block;
 }
 
-/* ORIGINAL SVG CONTINUOUS & CHOREOGRAPHED ENTRANCE ANIMATIONS */
+/* ORIGINAL SVG CONTINUOUS & RELIABLE ENTRANCE ANIMATIONS */
 .tb { transform-box: fill-box; transform-origin: center; }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
 @keyframes bob2 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 @keyframes flow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -40; } }
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(16px); }
+  from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
 }
-@keyframes globePopIn {
-  0% { opacity: 0; transform: scale(0.76); }
-  70% { opacity: 1; transform: scale(1.03); }
-  100% { opacity: 1; transform: scale(1); }
+@keyframes globeAppear {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 @keyframes shipGlideIn {
-  0% { opacity: 0; transform: translateX(76px) translateY(12px) scale(0.92); }
-  100% { opacity: 1; transform: translateX(0) translateY(0) scale(1); }
+  from { opacity: 0; transform: translateX(48px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
 .bob { animation: bob 4s ease-in-out infinite; }
 .bob2 { animation: bob2 5s ease-in-out infinite; }
 .flow { animation: flow 2s linear infinite; }
 
-.anim-globe { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.anim-ai { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.anim-ship { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.anim-globe { opacity: 0; }
+.anim-ai { opacity: 0; }
+.anim-ship { opacity: 0; }
 
-.play-intro .intro-kicker { animation: fadeUp 0.5s ease 0.06s forwards; }
-.play-intro .intro-title { animation: fadeUp 0.6s ease 0.18s forwards; }
-.play-intro .intro-sub { animation: fadeUp 0.6s ease 0.34s forwards; }
-.play-intro .intro-note { animation: fadeUp 0.6s ease 0.48s forwards; }
+.play-intro .intro-kicker { animation: fadeUp 0.4s ease 0.04s forwards; }
+.play-intro .intro-title { animation: fadeUp 0.45s ease 0.1s forwards; }
+.play-intro .intro-sub { animation: fadeUp 0.45s ease 0.2s forwards; }
+.play-intro .intro-note { animation: fadeUp 0.45s ease 0.3s forwards; }
 
 .play-intro .anim-globe {
-  animation: globePopIn 0.85s cubic-bezier(0.22, 1.15, 0.36, 1) 0.55s forwards;
+  animation: globeAppear 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s forwards;
 }
 .play-intro .anim-ai {
-  animation: fadeUp 0.65s ease 0.85s forwards;
+  animation: fadeUp 0.5s ease 0.34s forwards;
 }
 .play-intro .anim-ship {
-  animation: shipGlideIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
+  animation: shipGlideIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.46s forwards;
 }
 
 /* SLIDES 2 & 3: FULL CLEAN GAME IFRAMES (NO NOISE / NO BUTTON OVERLOAD) */
@@ -353,8 +363,58 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border: 1px solid #CBD5E1;
   background: #0B1120;
   position: relative;
+  display: flex;
+  flex-direction: column;
 }
+.iframe-frame.is-fullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  z-index: 9999 !important;
+  border: 0 !important;
+}
+.fs-top-bar {
+  display: none;
+  flex: none;
+  height: 44px;
+  padding: 0 18px;
+  background: #0F172A;
+  color: #FFFFFF;
+  border-bottom: 1px solid #1E293B;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.iframe-frame.is-fullscreen .fs-top-bar { display: flex; }
+.fs-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.fs-timer {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #FACC15;
+  letter-spacing: 0.04em;
+}
+.fs-x-btn {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+.fs-x-btn:hover { background: #FACC15; border-color: #FACC15; }
 .iframe-frame iframe {
+  flex: 1;
   width: 100%;
   height: 100%;
   border: 0;
@@ -493,16 +553,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
     <section class="slide active play-intro" id="slide0" aria-label="Intro">
       <div class="intro-grid">
         <div class="intro-copy">
-          <span class="intro-kicker">Global Export &amp; AI Bundle</span>
+          <span class="intro-kicker">1&times; Setup &middot; Global Export + Custom AI</span>
           <h1 class="intro-title">Global Export Store.<br>Bundled with AI.</h1>
           <p class="intro-sub">
-            Sell physical products worldwide bundled with ready-to-use AI software &mdash; e.g. <strong>Health Gear + Food Calorie AI</strong>, SaaS quiz apps, and 3D web games.
+            Sell export goods worldwide bundled with custom AI apps built from <strong>1 configuration</strong> &mdash; e.g. <strong>Health Gear + Calorie AI</strong>, SaaS quizzes, or 3D games.
           </p>
-          <p class="intro-note">Tap the right arrow to preview bundled interactive games &rarr;</p>
+          <p class="intro-note">Swipe or tap the arrow to see 2 live 1&times;-setup examples &rarr;</p>
         </div>
 
         <div class="art-stage" aria-label="Export Globe and Cargo Ship">
-<svg class="orig-hero-svg" viewBox="0 0 490 510" role="img" aria-label="Dotted world map with trade routes between countries, a container ship, and an AI assistant card">
+<svg class="orig-hero-svg" width="490" height="510" viewBox="0 0 490 510" role="img" aria-label="Dotted world map with trade routes between countries, a container ship, and an AI assistant card">
 <defs>
 <linearGradient id="be1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B8FFF"/><stop offset="1" stop-color="#1E3BD0"/></linearGradient>
 <linearGradient id="ne1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2F9E"/><stop offset="1" stop-color="#0B1440"/></linearGradient>
@@ -559,33 +619,47 @@ button { font: inherit; color: inherit; cursor: pointer; }
       </div>
     </section>
 
-    <!-- SLIDE 2: PLAYABLE SAAS AI QUIZ GAME IFRAME -->
+    <!-- SLIDE 2: EXAMPLE 1x SETUP — SAAS AI QUIZ GAME IFRAME (Auto Fullscreen 5s) -->
     <section class="slide" id="slide1" aria-label="SaaS AI Quiz">
       <div class="game-layout">
         <div class="game-head">
           <div class="game-title-line">
-            <h2>SaaS AI Quiz</h2>
-            <span>Bundled interactive quiz console included in your store</span>
+            <h2>Example: SaaS AI Quiz</h2>
+            <span>One example built with 1&times; setup &amp; bundled into your export store</span>
           </div>
         </div>
-        <div class="iframe-frame" onmouseenter="pauseAuto()" onmouseleave="resumeAuto()">
+        <div class="iframe-frame" id="quizFrameBox" onmouseenter="pauseAuto()" onmouseleave="resumeAuto()">
+          <div class="fs-top-bar">
+            <span>Example: SaaS AI Quiz (1&times; Setup Bundle Demo)</span>
+            <div class="fs-right">
+              <span class="fs-timer" id="quizFsTimer">Auto exit in 5s</span>
+              <button type="button" class="fs-x-btn" id="fsCloseQuiz" onclick="exitFrameFullscreen()" aria-label="Close Fullscreen">&times;</button>
+            </div>
+          </div>
           <iframe id="quizIframe" src="https://kuis-game-3d-console.pages.dev/" title="SaaS AI Quiz" allow="fullscreen; autoplay" loading="lazy"></iframe>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 3: PLAYABLE CARD ARENA 3D + SINGLE FINAL WAREHOUSE BUTTON -->
+    <!-- SLIDE 3: EXAMPLE 1x SETUP — CARD ARENA 3D (Auto-Start + Auto Fullscreen 5s) + FINAL WAREHOUSE CTA -->
     <section class="slide" id="slide2" aria-label="Card Arena 3D">
       <div class="game-layout">
         <div class="game-head">
           <div class="game-title-line">
-            <h2>Card Arena 3D</h2>
-            <span>Playable 3D web game bundled with your export storefront</span>
+            <h2>Example: Card Arena 3D</h2>
+            <span>Another 1&times; setup example ready to bundle with your export products</span>
           </div>
           <a href="catalog.html" class="btn-warehouse-final">Runnerflo Warehouse &rarr;</a>
         </div>
-        <div class="iframe-frame" onmouseenter="pauseAuto()" onmouseleave="resumeAuto()">
-          <iframe id="arenaIframe" src="/game/card-arena.html" title="Card Arena 3D" allow="fullscreen; autoplay" loading="lazy"></iframe>
+        <div class="iframe-frame" id="arenaFrameBox" onmouseenter="pauseAuto()" onmouseleave="resumeAuto()">
+          <div class="fs-top-bar">
+            <span>Example: Card Arena 3D (1&times; Setup Bundle Demo)</span>
+            <div class="fs-right">
+              <span class="fs-timer" id="arenaFsTimer">Auto exit in 5s</span>
+              <button type="button" class="fs-x-btn" id="fsCloseArena" onclick="exitFrameFullscreen()" aria-label="Close Fullscreen">&times;</button>
+            </div>
+          </div>
+          <iframe id="arenaIframe" src="about:blank" data-src="/game/card-arena.html?auto=1" title="Card Arena 3D" allow="fullscreen; autoplay"></iframe>
         </div>
       </div>
     </section>
@@ -608,6 +682,34 @@ button { font: inherit; color: inherit; cursor: pointer; }
   var DURATION = 9000;
   var elapsed = 0;
   var TICK = 100;
+  var fsInterval = null;
+  var fsRemaining = 0;
+
+  window.exitFrameFullscreen = function() {
+    if (fsInterval) { clearInterval(fsInterval); fsInterval = null; }
+    var q = document.getElementById('quizFrameBox');
+    var a = document.getElementById('arenaFrameBox');
+    if (q) q.classList.remove('is-fullscreen');
+    if (a) a.classList.remove('is-fullscreen');
+  };
+
+  function enterFrameFullscreen(boxId, timerId) {
+    window.exitFrameFullscreen();
+    var box = document.getElementById(boxId);
+    var tmr = document.getElementById(timerId);
+    if (!box) return;
+    box.classList.add('is-fullscreen');
+    fsRemaining = 5;
+    if (tmr) tmr.textContent = 'Auto exit in ' + fsRemaining + 's';
+    fsInterval = setInterval(function() {
+      fsRemaining--;
+      if (fsRemaining <= 0) {
+        window.exitFrameFullscreen();
+      } else if (tmr) {
+        tmr.textContent = 'Auto exit in ' + fsRemaining + 's';
+      }
+    }, 1000);
+  }
 
   function renderSlideState() {
     for (var i = 0; i < total; i++) {
@@ -628,13 +730,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
     }
     var cnt = document.getElementById('stepCount');
     if (cnt) cnt.textContent = '0' + (current + 1) + ' / 03';
+    var prevBtn = document.getElementById('btnEdgePrev');
+    if (prevBtn) prevBtn.disabled = (current === 0);
   }
 
   window.goSlide = function(idx, userTriggered) {
-    current = ((idx % total) + total) % total;
+    window.exitFrameFullscreen();
+    if (idx >= total) {
+      window.location.href = 'catalog.html';
+      return;
+    }
+    if (idx < 0) idx = 0;
+    current = idx;
     elapsed = 0;
     if (userTriggered && current > 0) manualStopped = true;
     else if (current === 0) manualStopped = false;
+
     if (current === 0) {
       var sl0 = document.getElementById('slide0');
       if (sl0) {
@@ -642,17 +753,38 @@ button { font: inherit; color: inherit; cursor: pointer; }
         void sl0.offsetWidth;
         sl0.classList.add('play-intro');
       }
+    } else if (current === 1) {
+      enterFrameFullscreen('quizFrameBox', 'quizFsTimer');
+    } else if (current === 2) {
+      manualStopped = true;
+      var af = document.getElementById('arenaIframe');
+      if (af) {
+        var curSrc = af.getAttribute('src');
+        var wantSrc = af.getAttribute('data-src') || '/game/card-arena.html?auto=1';
+        if (!curSrc || curSrc === 'about:blank') {
+          af.setAttribute('src', wantSrc);
+        } else {
+          try { af.contentWindow.postMessage('START_ARENA', '*'); } catch (e) {}
+        }
+      }
+      enterFrameFullscreen('arenaFrameBox', 'arenaFsTimer');
     }
+
     var activeFill = document.getElementById('fill' + current);
     if (activeFill) activeFill.style.width = manualStopped ? '100%' : '0%';
     renderSlideState();
   };
 
   window.nextSlide = function() {
+    if (current >= total - 1) {
+      window.location.href = 'catalog.html';
+      return;
+    }
     window.goSlide(current + 1, true);
   };
 
   window.prevSlide = function() {
+    if (current <= 0) return;
     window.goSlide(current - 1, true);
   };
 
@@ -660,7 +792,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   window.resumeAuto = function() { paused = false; };
 
   document.addEventListener('keydown', function(e) {
-    if (e.key === 'ArrowRight') window.nextSlide();
+    if (e.key === 'Escape') window.exitFrameFullscreen();
+    else if (e.key === 'ArrowRight') window.nextSlide();
     else if (e.key === 'ArrowLeft') window.prevSlide();
   });
 
@@ -684,12 +817,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
   setInterval(function() {
     if (paused || manualStopped) return;
+    if (current >= 2) return;
     elapsed += TICK;
     var pct = Math.min(100, (elapsed / DURATION) * 100);
     var fill = document.getElementById('fill' + current);
     if (fill) fill.style.width = pct.toFixed(1) + '%';
     if (elapsed >= DURATION) {
-      window.goSlide((current + 1) % total, false);
+      window.goSlide(current + 1, false);
     }
   }, TICK);
 
