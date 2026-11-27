@@ -371,17 +371,34 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 }
 
 @media (max-width: 768px) {
-  .wrap { padding: 0 16px; }
+  .wrap { padding: 0 14px; }
+  #cv, .hero::before { display: none !important; }
+  .badge b { animation: none !important; }
+  .js .rv { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .game-box:hover, .card:hover, .chips button:hover { transform: none !important; }
   .hero {
-    padding: 80px 14px 32px;
+    margin-top: 0 !important;
+    padding: 24px 14px 28px;
     min-height: auto;
   }
   .hero h1 {
-    font-size: clamp(28px, 8.2vw, 42px);
-    line-height: 1.08;
-    margin-top: 14px;
-    letter-spacing: -0.03em;
+    font-size: clamp(24px, 7.2vw, 34px);
+    line-height: 1.1;
+    margin-top: 12px;
+    letter-spacing: -0.025em;
   }
+  .showcase-filter-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    width: 100%;
+  }
+  .showcase-filter-tabs::-webkit-scrollbar { display: none; }
+  .filter-tab { flex: none; white-space: nowrap; font-size: 11.5px; padding: 6px 11px; }
+  .games-section-header { padding: 0 4px 12px; }
+  .games-section-title { font-size: 20px; }
   .hero .sub {
     font-size: 14px;
     line-height: 1.5;
@@ -1168,6 +1185,155 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   color: #0b7a5a;
   font-weight: 600;
 }
+
+/* KYC Identity & Payout Channel Selector (Focus on /home) */
+.rf-kyc-box {
+  margin-bottom: 18px;
+  border: 2px solid #111114;
+  background: #ffffff;
+  padding: 18px;
+}
+.rf-kyc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #d6d6dc;
+}
+.rf-kyc-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111114;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.rf-kyc-sub {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #475569;
+}
+.rf-kyc-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.rf-kyc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.rf-kyc-field.full { grid-column: 1 / -1; }
+.rf-kyc-field label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.rf-kyc-field input, .rf-kyc-field textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #111114;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  border-radius: 0;
+}
+.rf-kyc-field input:focus, .rf-kyc-field textarea:focus {
+  border-color: #5b4cf0;
+  background: #ffffff;
+}
+.rf-payout-lbl {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+.rf-payout-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.rf-pay-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #111114;
+  cursor: pointer;
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: border-color .15s, background .15s;
+}
+.rf-pay-opt:hover { border-color: #111114; }
+.rf-pay-opt.selected {
+  border: 2px solid #5b4cf0;
+  background: #ecebff;
+}
+.rf-pay-logo {
+  width: 34px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+.rf-kyc-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.rf-kyc-btn {
+  padding: 11px 20px;
+  background: #5b4cf0;
+  border: 1px solid #5b4cf0;
+  color: #ffffff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rf-kyc-btn:hover { background: #4538c9; }
+.rf-kyc-status {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0b7a5a;
+}
+.rf-kyc-status.err { color: #d1431f; }
+@media (max-width: 768px) {
+  .rf-db-band { padding: 14px 12px 18px !important; }
+  .rf-db-top { margin-bottom: 12px; padding-bottom: 10px; gap: 8px; }
+  .rf-db-top h2 { font-size: 14.5px; }
+  .rf-kyc-box { padding: 12px; margin-bottom: 12px; }
+  .rf-kyc-title { font-size: 13px; }
+  .rf-kyc-fields { grid-template-columns: 1fr; gap: 10px; }
+  .rf-payout-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .rf-pay-opt { padding: 7px 8px; font-size: 11.5px; }
+  .rf-kyc-btn { width: 100%; text-align: center; }
+  .rf-hitl-box { padding: 12px; margin-bottom: 12px; }
+  .rf-hitl-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .rf-hitl-ws-btn { width: 100%; justify-content: center; }
+  .rf-db-panel { padding: 12px; }
+}
 </style>
 </head>
 <body>
@@ -1228,11 +1394,98 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 <section id="rf-enterprise-dashboard">
   <div class="rf-db-band">
     <div class="rf-db-top">
-      <h2>Riwayat Konfigurasi Toko Ekspor &amp; AI Anda</h2>
+      <h2>Pusat Data Diri, Pencairan &amp; Toko Ekspor Anda</h2>
       <div class="rf-db-top-right">
-        <span class="rf-db-active-pill" id="rfDbStagePill">VERIFIKASI TIM RUNNERFLO &middot; HARI 1 / 7</span>
+        <span class="rf-db-active-pill" id="rfDbStagePill">HUMAN-IN-THE-LOOP &middot; HARI 1 / 7</span>
         <span class="rf-db-tag" id="rfDbTenant">KODE TOKO: -</span>
       </div>
+    </div>
+
+    <!-- Utama di /home: Form Data Diri, KTP & Rekening Pencairan -->
+    <div class="rf-kyc-box" id="rfKycBox" aria-label="Formulir Data Diri dan Pencairan Partner">
+      <div class="rf-kyc-head">
+        <span class="rf-kyc-title">1. Data Diri, KTP &amp; Rekening Pencairan Dana Penjualan</span>
+        <span class="rf-db-tag" id="rfKycSavedTag" style="color:#b45309;font-weight:700">BELUM DILENGKAPI</span>
+      </div>
+      <p class="rf-kyc-sub">
+        Barang toko dan AI SaaS Anda sudah tercatat. Lengkapi identitas resmi (KTP) dan rekening/e-wallet tujuan pencairan agar tim Runnerflo dapat memverifikasi dan menyalurkan hasil penjualan ekspor Anda.
+      </p>
+      <form id="rfKycForm" onsubmit="return window.rfSaveOwnerProfile(event)">
+        <div class="rf-kyc-fields">
+          <div class="rf-kyc-field">
+            <label for="kycName">Nama Lengkap (Sesuai KTP)</label>
+            <input id="kycName" type="text" required placeholder="Contoh: Budi Santoso">
+          </div>
+          <div class="rf-kyc-field">
+            <label for="kycKtp">Nomor KTP / NIK (16 Digit)</label>
+            <input id="kycKtp" type="text" inputmode="numeric" maxlength="16" required placeholder="Contoh: 3273xxxxxxxxxxxx">
+          </div>
+          <div class="rf-kyc-field">
+            <label for="kycPhone">Nomor WhatsApp Aktif</label>
+            <input id="kycPhone" type="tel" required placeholder="Contoh: 0812xxxxxxxx">
+          </div>
+          <div class="rf-kyc-field">
+            <label for="kycCity">Kota &amp; Kode Pos</label>
+            <input id="kycCity" type="text" required placeholder="Contoh: Bandung, 40115">
+          </div>
+          <div class="rf-kyc-field full">
+            <label for="kycAddress">Alamat Lengkap (Domisili / Gudang Partner)</label>
+            <textarea id="kycAddress" rows="2" required placeholder="Nama jalan, RT/RW, kelurahan, kecamatan..."></textarea>
+          </div>
+        </div>
+
+        <span class="rf-payout-lbl">Pilih Bank atau E-Wallet Resmi untuk Pencairan Hasil Penjualan</span>
+        <div class="rf-payout-grid" id="rfPayoutGrid" role="radiogroup" aria-label="Metode Pencairan">
+          <button type="button" class="rf-pay-opt selected" data-pay="BCA" onclick="window.rfSelectPayout('BCA', this)">
+            <span class="rf-pay-logo" style="background:#0060AF"><svg width="30" height="14" viewBox="0 0 60 28"><text x="30" y="19" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="900" font-size="14">BCA</text></svg></span>
+            <span>Bank BCA</span>
+          </button>
+          <button type="button" class="rf-pay-opt" data-pay="Mandiri" onclick="window.rfSelectPayout('Mandiri', this)">
+            <span class="rf-pay-logo" style="background:#003D79"><svg width="30" height="16" viewBox="0 0 60 32"><path d="M8 9c12-4 28 3 44-3" stroke="#FFB700" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="30" y="24" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="800" font-size="9">mandiri</text></svg></span>
+            <span>Mandiri</span>
+          </button>
+          <button type="button" class="rf-pay-opt" data-pay="BRI" onclick="window.rfSelectPayout('BRI', this)">
+            <span class="rf-pay-logo" style="background:#00529C"><svg width="30" height="14" viewBox="0 0 60 28"><text x="30" y="19" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="900" font-size="14">BRI</text></svg></span>
+            <span>Bank BRI</span>
+          </button>
+          <button type="button" class="rf-pay-opt" data-pay="BNI" onclick="window.rfSelectPayout('BNI', this)">
+            <span class="rf-pay-logo" style="background:#005E6A"><svg width="30" height="14" viewBox="0 0 60 28"><rect x="0" y="21" width="60" height="7" fill="#F15A23"/><text x="30" y="17" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="900" font-size="13">BNI</text></svg></span>
+            <span>Bank BNI</span>
+          </button>
+          <button type="button" class="rf-pay-opt" data-pay="GoPay" onclick="window.rfSelectPayout('GoPay', this)">
+            <span class="rf-pay-logo" style="background:#00AED6"><svg width="28" height="18" viewBox="0 0 36 24"><rect x="3" y="4" width="24" height="16" rx="4" fill="#fff"/><circle cx="24" cy="12" r="3.5" fill="#00AED6"/><circle cx="11" cy="12" r="2.5" fill="#00880F"/></svg></span>
+            <span>GoPay</span>
+          </button>
+          <button type="button" class="rf-pay-opt" data-pay="OVO" onclick="window.rfSelectPayout('OVO', this)">
+            <span class="rf-pay-logo" style="background:#4C3494"><svg width="26" height="18" viewBox="0 0 36 24"><circle cx="18" cy="12" r="7.5" fill="none" stroke="#fff" stroke-width="3.2"/></svg></span>
+            <span>OVO</span>
+          </button>
+          <button type="button" class="rf-pay-opt" data-pay="DANA" onclick="window.rfSelectPayout('DANA', this)">
+            <span class="rf-pay-logo" style="background:#118EEA"><svg width="28" height="18" viewBox="0 0 36 24"><path d="M5 12c5-4 9 4 14 0s8-2 12 1" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span>
+            <span>DANA</span>
+          </button>
+          <button type="button" class="rf-pay-opt" data-pay="ShopeePay" onclick="window.rfSelectPayout('ShopeePay', this)">
+            <span class="rf-pay-logo" style="background:#EE4D2D"><svg width="28" height="18" viewBox="0 0 36 24"><rect x="7" y="4" width="22" height="16" rx="3" fill="#fff"/><text x="18" y="16" text-anchor="middle" fill="#EE4D2D" font-family="Arial,sans-serif" font-weight="900" font-size="11">S</text></svg></span>
+            <span>ShopeePay</span>
+          </button>
+        </div>
+
+        <div class="rf-kyc-fields">
+          <div class="rf-kyc-field">
+            <label for="kycAccNo" id="kycAccLbl">Nomor Rekening / No. HP (<span id="kycMethodSpan">BCA</span>)</label>
+            <input id="kycAccNo" type="text" inputmode="numeric" required placeholder="Masukkan nomor rekening / e-wallet">
+          </div>
+          <div class="rf-kyc-field">
+            <label for="kycAccHolder">Nama Pemilik Rekening / Akun</label>
+            <input id="kycAccHolder" type="text" required placeholder="Harus sesuai nama pemilik rekening">
+          </div>
+        </div>
+
+        <div class="rf-kyc-foot">
+          <button type="submit" class="rf-kyc-btn" id="kycSaveBtn">Simpan Data Diri &amp; Rekening Pencairan &rarr;</button>
+          <div class="rf-kyc-status" id="kycStatus"></div>
+        </div>
+      </form>
     </div>
 
     <div class="rf-hitl-box" aria-label="Status Penyiapan 7 Hari dan Human-in-the-Loop">
@@ -2633,7 +2886,7 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el))}catch(e){document.d
 <script>
 // ===== RUNNERFLO ENTERPRISE INVITATION GATE & DASHBOARD CONTROLLER (FORMAL) =====
 (function(){
-  window.addEventListener('DOMContentLoaded', function(){
+  function initEnterpriseDash(){
     const tenantId = localStorage.getItem('runnerflo_tenant_id') || ('rf-' + Date.now().toString(36));
     localStorage.setItem('runnerflo_tenant_id', tenantId);
     const friendlyCode = tenantId.toUpperCase().replace(/^TENANT_/, 'RF-').slice(0, 12);
@@ -2863,7 +3116,101 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el))}catch(e){document.d
         renderDashboard();
       }, 700);
     };
-  });
+    let selectedPayoutMethod = 'BCA';
+    window.rfSelectPayout = function(method, btnEl) {
+      selectedPayoutMethod = method;
+      document.querySelectorAll('#rfPayoutGrid .rf-pay-opt').forEach(function(b){ b.classList.remove('selected'); });
+      if (btnEl) btnEl.classList.add('selected');
+      const sp = document.getElementById('kycMethodSpan');
+      if (sp) sp.textContent = method;
+    };
+
+    window.rfSaveOwnerProfile = function(e) {
+      if (e) e.preventDefault();
+      const name = (document.getElementById('kycName')?.value || '').trim();
+      const ktp = (document.getElementById('kycKtp')?.value || '').replace(/\D+/g, '');
+      const phone = (document.getElementById('kycPhone')?.value || '').trim();
+      const city = (document.getElementById('kycCity')?.value || '').trim();
+      const address = (document.getElementById('kycAddress')?.value || '').trim();
+      const accNo = (document.getElementById('kycAccNo')?.value || '').trim();
+      const accHolder = (document.getElementById('kycAccHolder')?.value || '').trim();
+      const statusEl = document.getElementById('kycStatus');
+
+      if (!name || ktp.length < 16 || !phone || !address || !accNo || !accHolder) {
+        if (statusEl) {
+          statusEl.className = 'rf-kyc-status err';
+          statusEl.textContent = 'Mohon lengkapi nama, NIK KTP 16 digit, alamat, dan detail rekening pencairan.';
+        }
+        return false;
+      }
+
+      const profile = {
+        tenantId,
+        name,
+        ktp,
+        phone,
+        city,
+        address,
+        payoutMethod: selectedPayoutMethod,
+        accountNumber: accNo,
+        accountHolder: accHolder,
+        savedAt: new Date().toISOString()
+      };
+      try { localStorage.setItem('runnerflo_owner_profile', JSON.stringify(profile)); } catch(err){}
+      try {
+        fetch('/api/storage?action=save&paasId=' + encodeURIComponent(tenantId) + '&path=owner_profile.json', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tenantId, path: 'owner_profile.json', content: JSON.stringify(profile), projectName: 'Global Export Store' })
+        }).catch(function(){});
+      } catch(err){}
+
+      const tag = document.getElementById('rfKycSavedTag');
+      if (tag) {
+        tag.textContent = 'TERSIMPAN · ' + selectedPayoutMethod.toUpperCase();
+        tag.style.color = '#0b7a5a';
+      }
+      if (statusEl) {
+        statusEl.className = 'rf-kyc-status';
+        statusEl.textContent = '✓ Data diri & rekening ' + selectedPayoutMethod + ' (' + accNo + ') tersimpan untuk pencairan & review tim Runnerflo.';
+      }
+      return false;
+    };
+
+    try {
+      const profRaw = localStorage.getItem('runnerflo_owner_profile');
+      if (profRaw) {
+        const p = JSON.parse(profRaw);
+        if (p.name && document.getElementById('kycName')) document.getElementById('kycName').value = p.name;
+        if (p.ktp && document.getElementById('kycKtp')) document.getElementById('kycKtp').value = p.ktp;
+        if (p.phone && document.getElementById('kycPhone')) document.getElementById('kycPhone').value = p.phone;
+        if (p.city && document.getElementById('kycCity')) document.getElementById('kycCity').value = p.city;
+        if (p.address && document.getElementById('kycAddress')) document.getElementById('kycAddress').value = p.address;
+        if (p.accountNumber && document.getElementById('kycAccNo')) document.getElementById('kycAccNo').value = p.accountNumber;
+        if (p.accountHolder && document.getElementById('kycAccHolder')) document.getElementById('kycAccHolder').value = p.accountHolder;
+        if (p.payoutMethod) {
+          const btn = document.querySelector('#rfPayoutGrid .rf-pay-opt[data-pay="' + p.payoutMethod + '"]');
+          window.rfSelectPayout(p.payoutMethod, btn);
+        }
+        const tag = document.getElementById('rfKycSavedTag');
+        const statusEl = document.getElementById('kycStatus');
+        if (tag && p.payoutMethod) {
+          tag.textContent = 'TERSIMPAN · ' + p.payoutMethod.toUpperCase();
+          tag.style.color = '#0b7a5a';
+        }
+        if (statusEl && p.accountNumber) {
+          statusEl.className = 'rf-kyc-status';
+          statusEl.textContent = '✓ Tersimpan: ' + (p.payoutMethod || '') + ' (' + p.accountNumber + ')';
+        }
+      }
+    } catch(err){}
+  }
+
+  if (document.readyState === 'loading') {
+    window.addEventListener('DOMContentLoaded', initEnterpriseDash);
+  } else {
+    initEnterpriseDash();
+  }
 })();
 </script>
 </body>

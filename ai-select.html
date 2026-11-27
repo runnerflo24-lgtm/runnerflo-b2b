@@ -345,10 +345,39 @@ h1,h2,h3{color:var(--ink);margin:0;text-wrap:balance}
 .ai-dock-val{font-size:14.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ai-dock-btn{height:44px;padding:0 24px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
 .ai-dock-btn:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
-@media(max-width:680px){
+@media(max-width:760px){
+  .stepnav{height:44px;padding:0 12px}
+  .sbrand{font-size:13.5px}
   .steps{display:none}
-  .ai-dock-in{flex-direction:column;align-items:stretch;gap:8px}
-  .ai-dock-btn{width:100%;justify-content:center}
+  .intro{padding-block:8px 6px}
+  .intro h1{font-size:19px}
+  .intro p{font-size:12px;margin-top:2px}
+  .intro .facts{display:grid;grid-template-columns:repeat(3,auto);width:100%;margin-top:6px;overflow-x:auto}
+  .facts span{padding:5px 8px;font-size:10.5px;white-space:nowrap}
+  .vendor-health-banner{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:6px 8px!important;margin-top:8px!important;gap:6px!important}
+  .vendor-health-banner::-webkit-scrollbar{display:none}
+  .vbadge,.vsync-btn{flex:none!important;white-space:nowrap;padding:4px 9px!important;font-size:11px!important;height:auto!important}
+  .sec{padding-block:10px 0}
+  .exh{gap:8px;margin-bottom:8px}
+  .exh h2{font-size:18px}
+  .exh .cnt{font-size:11px;margin-left:6px}
+  .tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;width:100%;flex-wrap:nowrap}
+  .search,.search input,.search input:focus{width:100%;height:36px;font-size:13px}
+  .fsb{height:36px;padding:0 10px;font-size:12px;white-space:nowrap}
+  .pills{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px;margin-bottom:10px;padding-bottom:2px}
+  .pills::-webkit-scrollbar{display:none}
+  .pillb{flex:none;height:32px;padding:0 12px;font-size:12px;white-space:nowrap}
+  .reqbar{padding:8px 10px;margin-bottom:10px;gap:6px}
+  .reqbar>div>b{font-size:12.5px}
+  .reqbar span{font-size:11.5px;line-height:1.35}
+  .reqbar .btn.pri{display:none}
+  .ai-dock{padding:8px 12px}
+  .ai-dock-in{flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
+  .ai-dock-sel{flex:1;min-width:0;gap:8px}
+  .ai-dock-art{width:34px;height:34px}
+  .ai-dock-lbl{font-size:9px}
+  .ai-dock-val{font-size:12px}
+  .ai-dock-btn{width:auto;height:38px;padding:0 12px;font-size:11px;flex:none}
 }
 </style>
 </head>

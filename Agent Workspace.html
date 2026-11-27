@@ -563,7 +563,17 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
   .ws-bar-dots {
     display: none !important;
   }
-  .sbar { padding: 6px 8px !important; gap: 5px !important; flex-wrap: nowrap !important; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .work.ws-stage-1, .work.ws-stage-1 .chat, .work.ws-stage-1 .side { min-width: 0 !important; max-width: 100% !important; overflow-x: hidden !important; }
+  .work.ws-stage-1 .chat { height: 60dvh !important; min-height: 360px !important; max-height: 520px !important; }
+  .work.ws-stage-1 .side { height: 62dvh !important; min-height: 380px !important; }
+  .dock-header-bar, .saas-quick-chips, .sug, .status { max-width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; scrollbar-width: none; flex-wrap: nowrap !important; }
+  .sbar { padding: 6px 8px !important; gap: 6px !important; flex-wrap: wrap !important; align-items: center !important; }
+  .sbar .spacer { display: none !important; }
+  .sbar #modes { order: 3 !important; width: 100% !important; display: flex !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; scrollbar-width: none; }
+  .sbar #rfHitlSbarBtn { margin-left: auto !important; font-size: 10.5px !important; padding: 4px 8px !important; }
+  .sbar #btnPublish { padding: 4px 10px !important; font-size: 11px !important; }
+  .rf-hitl-strip { padding: 6px 10px !important; gap: 6px !important; }
+  .rf-hitl-actions { width: 100%; justify-content: flex-start; }
   .toggle button {
     padding: 5px 8px !important;
     font-size: 11.5px !important;
@@ -7681,8 +7691,9 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
 </script>
 
 <!-- Standalone Read-Only 7-Day Human-in-the-Loop Detail Modal (Zero impact on Workspace backend/AI) -->
-<div id="rfHitlModal" class="rf-modal-backdrop" hidden>
-  <div class="rf-modal-card" style="padding:22px;border-radius:0;color:var(--fg)">
+<div id="rfHitlModal" class="rf-modal-backdrop" hidden style="align-items:flex-start;padding:12px;overflow-y:auto;-webkit-overflow-scrolling:touch">
+  <div class="rf-modal-card" style="margin:auto;width:100%;max-width:500px;max-height:calc(100dvh - 24px);overflow-y:auto;padding:16px;border-radius:0;color:var(--fg);box-sizing:border-box">
+
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;border-bottom:1px solid var(--line);padding-bottom:10px">
       <div>
         <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.06em">Timeline Penyiapan Bundling Toko + AI SaaS</div>
@@ -7754,9 +7765,9 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
           var isAct = !isDone && ((ph.day === 1 && elapsedDay === 1) || (ph.day === 2 && elapsedDay <= 2) || (ph.day === 4 && elapsedDay >= 3 && elapsedDay <= 5) || (ph.day === 7 && elapsedDay >= 6));
           var borderCol = isDone ? '#16a35f' : (isAct ? 'var(--accent)' : 'var(--line)');
           var statusLbl = isDone ? 'SELESAI' : (isAct ? 'TAHAP AKTIF' : 'TERJADWAL');
-          return '<div style="padding:9px 11px;border:1px solid ' + borderCol + ';background:var(--bg)">' +
-            '<div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;font-weight:700;margin-bottom:2px"><span>' + ph.title + '</span><span>' + statusLbl + '</span></div>' +
-            '<div style="font-size:12px;color:var(--muted)">' + ph.desc + '</div></div>';
+          return '<div style="padding:8px 10px;border:1px solid ' + borderCol + ';background:var(--bg)">' +
+            '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-family:var(--font-mono);font-size:10.5px;font-weight:700;margin-bottom:3px"><span style="flex:1;min-width:0">' + ph.title + '</span><span style="flex:none;white-space:nowrap">' + statusLbl + '</span></div>' +
+            '<div style="font-size:11.5px;color:var(--muted);line-height:1.4">' + ph.desc + '</div></div>';
         }).join('');
       }
     }
