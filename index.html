@@ -118,8 +118,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* MINIMAL TOP STRIP (NO EXTRA BADGES/BUTTONS) */
 .win-head {
   flex: none;
-  height: 46px;
-  padding: 0 24px;
+  height: 38px;
+  padding: 0 18px;
   border-bottom: 1px solid var(--line);
   background: #FFFFFF;
   display: flex;
@@ -201,9 +201,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   width: 100%;
   min-width: 0;
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: clamp(20px, 3vw, 48px);
-  padding: clamp(22px, 3vw, 44px) clamp(58px, 5vw, 76px);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(20px, 2.8vw, 44px);
+  padding: clamp(16px, 2vw, 28px) clamp(52px, 4.5vw, 68px);
   align-items: center;
 }
 .intro-copy {
@@ -213,33 +213,33 @@ button { font: inherit; color: inherit; cursor: pointer; }
   min-width: 0;
 }
 .intro-kicker {
-  font-size: 11px;
+  font-size: clamp(12px, 1vw, 14px);
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent);
 }
 .intro-title {
-  margin-top: 14px;
-  font-size: clamp(28px, 3.3vw, 48px);
-  line-height: 1.05;
+  margin-top: 10px;
+  font-size: clamp(34px, 4.4vw, 66px);
+  line-height: 1.02;
   font-weight: 800;
   letter-spacing: -0.03em;
   color: var(--ink);
 }
 .intro-sub {
   margin-top: 16px;
-  font-size: clamp(14px, 1.25vw, 17px);
-  line-height: 1.55;
+  font-size: clamp(16px, 1.55vw, 22px);
+  line-height: 1.48;
   color: var(--text);
-  max-width: 42ch;
+  max-width: 36ch;
 }
 .intro-sub strong { color: var(--ink); font-weight: 700; }
 .intro-note {
   margin-top: 22px;
   padding-top: 14px;
   border-top: 1px solid var(--line);
-  font-size: 12.5px;
+  font-size: clamp(13px, 1.1vw, 16px);
   font-weight: 600;
   color: var(--muted);
 }
@@ -258,13 +258,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px;
+  padding: 4px;
 }
 .orig-hero-svg {
   width: 100%;
-  height: auto;
-  aspect-ratio: 490 / 510;
-  max-width: min(560px, 100%);
+  height: 100%;
+  max-width: 100%;
   max-height: 100%;
   display: block;
 }
@@ -306,20 +305,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
   animation: shipGlideIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 }
 
-/* SLIDES 2 & 3: FULL CLEAN GAME IFRAMES (NO NOISE / NO BUTTON OVERLOAD) */
+/* SLIDES 2 & 3: FULL CLEAN GAME IFRAMES (FILL NEARLY 100% OF INNER WINDOW) */
 .game-layout {
   height: 100%;
   width: 100%;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  padding: 14px clamp(58px, 5vw, 72px) 16px;
-  gap: 10px;
+  padding: 6px 10px 10px;
+  gap: 6px;
 }
 .game-head {
   flex: none;
   width: 100%;
   min-width: 0;
+  padding: 0 4px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -539,8 +539,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   }
 
   .game-layout {
-    padding: 10px 44px 12px;
-    gap: 8px;
+    padding: 6px 8px 8px;
+    gap: 6px;
   }
   .game-head {
     flex-wrap: nowrap;

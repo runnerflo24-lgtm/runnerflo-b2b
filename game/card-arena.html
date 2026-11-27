@@ -506,11 +506,11 @@ function initThree(){
 
 function fitCamera(){
   const asp=innerWidth/innerHeight;camera.aspect=asp;
-  const d=clamp(33/asp,17,42),pitch=54*Math.PI/180,zt=.5;
+  const d=clamp(28.5/asp,13.6,39),pitch=52*Math.PI/180,zt=.25;
   camera.position.set(0,d*Math.sin(pitch),zt+d*Math.cos(pitch));camera.lookAt(0,0,zt);camera.updateProjectionMatrix();
   const HD=5,vh=Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*HD;
-  hand.vh=vh;hand.availW=2*vh*asp*.78;hand.s=Math.min(.6,hand.availW/(CW*(asp<1?2.3:3.3)));
-  hand.group.position.set(0,-vh*(asp<1?.4:.56),-HD);
+  hand.vh=vh;hand.availW=2*vh*asp*.82;hand.s=Math.min(asp>=1?.62:.6,hand.availW/(CW*(asp<1?2.3:3.2)));
+  hand.group.position.set(0,-vh*(asp<1?.4:.48),-HD);
 }
 
 /* ============================ 3D CARDS ============================ */
