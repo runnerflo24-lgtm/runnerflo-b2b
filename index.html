@@ -220,28 +220,77 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: var(--accent);
 }
 .intro-title {
-  margin-top: 10px;
-  font-size: clamp(34px, 4.4vw, 66px);
-  line-height: 1.02;
+  margin-top: 8px;
+  font-size: clamp(30px, 3.6vw, 54px);
+  line-height: 1.03;
   font-weight: 800;
   letter-spacing: -0.03em;
   color: var(--ink);
 }
 .intro-sub {
-  margin-top: 16px;
-  font-size: clamp(16px, 1.55vw, 22px);
+  margin-top: 12px;
+  font-size: clamp(14.5px, 1.28vw, 18px);
   line-height: 1.48;
   color: var(--text);
-  max-width: 36ch;
+  max-width: 44ch;
 }
 .intro-sub strong { color: var(--ink); font-weight: 700; }
-.intro-note {
-  margin-top: 22px;
-  padding-top: 14px;
+
+/* EDUCATIONAL BUNDLE PAIRING TABLE (PHYSICAL STORE + DIFFERENT AI SAAS PER NICHE) */
+.bundle-matrix {
+  margin-top: 16px;
+  border: 1px solid #0F172A;
+  background: #F8FAFC;
+  width: 100%;
+  max-width: 540px;
+}
+.bm-head {
+  padding: 7px 12px;
+  background: #0F172A;
+  color: #FFFFFF;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.bm-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1.15fr;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
   border-top: 1px solid var(--line);
-  font-size: clamp(13px, 1.1vw, 16px);
-  font-weight: 600;
+  font-size: clamp(12px, 1.05vw, 13.5px);
+}
+.bm-store {
+  font-weight: 700;
+  color: var(--ink);
+}
+.bm-plus {
+  font-weight: 800;
+  color: var(--accent);
+}
+.bm-saas {
+  font-weight: 700;
+  color: #1D4ED8;
+}
+.bm-saas small {
+  display: block;
+  font-weight: 500;
+  font-size: 11px;
   color: var(--muted);
+}
+
+.intro-note {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 700;
+  color: var(--ink);
 }
 
 /* RIGHT ARTWORK FRAME (SHARP SQUARE, ORIGINAL 7533a24 GLOBE & SHIP SVG UNTOUCHED) */
@@ -523,14 +572,27 @@ button { font: inherit; color: inherit; cursor: pointer; }
     align-content: start;
   }
   .intro-title {
-    margin-top: 8px;
-    font-size: 25px;
+    margin-top: 6px;
+    font-size: 22px;
   }
   .intro-sub {
-    margin-top: 8px;
-    font-size: 13.5px;
-    line-height: 1.45;
+    margin-top: 6px;
+    font-size: 12.5px;
+    line-height: 1.4;
   }
+  .bundle-matrix {
+    margin-top: 8px;
+  }
+  .bm-head {
+    padding: 5px 8px;
+    font-size: 9.5px;
+  }
+  .bm-row {
+    padding: 5px 8px;
+    font-size: 11px;
+    gap: 6px;
+  }
+  .bm-saas small { display: none; }
   .intro-note { display: none; }
   .art-stage {
     height: 100%;
@@ -606,12 +668,33 @@ button { font: inherit; color: inherit; cursor: pointer; }
     <section class="slide active play-intro" id="slide0" aria-label="Intro">
       <div class="intro-grid">
         <div class="intro-copy">
-          <span class="intro-kicker">1&times; Setup &middot; Global Export + Custom AI</span>
+          <span class="intro-kicker">1&times; Setup &middot; Physical Export Shop + Bundled AI SaaS</span>
           <h1 class="intro-title">Global Export Store.<br>Bundled with AI.</h1>
           <p class="intro-sub">
-            Sell export goods worldwide bundled with custom AI apps built from <strong>1 configuration</strong> &mdash; e.g. <strong>Health Gear + Calorie AI</strong>, SaaS quizzes, or 3D games.
+            One setup launches your physical export store <strong>paired with a distinct AI SaaS built for your product category</strong> &mdash; not a generic template.
           </p>
-          <p class="intro-note">Swipe or tap the arrow to see 2 live 1&times;-setup examples &rarr;</p>
+          <div class="bundle-matrix" aria-label="Store and AI SaaS Bundle Examples">
+            <div class="bm-head">
+              <span>Your Export Goods</span>
+              <span>Bundled AI SaaS Output</span>
+            </div>
+            <div class="bm-row">
+              <span class="bm-store">Health &amp; Fitness</span>
+              <span class="bm-plus">+</span>
+              <span class="bm-saas">Food Calorie &amp; Nutrition AI<small>Buyers scan meals &amp; track calories</small></span>
+            </div>
+            <div class="bm-row">
+              <span class="bm-store">Skincare &amp; Beauty</span>
+              <span class="bm-plus">+</span>
+              <span class="bm-saas">AI Skin Analyzer SaaS<small>Product buyers get instant skin check</small></span>
+            </div>
+            <div class="bm-row">
+              <span class="bm-store">Edu, Hobby &amp; Merch</span>
+              <span class="bm-plus">+</span>
+              <span class="bm-saas">SaaS AI Quiz &amp; 3D Game<small>Live examples on next 2 slides &rarr;</small></span>
+            </div>
+          </div>
+          <p class="intro-note">1. Pick Goods &rarr; 2. Pick AI &rarr; 3. Runnerflo Team Verifies (~7 Days) &rarr; Track Live in Workspace</p>
         </div>
 
         <div class="art-stage" aria-label="Export Globe and Cargo Ship">

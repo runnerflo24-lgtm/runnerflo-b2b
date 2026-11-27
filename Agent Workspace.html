@@ -71,7 +71,7 @@ input, textarea { font: inherit; color: inherit; }
 button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 svg { display: block; flex: none; }
 .spacer { flex: 1; }
-.app { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%; min-width: 0; }
+.app { display: grid; grid-template-rows: auto auto minmax(0, 1fr); height: 100%; min-width: 0; }
 
 /* top bar */
 .topbar {
@@ -433,7 +433,7 @@ pre.code { margin: 0; background: transparent; color: var(--code-fg, #c9d1d9); p
 
 /* Hide top topbar when expand mode is active */
 body.ws-stage-1-active .topbar,
-body.ws-stage-2-active .topbar {
+body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-stage-2-active .rf-hitl-strip {
   display: none !important;
 }
 
@@ -1313,6 +1313,72 @@ body.ws-stage-2-active .topbar {
 }
 </style>
 
+<style>
+/* -- Passive Read-Only 7-Day HITL Verification Banner (UI Only, Zero Backend/AI Touch) -- */
+.rf-hitl-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 7px max(14px, env(safe-area-inset-right, 0px)) 7px max(14px, env(safe-area-inset-left, 0px));
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--fg);
+}
+.rf-hitl-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.rf-hitl-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.rf-hitl-summary {
+  color: var(--muted);
+  font-size: 12px;
+}
+.rf-hitl-summary strong { color: var(--fg); }
+.rf-hitl-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.rf-hitl-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.rf-hitl-btn:hover { border-color: var(--accent); color: var(--accent); }
+.rf-hitl-close {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 15px;
+  border: 1px solid transparent;
+}
+.rf-hitl-close:hover { color: var(--fg); border-color: var(--line); }
+</style>
 <div class="app">
   <header class="topbar">
     <a href="index.html" class="brand" title="Return to Home" style="text-decoration:none;color:inherit"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8L10 3Zm8 9l.9 2.6 2.6.9-2.6.9L18 19l-.9-2.6-2.6-.9 2.6-.9L18 12Z"/></svg></i><span>Runnerflo Workspace</span></a>
@@ -1322,6 +1388,21 @@ body.ws-stage-2-active .topbar {
     <span class="plan" id="topPlanBadge">Pro Workspace</span>
     <span class="me-av" aria-hidden="true">NW</span>
   </header>
+
+  <!-- Standalone Read-Only 7-Day Human-in-the-Loop Verification Strip -->
+  <section class="rf-hitl-strip" id="rfHitlStrip" aria-label="Status Verifikasi 7 Hari">
+    <div class="rf-hitl-left">
+      <span class="rf-hitl-badge" id="rfHitlWsBadge">HUMAN-IN-THE-LOOP &middot; HARI 1 / 7</span>
+      <span class="rf-hitl-summary" id="rfHitlWsSummary">
+        Memuat ringkasan bundling toko ekspor + AI SaaS Anda...
+      </span>
+    </div>
+    <div class="rf-hitl-actions">
+      <button type="button" class="rf-hitl-btn" id="rfHitlBtnDetail">Detail Progres &plusmn;7 Hari</button>
+      <a href="home.html" class="rf-hitl-btn" style="text-decoration:none">&larr; Ringkasan /home</a>
+      <button type="button" class="rf-hitl-close" id="rfHitlBtnHide" title="Sembunyikan banner" aria-label="Sembunyikan">&times;</button>
+    </div>
+  </section>
 
   <main class="work" id="work">
     <section class="card chat" aria-label="Conversation">
@@ -7598,4 +7679,95 @@ body.ws-stage-2-active .topbar {
 })();
 </script>
 
+<!-- Standalone Read-Only 7-Day Human-in-the-Loop Detail Modal (Zero impact on Workspace backend/AI) -->
+<div id="rfHitlModal" class="rf-modal-backdrop" hidden>
+  <div class="rf-modal-card" style="padding:22px;border-radius:0;color:var(--fg)">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;border-bottom:1px solid var(--line);padding-bottom:10px">
+      <div>
+        <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.06em">Timeline Penyiapan Bundling Toko + AI SaaS</div>
+        <h3 style="margin:2px 0 0;font-size:17px">Verifikasi &amp; Human-in-the-Loop (&plusmn; 7 Hari Kerja)</h3>
+      </div>
+      <button type="button" id="rfHitlModalClose" style="font-size:20px;color:var(--muted);padding:4px 8px" aria-label="Tutup">&times;</button>
+    </div>
+    <div id="rfHitlModalBundle" style="padding:10px 12px;background:var(--bg);border:1px solid var(--line);margin-bottom:12px;font-size:12.5px;line-height:1.5"></div>
+    <div id="rfHitlModalTimeline" style="display:grid;gap:8px;margin-bottom:14px"></div>
+    <div style="padding:10px 12px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);font-size:12px;line-height:1.5;color:var(--fg)">
+      <b>Anda tidak perlu menunggu halaman tetap terbuka:</b> Peninjauan komoditas ekspor, API AI, dan QA <i>human-in-the-loop</i> oleh tim Runnerflo berjalan selama <b>&plusmn; 1 minggu (7 hari kerja)</b>. Anda dapat menutup tab ini dan kembali kapan saja, atau menulis catatan tambahan di chat Workspace di bawah.
+    </div>
+  </div>
+</div>
+<script>
+(function() {
+  try {
+    var storeRaw = localStorage.getItem('runnerflo_store_config');
+    var aiRaw = localStorage.getItem('runnerflo_ai_choice');
+    var invRaw = localStorage.getItem('runnerflo_invite_status');
+    var storeCfg = storeRaw ? JSON.parse(storeRaw) : null;
+    var aiChoice = aiRaw ? JSON.parse(aiRaw) : null;
+    var inv = invRaw ? JSON.parse(invRaw) : null;
+
+    var elapsedDay = 1;
+    if (inv && inv.verifiedAt) {
+      var diffMs = Math.max(0, Date.now() - new Date(inv.verifiedAt).getTime());
+      elapsedDay = Math.min(7, Math.max(1, Math.floor(diffMs / 86400000) + 1));
+    }
+
+    var badge = document.getElementById('rfHitlWsBadge');
+    var summary = document.getElementById('rfHitlWsSummary');
+    var strip = document.getElementById('rfHitlStrip');
+    var modal = document.getElementById('rfHitlModal');
+    var modalBundle = document.getElementById('rfHitlModalBundle');
+    var modalTimeline = document.getElementById('rfHitlModalTimeline');
+
+    var itemCount = (storeCfg && Array.isArray(storeCfg.items)) ? storeCfg.items.length : 0;
+    var aiLabel = (aiChoice && aiChoice.name) ? aiChoice.name : 'AI SaaS Pilihan Anda';
+    var bundleText = itemCount > 0
+      ? '<strong>' + itemCount + ' jenis produk ekspor + ' + aiLabel + '</strong>'
+      : '<strong>Toko Ekspor Global + ' + aiLabel + '</strong>';
+
+    if (badge) {
+      badge.textContent = elapsedDay >= 7
+        ? 'VERIFIKASI SELESAI · HARI 7 / 7'
+        : 'HUMAN-IN-THE-LOOP · HARI ' + elapsedDay + ' / 7';
+    }
+    if (summary) {
+      summary.innerHTML = 'Bundle: ' + bundleText + ' &middot; <strong>Proses verifikasi &amp; review tim Runnerflo &plusmn;7 hari</strong> (aman ditutup &amp; dicek kapan saja).';
+    }
+
+    function renderModalData() {
+      if (modalBundle) {
+        var names = (storeCfg && Array.isArray(storeCfg.items) && storeCfg.items.length)
+          ? storeCfg.items.slice(0, 4).map(function(it){ return it.title || 'Produk'; }).join(', ') + (storeCfg.items.length > 4 ? ' +' + (storeCfg.items.length - 4) + ' lainnya' : '')
+          : 'Belum ada item toko dipilih di Warehouse (dapat dipilih dari catalog.html)';
+        modalBundle.innerHTML = '<div><b>Barang Toko Ekspor:</b> ' + names + '</div><div><b>Bundling AI SaaS:</b> ' + aiLabel + '</div>';
+      }
+      if (modalTimeline) {
+        var phases = [
+          { day: 1, title: 'Hari 1 · Konfigurasi Toko & AI Diterima', desc: 'Daftar komoditas ekspor dan model AI SaaS pilihan Anda tersimpan.' },
+          { day: 2, title: 'Hari 1–2 · Penyiapan Agen & Bundling SaaS', desc: 'Agen menyusun kerangka etalase ekspor + modul AI SaaS khusus segmen produk Anda.' },
+          { day: 4, title: 'Hari 3–5 · Review Human-in-the-Loop Tim Runnerflo', desc: 'Tim Runnerflo melakukan verifikasi kelayakan ekspor, keamanan API AI, dan uji checkout.' },
+          { day: 7, title: 'Hari 6–7 · QA Final & Go-Live Domain', desc: 'Pengujian akhir & serah terima toko online + bundling AI SaaS siap berjualan.' }
+        ];
+        modalTimeline.innerHTML = phases.map(function(ph) {
+          var isDone = elapsedDay > ph.day || elapsedDay >= 7;
+          var isAct = !isDone && ((ph.day === 1 && elapsedDay === 1) || (ph.day === 2 && elapsedDay <= 2) || (ph.day === 4 && elapsedDay >= 3 && elapsedDay <= 5) || (ph.day === 7 && elapsedDay >= 6));
+          var borderCol = isDone ? '#16a35f' : (isAct ? 'var(--accent)' : 'var(--line)');
+          var statusLbl = isDone ? 'SELESAI' : (isAct ? 'TAHAP AKTIF' : 'TERJADWAL');
+          return '<div style="padding:9px 11px;border:1px solid ' + borderCol + ';background:var(--bg)">' +
+            '<div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;font-weight:700;margin-bottom:2px"><span>' + ph.title + '</span><span>' + statusLbl + '</span></div>' +
+            '<div style="font-size:12px;color:var(--muted)">' + ph.desc + '</div></div>';
+        }).join('');
+      }
+    }
+
+    var btnDetail = document.getElementById('rfHitlBtnDetail');
+    var btnClose = document.getElementById('rfHitlModalClose');
+    var btnHide = document.getElementById('rfHitlBtnHide');
+    if (btnDetail) btnDetail.addEventListener('click', function() { renderModalData(); if (modal) modal.hidden = false; });
+    if (btnClose) btnClose.addEventListener('click', function() { if (modal) modal.hidden = true; });
+    if (modal) modal.addEventListener('click', function(e) { if (e.target === modal) modal.hidden = true; });
+    if (btnHide && strip) btnHide.addEventListener('click', function() { strip.style.display = 'none'; });
+  } catch (e) {}
+})();
+</script>
 </body></html>
