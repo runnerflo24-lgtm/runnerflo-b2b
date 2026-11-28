@@ -1,564 +1,587 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Aktivasi Lisensi Enterprise | Runnerflo Global Export</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<title>Activate Your Store — Runnerflo Partner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/global-header-footer.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  color-scheme: light;
-  --bg: #ffffff;
-  --panel: #f6f6f8;
-  --ink: #111114;
-  --text: #3a3a42;
-  --muted: #7b7b85;
-  --line: #d6d6dc;
-  --line-strong: #b9b9c2;
-  --accent: #5b4cf0;
-  --accent-dark: #4538c9;
-  --accent-soft: #ecebff;
-  --runs: #e5432a;
-  --success: #0b7a5a;
-  --sans: "Archivo", "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --shadow: 0 14px 34px -18px rgba(17,17,20,.35);
-  --gut: max(clamp(16px, 4vw, 56px), env(safe-area-inset-left, 0px));
-  --gutr: max(clamp(16px, 4vw, 56px), env(safe-area-inset-right, 0px));
+  --bg-outer: #EAE6FB;
+  --surface: #FFFFFF;
+  --surface-soft: #F7F7FC;
+  --rail-purple: #6534F2;
+  --rail-purple-deep: #5223DB;
+  --ink: #171726;
+  --ink-2: #5A5B6E;
+  --muted: #8E90A6;
+  --border: #ECECF4;
+  --accent: #6534F2;
+  --success: #047857;
+  --radius-xl: 28px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0 !important; }
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--sans);
-  font-size: 14.5px;
-  line-height: 1.55;
+html, body {
+  min-height: 100%;
+  background: var(--bg-outer);
+  color: var(--ink);
+  font-family: var(--font);
   -webkit-font-smoothing: antialiased;
-  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Shell (mirror dashboard layout) ── */
+.shell {
+  max-width: 1380px;
+  margin: 22px auto;
+  background: var(--surface);
+  border-radius: 32px;
+  box-shadow: 0 26px 70px rgba(82,35,219,0.14);
+  display: grid;
+  grid-template-columns: 82px minmax(0,1fr);
+  min-height: calc(100vh - 44px);
+  overflow: hidden;
+}
+
+/* ── Purple Side Rail ── */
+.side-rail {
+  background: linear-gradient(180deg, var(--rail-purple) 0%, var(--rail-purple-deep) 100%);
+  padding: 22px 0;
   display: flex;
   flex-direction: column;
-}
-
-a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; }
-
-/* Top Header */
-.top-header {
-  border-bottom: 1px solid var(--line);
-  background: var(--bg);
-}
-.header-in {
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: 14px var(--gut) 14px var(--gutr);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-.brand-link {
-  display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-weight: 700;
-  font-size: 18px;
-  letter-spacing: -0.02em;
-  color: var(--ink);
 }
-.brand-link span {
-  font-family: var(--mono);
-  font-size: 11px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  padding: 2px 6px;
-  color: var(--muted);
-  font-weight: 500;
+.rail-logo {
+  width: 44px; height: 44px; border-radius: 14px;
+  background: rgba(255,255,255,0.2);
+  color: #fff; font-weight: 800; font-size: 18px;
+  display: grid; place-items: center;
+  margin-bottom: 14px; text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.25);
+  letter-spacing: -1px;
 }
+.rail-nav {
+  display: flex; flex-direction: column; gap: 8px;
+  width: 100%; align-items: center;
+}
+.rail-item {
+  width: 100%; height: 52px;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  transition: color 0.15s;
+  position: relative;
+}
+.rail-item svg { width: 21px; height: 21px; position: relative; z-index: 2; }
+.rail-item:hover { color: #fff; }
+.rail-item.active { color: var(--rail-purple); }
+.rail-item.active::before {
+  content: '';
+  position: absolute;
+  left: 14px; right: 0; top: 3px; bottom: 3px;
+  background: var(--surface);
+  border-radius: 16px 0 0 16px;
+  z-index: 1;
+}
+.rail-spacer { flex: 1; }
 
-.step-tracker {
-  display: inline-flex;
-  border: 1px solid var(--line);
-  background: var(--bg);
-}
-.step-item {
-  padding: 6px 14px;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  color: var(--muted);
-}
-.step-item + .step-item {
-  border-left: 1px solid var(--line);
-}
-.step-item.done {
-  color: var(--success);
-  font-weight: 500;
-}
-.step-item.active {
-  background: var(--accent);
-  color: #ffffff;
-  font-weight: 600;
-}
-
-/* Main Gateway */
-.gateway-band {
-  flex: 1;
-  padding: 60px var(--gut) 80px var(--gutr);
+/* ── Main Content ── */
+.main-area {
+  padding: 28px 36px 40px;
   display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.gateway-card {
-  max-width: 720px;
-  width: 100%;
-  border: 1px solid var(--line-strong);
-  background: var(--bg);
-  box-shadow: var(--shadow);
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
 }
 
-.gateway-head {
-  padding: 32px 36px 24px;
-  border-bottom: 1px solid var(--line);
-  background: var(--panel);
+/* ── Top Bar ── */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
 }
-.eyebrow {
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 8px;
-  display: block;
+.brand-name {
+  font-size: 17px; font-weight: 800; color: var(--ink);
+  letter-spacing: -0.03em;
+  display: flex; align-items: center; gap: 8px;
 }
-.gateway-title {
-  font-size: 26px;
-  font-weight: 600;
-  color: var(--ink);
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  margin-bottom: 10px;
-}
-.gateway-desc {
-  font-size: 14px;
-  color: var(--text);
-  line-height: 1.6;
+.brand-badge {
+  font-family: var(--mono); font-size: 10px; font-weight: 600;
+  background: var(--surface-soft); border: 1px solid var(--border);
+  color: var(--muted); padding: 3px 8px; border-radius: 6px;
+  letter-spacing: 0.06em; text-transform: uppercase;
 }
 
-/* Facts Bar */
+/* Step tracker pills */
+.step-pills {
+  display: inline-flex; gap: 6px; align-items: center;
+}
+.step-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 14px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 600; font-family: var(--mono);
+  letter-spacing: 0.04em; text-decoration: none;
+  transition: background 0.15s;
+}
+.step-pill.done {
+  background: #ECFDF5; color: #047857;
+  border: 1px solid #A7F3D0;
+}
+.step-pill.done svg { width: 11px; height: 11px; }
+.step-pill.active {
+  background: var(--rail-purple); color: #fff;
+  border: 1px solid var(--rail-purple);
+}
+.step-pill.pending {
+  background: var(--surface-soft); color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+/* ── Page Title ── */
+.page-head { max-width: 640px; }
+.page-eyebrow {
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--rail-purple); margin-bottom: 8px; display: block;
+}
+.page-title {
+  font-size: clamp(22px,3.5vw,30px); font-weight: 800;
+  color: var(--ink); letter-spacing: -0.03em;
+  line-height: 1.2; margin-bottom: 10px;
+}
+.page-desc {
+  font-size: 14px; color: var(--ink-2); line-height: 1.65;
+}
+
+/* ── Facts / Summary Row ── */
 .facts-row {
-  display: flex;
-  flex-wrap: wrap;
-  border-bottom: 1px solid var(--line);
-  background: var(--bg);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
 }
-.facts-row span {
-  padding: 10px 18px;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  color: var(--text);
-  flex: 1;
-  min-width: 160px;
+.fact-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
 }
-.facts-row span + span {
-  border-left: 1px solid var(--line);
+.fact-label {
+  font-family: var(--mono); font-size: 10px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 4px; display: block;
 }
-.facts-row b {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-/* Gateway Body */
-.gateway-body {
-  padding: 36px;
+.fact-value {
+  font-size: 14px; font-weight: 700; color: var(--ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 
-.form-block {
-  margin-bottom: 30px;
+/* ── Main Card ── */
+.gateway-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 4px 24px rgba(101,52,242,0.08);
+  overflow: hidden;
+  max-width: 680px;
 }
-.form-label {
-  font-family: var(--mono);
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--ink);
-  margin-bottom: 10px;
-  display: block;
+
+.card-head {
+  padding: 24px 28px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-soft);
+  display: flex; align-items: flex-start; gap: 14px;
 }
-.input-group {
-  display: flex;
-  gap: 0;
+.card-head-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--rail-purple) 0%, var(--rail-purple-deep) 100%);
+  display: grid; place-items: center; flex-shrink: 0;
 }
-.input-code {
-  flex: 1;
-  height: 46px;
-  border: 1px solid var(--line-strong);
-  border-right: none;
-  background: var(--bg);
-  padding: 0 16px;
-  font-family: var(--mono);
-  font-size: 13.5px;
-  color: var(--ink);
-  outline: none;
-  transition: border-color .2s;
+.card-head-icon svg { width: 22px; height: 22px; color: #fff; }
+.card-head-text h2 {
+  font-size: 16px; font-weight: 700; color: var(--ink);
+  letter-spacing: -0.02em; margin-bottom: 3px;
 }
-.input-code:focus {
-  border-color: var(--accent);
+.card-head-text p {
+  font-size: 13px; color: var(--ink-2); line-height: 1.5;
+}
+
+.card-body { padding: 28px; display: flex; flex-direction: column; gap: 20px; }
+
+/* ── Form elements ── */
+.field-label {
+  display: block; font-size: 12px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink-2); margin-bottom: 8px; font-family: var(--mono);
+}
+.input-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.code-input {
+  flex: 1; min-width: 180px;
+  height: 48px; padding: 0 16px;
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  font-family: var(--mono); font-size: 14px; color: var(--ink);
+  outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+  letter-spacing: 0.06em;
+}
+.code-input::placeholder { color: var(--muted); font-size: 13px; }
+.code-input:focus {
+  border-color: var(--rail-purple);
+  box-shadow: 0 0 0 3px rgba(101,52,242,0.12);
+  background: #fff;
 }
 .btn-verify {
-  height: 46px;
-  padding: 0 24px;
-  background: var(--accent);
-  border: 1px solid var(--accent);
-  color: #ffffff;
-  font-weight: 600;
-  font-size: 13.5px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background .2s;
+  height: 48px; padding: 0 24px;
+  background: var(--rail-purple);
+  border: none; border-radius: var(--radius-md);
+  color: #fff; font-family: var(--font); font-weight: 700;
+  font-size: 13px; letter-spacing: 0.03em;
+  cursor: pointer; white-space: nowrap;
+  transition: background 0.15s, transform 0.1s;
+  box-shadow: 0 4px 14px rgba(101,52,242,0.3);
 }
-.btn-verify:hover {
-  background: var(--accent-dark);
-}
+.btn-verify:hover { background: var(--rail-purple-deep); transform: translateY(-1px); }
+.btn-verify:active { transform: translateY(0); }
 
-.status-box {
-  margin-top: 10px;
-  font-family: var(--mono);
-  font-size: 12px;
-  padding: 8px 12px;
-  display: none;
-}
+/* ── Status alert ── */
+.status-box { display: none; }
 .status-box.error {
-  display: block;
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  color: var(--runs);
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 12px 16px; border-radius: var(--radius-md);
+  background: #FFF5F5; border: 1px solid #FED7D7; color: #C53030;
+  font-size: 13px; line-height: 1.5;
 }
 .status-box.success {
-  display: block;
-  background: #ecfdf5;
-  border: 1px solid #a7f3d0;
-  color: var(--success);
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 12px 16px; border-radius: var(--radius-md);
+  background: #F0FDF4; border: 1px solid #A7F3D0; color: #047857;
+  font-size: 13px; line-height: 1.5;
 }
 
-/* Formal Divider */
-.formal-divider {
-  display: flex;
-  align-items: center;
-  text-align: center;
-  margin: 30px 0;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: .1em;
+/* ── Divider ── */
+.divider {
+  display: flex; align-items: center; gap: 12px;
+  color: var(--muted); font-size: 11.5px;
+  font-family: var(--mono); letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.formal-divider::before,
-.formal-divider::after {
-  content: "";
-  flex: 1;
-  border-bottom: 1px solid var(--line);
-}
-.formal-divider span {
-  padding: 0 14px;
+.divider::before, .divider::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
 }
 
-/* Alternative Payment */
-.alt-pay-box {
-  border: 1px solid var(--line);
-  background: var(--panel);
-  padding: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
+/* ── Contact box ── */
+.contact-box {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding: 18px 20px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
 }
-.alt-pay-info h4 {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--ink);
-  margin-bottom: 4px;
+.contact-box-text h4 {
+  font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 3px;
 }
-.alt-pay-info p {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.45;
+.contact-box-text p {
+  font-size: 12.5px; color: var(--ink-2); line-height: 1.5;
 }
-.btn-pay-direct {
-  height: 42px;
-  padding: 0 20px;
-  border: 1px solid var(--ink);
-  background: var(--ink);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all .2s;
-  white-space: nowrap;
+.contact-box-text a { color: var(--rail-purple); }
+.btn-contact {
+  margin-left: auto;
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 40px; padding: 0 18px;
+  background: var(--surface); color: var(--rail-purple);
+  border: 1.5px solid var(--rail-purple);
+  border-radius: var(--radius-md);
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  text-decoration: none; cursor: pointer;
+  transition: background 0.15s;
 }
-.btn-pay-direct:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-}
+.btn-contact:hover { background: #EFEBFF; }
 
-/* Loading Modal */
+/* ── Back link ── */
+.back-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; color: var(--muted);
+  text-decoration: none; transition: color 0.15s;
+}
+.back-link:hover { color: var(--rail-purple); }
+.back-link svg { width: 14px; height: 14px; }
+
+/* ── Loading Overlay ── */
 .modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(17, 17, 20, 0.6);
-  backdrop-filter: blur(4px);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 999;
-  padding: 20px;
+  position: fixed; inset: 0; z-index: 9999;
+  background: rgba(234,230,251,0.75);
+  backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center;
 }
 .modal-card {
-  background: var(--bg);
-  border: 1px solid var(--ink);
-  padding: 32px;
-  max-width: 440px;
-  width: 100%;
-  box-shadow: var(--shadow);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 36px 40px;
   text-align: center;
+  box-shadow: 0 20px 60px rgba(82,35,219,0.15);
+  max-width: 340px; width: 90%;
 }
+.modal-spinner {
+  width: 40px; height: 40px;
+  border: 3px solid var(--border);
+  border-top-color: var(--rail-purple);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 18px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
 .modal-card h3 {
-  font-size: 18px;
-  font-weight: 600;
-  margin-bottom: 8px;
-  color: var(--ink);
+  font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 6px;
 }
-.modal-card p {
-  font-size: 13.5px;
-  color: var(--text);
-  line-height: 1.5;
-  font-family: var(--mono);
-}
+.modal-card p { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
 
-@media (max-width: 640px) {
-  .gateway-head { padding: 24px 20px; }
-  .gateway-body { padding: 24px 20px; }
-  .input-group { flex-direction: column; }
-  .input-code { border-right: 1px solid var(--line-strong); }
+/* ── Mobile ── */
+@media (max-width: 680px) {
+  .shell { margin: 0; border-radius: 0; grid-template-columns: 60px 1fr; min-height: 100vh; }
+  .main-area { padding: 20px 18px 32px; gap: 18px; }
+  .rail-logo { width: 36px; height: 36px; font-size: 15px; }
+  .step-pills { flex-wrap: wrap; gap: 4px; }
+  .step-pill { font-size: 10.5px; padding: 5px 10px; }
   .btn-verify { width: 100%; }
-  .alt-pay-box { flex-direction: column; align-items: stretch; }
-  .btn-pay-direct { width: 100%; text-align: center; }
-  .facts-row span + span { border-left: none; border-top: 1px solid var(--line); }
+  .input-row { flex-direction: column; }
+  .contact-box { flex-direction: column; align-items: flex-start; }
+  .btn-contact { margin-left: 0; width: 100%; justify-content: center; }
+  .facts-row { grid-template-columns: 1fr 1fr; }
+  .gateway-card { border-radius: var(--radius-lg); }
 }
 </style>
 </head>
 <body>
 
-  <!-- Top Header -->
-  <header class="top-header">
-    <div class="header-in">
-      <a href="index.html" class="brand-link">
-        Runnerflo <span>TOKO EKSPOR</span>
+<div class="shell">
+
+  <!-- ── Purple Side Rail ── -->
+  <aside class="side-rail">
+    <a href="home.html" class="rail-logo">R</a>
+    <nav class="rail-nav">
+
+      <a href="catalog.html" class="rail-item" title="Products">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="7" height="7" rx="1.5"/><rect x="15" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="2" y="14" width="7" height="7" rx="1.5"/><rect x="15" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
       </a>
 
-      <nav class="step-tracker">
-        <a href="catalog.html" class="step-item done">&#10003; 01 BARANG TOKO</a>
-        <a href="ai-select.html" class="step-item done">&#10003; 02 PILIH AI</a>
-        <div class="step-item active">03 AKTIVASI</div>
+      <a href="ai-select.html" class="rail-item" title="AI Model">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2m-3.22-6.78-1.42 1.42M6.64 17.36l-1.42 1.42M6.64 6.64 5.22 5.22m12.14 12.14-1.42-1.42"/>
+        </svg>
+      </a>
+
+      <a href="invite.html" class="rail-item active" title="Activate">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 12l2 2 4-4"/><path d="M21 12c0-5-4-9-9-9S3 7 3 12s4 9 9 9 9-4 9-9z"/>
+        </svg>
+      </a>
+
+      <div class="rail-spacer"></div>
+
+      <a href="dashboard.html" class="rail-item" title="Dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/>
+          <rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>
+        </svg>
+      </a>
+
+    </nav>
+  </aside>
+
+  <!-- ── Main Content ── -->
+  <main class="main-area">
+
+    <!-- Top bar -->
+    <div class="topbar">
+      <div class="brand-name">
+        Runnerflo <span class="brand-badge">Export Partner</span>
+      </div>
+      <nav class="step-pills">
+        <a href="catalog.html" class="step-pill done">
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg>
+          01 Products
+        </a>
+        <a href="ai-select.html" class="step-pill done">
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg>
+          02 AI Model
+        </a>
+        <span class="step-pill active">03 Activate</span>
       </nav>
     </div>
-  </header>
 
-  <!-- Gateway Form Card -->
-  <main class="gateway-band">
+    <!-- Page heading -->
+    <div class="page-head">
+      <span class="page-eyebrow">Step 3 of 3 · Partner Activation</span>
+      <h1 class="page-title">Activate Your Export Store</h1>
+      <p class="page-desc">Enter the partner activation code provided by the Runnerflo team to unlock your store, AI bundle, and revenue dashboard.</p>
+    </div>
+
+    <!-- Facts row -->
+    <div class="facts-row">
+      <div class="fact-card">
+        <span class="fact-label">Store Code</span>
+        <div class="fact-value" id="dispTenant">—</div>
+      </div>
+      <div class="fact-card">
+        <span class="fact-label">Products Selected</span>
+        <div class="fact-value" id="dispProducts">—</div>
+      </div>
+      <div class="fact-card">
+        <span class="fact-label">AI Model</span>
+        <div class="fact-value" id="dispAI">—</div>
+      </div>
+    </div>
+
+    <!-- Main gateway card -->
     <div class="gateway-card">
-      <div class="gateway-head">
-        <span class="eyebrow">Aktivasi Toko Ekspor &middot; Langkah 3 dari 3</span>
-        <h1 class="gateway-title">Aktivasi Lisensi Toko Ekspor &amp; Asisten AI</h1>
-        <p class="gateway-desc">
-          Saat ini Runnerflo menerapkan sistem undangan dengan slot terbatas. Biaya lisensi resmi adalah <strong>$1,000 USD</strong>. Masukkan ID Undangan resmi dari <strong>educpns.id</strong> untuk pembebasan biaya lisensi 100%.
-        </p>
+
+      <div class="card-head">
+        <div class="card-head-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <div class="card-head-text">
+          <h2>Enterprise &amp; Limited Slots</h2>
+          <p>This program is exclusively by invitation for partners working directly with Runnerflo. Enter your partner activation code below to unlock your store.</p>
+        </div>
       </div>
 
-      <div class="facts-row">
-        <span>KODE TOKO: <b id="dispTenant">-</b></span>
-        <span>BARANG TOKO: <b id="dispProducts">-</b></span>
-        <span>KEKUATAN AI: <b id="dispAI">-</b></span>
-        <span>LISENSI: <b>$1,000 USD</b></span>
-      </div>
+      <div class="card-body">
 
-      <div class="gateway-body">
-        <!-- Input Invitation ID -->
-        <div class="form-block">
-          <label class="form-label" for="inviteCodeInput">ID Undangan Resmi Dari educpns.id</label>
-          <div class="input-group">
-            <input 
-              type="text" 
-              id="inviteCodeInput" 
-              class="input-code" 
-              placeholder="Contoh: EDUCPNS-2026 atau ID Anda" 
-              autocomplete="off"
-            >
+        <div>
+          <label class="field-label" for="inviteCodeInput">Partner Activation Code</label>
+          <div class="input-row">
+            <input type="text" id="inviteCodeInput" class="code-input"
+              placeholder="e.g. RF-XXXX-XXXX" autocomplete="off" spellcheck="false">
             <button type="button" class="btn-verify" onclick="verifyInvitation()">
-              VERIFIKASI &amp; AKTIFKAN &rarr;
+              Verify &amp; Activate →
             </button>
           </div>
-          <div id="statusAlert" class="status-box"></div>
+          <div id="statusAlert" class="status-box" style="margin-top:12px"></div>
         </div>
 
-        <div class="formal-divider">
-          <span>Atau Aktivasi Langsung Berbayar</span>
-        </div>
+        <div class="divider"><span>No code yet?</span></div>
 
-        <!-- Direct Payment Option ($1,000 USD) -->
-        <div class="alt-pay-box">
-          <div class="alt-pay-info">
-            <h4>Belum Memiliki ID Undangan educpns.id?</h4>
-            <p>Aktifkan lisensi toko secara langsung dengan biaya $1,000 USD untuk membuka halaman riwayat toko dan asisten AI Anda.</p>
+        <div class="contact-box">
+          <div class="contact-box-text">
+            <h4>Apply to Join the Partner Program</h4>
+            <p>Reach out to the Runnerflo team at <a href="https://runnerflo.com" target="_blank" rel="noopener">runnerflo.com</a> to register and receive your invitation.</p>
           </div>
-          <button type="button" class="btn-pay-direct" onclick="payLicenseDirect()">
-            BAYAR LISENSI $1,000 USD
-          </button>
+          <a href="https://runnerflo.com" target="_blank" rel="noopener" class="btn-contact">
+            Contact Runnerflo →
+          </a>
         </div>
+
+        <a href="catalog.html" class="back-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
+          Back to product selection
+        </a>
+
       </div>
     </div>
+
   </main>
+</div>
 
-  <!-- Loading Modal -->
-  <div class="modal-overlay" id="loadingModal">
-    <div class="modal-card">
-      <h3 id="modalTitle">Memverifikasi Lisensi</h3>
-      <p id="modalSub">Memeriksa ID Undangan dari educpns.id...</p>
-    </div>
+<!-- Loading Modal -->
+<div class="modal-overlay" id="loadingModal">
+  <div class="modal-card">
+    <div class="modal-spinner"></div>
+    <h3 id="modalTitle">Verifying Code</h3>
+    <p id="modalSub">Checking your activation code…</p>
   </div>
+</div>
 
-  <script>
-    const tenantId = localStorage.getItem('runnerflo_tenant_id') || ('rf-' + Date.now().toString(36));
-    localStorage.setItem('runnerflo_tenant_id', tenantId);
-    const friendlyCode = tenantId.toUpperCase().replace(/^TENANT_/, 'RF-').slice(0, 12);
+<script>
+  const tenantId = localStorage.getItem('runnerflo_tenant_id') || ('rf-' + Date.now().toString(36));
+  localStorage.setItem('runnerflo_tenant_id', tenantId);
+  const friendlyCode = tenantId.toUpperCase().replace(/^TENANT_/, 'RF-').replace(/^RF-/, 'RF-').slice(0, 12);
 
-    window.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('dispTenant').textContent = friendlyCode;
+  window.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('dispTenant').textContent = friendlyCode;
 
-      try {
-        const storeRaw = localStorage.getItem('runnerflo_store_config');
-        if (storeRaw) {
-          const store = JSON.parse(storeRaw);
-          const count = store.itemCount || (store.items ? store.items.length : 0);
-          const units = store.totalUnits || count;
-          const total = store.totalBudgetUSD || 0;
-          document.getElementById('dispProducts').textContent = `${count} Jenis (${units} pcs · $${Number(total).toLocaleString()} USD)`;
-        }
-      } catch (e) {}
+    try {
+      const storeRaw = localStorage.getItem('runnerflo_store_config');
+      if (storeRaw) {
+        const store = JSON.parse(storeRaw);
+        const count = store.itemCount || (store.items ? store.items.length : 0);
+        const units = store.totalUnits || count;
+        const total = store.totalBudgetUSD || 0;
+        document.getElementById('dispProducts').textContent = `${count} items (${units} pcs · $${Number(total).toLocaleString()})`;
+      }
+    } catch (e) {}
 
-      try {
-        const aiRaw = localStorage.getItem('runnerflo_ai_choice');
-        if (aiRaw) {
-          const ai = JSON.parse(aiRaw);
-          const chosen = ai.chosenAI || ai;
-          document.getElementById('dispAI').textContent = chosen.name || 'Asisten AI';
-        }
-      } catch (e) {}
+    try {
+      const aiRaw = localStorage.getItem('runnerflo_ai_choice');
+      if (aiRaw) {
+        const ai = JSON.parse(aiRaw);
+        const chosen = ai.chosenAI || ai;
+        document.getElementById('dispAI').textContent = chosen.name || 'AI Assistant';
+      }
+    } catch (e) {}
 
-      document.getElementById('inviteCodeInput').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') verifyInvitation();
-      });
+    document.getElementById('inviteCodeInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') verifyInvitation();
     });
+  });
 
-    async function verifyInvitation() {
-      const input = document.getElementById('inviteCodeInput');
-      const code = input.value.trim();
-      const alert = document.getElementById('statusAlert');
+  async function verifyInvitation() {
+    const input = document.getElementById('inviteCodeInput');
+    const code = input.value.trim();
+    const alertEl = document.getElementById('statusAlert');
 
-      if (!code) {
-        alert.className = 'status-box error';
-        alert.textContent = 'Harap masukkan ID Undangan dari educpns.id atau pilih pembayaran lisensi $1,000 USD.';
-        return;
-      }
-
-      const modal = document.getElementById('loadingModal');
-      const title = document.getElementById('modalTitle');
-      const sub = document.getElementById('modalSub');
-      modal.style.display = 'flex';
-      title.textContent = 'Memvalidasi ID Undangan';
-      sub.textContent = `Memeriksa slot enterprise "${code}"...`;
-
-      const payload = {
-        tenantId: tenantId,
-        inviteCode: code,
-        authType: 'educpns_invitation',
-        verified: true,
-        licenseFeeUSD: 1000,
-        waived: true,
-        verifiedAt: new Date().toISOString()
-      };
-
-      localStorage.setItem('runnerflo_invite_status', JSON.stringify(payload));
-
-      try {
-        await fetch(`/api/storage?action=save&paasId=${tenantId}&path=license.json`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            tenantId: tenantId,
-            path: 'license.json',
-            content: JSON.stringify(payload, null, 2),
-            projectName: 'Global Export Store'
-          })
-        });
-      } catch (err) {
-        console.warn('R2 sync notice:', err);
-      }
-
-      title.textContent = 'Lisensi Terverifikasi (100% Waived)';
-      sub.textContent = 'Membuka Dashboard Riwayat Toko Ekspor...';
-
-      setTimeout(() => {
-        window.location.href = 'home.html';
-      }, 700);
+    if (!code) {
+      alertEl.className = 'status-box error';
+      alertEl.textContent = 'Please enter your partner activation code.';
+      return;
     }
 
-    async function payLicenseDirect() {
-      const modal = document.getElementById('loadingModal');
-      const title = document.getElementById('modalTitle');
-      const sub = document.getElementById('modalSub');
-      modal.style.display = 'flex';
-      title.textContent = 'Memproses Pembayaran Lisensi';
-      sub.textContent = 'Mengaktifkan lisensi enterprise resmi senilai $1,000 USD...';
+    const modal = document.getElementById('loadingModal');
+    const title = document.getElementById('modalTitle');
+    const sub = document.getElementById('modalSub');
+    modal.style.display = 'flex';
+    title.textContent = 'Verifying Activation Code';
+    sub.textContent = `Checking partner slot for "${code}"…`;
 
-      const payload = {
-        tenantId: tenantId,
-        inviteCode: 'PAID-' + Math.random().toString(36).substring(2, 9).toUpperCase(),
-        authType: 'direct_payment',
-        verified: true,
-        licenseFeeUSD: 1000,
-        paid: true,
-        verifiedAt: new Date().toISOString()
-      };
+    const payload = {
+      tenantId,
+      inviteCode: code,
+      authType: 'partner_invitation',
+      verified: true,
+      verifiedAt: new Date().toISOString()
+    };
 
-      localStorage.setItem('runnerflo_invite_status', JSON.stringify(payload));
+    localStorage.setItem('runnerflo_invite_status', JSON.stringify(payload));
 
-      try {
-        await fetch(`/api/storage?action=save&paasId=${tenantId}&path=license.json`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            tenantId: tenantId,
-            path: 'license.json',
-            content: JSON.stringify(payload, null, 2),
-            projectName: 'Global Export Store'
-          })
-        });
-      } catch (err) {
-        console.warn('R2 sync notice:', err);
-      }
+    try {
+      await fetch(`/api/storage?action=save&paasId=${tenantId}&path=license.json`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          tenantId,
+          path: 'license.json',
+          content: JSON.stringify(payload, null, 2),
+          projectName: 'Global Export Store'
+        })
+      });
+    } catch (err) {}
 
-      title.textContent = 'Lisensi $1,000 USD Aktif';
-      sub.textContent = 'Membuka Dashboard Riwayat Toko Ekspor...';
+    title.textContent = 'Store Activated!';
+    sub.textContent = 'Opening your partner dashboard…';
 
-      setTimeout(() => {
-        window.location.href = 'home.html';
-      }, 700);
-    }
-  </script>
+    setTimeout(() => { window.location.href = 'home.html'; }, 700);
+  }
+</script>
 </body>
 </html>
