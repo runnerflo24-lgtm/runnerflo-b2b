@@ -367,26 +367,11 @@ html, body {
     <a href="home.html" class="rail-logo">R</a>
     <nav class="rail-nav">
 
-      <a href="catalog.html" class="rail-item" title="Products">
+      <a href="home.html" class="rail-item" title="Home">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="3" width="7" height="7" rx="1.5"/><rect x="15" y="3" width="7" height="7" rx="1.5"/>
-          <rect x="2" y="14" width="7" height="7" rx="1.5"/><rect x="15" y="14" width="7" height="7" rx="1.5"/>
+          <path d="M3 12L12 3l9 9"/><path d="M9 21V12h6v9"/>
         </svg>
       </a>
-
-      <a href="ai-select.html" class="rail-item" title="AI Model">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2m-3.22-6.78-1.42 1.42M6.64 17.36l-1.42 1.42M6.64 6.64 5.22 5.22m12.14 12.14-1.42-1.42"/>
-        </svg>
-      </a>
-
-      <a href="invite.html" class="rail-item active" title="Activate">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 12l2 2 4-4"/><path d="M21 12c0-5-4-9-9-9S3 7 3 12s4 9 9 9 9-4 9-9z"/>
-        </svg>
-      </a>
-
-      <div class="rail-spacer"></div>
 
       <a href="dashboard.html" class="rail-item" title="Dashboard">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -488,11 +473,7 @@ html, body {
           Back to product selection
         </a>
 
-        <div style="border-top:1px solid var(--border);padding-top:16px;text-align:center">
-          <button type="button" onclick="skipActivation()" style="background:none;border:none;font-family:var(--font);font-size:13px;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0;transition:color 0.15s" onmouseover="this.style.color='var(--rail-purple)'" onmouseout="this.style.color='var(--muted)'">
-            Skip for now — continue to dashboard →
-          </button>
-        </div>
+        <div style="border-top:1px solid #ECECF4;padding-top:16px;text-align:center"><button type="button" id="skipBtn" style="background:none;border:none;font-family:inherit;font-size:13px;color:#8E90A6;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px 8px;">Skip for now — continue to dashboard →</button></div>
 
       </div>
     </div>
@@ -540,6 +521,8 @@ html, body {
     document.getElementById('inviteCodeInput').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') verifyInvitation();
     });
+    var skipEl = document.getElementById('skipBtn');
+    if (skipEl) skipEl.addEventListener('click', skipActivation);
   });
 
   async function verifyInvitation() {
