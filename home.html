@@ -2941,7 +2941,7 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el))}catch(e){document.d
       const invRaw = localStorage.getItem('runnerflo_invite_status');
       if (invRaw) {
         const inv = JSON.parse(invRaw);
-        if (inv && inv.verified) isVerified = true;
+        if (inv && (inv.verified || inv.skipped)) isVerified = true;
       }
     } catch(e){}
 
