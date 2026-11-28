@@ -26,8 +26,9 @@
       header = document.createElement('header');
       header.className = 'nav global-nav';
       header.innerHTML = [
-        '<a class="logo" href="' + (isHome ? '#top' : '/') + '"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg></i>Veltra</a>',
+        '<a class="logo" href="' + (isHome ? '#top' : '/') + '"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg></i>Runnerflo</a>',
         '<nav>',
+        '  <a href="/dashboard.html">Dashboard</a>',
         '  <a href="' + basePrefix + '#platform">Platform</a>',
         '  <a href="' + basePrefix + '#services">Services</a>',
         '  <a href="' + basePrefix + '#process">Process</a>',
@@ -60,7 +61,7 @@
       footer.className = 'global-footer';
       footer.innerHTML = [
         '<div class="footer-wrap">',
-        '  <span>&copy; 2026 Veltra &bull; runnerflo.com. All rights reserved.</span>',
+        '  <span>&copy; 2026 Runnerflo &bull; runnerflo.com. All rights reserved.</span>',
         '  <span>hello@runnerflo.com &middot; Global Enterprise Solutions</span>',
         '</div>'
       ].join('\n');
