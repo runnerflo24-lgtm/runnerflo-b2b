@@ -1,981 +1,948 @@
-<!doctype html>
-<html lang="id">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Runnerflo — Dashboard Mitra, Progres Web &amp; Payout</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Runnerflo — Partner Dashboard, Build Progress & Payouts</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
   --bg-outer: #EAE6FB;
-  --shell: #F9FAFC;
-  --card: #FFFFFF;
-  --violet: #6534F2;
-  --violet-dark: #5223DB;
-  --violet-soft: #EFEAFE;
-  --peach: #FCE4BF;
-  --peach-ink: #7C4D12;
-  --amber: #F5B82E;
-  --coral: #FB8452;
-  --cyan: #2EC5DB;
-  --ink: #161822;
-  --text: #4B5565;
-  --muted: #848D9F;
-  --line: #ECEEF3;
-  --font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --surface: #FFFFFF;
+  --surface-soft: #F7F7FC;
+  --rail-purple: #6534F2;
+  --rail-purple-deep: #5223DB;
+  --peach-bg: #FDE7C6;
+  --peach-dark: #F7D4A3;
+  --tile-purple: #6C3DF4;
+  --tile-yellow: #F3C433;
+  --tile-orange: #FF8C5A;
+  --tile-cyan: #2EC5DB;
+  --ink: #171726;
+  --ink-2: #5A5B6E;
+  --muted: #8E90A6;
+  --border: #ECECF4;
+  --radius-xl: 28px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
 }
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
 html, body {
   min-height: 100%;
-  font-family: var(--font);
-  color: var(--ink);
   background: var(--bg-outer);
+  color: var(--ink);
+  font-family: var(--font);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
-body {
-  padding: clamp(10px, 2.2vw, 28px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
 
-/* MAIN SHELL MATCHING VIOLET SIDEBAR + ROUNDED WHITE CANVAS */
 .dash-shell {
-  width: min(1240px, 100%);
-  min-height: min(760px, calc(100dvh - 36px));
-  background: var(--shell);
-  border-radius: 28px;
-  box-shadow: 0 28px 70px rgba(72, 42, 168, 0.14);
-  padding: 16px;
+  max-width: 1380px;
+  margin: 22px auto;
+  background: var(--surface);
+  border-radius: 32px;
+  box-shadow: 0 26px 70px rgba(82, 35, 219, 0.14);
   display: grid;
-  grid-template-columns: 76px minmax(0, 1fr);
-  gap: 22px;
+  grid-template-columns: 82px minmax(0, 1fr);
+  min-height: calc(100vh - 44px);
+  overflow: hidden;
 }
 
-/* SOLID VIOLET LEFT RAIL */
+/* LEFT VIOLET SIDE RAIL */
 .side-rail {
-  background: linear-gradient(180deg, #6C3DF4 0%, #5B2CE0 100%);
-  border-radius: 22px;
-  padding: 20px 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  color: rgba(255, 255, 255, 0.78);
-}
-.rail-logo {
-  width: 42px;
-  height: 42px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.18);
-  color: #FFFFFF;
-  display: grid;
-  place-items: center;
-  font-weight: 800;
-  font-size: 16px;
-  margin-bottom: 12px;
-}
-.rail-nav {
-  width: 100%;
+  background: linear-gradient(180deg, var(--rail-purple) 0%, var(--rail-purple-deep) 100%);
+  padding: 22px 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
+  position: relative;
+}
+.rail-logo {
+  width: 44px; height: 44px; border-radius: 14px;
+  background: rgba(255,255,255,0.2);
+  color: #fff; font-weight: 800; font-size: 18px;
+  display: grid; place-items: center;
+  margin-bottom: 14px; text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.25);
+}
+.rail-nav {
+  display: flex; flex-direction: column; gap: 8px; width: 100%; align-items: center;
 }
 .rail-item {
-  width: 100%;
-  height: 46px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 100%; height: 52px;
+  display: flex; align-items: center; justify-content: center;
   position: relative;
-  color: rgba(255, 255, 255, 0.78);
-  transition: color 0.15s;
+  color: rgba(255,255,255,0.78);
+  text-decoration: none;
+  background: transparent; border: none;
+  font-family: inherit;
+  transition: color 0.15s ease;
+  cursor: pointer;
 }
+.rail-item svg { width: 21px; height: 21px; position: relative; z-index: 2; flex-shrink: 0; }
+.rail-item .rail-lbl-mob { display: none; }
 .rail-item:hover { color: #FFFFFF; }
-.rail-item.active {
-  color: var(--violet);
-}
+.rail-item.active { color: var(--rail-purple); }
 .rail-item.active::before {
-  content: "";
+  content: '';
   position: absolute;
-  left: 12px;
-  right: 0;
-  top: 2px;
-  bottom: 2px;
-  background: var(--shell);
-  border-radius: 22px 0 0 22px;
-  z-index: 0;
-}
-.rail-item svg {
-  width: 20px;
-  height: 20px;
-  position: relative;
+  left: 14px; right: 0; top: 3px; bottom: 3px;
+  background: var(--surface);
+  border-radius: 16px 0 0 16px;
   z-index: 1;
 }
 .rail-spacer { flex: 1; }
 
-/* MAIN CONTENT CANVAS */
+/* MAIN WORKSPACE AREA */
 .main-area {
+  padding: 24px 28px 30px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
   min-width: 0;
-  padding: 6px 8px 8px 0;
 }
 
-/* TOP HEADER */
+/* TOP BAR */
 .topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
 }
 .search-wrap {
-  position: relative;
-  width: min(360px, 100%);
-  flex: 1 1 240px;
+  flex: 1; min-width: 240px; max-width: 520px;
+  position: relative; display: flex; align-items: center;
 }
 .search-wrap svg {
-  position: absolute;
-  left: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 17px;
-  height: 17px;
-  color: var(--muted);
+  position: absolute; left: 16px; width: 16px; height: 16px; color: var(--muted); pointer-events: none;
 }
 .search-wrap input {
-  width: 100%;
-  height: 42px;
-  padding: 0 14px 0 40px;
+  width: 100%; height: 42px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
   border-radius: 14px;
-  border: 1px solid var(--line);
-  background: #F1F2F7;
-  font: inherit;
-  font-size: 13.5px;
-  color: var(--ink);
-  outline: none;
+  padding: 0 16px 0 42px;
+  font-family: inherit; font-size: 13px; color: var(--ink);
+  outline: none; transition: border-color 0.15s;
 }
-.search-wrap input:focus {
-  background: #FFFFFF;
-  border-color: var(--violet);
+.search-wrap input:focus { border-color: var(--rail-purple); background: #fff; }
+.top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 34px; padding: 0 12px; border-radius: 999px;
+  background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0;
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  cursor: pointer;
 }
-.top-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
+.sync-pill.warn { background: #FFFBEB; color: #B45309; border-color: #FDE68A; }
 .top-icon-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  display: grid;
-  place-items: center;
-  color: var(--text);
-  position: relative;
+  width: 40px; height: 40px; border-radius: 12px;
+  background: var(--surface-soft); border: 1px solid var(--border);
+  display: grid; place-items: center; color: var(--ink-2);
+  cursor: pointer; position: relative; text-decoration: none;
 }
-.top-icon-btn:hover { border-color: var(--violet); color: var(--violet); }
+.top-icon-btn:hover { background: #EFEFFA; color: var(--rail-purple); }
 .top-dot {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #EF4444;
+  position: absolute; top: 9px; right: 10px; width: 7px; height: 7px;
+  border-radius: 50%; background: #EF4444; border: 1.5px solid #fff;
 }
 .profile-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 4px 12px 4px 4px;
-  border-radius: 99px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  font-size: 13px;
-  font-weight: 700;
+  display: flex; align-items: center; gap: 10px;
+  padding: 4px 12px 4px 6px;
+  border-radius: 999px; background: var(--surface-soft);
+  border: 1px solid var(--border);
+  font-size: 13px; font-weight: 700;
+  cursor: pointer;
 }
 .profile-av {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
+  width: 32px; height: 32px; border-radius: 50%;
   background: linear-gradient(135deg, #6534F2, #2EC5DB);
-  color: #FFFFFF;
-  display: grid;
-  place-items: center;
-  font-size: 12px;
-  font-weight: 800;
+  color: #fff; font-weight: 800; font-size: 12px;
+  display: grid; place-items: center;
 }
-.profile-code {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--muted);
-  font-weight: 500;
-}
+.profile-code { font-family: var(--mono); font-size: 10.5px; color: var(--muted); font-weight: 600; }
 
-/* 2-COLUMN MAIN DASHBOARD GRID */
+/* SUB-MENU TAB PANELS */
+.tab-panel { display: none; flex-direction: column; gap: 20px; }
+.tab-panel.active { display: flex; }
+
+/* CONTENT 2-COLUMN GRID */
 .content-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  gap: 22px;
   align-items: start;
 }
-.col-left, .col-right {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  min-width: 0;
-}
+.col-left, .col-right { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 
-/* WARM PEACH WELCOME BANNER (MATCHES HELLO SCARLETT CARD) */
+/* WARM PEACH WELCOME BANNER */
 .welcome-card {
-  background: linear-gradient(125deg, #FDE7C6 0%, #FBDCA8 100%);
-  border-radius: 22px;
-  padding: 20px 24px;
+  background: linear-gradient(125deg, #FDE7C6 0%, #FCE0B8 60%, #FAD6A5 100%);
+  border-radius: 24px;
+  padding: 24px 26px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 14px;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
   align-items: center;
+  position: relative;
+  overflow: hidden;
 }
 .welcome-card h1 {
-  font-size: clamp(20px, 2.2vw, 26px);
-  font-weight: 800;
-  color: #5C3A0B;
-  letter-spacing: -0.02em;
+  font-size: 25px; font-weight: 800; color: #1F1B2E; letter-spacing: -0.02em; margin-bottom: 6px;
 }
 .welcome-card p {
-  margin-top: 4px;
-  font-size: 13px;
-  line-height: 1.45;
-  color: #7D551F;
-  max-width: 44ch;
+  font-size: 13.5px; line-height: 1.55; color: #544637; max-width: 440px;
 }
 .welcome-metrics {
-  margin-top: 12px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
+  display: flex; flex-wrap: wrap; gap: 18px; margin-top: 16px; align-items: baseline;
 }
-.wm-item {
-  display: flex;
-  align-items: baseline;
-  gap: 7px;
-  font-size: 13px;
-  color: #6B4411;
-}
-.wm-item b {
-  font-size: 18px;
-  font-weight: 800;
-  color: #3D2404;
-}
-.welcome-art {
-  width: 116px;
-  height: 100px;
-  display: grid;
-  place-items: center;
-}
+.wm-item b { font-size: 20px; font-weight: 800; color: #1F1B2E; }
+.wm-item span { font-size: 12px; color: #6B563E; margin-left: 4px; font-weight: 600; }
 
-/* SECTION HEADER + QUICK CONTROLS */
+/* SECTION HEADER + FILTER PILLS */
 .sec-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
 }
-.sec-row h2 {
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--ink);
-}
-.sec-badges {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
+.sec-row h2 { font-size: 16.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
+.sec-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .mini-pill {
-  padding: 5px 11px;
-  border-radius: 10px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text);
+  font-size: 11.5px; font-weight: 700; padding: 6px 12px;
+  border-radius: 999px; background: var(--surface-soft); color: var(--ink-2);
+  border: 1px solid var(--border); cursor: pointer; font-family: inherit;
+  transition: all 0.15s;
 }
 .mini-pill.active-dark {
-  background: var(--ink);
-  color: #FFFFFF;
-  border-color: var(--ink);
+  background: var(--ink); color: #fff; border-color: var(--ink);
 }
 
-/* 4 STATUS CARDS ROW (MATCHES 4 HOME CONTROL TILES) */
+/* 4-CARD KPI ROW */
 .kpi-row {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
 }
 .kpi-card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 14px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.03);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 15px 14px;
+  box-shadow: 0 4px 14px rgba(17, 24, 39, 0.03);
+  display: flex; flex-direction: column; gap: 10px;
 }
 .kpi-card.highlight {
-  background: linear-gradient(145deg, #6B3BF5 0%, #5827DF 100%);
-  border-color: transparent;
-  color: #FFFFFF;
-  box-shadow: 0 12px 26px rgba(98, 50, 240, 0.28);
+  background: linear-gradient(155deg, #6F42F5 0%, #5727E2 100%);
+  color: #fff; border-color: transparent;
+  box-shadow: 0 12px 24px rgba(101, 52, 242, 0.25);
 }
-.kpi-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 10.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-}
-.kpi-card.highlight .kpi-top { color: rgba(255, 255, 255, 0.8); }
+.kpi-top { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700; opacity: 0.85; }
 .kpi-ico {
-  width: 30px;
-  height: 30px;
-  border-radius: 10px;
-  background: var(--violet-soft);
-  color: var(--violet);
-  display: grid;
-  place-items: center;
+  width: 32px; height: 32px; border-radius: 10px;
+  background: #F3F0FF; color: var(--rail-purple);
+  display: grid; place-items: center;
 }
-.kpi-card.highlight .kpi-ico {
-  background: rgba(255, 255, 255, 0.2);
-  color: #FFFFFF;
-}
-.kpi-val {
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-.kpi-lbl {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text);
-}
-.kpi-card.highlight .kpi-lbl { color: rgba(255, 255, 255, 0.92); }
+.kpi-card.highlight .kpi-ico { background: rgba(255,255,255,0.2); color: #fff; }
+.kpi-val { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+.kpi-lbl { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.kpi-card.highlight .kpi-lbl { color: rgba(255,255,255,0.85); }
 
-/* MAIN RADIAL GAUGE CARD (PROGRESS PEMBUATAN WEB & QA RUNNERFLO) */
-.dial-card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: 18px 20px;
-  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.04);
+/* WEB BUILD RADIAL PROGRESS CARD */
+.card-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 6px 20px rgba(17, 24, 39, 0.03);
 }
-.dial-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 12px;
+.build-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;
 }
-.dial-title {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 14px;
-  font-weight: 700;
-}
-.dial-badge-ico {
-  width: 28px;
-  height: 28px;
-  border-radius: 9px;
-  background: var(--violet-soft);
-  color: var(--violet);
-  display: grid;
-  place-items: center;
+.build-head-title { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 800; }
+.live-spinner {
+  width: 24px; height: 24px; border-radius: 8px;
+  background: #F3F0FF; color: var(--rail-purple);
+  display: grid; place-items: center;
 }
 .dial-body {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 18px;
-  align-items: center;
+  display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center;
 }
-.gauge-box {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.gauge-wrap {
+  display: flex; align-items: center; gap: 12px; justify-content: center;
 }
 .gauge-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: #F1F2F7;
-  color: var(--ink);
-  font-weight: 800;
-  font-size: 16px;
-  display: grid;
-  place-items: center;
+  width: 34px; height: 34px; border-radius: 11px;
+  border: 1px solid var(--border); background: var(--surface-soft);
+  color: var(--ink); font-size: 18px; font-weight: 700; cursor: pointer;
+  display: grid; place-items: center;
 }
-.gauge-btn.plus {
-  background: var(--violet);
-  color: #FFFFFF;
-}
-.gauge-ring {
-  position: relative;
-  width: 152px;
-  height: 152px;
-  display: grid;
-  place-items: center;
-}
-.gauge-ring svg {
-  width: 100%;
-  height: 100%;
-  transform: rotate(-90deg);
-}
+.gauge-btn.plus { background: var(--rail-purple); color: #fff; border-color: var(--rail-purple); }
+.gauge-svg-box { position: relative; width: 136px; height: 136px; display: grid; place-items: center; }
 .gauge-center {
-  position: absolute;
-  text-align: center;
+  position: absolute; text-align: center;
 }
-.gauge-center b {
-  display: block;
-  font-size: 24px;
-  font-weight: 800;
-  color: var(--ink);
-}
-.gauge-center span {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--muted);
-}
+.gauge-center b { display: block; font-size: 24px; font-weight: 800; color: var(--ink); }
+.gauge-center span { font-size: 11px; color: var(--muted); font-weight: 600; }
 
-.build-steps {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+.build-steps { display: flex; flex-direction: column; gap: 8px; }
 .bs-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 8px 11px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: #FAFBFD;
-  font-size: 12px;
-}
-.bs-item.done { border-color: #A7F3D0; background: #ECFDF5; }
-.bs-item.active { border-color: #C4B5FD; background: #F5F3FF; }
-.bs-item b { font-weight: 700; display: block; color: var(--ink); }
-.bs-item small { color: var(--muted); font-size: 11px; }
-.bs-tag {
-  font-family: var(--mono);
-  font-size: 10px;
-  font-weight: 700;
-  padding: 3px 7px;
-  border-radius: 7px;
-  background: #FFFFFF;
-  border: 1px solid var(--line);
-  white-space: nowrap;
-}
-.bs-item.done .bs-tag { color: #059669; border-color: #A7F3D0; }
-.bs-item.active .bs-tag { color: var(--violet); border-color: #C4B5FD; }
-
-/* 4 COLORED FINANCIAL SPLIT TILES (100% HAK MITRA - BIAYA SERVER, AI, BARANG) */
-.color-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-.c-tile {
-  border-radius: 18px;
-  padding: 14px 14px 12px;
-  color: #FFFFFF;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 92px;
-  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
-}
-.c-tile.purple { background: linear-gradient(135deg, #7444F7, #5E2FE4); }
-.c-tile.yellow { background: linear-gradient(135deg, #F7C244, #EAA51B); color: #3D2700; }
-.c-tile.orange { background: linear-gradient(135deg, #FC8D5B, #F06C38); }
-.c-tile.cyan   { background: linear-gradient(135deg, #32C9DF, #1EA9C4); }
-.c-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 10.5px;
-  font-weight: 700;
-  opacity: 0.9;
-}
-.c-val {
-  font-size: 19px;
-  font-weight: 800;
-  margin-top: 6px;
-}
-.c-sub {
-  font-size: 11px;
-  font-weight: 600;
-  opacity: 0.92;
-  margin-top: 2px;
-}
-
-/* BAGI HASIL 100% INFO BOX & PAYOUT DESTINATION */
-.split-banner {
-  background: var(--violet-soft);
-  border: 1px solid #D9CEFA;
-  border-radius: 16px;
-  padding: 12px 14px;
-  font-size: 12px;
-  line-height: 1.5;
-  color: #362277;
-}
-.split-banner strong { color: #1E104D; }
-
-/* MEMBERS / PAYOUT & TEAM CARD */
-.white-card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 15px 16px;
-  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.03);
-}
-.team-strip {
-  display: flex;
-  gap: 10px;
-  overflow-x: auto;
-  padding-top: 10px;
-  scrollbar-width: none;
-}
-.team-strip::-webkit-scrollbar { display: none; }
-.tm {
-  flex: none;
-  text-align: center;
-  width: 64px;
-}
-.tm-av {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  margin: 0 auto 5px;
-  display: grid;
-  place-items: center;
-  font-weight: 800;
-  font-size: 13px;
-  color: #FFFFFF;
-}
-.tm b { display: block; font-size: 11px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tm small { display: block; font-size: 9.5px; color: var(--muted); }
-
-.payout-dest {
-  margin-top: 10px;
-  padding: 10px 12px;
-  border-radius: 14px;
-  background: #F6F7FB;
-  border: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 12px;
-}
-.payout-dest a {
-  padding: 5px 10px;
-  border-radius: 9px;
-  background: var(--violet);
-  color: #FFFFFF;
-  font-size: 11px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-/* CHART CARD (INCOME VS BIAYA DASAR) */
-.chart-wrap {
-  margin-top: 10px;
-}
-.chart-legend {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 11.5px;
-  color: var(--muted);
-  margin-bottom: 6px;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.chart-svg {
-  width: 100%;
-  height: 120px;
-  display: block;
-}
-
-/* RECENT PURCHASES & PAYOUT TABLE */
-.orders-card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: 16px 20px;
-}
-.tbl-wrap {
-  width: 100%;
-  overflow-x: auto;
-  margin-top: 10px;
-}
-table.orders-tbl {
-  width: 100%;
-  border-collapse: collapse;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 9px 12px; border-radius: 12px; background: var(--surface-soft);
   font-size: 12.5px;
-  min-width: 620px;
 }
-table.orders-tbl th {
-  text-align: left;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--muted);
-  text-transform: uppercase;
-  padding: 8px 10px;
-  border-bottom: 1px solid var(--line);
+.bs-item.done { background: #ECFDF5; }
+.bs-item.active { background: #F3F0FF; border: 1px solid #DDD6FE; }
+.bs-item b { display: block; font-size: 12px; font-weight: 700; color: var(--ink); }
+.bs-item small { font-size: 11px; color: var(--ink-2); }
+.bs-tag {
+  font-family: var(--mono); font-size: 10px; font-weight: 700;
+  padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+  background: #fff; color: var(--ink-2); border: 1px solid var(--border);
 }
-table.orders-tbl td {
-  padding: 10px;
-  border-bottom: 1px solid var(--line);
-  color: var(--ink);
+.bs-item.done .bs-tag { background: #059669; color: #fff; border-color: #059669; }
+.bs-item.active .bs-tag { background: var(--rail-purple); color: #fff; border-color: var(--rail-purple); }
+
+/* 4 COLORED FINANCIAL TILES */
+.color-tiles {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+}
+.ctile {
+  border-radius: 20px; padding: 16px; color: #fff;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  box-shadow: 0 10px 22px rgba(17, 24, 39, 0.08);
+}
+.ctile.purple { background: linear-gradient(135deg, #7446F7, #612EF0); }
+.ctile.yellow { background: linear-gradient(135deg, #F4CA3E, #EAB308); color: #2B2103; }
+.ctile.orange { background: linear-gradient(135deg, #FF9466, #F97342); }
+.ctile.cyan { background: linear-gradient(135deg, #32CBE0, #12B0C7); }
+.ctile-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; font-size: 11px; font-weight: 700; opacity: 0.92; text-transform: uppercase; letter-spacing: 0.03em; }
+.ctile-val { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+.ctile-sub { font-size: 11px; opacity: 0.9; font-weight: 600; }
+
+/* TRANSPARENCY SPLIT NOTICE */
+.split-banner {
+  background: #F4F1FF;
+  border: 1px solid #E2D9FF;
+  border-radius: 16px;
+  padding: 13px 15px;
+  font-size: 12.2px;
+  line-height: 1.55;
+  color: #36257A;
+}
+.split-banner b { color: var(--rail-purple-deep); }
+
+/* TEAM & PAYOUT DESTINATION */
+.team-strip {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  overflow-x: auto; padding-bottom: 4px;
+}
+.tm-item { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 58px; text-align: center; }
+.tm-av {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 13px; font-weight: 800; color: #fff;
+}
+.tm-item b { font-size: 11px; color: var(--ink); }
+.tm-item span { font-size: 10px; color: var(--muted); }
+.payout-dest {
+  margin-top: 12px; padding: 11px 14px; border-radius: 14px;
+  background: var(--surface-soft); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.payout-dest b { font-size: 12.5px; color: var(--ink); }
+.payout-dest small { display: block; font-size: 11px; color: var(--muted); }
+
+/* REVENUE AREA CHART */
+.chart-svg { width: 100%; height: 128px; overflow: visible; display: block; }
+.chart-labels {
+  display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); font-weight: 600; margin-top: 6px;
+}
+
+/* ORDERS & PAYOUT LEDGER TABLE */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table.ledger { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 580px; }
+table.ledger th {
+  text-align: left; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--muted); padding: 10px 10px; border-bottom: 1px solid var(--border);
+}
+table.ledger td {
+  padding: 12px 10px; border-bottom: 1px solid var(--border); color: var(--ink); vertical-align: middle;
 }
 .st-chip {
-  display: inline-block;
-  padding: 3px 8px;
-  border-radius: 8px;
-  font-size: 10.5px;
-  font-weight: 700;
+  display: inline-block; font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
 }
 .st-chip.ready { background: #ECFDF5; color: #059669; }
-.st-chip.settle { background: #EFEAFE; color: var(--violet); }
-.st-chip.paid { background: #E0F2FE; color: #0284C7; }
+.st-chip.pending { background: #FEF3C7; color: #B45309; }
+.st-chip.paid { background: #EDE9FE; color: var(--rail-purple); }
+.empty-ledger {
+  text-align: center; padding: 28px 16px; color: var(--ink-2);
+  background: var(--surface-soft); border-radius: 16px; border: 1px dashed #D8D8EA;
+  margin-top: 8px;
+}
+.empty-ledger b { display: block; font-size: 14px; color: var(--ink); margin-bottom: 4px; }
+.empty-ledger p { font-size: 12.5px; color: var(--muted); max-width: 480px; margin: 0 auto; line-height: 1.5; }
 
-/* MOBILE NAVIGATION & LAYOUT */
-@media (max-width: 960px) {
+/* BUTTONS */
+.btn-action {
+  padding: 8px 14px; border-radius: 10px; border: none;
+  background: var(--ink); color: #fff; font-size: 12px; font-weight: 700;
+  text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-family: inherit;
+}
+.btn-action.purple { background: var(--rail-purple); }
+.btn-action.light { background: var(--surface-soft); color: var(--ink); border: 1px solid var(--border); }
+
+/* STORE PRODUCTS GRID & PARTNER FORM */
+.catalog-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px;
+}
+.prod-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+  padding: 12px; display: flex; flex-direction: column; gap: 8px;
+}
+.prod-thumb {
+  width: 100%; height: 140px; border-radius: 12px; object-fit: cover; background: var(--surface-soft);
+}
+.prod-title { font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+.prod-meta { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-2); font-family: var(--mono); }
+
+.form-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+}
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-size: 11.5px; font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.04em; }
+.field input, .field select, .field textarea {
+  width: 100%; padding: 10px 13px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--surface-soft); color: var(--ink); font-family: inherit; font-size: 13px; outline: none;
+}
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--rail-purple); background: #fff; }
+.save-msg { font-size: 12px; font-weight: 600; color: #059669; }
+.save-msg.err { color: #DC2626; }
+
+/* DRAWER / NOTIFICATIONS POPOVER */
+.notif-box {
+  background: #fff; border: 1px solid var(--border); border-radius: 18px;
+  padding: 16px; box-shadow: 0 18px 40px rgba(17,24,39,0.12);
+  display: none; flex-direction: column; gap: 10px;
+}
+.notif-box.open { display: flex; }
+
+/* RESPONSIVE TABLET */
+@media (max-width: 1080px) {
+  .dash-shell { margin: 0; border-radius: 0; min-height: 100vh; }
   .content-grid { grid-template-columns: 1fr; }
 }
+
+/* RESPONSIVE MOBILE VIEW (<= 860px) */
 @media (max-width: 860px) {
-  body { padding: 0; background: var(--shell); }
   .dash-shell {
-    border-radius: 0;
-    box-shadow: none;
     grid-template-columns: 1fr;
-    padding: 12px 12px 76px;
-    gap: 14px;
-    min-height: 100dvh;
+    padding-bottom: 80px;
   }
   .side-rail {
     position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 50;
-    border-radius: 18px 18px 0 0;
-    padding: 8px 14px;
+    left: 0; right: 0; bottom: 0; z-index: 60;
     flex-direction: row;
     justify-content: space-around;
-    gap: 4px;
-    box-shadow: 0 -8px 24px rgba(38, 17, 102, 0.18);
+    padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px));
+    height: auto;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -8px 26px rgba(82, 35, 219, 0.24);
+    gap: 2px;
   }
-  .rail-logo, .rail-spacer { display: none; }
+  .rail-logo, .rail-spacer, .rail-exit-desktop { display: none; }
   .rail-nav {
     flex-direction: row;
     justify-content: space-around;
+    gap: 2px;
     width: 100%;
   }
-  .rail-item { width: 46px; height: 40px; }
+  .rail-item {
+    width: auto; flex: 1; height: 48px;
+    flex-direction: column; gap: 3px;
+    border-radius: 12px; padding: 4px 2px;
+  }
+  .rail-item svg { width: 19px; height: 19px; }
+  .rail-item .rail-lbl-mob {
+    display: block; font-size: 10px; font-weight: 700; position: relative; z-index: 2; line-height: 1;
+  }
   .rail-item.active::before {
-    left: 0; right: 0; top: 0; bottom: 0;
+    left: 2px; right: 2px; top: 0; bottom: 0;
     border-radius: 12px;
   }
-  .main-area { padding: 0; gap: 14px; }
-  .welcome-card { grid-template-columns: 1fr; padding: 16px; }
+  .main-area { padding: 14px 14px 24px; gap: 14px; }
+  .search-wrap { min-width: 100%; max-width: none; }
+  .welcome-card { grid-template-columns: 1fr; padding: 18px 16px; }
+  .welcome-card h1 { font-size: 21px; }
   .welcome-art { display: none; }
   .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .color-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .dial-body { grid-template-columns: 1fr; justify-items: center; }
   .build-steps { width: 100%; }
+  .form-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 <body>
 
 <div class="dash-shell">
-  <!-- LEFT VIOLET SIDEBAR RAIL -->
-  <aside class="side-rail" aria-label="Menu Dashboard Mitra">
-    <a href="index.html" class="rail-logo" title="Beranda Runnerflo">R</a>
-    <nav class="rail-nav">
-      <a href="dashboard.html" class="rail-item active" title="Dashboard Mitra" aria-current="page">
+  <!-- LEFT VIOLET SIDE RAIL (REAL IN-DASHBOARD SUB-MENUS + MOBILE BOTTOM BAR) -->
+  <aside class="side-rail" aria-label="Partner Dashboard Navigation">
+    <a href="index.html" class="rail-logo" title="Runnerflo Home">R</a>
+    <nav class="rail-nav" id="dashSideNav">
+      <button type="button" class="rail-item active" data-tab="overview" title="Overview">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-      </a>
-      <a href="home.html" class="rail-item" title="Data Diri & Rekening Payout (/home)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      </a>
-      <a href="catalog.html" class="rail-item" title="Pilih Barang Ekspor (Warehouse)">
+        <span class="rail-lbl-mob">Overview</span>
+      </button>
+      <button type="button" class="rail-item" data-tab="orders" title="Orders &amp; Sales">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-      </a>
-      <a href="ai-select.html" class="rail-item" title="Pilih Kekuatan AI">
+        <span class="rail-lbl-mob">Orders</span>
+      </button>
+      <button type="button" class="rail-item" data-tab="payouts" title="Payouts &amp; Cost Split">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span class="rail-lbl-mob">Payouts</span>
+      </button>
+      <button type="button" class="rail-item" data-tab="store" title="Store, AI &amp; Web Build">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-      </a>
-      <a href="Agent%20Workspace.html" class="rail-item" title="Agent Workspace">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-      </a>
+        <span class="rail-lbl-mob">Store</span>
+      </button>
+      <button type="button" class="rail-item" data-tab="account" title="Partner Profile &amp; ID Switcher">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="rail-lbl-mob">Account</span>
+      </button>
     </nav>
     <div class="rail-spacer"></div>
-    <a href="home.html" class="rail-item" title="Kembali ke /home">
+    <a href="home.html" class="rail-item rail-exit-desktop" title="Open Onboarding Setup (/home)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
     </a>
   </aside>
 
-  <!-- MAIN WHITE CANVAS -->
+  <!-- MAIN CANVAS -->
   <main class="main-area">
     <!-- TOP BAR -->
     <header class="topbar">
       <div class="search-wrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="dashSearch" type="search" placeholder="Cari transaksi pembelian, produk, atau tahap build..." autocomplete="off">
+        <input id="dashSearch" type="search" placeholder="Search orders, export products, or build stages..." autocomplete="off">
       </div>
       <div class="top-right">
-        <a href="home.html" class="top-icon-btn" title="Pengaturan Data Diri & Payout">
+        <span class="sync-pill" id="storageBadge" title="Cloudflare R2 &amp; D1 Sync Status">Loading R2/D1...</span>
+        <button type="button" class="top-icon-btn" id="btnRefreshData" title="Reload Live Partner Data from R2/D1">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        </button>
+        <button type="button" class="top-icon-btn" id="btnTopAccount" title="Partner Account &amp; Payout Settings">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        </a>
-        <button type="button" class="top-icon-btn" id="btnNotifHitl" title="Status Review Tim Runnerflo">
+        </button>
+        <button type="button" class="top-icon-btn" id="btnNotifHitl" title="Build &amp; Review Alerts">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
           <span class="top-dot"></span>
         </button>
-        <div class="profile-pill">
-          <span class="profile-av" id="dashAv">MR</span>
+        <div class="profile-pill" id="pillSwitchAccount" title="Click to view Partner Profile or switch Partner ID">
+          <span class="profile-av" id="dashAv">PR</span>
           <div>
-            <div id="dashOwnerName">Mitra Runnerflo</div>
-            <div class="profile-code" id="dashTenantCode">RF-PARTNER</div>
+            <div id="dashOwnerName">Partner</div>
+            <div class="profile-code" id="dashTenantCode">NO-ID</div>
           </div>
         </div>
       </div>
     </header>
 
-    <div class="content-grid">
-      <!-- LEFT / PRIMARY COLUMN -->
-      <div class="col-left">
-        <!-- PEACH WELCOME BANNER -->
-        <section class="welcome-card" aria-label="Ringkasan Mitra">
-          <div>
-            <h1 id="dashGreet">Halo, Mitra Runnerflo!</h1>
-            <p id="dashSubtitle">Pantau perkembangan pembangunan toko ekspor &amp; bundling AI SaaS Anda oleh tim Runnerflo secara transparan.</p>
-            <div class="welcome-metrics">
-              <div class="wm-item"><b id="wmNetPayout">$0</b><span>100% Bersih Milik Mitra</span></div>
-              <div class="wm-item"><b id="wmBundleBadge">0 Produk</b><span id="wmAiBadge">AI Bundling</span></div>
-            </div>
-          </div>
-          <div class="welcome-art" aria-hidden="true">
-            <svg viewBox="0 0 120 100" width="116" height="100">
-              <circle cx="88" cy="24" r="14" fill="#F59E0B" opacity="0.35"/>
-              <rect x="18" y="34" width="68" height="48" rx="10" fill="#6534F2"/>
-              <rect x="26" y="42" width="52" height="24" rx="5" fill="#FFFFFF"/>
-              <path d="M32 58 L42 49 L52 54 L66 44" stroke="#6534F2" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <circle cx="94" cy="64" r="16" fill="#2EC5DB"/>
-              <path d="M88 64 l4 4 l8 -8" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round"/>
-            </svg>
-          </div>
-        </section>
-
-        <!-- SECTION TITLE + PERIOD FILTER -->
-        <div class="sec-row">
-          <h2>Ringkasan Toko &amp; Pembuatan Web</h2>
-          <div class="sec-badges" id="periodFilters">
-            <button type="button" class="mini-pill" data-period="today">Hari Ini</button>
-            <button type="button" class="mini-pill" data-period="week">Minggu Ini</button>
-            <button type="button" class="mini-pill active-dark" data-period="month">Bulan Ini</button>
-          </div>
-        </div>
-
-        <!-- 4 CARDS ROW (PURCHASES / BUILD PROGRESS / GROSS SALES / PAYOUT READY) -->
-        <div class="kpi-row">
-          <div class="kpi-card">
-            <div class="kpi-top"><span>Order</span><span class="kpi-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></span></div>
-            <div class="kpi-val" id="kpiOrders">0 Order</div>
-            <div class="kpi-lbl" id="kpiUnits">0 pcs terjual</div>
-          </div>
-          <div class="kpi-card highlight">
-            <div class="kpi-top"><span>Build Web</span><span class="kpi-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span></div>
-            <div class="kpi-val" id="kpiBuildStage">Hari 1 / 7</div>
-            <div class="kpi-lbl" id="kpiBuildPct">Progres Runnerflo</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-top"><span>Uang Masuk</span><span class="kpi-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span></div>
-            <div class="kpi-val" id="kpiGross">$0</div>
-            <div class="kpi-lbl">Penjualan Kotor</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-top"><span>Siap Payout</span><span class="kpi-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span></div>
-            <div class="kpi-val" id="kpiReadyPayout">$0</div>
-            <div class="kpi-lbl">Akan Dicairkan</div>
-          </div>
-        </div>
-
-        <!-- CIRCULAR PROGRESS DIAL + TIMELINE BUILD WEB RUNNERFLO -->
-        <section class="dial-card" aria-label="Progres Pembuatan Web Tim Runnerflo">
-          <div class="dial-head">
-            <div class="dial-title">
-              <span class="dial-badge-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></span>
-              <span>Sampai Mana Runnerflo Membuatkan Web Anda</span>
-            </div>
-            <a href="Agent%20Workspace.html" class="mini-pill active-dark">Buka Agent Workspace &rarr;</a>
-          </div>
-          <div class="dial-body">
-            <div class="gauge-box">
-              <button type="button" class="gauge-btn" id="btnPrevStep" title="Lihat tahap sebelumnya">&minus;</button>
-              <div class="gauge-ring">
-                <svg viewBox="0 0 120 120">
-                  <circle cx="60" cy="60" r="50" fill="none" stroke="#ECEEF5" stroke-width="11"/>
-                  <circle id="dialArc" cx="60" cy="60" r="50" fill="none" stroke="#6534F2" stroke-width="11" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="220"/>
-                </svg>
-                <div class="gauge-center">
-                  <b id="dialPctText">30%</b>
-                  <span id="dialDayText">Hari 1 dari 7</span>
-                </div>
-              </div>
-              <button type="button" class="gauge-btn plus" id="btnNextStep" title="Lihat tahap berikutnya">+</button>
-            </div>
-            <div class="build-steps" id="dashBuildSteps"></div>
-          </div>
-        </section>
+    <!-- ALERTS DRAWER -->
+    <div class="notif-box" id="notifDrawer">
+      <div class="sec-row">
+        <h2>Runnerflo Build &amp; Cloud Sync Alerts</h2>
+        <button type="button" class="mini-pill" id="btnCloseNotif">Close</button>
       </div>
-
-      <!-- RIGHT COLUMN -->
-      <div class="col-right">
-        <!-- 4 VIVID TILES: BAGI HASIL 100% HAK MITRA VS POTONGAN BIAYA RIIL -->
-        <div class="sec-row">
-          <h2>Bagi Hasil &amp; Potongan Biaya Riil</h2>
-          <span class="mini-pill" id="payoutCycleBadge">100% Hak Mitra</span>
-        </div>
-
-        <div class="color-grid">
-          <div class="c-tile purple">
-            <div class="c-top"><span>BAGI HASIL BERSIH (100% MITRA)</span><span>HAK PENUH</span></div>
-            <div class="c-val" id="tileNet">$0.00</div>
-            <div class="c-sub">Diterima penuh oleh Mitra</div>
-          </div>
-          <div class="c-tile yellow">
-            <div class="c-top"><span>BIAYA DASAR BARANG (HPP)</span><span>SUPPLIER</span></div>
-            <div class="c-val" id="tileCogs">$0.00</div>
-            <div class="c-sub">Modal dasar produk ekspor</div>
-          </div>
-          <div class="c-tile orange">
-            <div class="c-top"><span>BIAYA SERVER &amp; CLOUD</span><span>INFRA</span></div>
-            <div class="c-val" id="tileServer">$0.00</div>
-            <div class="c-sub">Hosting global, CDN &amp; database</div>
-          </div>
-          <div class="c-tile cyan">
-            <div class="c-top"><span>BIAYA PENGGUNAAN AI</span><span>API &amp; SAAS</span></div>
-            <div class="c-val" id="tileAiCost">$0.00</div>
-            <div class="c-sub">Token model AI &amp; SaaS bundle</div>
-          </div>
-        </div>
-
-        <div class="split-banner">
-          <strong>Skema Bagi Hasil 100% Milik Mitra:</strong> Runnerflo <b>tidak memotong komisi laba</b>. Seluruh uang masuk hasil penjualan toko ekspor &amp; bundling AI menjadi <b>100% milik mitra</b> setelah dikurangi biaya dasar barang ekspor, biaya server, dan biaya pemakaian AI.
-        </div>
-
-        <!-- TIM & TUJUAN REKENING PAYOUT -->
-        <section class="white-card" aria-label="Tim & Tujuan Pencairan">
-          <div class="sec-row">
-            <h2>Tim Verifikasi &amp; Tujuan Payout</h2>
-            <a href="home.html" style="font-size:12px;font-weight:700;color:var(--violet)">Edit Data &rarr;</a>
-          </div>
-          <div class="team-strip">
-            <div class="tm"><div class="tm-av" style="background:#6534F2" id="tmOwnerAv">AN</div><b id="tmOwnerName">Anda</b><small>Pemilik 100%</small></div>
-            <div class="tm"><div class="tm-av" style="background:#FB8452">AI</div><b>Agent AI</b><small>Build Toko</small></div>
-            <div class="tm"><div class="tm-av" style="background:#2EC5DB">EX</div><b>Tim Ekspor</b><small>Cek Barang</small></div>
-            <div class="tm"><div class="tm-av" style="background:#10B981">QA</div><b>HITL QA</b><small>Uji SaaS</small></div>
-            <div class="tm"><div class="tm-av" style="background:#F5B82E;color:#3D2700">FN</div><b>Finance</b><small>Payout Mitra</small></div>
-          </div>
-          <div class="payout-dest">
-            <div>
-              <div style="font-weight:700;color:var(--ink)" id="payoutMethodText">Rekening Payout Belum Diatur</div>
-              <div style="font-size:11px;color:var(--muted)" id="payoutSubText">Lengkapi KTP &amp; Bank/E-Wallet di halaman /home</div>
-            </div>
-            <a href="home.html">Atur Rekening</a>
-          </div>
-        </section>
-
-        <!-- CHART CARD (UANG MASUK VS BIAYA DASAR) -->
-        <section class="white-card" aria-label="Grafik Uang Masuk dan Biaya">
-          <div class="sec-row">
-            <h2>Arus Uang Masuk vs Biaya Dasar</h2>
-            <span class="mini-pill" id="chartSummaryTag">Bersih 100%</span>
-          </div>
-          <div class="chart-wrap">
-            <div class="chart-legend">
-              <span>&#9679; Garis Oranye: Estimasi / Biaya Dasar &nbsp;|&nbsp; &#9679; Garis Ungu: Uang Masuk</span>
-              <b id="chartMarginLbl" style="color:var(--violet)">Net Margin: --%</b>
-            </div>
-            <svg class="chart-svg" viewBox="0 0 360 115" preserveAspectRatio="none" aria-label="Grafik Pemasukan dan Biaya">
-              <defs>
-                <linearGradient id="peachFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#FB8452" stop-opacity="0.35"/>
-                  <stop offset="100%" stop-color="#FB8452" stop-opacity="0.02"/>
-                </linearGradient>
-                <linearGradient id="vioFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#6534F2" stop-opacity="0.22"/>
-                  <stop offset="100%" stop-color="#6534F2" stop-opacity="0.02"/>
-                </linearGradient>
-              </defs>
-              <line x1="0" y1="25" x2="360" y2="25" stroke="#ECEEF3" stroke-dasharray="4 4"/>
-              <line x1="0" y1="60" x2="360" y2="60" stroke="#ECEEF3" stroke-dasharray="4 4"/>
-              <line x1="0" y1="95" x2="360" y2="95" stroke="#ECEEF3"/>
-              <path id="chartGrossArea" fill="url(#vioFill)" d=""/>
-              <path id="chartGrossLine" fill="none" stroke="#6534F2" stroke-width="2.5" stroke-linecap="round" d=""/>
-              <path id="chartCostArea" fill="url(#peachFill)" d=""/>
-              <path id="chartCostLine" fill="none" stroke="#FB8452" stroke-width="2.2" stroke-linecap="round" d=""/>
-            </svg>
-          </div>
-        </section>
-      </div>
+      <div id="notifContent" style="font-size:12.5px;color:var(--ink-2);line-height:1.55;"></div>
     </div>
 
-    <!-- FULL-WIDTH BOTTOM: PURCHASE ORDERS & PAYOUT SETTLEMENT LEDGER -->
-    <section class="orders-card" aria-label="Rincian Pembelian dan Status Payout">
-      <div class="sec-row">
-        <div>
-          <h2>Rincian Pembelian, Potongan Biaya &amp; Status Payout</h2>
-          <p style="font-size:12px;color:var(--muted);margin-top:2px" id="ledgerNotice">Memuat data konfigurasi toko &amp; simulasi proyeksi penjualan awal...</p>
+    <!-- TAB 1: OVERVIEW -->
+    <section class="tab-panel active" id="tab-overview">
+      <div class="content-grid">
+        <div class="col-left">
+          <section class="welcome-card" aria-label="Partner Overview">
+            <div>
+              <h1 id="dashGreet">Hello, Partner!</h1>
+              <p id="dashSubtitle">Track your live export storefront orders, Runnerflo 7-day build progress, and 100% transparent partner payouts synced from Cloudflare Storage.</p>
+              <div class="welcome-metrics">
+                <div class="wm-item"><b id="wmNetPayout">$0.00</b><span>100% Net Partner Share</span></div>
+                <div class="wm-item"><b id="wmBundleBadge">0 Products</b><span id="wmAiBadge">No AI Selected</span></div>
+              </div>
+            </div>
+            <div class="welcome-art" aria-hidden="true">
+              <svg viewBox="0 0 120 100" width="116" height="100">
+                <circle cx="88" cy="24" r="14" fill="#F59E0B" opacity="0.35"/>
+                <rect x="18" y="34" width="68" height="48" rx="10" fill="#6534F2"/>
+                <rect x="26" y="42" width="52" height="24" rx="5" fill="#FFFFFF"/>
+                <path d="M32 58 L42 49 L52 54 L66 44" stroke="#6534F2" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <circle cx="94" cy="64" r="16" fill="#2EC5DB"/>
+                <path d="M88 64 l4 4 l8 -8" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </section>
+
+          <div class="sec-row">
+            <h2>Store Performance &amp; Web Build</h2>
+            <div class="sec-badges" id="periodFilters">
+              <button type="button" class="mini-pill" data-period="today">Today</button>
+              <button type="button" class="mini-pill" data-period="week">This Week</button>
+              <button type="button" class="mini-pill" data-period="month">This Month</button>
+              <button type="button" class="mini-pill active-dark" data-period="all">All Time</button>
+            </div>
+          </div>
+
+          <div class="kpi-row">
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Orders</span><span class="kpi-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg></span></div>
+              <div class="kpi-val" id="kpiOrders">0 Orders</div>
+              <div class="kpi-lbl" id="kpiUnits">0 units sold</div>
+            </div>
+            <div class="kpi-card highlight">
+              <div class="kpi-top"><span>Web Build</span><span class="kpi-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span></div>
+              <div class="kpi-val" id="kpiBuildStage">Day 0 / 7</div>
+              <div class="kpi-lbl" id="kpiBuildPct">0% Complete</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Gross Revenue</span><span class="kpi-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span></div>
+              <div class="kpi-val" id="kpiGross">$0.00</div>
+              <div class="kpi-lbl">Total Customer Payments</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Ready Payout</span><span class="kpi-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span></div>
+              <div class="kpi-val" id="kpiReadyPayout">$0.00</div>
+              <div class="kpi-lbl">Pending Disbursement</div>
+            </div>
+          </div>
+
+          <div class="card-box">
+            <div class="build-head">
+              <div class="build-head-title">
+                <span class="live-spinner"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg></span>
+                <span>Runnerflo Storefront Build Progress</span>
+              </div>
+              <a href="Agent%20Workspace.html" class="btn-action">Open Agent Workspace →</a>
+            </div>
+            <div class="dial-body">
+              <div class="gauge-wrap">
+                <button type="button" class="gauge-btn" id="btnPrevStep" title="Inspect previous day">&minus;</button>
+                <div class="gauge-svg-box">
+                  <svg viewBox="0 0 120 120" width="132" height="132">
+                    <circle cx="60" cy="60" r="50" fill="none" stroke="#F0EEFA" stroke-width="10"/>
+                    <circle id="dialArc" cx="60" cy="60" r="50" fill="none" stroke="url(#gradPurple)" stroke-width="10"
+                            stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)"/>
+                    <defs>
+                      <linearGradient id="gradPurple" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#8B5CF6"/>
+                        <stop offset="100%" stop-color="#6534F2"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <div class="gauge-center">
+                    <b id="dialPctText">0%</b>
+                    <span id="dialDayText">Day 0 of 7</span>
+                  </div>
+                </div>
+                <button type="button" class="gauge-btn plus" id="btnNextStep" title="Preview next day">+</button>
+              </div>
+              <div class="build-steps" id="dashBuildSteps"></div>
+            </div>
+          </div>
         </div>
-        <div class="sec-badges">
-          <a href="catalog.html" class="mini-pill">Ubah Barang</a>
-          <a href="ai-select.html" class="mini-pill">Ubah AI</a>
-          <a href="home.html" class="mini-pill active-dark">Form KTP &amp; Payout &rarr;</a>
+
+        <div class="col-right">
+          <div class="sec-row">
+            <h2>Revenue Split &amp; Real Cost Deductions</h2>
+            <span class="mini-pill">100% Partner Equity</span>
+          </div>
+
+          <div class="color-tiles">
+            <div class="ctile purple">
+              <div class="ctile-top"><span>Net Partner Share (100%)</span><span>FULL EQUITY</span></div>
+              <div class="ctile-val" id="tileNet">$0.00</div>
+              <div class="ctile-sub">Transferred 100% to Partner</div>
+            </div>
+            <div class="ctile yellow">
+              <div class="ctile-top"><span>Product Base Cost (COGS)</span><span>SUPPLIER</span></div>
+              <div class="ctile-val" id="tileCogs">$0.00</div>
+              <div class="ctile-sub">Export merchandise wholesale cost</div>
+            </div>
+            <div class="ctile orange">
+              <div class="ctile-top"><span>Server &amp; Cloud Hosting</span><span>INFRA</span></div>
+              <div class="ctile-val" id="tileServer">$0.00</div>
+              <div class="ctile-sub">Global edge CDN &amp; database usage</div>
+            </div>
+            <div class="ctile cyan">
+              <div class="ctile-top"><span>AI Usage Cost</span><span>API &amp; SAAS</span></div>
+              <div class="ctile-val" id="tileAiCost">$0.00</div>
+              <div class="ctile-sub">Inference tokens &amp; AI SaaS tools</div>
+            </div>
+          </div>
+
+          <div class="split-banner">
+            <b>100% Partner Ownership Guarantee:</b> Runnerflo charges <b>0% profit commission</b>. All customer sales revenue goes <b>100% to you</b> after real wholesale product costs (COGS), cloud server hosting, and AI inference costs are deducted.
+          </div>
+
+          <div class="card-box">
+            <div class="sec-row" style="margin-bottom:12px;">
+              <h2>Verification Team &amp; Payout Account</h2>
+              <button type="button" class="mini-pill" id="btnQuickAccountTab" style="color:var(--rail-purple);border-color:#DDD6FE;">Edit Payout →</button>
+            </div>
+            <div class="team-strip">
+              <div class="tm-item"><span class="tm-av" id="tmOwnerAv" style="background:#6534F2">PR</span><b id="tmOwnerName">Partner</b><span>100% Owner</span></div>
+              <div class="tm-item"><span class="tm-av" style="background:#FF8C5A">AI</span><b>AI Builder</b><span>Web &amp; SaaS</span></div>
+              <div class="tm-item"><span class="tm-av" style="background:#2EC5DB">EX</span><b>Export Ops</b><span>Supply QA</span></div>
+              <div class="tm-item"><span class="tm-av" style="background:#10B981">QA</span><b>HITL Team</b><span>Human Audit</span></div>
+              <div class="tm-item"><span class="tm-av" style="background:#F59E0B">FN</span><b>Settlement</b><span>Auto Payout</span></div>
+            </div>
+            <div class="payout-dest">
+              <div>
+                <b id="payoutMethodText">Not configured yet</b>
+                <small id="payoutSubText">Set your Bank or E-Wallet in Account tab</small>
+              </div>
+              <button type="button" class="btn-action purple" id="btnPayoutConfig">Manage Account</button>
+            </div>
+          </div>
+
+          <div class="card-box">
+            <div class="sec-row" style="margin-bottom:10px;">
+              <h2>Cash Inflow vs. Base Costs</h2>
+              <span style="font-size:11.5px;font-weight:700;color:var(--rail-purple);" id="chartMarginLbl">Margin: 0%</span>
+            </div>
+            <svg class="chart-svg" viewBox="0 0 360 112" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="areaGross" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#6534F2" stop-opacity="0.3"/>
+                  <stop offset="100%" stop-color="#6534F2" stop-opacity="0.0"/>
+                </linearGradient>
+                <linearGradient id="areaCost" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FF8C5A" stop-opacity="0.32"/>
+                  <stop offset="100%" stop-color="#FF8C5A" stop-opacity="0.0"/>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="25" x2="360" y2="25" stroke="#F0F0F8" stroke-width="1"/>
+              <line x1="0" y1="55" x2="360" y2="55" stroke="#F0F0F8" stroke-width="1"/>
+              <line x1="0" y1="85" x2="360" y2="85" stroke="#F0F0F8" stroke-width="1"/>
+              <path id="chartGrossArea" fill="url(#areaGross)" d="M0 100 L360 100 L360 112 L0 112 Z"/>
+              <path id="chartGrossLine" fill="none" stroke="#6534F2" stroke-width="2.6" stroke-linecap="round" d="M0 100 L360 100"/>
+              <path id="chartCostArea" fill="url(#areaCost)" d="M0 100 L360 100 L360 112 L0 112 Z"/>
+              <path id="chartCostLine" fill="none" stroke="#FF8C5A" stroke-width="2.2" stroke-linecap="round" d="M0 100 L360 100"/>
+            </svg>
+            <div class="chart-labels">
+              <span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span><span>Live</span>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="tbl-wrap">
-        <table class="orders-tbl">
-          <thead>
-            <tr>
-              <th>ID Transaksi</th>
-              <th>Barang Ekspor + AI SaaS</th>
-              <th>Jumlah</th>
-              <th>Uang Masuk</th>
-              <th>Barang + Server + AI</th>
-              <th>100% Hak Mitra</th>
-              <th>Status Payout</th>
-            </tr>
-          </thead>
-          <tbody id="ordersBody"></tbody>
-        </table>
+
+      <!-- RECENT REAL ORDERS -->
+      <section class="card-box">
+        <div class="sec-row" style="margin-bottom:12px;">
+          <h2>Recorded Customer Orders &amp; Settlement</h2>
+          <span class="profile-code" id="ledgerNotice">Synced directly from Cloudflare D1 / R2</span>
+        </div>
+        <div class="table-wrap" id="overviewOrdersWrap">
+          <table class="ledger">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Product / AI Bundle</th>
+                <th>Qty</th>
+                <th>Gross Sales</th>
+                <th>Total Cost (COGS+Srv+AI)</th>
+                <th>100% Partner Net</th>
+                <th>Payout Status</th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-ledger" id="overviewOrdersEmpty" style="display:none;">
+          <b>No Customer Orders Recorded Yet</b>
+          <p>Real purchases, wholesale deductions, server/AI usage, and 100% net partner payouts will appear here automatically once live storefront transactions begin.</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- TAB 2: ORDERS & REVENUE -->
+    <section class="tab-panel" id="tab-orders">
+      <div class="sec-row">
+        <h2>Orders &amp; Revenue Ledger</h2>
+        <div class="sec-badges">
+          <span class="mini-pill" id="ordersTotalCount">0 Orders</span>
+          <span class="mini-pill" id="ordersGrossTotal">Gross: $0.00</span>
+        </div>
+      </div>
+      <div class="card-box">
+        <div class="table-wrap">
+          <table class="ledger">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Product / AI Bundle</th>
+                <th>Qty</th>
+                <th>Gross</th>
+                <th>COGS</th>
+                <th>Server + AI</th>
+                <th>Partner Net</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="ordersFullBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-ledger" id="ordersFullEmpty" style="display:none;">
+          <b>No Live Orders in D1 / R2 Storage</b>
+          <p>All metrics are fetched strictly from your partner record (<span id="ordersEmptyPid" style="font-family:var(--mono)">-</span>). No simulated numbers are shown.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PAYOUTS & COST SPLIT -->
+    <section class="tab-panel" id="tab-payouts">
+      <div class="sec-row">
+        <h2>100% Revenue Split &amp; Payout Disbursements</h2>
+        <button type="button" class="btn-action purple" id="btnEditPayoutFromTab">Update Payout Account →</button>
+      </div>
+      <div class="split-banner">
+        <b>Transparent Settlement Formula:</b> Gross Customer Sales (<span id="payFormulaGross">$0.00</span>) minus Real Base Costs (<span id="payFormulaCost">$0.00</span> = COGS + Server + AI) = <b id="payFormulaNet">$0.00</b> (100% owned by Partner). Paid out to date: <b id="payFormulaPaid">$0.00</b> · Ready to payout: <b id="payFormulaReady">$0.00</b>.
+      </div>
+      <div class="card-box">
+        <div class="sec-row" style="margin-bottom:12px;">
+          <h2>Disbursement History</h2>
+          <span class="profile-code" id="payoutTabDestLabel">Destination: Not set</span>
+        </div>
+        <div class="table-wrap">
+          <table class="ledger">
+            <thead>
+              <tr>
+                <th>Payout ID</th>
+                <th>Method</th>
+                <th>Account Number</th>
+                <th>Amount (USD)</th>
+                <th>Status</th>
+                <th>Paid At</th>
+              </tr>
+            </thead>
+            <tbody id="payoutsBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-ledger" id="payoutsEmpty" style="display:none;">
+          <b>No Payout Transfers Yet</b>
+          <p>Disbursement records to your verified Bank or E-Wallet will appear here once net earnings settle.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: STORE, AI & WEB BUILD -->
+    <section class="tab-panel" id="tab-store">
+      <div class="sec-row">
+        <h2>Store Catalog, AI Engine &amp; Build Files</h2>
+        <div class="sec-badges">
+          <a href="catalog.html" class="btn-action light">Edit Catalog ↗</a>
+          <a href="ai-select.html" class="btn-action light">Change AI ↗</a>
+          <a href="Agent%20Workspace.html" class="btn-action purple">Open Workspace ↗</a>
+        </div>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-top"><span>Selected Products</span></div>
+          <div class="kpi-val" id="stItemCount">0</div>
+          <div class="kpi-lbl" id="stTotalUnits">0 total stock units</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span>Export Budget</span></div>
+          <div class="kpi-val" id="stBudget">$0.00</div>
+          <div class="kpi-lbl">Configured wholesale capital</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span>Selected AI Model</span></div>
+          <div class="kpi-val" style="font-size:14px;" id="stAiName">Not Selected</div>
+          <div class="kpi-lbl" id="stAiRole">Choose AI engine for store</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span>R2 Web Output</span></div>
+          <div class="kpi-val" style="font-size:15px;" id="stSiteStatus">Pending Build</div>
+          <div class="kpi-lbl" id="stMetaUpdated">Not generated yet</div>
+        </div>
+      </div>
+      <div class="card-box">
+        <div class="sec-row" style="margin-bottom:14px;">
+          <h2>Configured Export Products (from Cloudflare R2)</h2>
+        </div>
+        <div class="catalog-grid" id="storeCatalogGrid"></div>
+        <div class="empty-ledger" id="storeCatalogEmpty" style="display:none;">
+          <b>No Export Products Configured for This Partner ID</b>
+          <p>Select export products in the catalog or choose another active Partner ID in the Account tab.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ACCOUNT & PARTNER ID SWITCHER -->
+    <section class="tab-panel" id="tab-account">
+      <div class="sec-row">
+        <h2>Partner Profile, Payout Details &amp; R2/D1 Switcher</h2>
+        <span class="profile-code" id="accStorageStatus">R2: checking · D1: checking</span>
+      </div>
+
+      <div class="card-box">
+        <div class="sec-row" style="margin-bottom:12px;">
+          <h2>Load Real Partner Record (Cloudflare R2 / D1)</h2>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="partnerSelect">Existing Partners Found in Cloudflare Storage</label>
+            <select id="partnerSelect">
+              <option value="">-- Loading real partners from R2/D1... --</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="partnerInput">Or Enter Partner / Tenant ID</label>
+            <div style="display:flex;gap:8px;">
+              <input id="partnerInput" type="text" placeholder="e.g. tenant-mwugift0-zd6w">
+              <button type="button" class="btn-action purple" id="btnLoadPartner">Load Data</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <div class="sec-row" style="margin-bottom:14px;">
+          <h2>Partner Identity (KYC) &amp; Payout Account</h2>
+          <span class="save-msg" id="profSaveMsg"></span>
+        </div>
+        <form id="partnerProfileForm" class="form-grid">
+          <div class="field"><label for="pfName">Full Legal Name</label><input id="pfName" type="text" placeholder="Full name as on ID"></div>
+          <div class="field"><label for="pfKtp">National ID / KTP Number</label><input id="pfKtp" type="text" placeholder="16-digit ID number"></div>
+          <div class="field"><label for="pfPhone">Active WhatsApp / Phone</label><input id="pfPhone" type="text" placeholder="+62812..."></div>
+          <div class="field"><label for="pfCity">City &amp; Postal Code</label><input id="pfCity" type="text" placeholder="Jakarta, 12190"></div>
+          <div class="field full"><label for="pfAddress">Full Business / Warehouse Address</label><textarea id="pfAddress" rows="2" placeholder="Street address, district, province"></textarea></div>
+          <div class="field">
+            <label for="pfPayoutMethod">Payout Bank / E-Wallet</label>
+            <select id="pfPayoutMethod">
+              <option value="Bank BCA">Bank BCA</option>
+              <option value="Bank Mandiri">Bank Mandiri</option>
+              <option value="Bank BRI">Bank BRI</option>
+              <option value="Bank BNI">Bank BNI</option>
+              <option value="Bank BSI">Bank BSI</option>
+              <option value="Bank CIMB Niaga">Bank CIMB Niaga</option>
+              <option value="Bank Permata">Bank Permata</option>
+              <option value="Bank Danamon">Bank Danamon</option>
+              <option value="Bank Jago">Bank Jago</option>
+              <option value="SeaBank">SeaBank</option>
+              <option value="Blu BCA">Blu BCA</option>
+              <option value="GoPay">GoPay</option>
+              <option value="OVO">OVO</option>
+              <option value="DANA">DANA</option>
+              <option value="ShopeePay">ShopeePay</option>
+              <option value="LinkAja">LinkAja</option>
+              <option value="Wise / Payoneer">Wise / Payoneer (Global)</option>
+            </select>
+          </div>
+          <div class="field"><label for="pfAccNo">Account Number / E-Wallet Phone</label><input id="pfAccNo" type="text" placeholder="e.g. 5210884920"></div>
+          <div class="field full"><label for="pfAccHolder">Account Holder Name</label><input id="pfAccHolder" type="text" placeholder="Account holder name"></div>
+          <div class="field full" style="flex-direction:row;justify-content:flex-end;gap:10px;">
+            <a href="home.html" class="btn-action light">Open Full Setup (/home) ↗</a>
+            <button type="submit" class="btn-action purple" id="btnSaveProfile">Save Partner Data to R2/D1</button>
+          </div>
+        </form>
       </div>
     </section>
   </main>
@@ -983,196 +950,453 @@ table.orders-tbl td {
 
 <script>
 (function() {
-  var tenantId = localStorage.getItem('runnerflo_tenant_id') || 'rf-partner';
-  var friendlyCode = tenantId.toUpperCase().replace(/^TENANT_/, 'RF-').slice(0, 14);
-
-  var storeCfg = null, aiChoice = null, invStatus = null, ownerProf = null;
-  try { storeCfg = JSON.parse(localStorage.getItem('runnerflo_store_config') || 'null'); } catch(e){}
-  try {
-    var a = JSON.parse(localStorage.getItem('runnerflo_ai_choice') || 'null');
-    aiChoice = a ? (a.chosenAI || a) : null;
-  } catch(e){}
-  try { invStatus = JSON.parse(localStorage.getItem('runnerflo_invite_status') || 'null'); } catch(e){}
-  try { ownerProf = JSON.parse(localStorage.getItem('runnerflo_owner_profile') || 'null'); } catch(e){}
-
-  // Calculate elapsed build day (1..7)
-  var elapsedDay = 1;
-  if (invStatus && invStatus.verifiedAt) {
-    var diff = Math.max(0, Date.now() - new Date(invStatus.verifiedAt).getTime());
-    elapsedDay = Math.min(7, Math.max(1, Math.floor(diff / 86400000) + 1));
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
-  var viewDay = elapsedDay;
-
-  // Hydrate Owner & Bundle Header
-  var ownerName = (ownerProf && ownerProf.name) ? ownerProf.name : 'Mitra Runnerflo';
-  var initials = ownerName.split(/\s+/).filter(Boolean).slice(0, 2).map(function(w){ return w[0].toUpperCase(); }).join('') || 'MR';
-  document.getElementById('dashOwnerName').textContent = ownerName;
-  document.getElementById('dashAv').textContent = initials;
-  document.getElementById('tmOwnerAv').textContent = initials;
-  document.getElementById('tmOwnerName').textContent = ownerName.split(/\s+/)[0];
-  document.getElementById('dashGreet').textContent = 'Halo, ' + ownerName + '!';
-  document.getElementById('dashTenantCode').textContent = friendlyCode;
-
-  var items = (storeCfg && Array.isArray(storeCfg.items)) ? storeCfg.items : [];
-  var aiName = (aiChoice && aiChoice.name) ? aiChoice.name : 'Dipilih Tim Runnerflo';
-  document.getElementById('wmBundleBadge').textContent = items.length + ' Produk Ekspor';
-  document.getElementById('wmAiBadge').textContent = aiName;
-
-  // Payout account status
-  if (ownerProf && ownerProf.payoutMethod && ownerProf.accountNumber) {
-    document.getElementById('payoutMethodText').textContent = ownerProf.payoutMethod + ' · ' + ownerProf.accountNumber;
-    document.getElementById('payoutSubText').textContent = 'Atas nama ' + (ownerProf.accountHolder || ownerName) + ' (Terdaftar)';
+  function fmtUSD(n) {
+    const val = Number(n || 0);
+    return '$' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function getInitials(name) {
+    const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return 'PR';
+    return parts.slice(0, 2).map(w => w[0].toUpperCase()).join('');
   }
 
-  // Interactive build progress dial (1..7)
-  function renderBuildDial() {
-    var pct = Math.min(100, Math.round((viewDay / 7) * 100));
-    var circ = 314.16;
+  let activeTenantId = localStorage.getItem('runnerflo_tenant_id') || '';
+  let currentPeriod = 'all';
+  let searchQuery = '';
+  let viewDay = 0;
+  let lastSummary = null;
+  let activeTab = 'overview';
+
+  // Interactive Sub-Menu Tab Switcher (Never redirects away when clicking sub-menus!)
+  function switchTab(tabName) {
+    const valid = ['overview', 'orders', 'payouts', 'store', 'account'];
+    if (!valid.includes(tabName)) tabName = 'overview';
+    activeTab = tabName;
+    document.querySelectorAll('#dashSideNav .rail-item[data-tab]').forEach(btn => {
+      const isAct = btn.getAttribute('data-tab') === tabName;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-current', isAct ? 'page' : 'false');
+    });
+    document.querySelectorAll('.tab-panel').forEach(p => {
+      p.classList.toggle('active', p.id === 'tab-' + tabName);
+    });
+    if (history.replaceState) {
+      history.replaceState(null, '', '#' + tabName);
+    }
+  }
+
+  document.querySelectorAll('#dashSideNav .rail-item[data-tab]').forEach(btn => {
+    btn.addEventListener('click', function() {
+      switchTab(btn.getAttribute('data-tab'));
+    });
+  });
+
+  // Topbar / Quick Action Sub-menu Triggers
+  document.getElementById('storageBadge').addEventListener('click', () => switchTab('account'));
+  document.getElementById('btnTopAccount').addEventListener('click', () => switchTab('account'));
+  document.getElementById('pillSwitchAccount').addEventListener('click', () => switchTab('account'));
+  document.getElementById('btnQuickAccountTab').addEventListener('click', () => switchTab('account'));
+  document.getElementById('btnPayoutConfig').addEventListener('click', () => switchTab('account'));
+  document.getElementById('btnEditPayoutFromTab').addEventListener('click', () => switchTab('account'));
+
+  const notifDrawer = document.getElementById('notifDrawer');
+  document.getElementById('btnNotifHitl').addEventListener('click', () => {
+    notifDrawer.classList.toggle('open');
+  });
+  document.getElementById('btnCloseNotif').addEventListener('click', () => {
+    notifDrawer.classList.remove('open');
+  });
+
+  // Load real list of partner workspaces for Account Tab Partner Switcher
+  async function loadPartnerList() {
+    const sel = document.getElementById('partnerSelect');
+    try {
+      const res = await fetch('/api/partner?action=list');
+      const data = await res.json();
+      if (!data.ok || !Array.isArray(data.partners) || !data.partners.length) {
+        sel.innerHTML = '<option value="">No partners found yet in Cloudflare R2/D1</option>';
+        return [];
+      }
+      sel.innerHTML = '<option value="">-- Select Partner Workspace (' + data.partners.length + ' found) --</option>' +
+        data.partners.map(p => {
+          const label = (p.name && p.name !== p.paasId ? p.name + ' · ' : '') + p.paasId + (p.itemCount ? ' (' + p.itemCount + ' items)' : '');
+          const isSel = activeTenantId && activeTenantId.toLowerCase().replace(/[^a-z0-9-]+/g, '-') === p.paasId;
+          return '<option value="' + esc(p.paasId) + '"' + (isSel ? ' selected' : '') + '>' + esc(label) + '</option>';
+        }).join('');
+      return data.partners;
+    } catch (e) {
+      sel.innerHTML = '<option value="">Unable to list partners</option>';
+      return [];
+    }
+  }
+
+  function renderBuildDial(build) {
+    const pct = viewDay > 0 ? Math.min(100, Math.round((viewDay / 7) * 100)) : 0;
+    const circ = 314.16;
     document.getElementById('dialArc').setAttribute('stroke-dashoffset', String(circ - (circ * pct) / 100));
     document.getElementById('dialPctText').textContent = pct + '%';
-    document.getElementById('dialDayText').textContent = 'Hari ' + viewDay + ' dari 7';
-    document.getElementById('kpiBuildStage').textContent = viewDay >= 7 ? 'Go-Live Ready' : ('Hari ' + viewDay + ' / 7');
-    document.getElementById('kpiBuildPct').textContent = pct + '% Pembuatan Web';
+    document.getElementById('dialDayText').textContent = 'Day ' + viewDay + ' of 7';
+    document.getElementById('kpiBuildStage').textContent = viewDay >= 7 ? 'Go-Live Ready' : ('Day ' + viewDay + ' / 7');
+    document.getElementById('kpiBuildPct').textContent = pct + '% Complete';
 
-    var phases = [
-      { d: 1, title: '1. Kunci Barang & AI Bundle', desc: items.length + ' produk ekspor + ' + aiName },
-      { d: 2, title: '2. Penyusunan Web & AI SaaS', desc: 'Agen membangun toko & endpoint bundling' },
-      { d: 4, title: '3. Human-in-the-Loop Tim Runnerflo', desc: 'Verifikasi supplier, KTP/payout & QA keamanan' },
-      { d: 7, title: '4. QA Final & Go-Live Penjualan', desc: 'Domain live & pencairan otomatis aktif' }
-    ];
-    document.getElementById('dashBuildSteps').innerHTML = phases.map(function(ph) {
-      var done = viewDay > ph.d || viewDay >= 7;
-      var active = !done && ((ph.d === 1 && viewDay === 1) || (ph.d === 2 && viewDay <= 2) || (ph.d === 4 && viewDay >= 3 && viewDay <= 5) || (ph.d === 7 && viewDay >= 6));
-      var cls = done ? 'bs-item done' : (active ? 'bs-item active' : 'bs-item');
-      var tag = done ? 'SELESAI' : (active ? 'BERJALAN' : 'MENUNGGU');
-      return '<div class="' + cls + '"><div><b>' + ph.title + '</b><small>' + ph.desc + '</small></div><span class="bs-tag">' + tag + '</span></div>';
+    const phases = (build && Array.isArray(build.phases)) ? build.phases : [];
+    document.getElementById('dashBuildSteps').innerHTML = phases.map(ph => {
+      const tag = ph.status === 'done' ? 'DONE' : (ph.status === 'active' ? 'IN PROGRESS' : 'PENDING');
+      return '<div class="bs-item ' + esc(ph.status) + '"><div><b>' + esc(ph.title) + '</b><small>' + esc(ph.desc) + '</small></div><span class="bs-tag">' + tag + '</span></div>';
     }).join('');
   }
-  document.getElementById('btnPrevStep').addEventListener('click', function(){ viewDay = Math.max(1, viewDay - 1); renderBuildDial(); });
-  document.getElementById('btnNextStep').addEventListener('click', function(){ viewDay = Math.min(7, viewDay + 1); renderBuildDial(); });
-  renderBuildDial();
 
-  // Order & financial calculator: uses live orders if saved in localStorage.runnerflo_orders, else transparent store-based simulation
-  var baseBudget = Number(storeCfg && storeCfg.totalBudgetUSD) || 240;
-  var firstProdTitle = (items[0] && items[0].title) ? items[0].title : 'Produk Ekspor + AI SaaS Bundle';
-  var secondProdTitle = (items[1] && items[1].title) ? items[1].title : firstProdTitle;
-
-  var DATASET = {
-    today: {
-      orders: 4, units: 7, gross: 318.00, cogs: 142.00, server: 6.50, ai: 11.20, readyPct: 0.65,
-      ptsGross: [30, 48, 42, 68, 84, 79, 98], ptsCost: [16, 22, 20, 32, 38, 36, 44],
-      rows: [
-        { id: '#ORD-1042', name: firstProdTitle + ' + ' + aiName, qty: 3, gross: 144.00, cost: 72.50, status: 'ready', lbl: 'Siap Payout' },
-        { id: '#ORD-1041', name: secondProdTitle + ' + ' + aiName, qty: 4, gross: 174.00, cost: 87.20, status: 'settle', lbl: 'Akan Dipayout' }
-      ]
-    },
-    week: {
-      orders: 19, units: 34, gross: 1420.00, cogs: 645.00, server: 18.00, ai: 42.50, readyPct: 0.58,
-      ptsGross: [25, 38, 52, 47, 72, 85, 96], ptsCost: [14, 19, 25, 22, 33, 39, 43],
-      rows: [
-        { id: '#ORD-1039', name: firstProdTitle + ' + ' + aiName, qty: 12, gross: 540.00, cost: 268.00, status: 'ready', lbl: 'Siap Payout' },
-        { id: '#ORD-1035', name: secondProdTitle + ' + ' + aiName, qty: 14, gross: 580.00, cost: 289.50, status: 'settle', lbl: 'Akan Dipayout' },
-        { id: '#ORD-1028', name: firstProdTitle + ' + ' + aiName, qty: 8, gross: 300.00, cost: 148.00, status: 'paid', lbl: 'Sudah Dicairkan' }
-      ]
-    },
-    month: {
-      orders: 64, units: 118, gross: Math.max(4860.00, Math.round(baseBudget * 6.2)),
-      cogs: Math.max(2180.00, Math.round(baseBudget * 2.85)), server: 49.00, ai: 138.00, readyPct: 0.52,
-      ptsGross: [22, 35, 44, 58, 63, 82, 100], ptsCost: [12, 18, 22, 28, 30, 38, 45],
-      rows: [
-        { id: '#ORD-1042', name: firstProdTitle + ' + ' + aiName, qty: 24, gross: 1180.00, cost: 572.00, status: 'ready', lbl: 'Siap Payout' },
-        { id: '#ORD-1038', name: secondProdTitle + ' + ' + aiName, qty: 38, gross: 1740.00, cost: 865.00, status: 'settle', lbl: 'Akan Dipayout' },
-        { id: '#ORD-1019', name: firstProdTitle + ' + ' + aiName, qty: 56, gross: 1940.00, cost: 930.00, status: 'paid', lbl: 'Sudah Dicairkan' }
-      ]
-    }
-  };
-
-  function toPath(vals) {
-    var stepX = 360 / (vals.length - 1);
-    var coords = vals.map(function(v, i){
-      var x = i * stepX;
-      var y = 100 - (v * 0.8);
-      return [x, y];
-    });
-    var d = 'M' + coords[0][0] + ' ' + coords[0][1];
-    for (var i = 1; i < coords.length; i++) {
-      var prev = coords[i - 1], cur = coords[i];
-      var cx = (prev[0] + cur[0]) / 2;
-      d += ' C ' + cx + ' ' + prev[1] + ', ' + cx + ' ' + cur[1] + ', ' + cur[0] + ' ' + cur[1];
+  function buildChartPath(vals) {
+    const arr = (Array.isArray(vals) && vals.length >= 2) ? vals : [0, 0, 0, 0, 0, 0, 0];
+    const maxVal = Math.max(1, ...arr);
+    const stepX = 360 / (arr.length - 1);
+    const coords = arr.map((v, i) => [i * stepX, 100 - ((v / maxVal) * 78)]);
+    let d = 'M' + coords[0][0] + ' ' + coords[0][1];
+    for (let i = 1; i < coords.length; i++) {
+      const p = coords[i - 1], c = coords[i], cx = (p[0] + c[0]) / 2;
+      d += ' C ' + cx + ' ' + p[1] + ', ' + cx + ' ' + c[1] + ', ' + c[0] + ' ' + c[1];
     }
     return { line: d, area: d + ' L 360 112 L 0 112 Z' };
   }
 
-  var currentPeriod = 'month';
-  var searchQuery = '';
+  function renderOrderRows(orders) {
+    const q = searchQuery.trim().toLowerCase();
+    const list = (Array.isArray(orders) ? orders : []).filter(r => {
+      if (!q) return true;
+      const id = String(r.id || '').toLowerCase();
+      const prod = String(r.productName || r.product_name || r.name || '').toLowerCase();
+      const st = String(r.payoutStatus || r.payout_status || r.status || '').toLowerCase();
+      return id.includes(q) || prod.includes(q) || st.includes(q);
+    });
 
-  function renderMetrics() {
-    var d = DATASET[currentPeriod] || DATASET.month;
-    var totalCost = d.cogs + d.server + d.ai;
-    var netProfit = Math.max(0, d.gross - totalCost);
-    var readyAmount = Math.round(netProfit * d.readyPct * 100) / 100;
-    var marginPct = d.gross > 0 ? Math.round((netProfit / d.gross) * 100) : 0;
+    const ovBody = document.getElementById('ordersBody');
+    const ovWrap = document.getElementById('overviewOrdersWrap');
+    const ovEmpty = document.getElementById('overviewOrdersEmpty');
+    const fullBody = document.getElementById('ordersFullBody');
+    const fullEmpty = document.getElementById('ordersFullEmpty');
 
-    document.getElementById('kpiOrders').textContent = d.orders + ' Order';
-    document.getElementById('kpiUnits').textContent = d.units + ' pcs terjual';
-    document.getElementById('kpiGross').textContent = '$' + d.gross.toLocaleString();
-    document.getElementById('kpiReadyPayout').textContent = '$' + readyAmount.toLocaleString();
-    document.getElementById('wmNetPayout').textContent = '$' + netProfit.toLocaleString();
+    if (!list.length) {
+      ovBody.innerHTML = '';
+      ovWrap.style.display = 'none';
+      ovEmpty.style.display = 'block';
+      fullBody.innerHTML = '';
+      fullEmpty.style.display = 'block';
+      document.getElementById('ordersEmptyPid').textContent = activeTenantId || 'No Partner ID selected';
+      return;
+    }
 
-    document.getElementById('tileNet').textContent = '$' + netProfit.toFixed(2);
-    document.getElementById('tileCogs').textContent = '$' + d.cogs.toFixed(2);
-    document.getElementById('tileServer').textContent = '$' + d.server.toFixed(2);
-    document.getElementById('tileAiCost').textContent = '$' + d.ai.toFixed(2);
-    document.getElementById('chartMarginLbl').textContent = '100% Hak Mitra: ' + marginPct + '% Bersih';
+    ovWrap.style.display = 'block';
+    ovEmpty.style.display = 'none';
+    fullEmpty.style.display = 'none';
 
-    var gPath = toPath(d.ptsGross);
-    var cPath = toPath(d.ptsCost);
+    const rowHtml = (r, full) => {
+      const id = r.id || '#ORD';
+      const name = r.productName || r.product_name || r.name || 'Export Product';
+      const qty = Number(r.qty || 1);
+      const gross = Number(r.grossUSD ?? r.gross_usd ?? 0);
+      const cogs = Number(r.cogsUSD ?? r.cogs_usd ?? 0);
+      const infraAi = Number(r.serverUSD ?? r.server_usd ?? 0) + Number(r.aiUSD ?? r.ai_usd ?? 0);
+      const totalCost = cogs + infraAi;
+      const net = Math.max(0, gross - totalCost);
+      const stRaw = String(r.payoutStatus || r.payout_status || r.status || 'pending').toLowerCase();
+      const stClass = stRaw === 'paid' ? 'paid' : (stRaw === 'ready' ? 'ready' : 'pending');
+      const stLabel = stRaw === 'paid' ? 'Paid Out' : (stRaw === 'ready' ? 'Ready for Payout' : 'Pending Settlement');
+      const dateStr = (r.createdAt || r.created_at || '').slice(0, 10) || '-';
+
+      if (!full) {
+        return '<tr><td style="font-family:var(--mono);font-weight:700">' + esc(id) + '</td><td>' + esc(name) + '</td><td>' + qty + ' pcs</td><td><b>' + fmtUSD(gross) + '</b></td><td style="color:#E11D48">-' + fmtUSD(totalCost) + '</td><td style="color:#059669;font-weight:800">' + fmtUSD(net) + '</td><td><span class="st-chip ' + stClass + '">' + stLabel + '</span></td></tr>';
+      }
+      return '<tr><td style="font-family:var(--mono);font-weight:700">' + esc(id) + '</td><td>' + esc(name) + '</td><td>' + qty + ' pcs</td><td><b>' + fmtUSD(gross) + '</b></td><td style="color:#B45309">-' + fmtUSD(cogs) + '</td><td style="color:#E11D48">-' + fmtUSD(infraAi) + '</td><td style="color:#059669;font-weight:800">' + fmtUSD(net) + '</td><td><span class="st-chip ' + stClass + '">' + stLabel + '</span></td><td style="font-family:var(--mono)">' + esc(dateStr) + '</td></tr>';
+    };
+
+    ovBody.innerHTML = list.slice(0, 8).map(r => rowHtml(r, false)).join('');
+    fullBody.innerHTML = list.map(r => rowHtml(r, true)).join('');
+  }
+
+  function renderPayouts(payouts, profile, fin) {
+    document.getElementById('payFormulaGross').textContent = fmtUSD(fin.grossUSD);
+    document.getElementById('payFormulaCost').textContent = fmtUSD(fin.totalCostUSD);
+    document.getElementById('payFormulaNet').textContent = fmtUSD(fin.netPartnerUSD);
+    document.getElementById('payFormulaPaid').textContent = fmtUSD(fin.paidOutUSD);
+    document.getElementById('payFormulaReady').textContent = fmtUSD(fin.readyForPayoutUSD);
+
+    const destText = (profile && profile.payoutMethod && profile.accountNumber)
+      ? (profile.payoutMethod + ' · ' + profile.accountNumber + ' (' + (profile.accountHolder || profile.name || '') + ')')
+      : 'Not configured yet';
+    document.getElementById('payoutTabDestLabel').textContent = 'Destination: ' + destText;
+
+    const body = document.getElementById('payoutsBody');
+    const empty = document.getElementById('payoutsEmpty');
+    if (!Array.isArray(payouts) || !payouts.length) {
+      body.innerHTML = '';
+      empty.style.display = 'block';
+      return;
+    }
+    empty.style.display = 'none';
+    body.innerHTML = payouts.map(p => {
+      const stRaw = String(p.status || 'scheduled').toLowerCase();
+      const stCls = stRaw === 'paid' ? 'paid' : 'ready';
+      return '<tr><td style="font-family:var(--mono);font-weight:700">' + esc(p.id || '#PAY') + '</td><td>' + esc(p.destination || '-') + '</td><td style="font-family:var(--mono)">' + esc(p.accountNumber || p.account_number || '-') + '</td><td style="font-weight:800;color:#059669">' + fmtUSD(p.amountUSD ?? p.amount_usd ?? 0) + '</td><td><span class="st-chip ' + stCls + '">' + esc(stRaw.toUpperCase()) + '</span></td><td style="font-family:var(--mono)">' + esc((p.paidAt || p.paid_at || p.createdAt || p.created_at || '-').slice(0, 10)) + '</td></tr>';
+    }).join('');
+  }
+
+  function renderStoreTab(store, aiChoice, meta, build) {
+    const items = (store && Array.isArray(store.items)) ? store.items : [];
+    const totalUnits = (store && store.totalUnits != null) ? Number(store.totalUnits) : items.reduce((s, it) => s + Number(it.qty || 0), 0);
+    const budget = (store && store.totalBudgetUSD != null) ? Number(store.totalBudgetUSD) : items.reduce((s, it) => s + Number(it.totalCostUSD || 0), 0);
+    const aiName = (aiChoice && (aiChoice.name || aiChoice.id)) || 'Not Selected';
+    const aiSub = (aiChoice && aiChoice.subtitle) || 'No AI model assigned yet';
+
+    document.getElementById('stItemCount').textContent = items.length + ' Products';
+    document.getElementById('stTotalUnits').textContent = totalUnits + ' total stock units';
+    document.getElementById('stBudget').textContent = fmtUSD(budget);
+    document.getElementById('stAiName').textContent = aiName;
+    document.getElementById('stAiRole').textContent = aiSub;
+    document.getElementById('stSiteStatus').textContent = build && build.hasGeneratedSite ? 'Saved in R2' : 'Pending Build';
+    document.getElementById('stMetaUpdated').textContent = (meta && meta.updatedAt) ? ('Updated ' + meta.updatedAt.slice(0, 10)) : 'No R2 web artifact yet';
+
+    const grid = document.getElementById('storeCatalogGrid');
+    const empty = document.getElementById('storeCatalogEmpty');
+    if (!items.length) {
+      grid.innerHTML = '';
+      empty.style.display = 'block';
+      return;
+    }
+    empty.style.display = 'none';
+    grid.innerHTML = items.map(it => {
+      const img = it.image ? '<img class="prod-thumb" src="' + esc(it.image) + '" alt="' + esc(it.title) + '" loading="lazy">' : '<div class="prod-thumb"></div>';
+      return '<article class="prod-card">' + img +
+        '<div class="prod-title">' + esc(it.title || 'Export Product') + '</div>' +
+        '<div class="prod-meta"><span>Cost: ' + fmtUSD(it.priceUSD || 0) + '</span><span>Qty: ' + Number(it.qty || 1) + '</span></div>' +
+        '<div class="prod-meta"><span>Retail: ' + fmtUSD(it.retailPriceUSD || it.priceUSD || 0) + '</span><b>Total: ' + fmtUSD(it.totalCostUSD || 0) + '</b></div>' +
+      '</article>';
+    }).join('');
+  }
+
+  function hydrateSummary(data) {
+    lastSummary = data;
+    const st = data.storage || {};
+    const badge = document.getElementById('storageBadge');
+    const accStat = document.getElementById('accStorageStatus');
+    const statusTxt = 'R2: ' + (st.r2Connected ? 'Connected' : 'Off') + ' · D1: ' + (st.d1Connected ? 'Connected' : 'Standby');
+    accStat.textContent = statusTxt + (data.paasId ? (' · ID: ' + data.paasId) : '');
+    if (!data.paasId) {
+      badge.className = 'sync-pill warn';
+      badge.textContent = 'Select Partner ID';
+    } else if (st.foundInR2 || st.foundInD1) {
+      badge.className = 'sync-pill';
+      badge.textContent = 'Live ' + (st.d1Connected ? 'D1+R2' : 'R2') + ' Sync';
+    } else {
+      badge.className = 'sync-pill warn';
+      badge.textContent = 'R2 Connected (Empty Record)';
+    }
+
+    const prof = data.profile || {};
+    const ownerName = prof.name || (data.paasId ? ('Partner ' + data.paasId.slice(0, 12)) : 'Partner');
+    const initials = getInitials(ownerName);
+    document.getElementById('dashOwnerName').textContent = ownerName;
+    document.getElementById('dashAv').textContent = initials;
+    document.getElementById('tmOwnerAv').textContent = initials;
+    document.getElementById('tmOwnerName').textContent = ownerName.split(/\s+/)[0];
+    document.getElementById('dashGreet').textContent = 'Hello, ' + ownerName + '!';
+    document.getElementById('dashTenantCode').textContent = data.paasId ? data.paasId.toUpperCase().slice(0, 18) : 'NO-PARTNER-ID';
+
+    const store = data.store;
+    const ai = data.aiChoice;
+    const itemCount = (store && Array.isArray(store.items)) ? store.items.length : 0;
+    const aiName = (ai && (ai.name || ai.id)) || 'No AI Selected';
+    document.getElementById('wmBundleBadge').textContent = itemCount + ' Export Products';
+    document.getElementById('wmAiBadge').textContent = aiName;
+
+    if (prof.payoutMethod && prof.accountNumber) {
+      document.getElementById('payoutMethodText').textContent = prof.payoutMethod + ' · ' + prof.accountNumber;
+      document.getElementById('payoutSubText').textContent = 'Account Holder: ' + (prof.accountHolder || ownerName);
+    } else {
+      document.getElementById('payoutMethodText').textContent = 'Not configured yet';
+      document.getElementById('payoutSubText').textContent = 'Configure payout destination in Account tab';
+    }
+
+    // Hydrate Account Form Inputs
+    document.getElementById('partnerInput').value = activeTenantId || data.paasId || '';
+    document.getElementById('pfName').value = prof.name || '';
+    document.getElementById('pfKtp').value = prof.ktp || '';
+    document.getElementById('pfPhone').value = prof.phone || '';
+    document.getElementById('pfCity').value = prof.city || '';
+    document.getElementById('pfAddress').value = prof.address || '';
+    if (prof.payoutMethod) {
+      const selPay = document.getElementById('pfPayoutMethod');
+      const foundOpt = [...selPay.options].find(o => o.value === prof.payoutMethod || o.value === ('Bank ' + prof.payoutMethod));
+      if (foundOpt) {
+        selPay.value = foundOpt.value;
+      } else {
+        const opt = document.createElement('option');
+        opt.value = prof.payoutMethod;
+        opt.textContent = prof.payoutMethod;
+        selPay.appendChild(opt);
+        selPay.value = prof.payoutMethod;
+      }
+    }
+    document.getElementById('pfAccNo').value = prof.accountNumber || '';
+    document.getElementById('pfAccHolder').value = prof.accountHolder || '';
+
+    // Financials (100% Real D1/R2 Sums — Zero Fake Numbers)
+    const fin = data.financials || {};
+    document.getElementById('kpiOrders').textContent = (fin.ordersCount || 0) + ((fin.ordersCount === 1) ? ' Order' : ' Orders');
+    document.getElementById('kpiUnits').textContent = (fin.unitsSold || 0) + ' units sold';
+    document.getElementById('kpiGross').textContent = fmtUSD(fin.grossUSD || 0);
+    document.getElementById('kpiReadyPayout').textContent = fmtUSD(fin.readyForPayoutUSD || 0);
+    document.getElementById('wmNetPayout').textContent = fmtUSD(fin.netPartnerUSD || 0);
+
+    document.getElementById('tileNet').textContent = fmtUSD(fin.netPartnerUSD || 0);
+    document.getElementById('tileCogs').textContent = fmtUSD(fin.cogsUSD || 0);
+    document.getElementById('tileServer').textContent = fmtUSD(fin.serverUSD || 0);
+    document.getElementById('tileAiCost').textContent = fmtUSD(fin.aiUSD || 0);
+    document.getElementById('chartMarginLbl').textContent = 'Partner Margin: ' + (fin.marginPct || 0) + '%';
+
+    document.getElementById('ordersTotalCount').textContent = (fin.ordersCount || 0) + ' Orders';
+    document.getElementById('ordersGrossTotal').textContent = 'Gross: ' + fmtUSD(fin.grossUSD || 0);
+
+    const gPath = buildChartPath(fin.seriesGross);
+    const cPath = buildChartPath(fin.seriesCost);
     document.getElementById('chartGrossLine').setAttribute('d', gPath.line);
     document.getElementById('chartGrossArea').setAttribute('d', gPath.area);
     document.getElementById('chartCostLine').setAttribute('d', cPath.line);
     document.getElementById('chartCostArea').setAttribute('d', cPath.area);
 
-    document.getElementById('ledgerNotice').textContent = elapsedDay < 7
-      ? 'Proyeksi transaksi toko ekspor Anda (Hari ' + elapsedDay + '/7 verifikasi Human-in-the-Loop). Data transaksi live terhubung otomatis setelah Go-Live.'
-      : 'Toko ekspor Anda aktif. Seluruh uang masuk tercatat penuh setelah potongan riil barang, server & AI.';
+    viewDay = (data.build && Number.isFinite(Number(data.build.currentDay))) ? Number(data.build.currentDay) : 0;
+    renderBuildDial(data.build);
+    renderOrderRows(data.orders || []);
+    renderPayouts(data.payouts || [], prof, fin);
+    renderStoreTab(store, ai, data.meta, data.build);
 
-    var q = searchQuery.trim().toLowerCase();
-    var filtered = d.rows.filter(function(r){
-      return !q || r.id.toLowerCase().includes(q) || r.name.toLowerCase().includes(q) || r.lbl.toLowerCase().includes(q);
-    });
-    document.getElementById('ordersBody').innerHTML = filtered.map(function(r) {
-      var net = Math.max(0, r.gross - r.cost);
-      return '<tr>' +
-        '<td style="font-family:var(--mono);font-weight:700">' + r.id + '</td>' +
-        '<td>' + r.name + '</td>' +
-        '<td>' + r.qty + ' pcs</td>' +
-        '<td><b>$' + r.gross.toFixed(2) + '</b></td>' +
-        '<td style="color:#E11D48">-$' + r.cost.toFixed(2) + '</td>' +
-        '<td style="color:#059669;font-weight:800">$' + net.toFixed(2) + '</td>' +
-        '<td><span class="st-chip ' + r.status + '">' + r.lbl + '</span></td>' +
-        '</tr>';
-    }).join('');
+    document.getElementById('notifContent').innerHTML =
+      '<div><b>Partner ID:</b> <span style="font-family:var(--mono)">' + esc(data.paasId || 'None Selected') + '</span></div>' +
+      '<div><b>Cloud Storage:</b> ' + esc(statusTxt) + ' | Records found: <b>' + (st.foundInR2 || st.foundInD1 ? 'Yes' : 'No saved data yet') + '</b></div>' +
+      '<div><b>Store &amp; License:</b> ' + itemCount + ' export items | Verified: <b>' + (data.license && data.license.verified ? 'Yes' : 'Pending') + '</b> | Build stage: <b>Day ' + viewDay + ' / 7</b></div>';
   }
 
-  document.querySelectorAll('#periodFilters .mini-pill').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      currentPeriod = btn.getAttribute('data-period');
-      document.querySelectorAll('#periodFilters .mini-pill').forEach(function(b){ b.classList.remove('active-dark'); });
+  async function loadPartnerSummary() {
+    try {
+      const qs = new URLSearchParams({ action: 'summary', period: currentPeriod });
+      if (activeTenantId) qs.set('paasId', activeTenantId);
+      const res = await fetch('/api/partner?' + qs.toString());
+      const data = await res.json();
+      if (data && data.ok) hydrateSummary(data);
+    } catch (e) {
+      document.getElementById('storageBadge').className = 'sync-pill warn';
+      document.getElementById('storageBadge').textContent = 'Sync Error';
+    }
+  }
+
+  // Dial +/- preview
+  document.getElementById('btnPrevStep').addEventListener('click', () => {
+    viewDay = Math.max(0, viewDay - 1);
+    renderBuildDial(lastSummary ? lastSummary.build : null);
+  });
+  document.getElementById('btnNextStep').addEventListener('click', () => {
+    viewDay = Math.min(7, viewDay + 1);
+    renderBuildDial(lastSummary ? lastSummary.build : null);
+  });
+
+  // Period filter clicks trigger real backend re-aggregation
+  document.querySelectorAll('#periodFilters .mini-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentPeriod = btn.getAttribute('data-period') || 'all';
+      document.querySelectorAll('#periodFilters .mini-pill').forEach(b => b.classList.remove('active-dark'));
       btn.classList.add('active-dark');
-      renderMetrics();
+      loadPartnerSummary();
     });
   });
 
-  document.getElementById('dashSearch').addEventListener('input', function(e) {
+  // Search box live filters orders
+  document.getElementById('dashSearch').addEventListener('input', e => {
     searchQuery = e.target.value || '';
-    renderMetrics();
+    if (lastSummary) renderOrderRows(lastSummary.orders || []);
   });
 
-  document.getElementById('btnNotifHitl').addEventListener('click', function() {
-    alert('Status Human-in-the-Loop Tim Runnerflo: Hari ' + elapsedDay + ' dari 7.\n\n100% hasil penjualan setelah dikurangi biaya dasar barang, server, & AI menjadi milik Anda.');
+  document.getElementById('btnRefreshData').addEventListener('click', () => {
+    loadPartnerSummary();
+    loadPartnerList();
   });
 
-  renderMetrics();
+  // Switch Partner ID from dropdown or text box
+  document.getElementById('partnerSelect').addEventListener('change', e => {
+    const val = (e.target.value || '').trim();
+    if (!val) return;
+    activeTenantId = val;
+    localStorage.setItem('runnerflo_tenant_id', val);
+    loadPartnerSummary();
+  });
+
+  document.getElementById('btnLoadPartner').addEventListener('click', () => {
+    const val = (document.getElementById('partnerInput').value || '').trim();
+    activeTenantId = val;
+    if (val) localStorage.setItem('runnerflo_tenant_id', val);
+    else localStorage.removeItem('runnerflo_tenant_id');
+    loadPartnerSummary();
+  });
+
+  // Save Partner KYC & Payout Form to Cloudflare R2 + D1
+  document.getElementById('partnerProfileForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const msgEl = document.getElementById('profSaveMsg');
+    if (!activeTenantId) {
+      activeTenantId = (document.getElementById('partnerInput').value || '').trim() || ('rf-' + Date.now().toString(36));
+      localStorage.setItem('runnerflo_tenant_id', activeTenantId);
+    }
+    const payload = {
+      paasId: activeTenantId,
+      name: document.getElementById('pfName').value.trim(),
+      ktp: document.getElementById('pfKtp').value.trim(),
+      phone: document.getElementById('pfPhone').value.trim(),
+      city: document.getElementById('pfCity').value.trim(),
+      address: document.getElementById('pfAddress').value.trim(),
+      payoutMethod: document.getElementById('pfPayoutMethod').value,
+      accountNumber: document.getElementById('pfAccNo').value.trim(),
+      accountHolder: document.getElementById('pfAccHolder').value.trim()
+    };
+    if (!payload.name || !payload.accountNumber) {
+      msgEl.className = 'save-msg err';
+      msgEl.textContent = 'Full Name and Account Number are required.';
+      return;
+    }
+    msgEl.className = 'save-msg';
+    msgEl.textContent = 'Saving to Cloudflare R2/D1...';
+    try {
+      const res = await fetch('/api/partner?action=save_profile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error || 'Save failed');
+      localStorage.setItem('runnerflo_owner_profile', JSON.stringify(out.profile));
+      msgEl.textContent = 'Saved cleanly to Cloudflare ' + (out.savedToD1 ? 'D1 + R2' : 'R2') + '!';
+      await loadPartnerList();
+      await loadPartnerSummary();
+    } catch (err) {
+      msgEl.className = 'save-msg err';
+      msgEl.textContent = err.message;
+    }
+  });
+
+  // Support URL ?paasId=... & #tab hash
+  const urlQs = new URLSearchParams(location.search);
+  const qsId = urlQs.get('paasId') || urlQs.get('tenantId');
+  if (qsId) {
+    activeTenantId = qsId.trim();
+    localStorage.setItem('runnerflo_tenant_id', activeTenantId);
+  }
+  const initialHash = (location.hash || '').replace(/^#/, '');
+  if (initialHash) switchTab(initialHash);
+
+  // Boot: fetch real R2/D1 list; auto-select existing partner if user already saved one or allow picking from real list
+  loadPartnerList().then(() => loadPartnerSummary());
 })();
 </script>
 </body>
