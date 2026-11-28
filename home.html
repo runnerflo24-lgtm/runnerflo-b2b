@@ -914,18 +914,157 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   .rf-gate-facts span { flex: 1 1 45%; border-bottom: 1px solid #d6d6dc; }
 }
 
-/* Enterprise Dashboard (When Verified) */
+/* Enterprise Dashboard (When Verified) — new design */
 #rf-enterprise-dashboard {
-  background: #ffffff;
-  border-bottom: 1px solid #d6d6dc;
-  font-family: "Archivo", ui-sans-serif, system-ui, sans-serif;
   display: none;
-  color: #111114;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background: #F5F3FD;
+  color: #1A1830;
 }
-.rf-db-band {
-  max-width: 1360px;
+#rf-enterprise-dashboard * { box-sizing: border-box; }
+/* ---- Enterprise Dashboard layout (edb- prefix, scoped) ---- */
+.edb-wrap {
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 24px max(clamp(16px, 4vw, 56px), env(safe-area-inset-left, 0px)) 28px;
+  padding: 20px max(clamp(14px,3vw,32px),env(safe-area-inset-left,0px));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.edb-header {
+  background: linear-gradient(120deg,#FEE9CC,#FAD6A5);
+  border-radius: 18px;
+  padding: 11px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.edb-h1 { margin:0; font-size:17px; font-weight:800; color:#1A1830; line-height:1.3; }
+.edb-header-right { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.edb-pill-green {
+  background:#ECFDF5; border:1px solid #A7E8CC; color:#046C4E;
+  border-radius:99px; padding:5px 11px;
+  font:700 11px 'JetBrains Mono',monospace; letter-spacing:.02em;
+}
+.edb-pill-code {
+  background:rgba(255,255,255,.75); border-radius:99px; padding:6px 11px;
+  color:#55526C; font:700 11px 'JetBrains Mono',monospace;
+}
+.edb-pill-warn {
+  background:#FFF4E0; border:1px solid #FADCA6; color:#92520A;
+  border-radius:99px; padding:4px 10px;
+  font:700 10px 'JetBrains Mono',monospace; white-space:nowrap;
+}
+.edb-row { display:flex; flex-wrap:wrap; align-items:stretch; gap:12px; }
+.edb-card {
+  background:#fff; border:1px solid #EEEDF5; border-radius:20px;
+  box-shadow:0 8px 24px rgba(40,30,90,.05);
+  padding:16px 18px; display:flex; flex-direction:column; gap:10px; min-width:0;
+}
+.edb-kyc-card  { flex:7 1 580px; }
+.edb-hitl-card { flex:4 1 320px; }
+.edb-ai-card   { flex:1 1 240px; }
+.edb-prod-card { flex:999 1 480px; }
+.edb-card-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; }
+.edb-card-title { margin:0; font-size:13px; font-weight:800; color:#1A1830; line-height:1.4; text-transform:uppercase; }
+.edb-desc { margin:0; font-size:11px; line-height:1.65; color:#55526C; }
+.edb-fields { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.edb-fields-2 { grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); }
+.edb-fw { display:flex; flex-direction:column; gap:4px; min-width:0; }
+.edb-span2 { grid-column:span 2; }
+.edb-lbl { font:700 10px 'JetBrains Mono',monospace; color:#5F5C78; letter-spacing:.02em; text-transform:uppercase; }
+.edb-input {
+  box-sizing:border-box; width:100%; height:36px;
+  background:#F8F7FC; border:1px solid #ECEAF5; border-radius:10px;
+  padding:0 11px; font-size:12px; font-family:inherit; color:#1A1830;
+  outline:none; transition:border-color .15s;
+}
+.edb-input:focus { border-color:#6234EE; background:#fff; }
+.edb-input::placeholder { color:#6F6C85; }
+.edb-textarea { height:auto; min-height:60px; resize:vertical; padding:8px 11px; }
+.edb-payout-wrap { display:flex; flex-direction:column; gap:6px; }
+.edb-banks { display:grid; grid-template-columns:repeat(auto-fill,minmax(108px,1fr)); gap:6px; }
+#rf-enterprise-dashboard .rf-pay-opt {
+  display:flex; align-items:center; gap:6px; min-height:34px; padding:3px 6px;
+  background:#fff; border:1px solid #ECEAF5; border-radius:10px;
+  font:700 11px 'Plus Jakarta Sans',system-ui,sans-serif;
+  line-height:1.2; color:#1A1830; text-align:left; cursor:pointer;
+  transition:border-color .15s,background .15s;
+}
+#rf-enterprise-dashboard .rf-pay-opt:hover { border-color:#6234EE; }
+#rf-enterprise-dashboard .rf-pay-opt.selected { background:#F1EDFE; border:2px solid #6234EE; }
+#rf-enterprise-dashboard .rf-pay-logo {
+  flex:none; width:30px; height:22px; border-radius:6px;
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font:800 8px 'JetBrains Mono',monospace;
+}
+.edb-btn-primary {
+  display:inline-flex; align-items:center; min-height:36px;
+  border:0; border-radius:11px; padding:8px 14px;
+  font:700 12px 'Plus Jakarta Sans',system-ui,sans-serif;
+  color:#fff; background:#6234EE; cursor:pointer; text-decoration:none;
+  transition:background .15s;
+}
+.edb-btn-primary:hover { background:#4f28cc; color:#fff; }
+.edb-btn-dark {
+  display:inline-flex; align-items:center; min-height:36px;
+  border-radius:11px; padding:8px 14px;
+  font:700 12px 'Plus Jakarta Sans',system-ui,sans-serif;
+  color:#fff; background:#1A1830; text-decoration:none;
+  transition:background .15s;
+}
+.edb-btn-dark:hover { background:#2d2b4a; color:#fff; }
+.rf-kyc-status { font-size:12px; font-weight:600; color:#046C4E; margin-top:4px; min-height:16px; }
+.rf-kyc-status.err { color:#d1431f; }
+.edb-steps { flex:1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+#rf-enterprise-dashboard .rf-hitl-step {
+  border-radius:12px; padding:10px 11px; display:flex; flex-direction:column; gap:4px;
+  font-size:11px; line-height:1.45; background:#F8F7FC; border:1px solid #ECEAF5; color:#55526C;
+}
+#rf-enterprise-dashboard .rf-hitl-step strong { font:700 10px 'JetBrains Mono',monospace; color:#1A1830; display:block; }
+#rf-enterprise-dashboard .rf-hitl-step.done { background:#ECFDF5; border-color:#D5F5E6; color:#4A4761; }
+#rf-enterprise-dashboard .rf-hitl-step.done strong { color:#046C4E; }
+#rf-enterprise-dashboard .rf-hitl-step.active { background:linear-gradient(135deg,#6D3FF5,#5A27E3); border:none; color:#fff; }
+#rf-enterprise-dashboard .rf-hitl-step.active strong { color:#fff; }
+.edb-panel-label {
+  display:flex; justify-content:space-between; align-items:center; gap:8px;
+  font:700 10px 'JetBrains Mono',monospace; color:#5F5C78; letter-spacing:.08em; text-transform:uppercase;
+}
+.edb-link {
+  background:#F3F0FE; border-radius:99px; padding:6px 10px;
+  font:700 10px 'JetBrains Mono',monospace; color:#5B2BE0; text-decoration:none; white-space:nowrap;
+}
+.edb-link:hover { background:#E5DFFE; color:#5B2BE0; }
+.edb-ai-row {
+  flex:1; display:flex; align-items:center; gap:10px;
+  background:#F3F0FE; border:1px solid #E0D9FC; border-radius:14px; padding:8px;
+}
+.edb-ai-thumb { flex:none; width:72px; height:72px; border-radius:10px; object-fit:cover; background:#E5DFFE; }
+.edb-ai-info { display:flex; flex-direction:column; gap:4px; min-width:0; }
+.edb-ai-info strong { font-size:14px; color:#1A1830; }
+.edb-ai-info span { font-size:10px; color:#55526C; line-height:1.5; }
+.edb-ai-active { font:700 9px 'JetBrains Mono',monospace !important; color:#5B2BE0 !important; }
+.edb-prod-scroll { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; flex:1; }
+#rf-enterprise-dashboard .rf-prod-item { flex:0 0 170px; border:1px solid #ECEAF5; background:#F8F7FC; border-radius:10px; display:flex; flex-direction:column; overflow:hidden; }
+#rf-enterprise-dashboard .rf-prod-img { width:100%; height:100px; object-fit:cover; display:block; flex:none; }
+#rf-enterprise-dashboard .rf-prod-det { padding:10px; display:flex; flex-direction:column; gap:4px; }
+#rf-enterprise-dashboard .rf-prod-title { font-size:11px; font-weight:600; color:#1A1830; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#rf-enterprise-dashboard .rf-prod-nums { display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:10px; color:#55526C; }
+#rf-enterprise-dashboard .rf-prod-cost { color:#C2330E; font-weight:600; }
+#rf-enterprise-dashboard .rf-prod-profit { color:#046C4E; font-weight:600; }
+@media (max-width:640px) {
+  .edb-h1 { font-size:14px; }
+  .edb-card { padding:14px 12px; }
+  .edb-fields { grid-template-columns:1fr; }
+  .edb-span2 { grid-column:auto; }
+  .edb-banks { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+  #rf-enterprise-dashboard .rf-pay-opt { flex-direction:column; justify-content:center; text-align:center; min-height:52px; gap:4px; padding:6px 4px; font-size:10px; }
+  .edb-btn-primary,.edb-btn-dark { width:100%; min-height:44px; font-size:13px; justify-content:center; }
+  .edb-steps { grid-template-columns:1fr; }
+  .edb-prod-scroll { flex-direction:column; overflow:visible; }
+  #rf-enterprise-dashboard .rf-prod-item { width:100%; flex:none; }
 }
 .rf-db-top {
   display: flex;
@@ -1393,204 +1532,117 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 
 <!-- Runnerflo Enterprise Dashboard (If Verified) -->
 <section id="rf-enterprise-dashboard">
-  <div class="rf-db-band">
-    <div class="rf-db-top">
-      <h2>Pusat Data Diri, Pencairan &amp; Toko Ekspor Anda</h2>
-      <div class="rf-db-top-right">
-        <span class="rf-db-active-pill" id="rfDbStagePill">HUMAN-IN-THE-LOOP &middot; HARI 1 / 7</span>
-        <span class="rf-db-tag" id="rfDbTenant">KODE TOKO: -</span>
+  <div class="edb-wrap">
+
+    <header class="edb-header">
+      <h1 class="edb-h1">PUSAT DATA DIRI, PENCAIRAN &amp; TOKO EKSPOR ANDA</h1>
+      <div class="edb-header-right">
+        <span class="edb-pill-green" id="rfDbStagePill">&#9632; HUMAN-IN-THE-LOOP &middot; HARI 1 / 7</span>
+        <span class="edb-pill-code" id="rfDbTenant">KODE TOKO: -</span>
       </div>
+    </header>
+
+    <div class="edb-row">
+
+      <section class="edb-card edb-kyc-card" id="rfKycBox" aria-label="Formulir Data Diri dan Pencairan Partner">
+        <div class="edb-card-head">
+          <h2 class="edb-card-title">1. DATA DIRI, KTP &amp; REKENING PENCAIRAN DANA PENJUALAN</h2>
+          <span class="edb-pill-warn" id="rfKycSavedTag">BELUM DILENGKAPI</span>
+        </div>
+        <p class="edb-desc">Barang toko dan AI SaaS Anda sudah tercatat. Lengkapi identitas resmi (KTP) dan rekening/e-wallet tujuan pencairan agar tim Runnerflo dapat memverifikasi dan menyalurkan hasil penjualan ekspor Anda.</p>
+
+        <form id="rfKycForm" onsubmit="return window.rfSaveOwnerProfile(event)">
+          <div class="edb-fields">
+            <label class="edb-fw"><span class="edb-lbl">NAMA LENGKAP (SESUAI KTP)</span><input class="edb-input" id="kycName" type="text" required placeholder="Contoh: Budi Santoso"></label>
+            <label class="edb-fw"><span class="edb-lbl">NOMOR KTP / NIK (16 DIGIT)</span><input class="edb-input" id="kycKtp" type="text" inputmode="numeric" maxlength="16" required placeholder="Contoh: 3273xxxxxxxxxxxx"></label>
+            <label class="edb-fw"><span class="edb-lbl">NOMOR WHATSAPP AKTIF</span><input class="edb-input" id="kycPhone" type="tel" required placeholder="Contoh: 0812xxxxxxxx"></label>
+            <label class="edb-fw"><span class="edb-lbl">KOTA &amp; KODE POS</span><input class="edb-input" id="kycCity" type="text" required placeholder="Contoh: Bandung, 40115"></label>
+            <label class="edb-fw edb-span2"><span class="edb-lbl">ALAMAT LENGKAP (DOMISILI / GUDANG PARTNER)</span><textarea class="edb-input edb-textarea" id="kycAddress" rows="2" required placeholder="Nama jalan, RT/RW, kelurahan, kecamatan..."></textarea></label>
+          </div>
+
+          <div class="edb-payout-wrap" style="margin-top:8px">
+            <span class="edb-lbl">PILIH BANK ATAU E-WALLET RESMI UNTUK PENCAIRAN HASIL PENJUALAN</span>
+            <div class="edb-banks" id="rfPayoutGrid" role="radiogroup" aria-label="Metode Pencairan">
+              <button type="button" class="rf-pay-opt selected" data-pay="BCA" onclick="window.rfSelectPayout('BCA', this)"><span class="rf-pay-logo" style="background:#0060AF">BCA</span>Bank BCA</button>
+              <button type="button" class="rf-pay-opt" data-pay="Mandiri" onclick="window.rfSelectPayout('Mandiri', this)"><span class="rf-pay-logo" style="background:#003D79">MDR</span>Mandiri</button>
+              <button type="button" class="rf-pay-opt" data-pay="BRI" onclick="window.rfSelectPayout('BRI', this)"><span class="rf-pay-logo" style="background:#00529C">BRI</span>Bank BRI</button>
+              <button type="button" class="rf-pay-opt" data-pay="BNI" onclick="window.rfSelectPayout('BNI', this)"><span class="rf-pay-logo" style="background:#005E6A">BNI</span>Bank BNI</button>
+              <button type="button" class="rf-pay-opt" data-pay="BSI" onclick="window.rfSelectPayout('BSI', this)"><span class="rf-pay-logo" style="background:#3A7D44">BSI</span>Bank BSI</button>
+              <button type="button" class="rf-pay-opt" data-pay="CIMB" onclick="window.rfSelectPayout('CIMB', this)"><span class="rf-pay-logo" style="background:#BC0000">CIMB</span>CIMB Niaga</button>
+              <button type="button" class="rf-pay-opt" data-pay="Permata" onclick="window.rfSelectPayout('Permata', this)"><span class="rf-pay-logo" style="background:#E91E8C">PMT</span>Permata</button>
+              <button type="button" class="rf-pay-opt" data-pay="Danamon" onclick="window.rfSelectPayout('Danamon', this)"><span class="rf-pay-logo" style="background:#EF7D00">DNM</span>Danamon</button>
+              <button type="button" class="rf-pay-opt" data-pay="Jago" onclick="window.rfSelectPayout('Jago', this)"><span class="rf-pay-logo" style="background:#00C5B2">Jago</span>Bank Jago</button>
+              <button type="button" class="rf-pay-opt" data-pay="SeaBank" onclick="window.rfSelectPayout('SeaBank', this)"><span class="rf-pay-logo" style="background:#2D4BA0">SEA</span>SeaBank</button>
+              <button type="button" class="rf-pay-opt" data-pay="Blu BCA" onclick="window.rfSelectPayout('Blu BCA', this)"><span class="rf-pay-logo" style="background:#007DC5">blu</span>Blu by BCA</button>
+              <button type="button" class="rf-pay-opt" data-pay="GoPay" onclick="window.rfSelectPayout('GoPay', this)"><span class="rf-pay-logo" style="background:#00AED6">GP</span>GoPay</button>
+              <button type="button" class="rf-pay-opt" data-pay="OVO" onclick="window.rfSelectPayout('OVO', this)"><span class="rf-pay-logo" style="background:#4C3494">OVO</span>OVO</button>
+              <button type="button" class="rf-pay-opt" data-pay="DANA" onclick="window.rfSelectPayout('DANA', this)"><span class="rf-pay-logo" style="background:#118EEA">DANA</span>DANA</button>
+              <button type="button" class="rf-pay-opt" data-pay="ShopeePay" onclick="window.rfSelectPayout('ShopeePay', this)"><span class="rf-pay-logo" style="background:#EE4D2D">SP</span>ShopeePay</button>
+              <button type="button" class="rf-pay-opt" data-pay="LinkAja" onclick="window.rfSelectPayout('LinkAja', this)"><span class="rf-pay-logo" style="background:#E82529">LA</span>LinkAja</button>
+              <button type="button" class="rf-pay-opt" data-pay="Wise" onclick="window.rfSelectPayout('Wise', this)"><span class="rf-pay-logo" style="background:#9FE870;color:#163300">Wise</span>Wise</button>
+              <button type="button" class="rf-pay-opt" data-pay="Payoneer" onclick="window.rfSelectPayout('Payoneer', this)"><span class="rf-pay-logo" style="background:#FF4800">PYN</span>Payoneer</button>
+            </div>
+          </div>
+
+          <div class="edb-fields edb-fields-2" style="margin-top:8px">
+            <label class="edb-fw"><span class="edb-lbl">NOMOR REKENING / NO. HP (<span id="kycMethodSpan">BCA</span>)</span><input class="edb-input" id="kycAccNo" type="text" inputmode="numeric" required placeholder="Masukkan nomor rekening / e-wallet"></label>
+            <label class="edb-fw"><span class="edb-lbl">NAMA PEMILIK REKENING / AKUN</span><input class="edb-input" id="kycAccHolder" type="text" required placeholder="Harus sesuai nama pemilik rekening"></label>
+          </div>
+
+          <div style="margin-top:10px">
+            <button type="submit" class="edb-btn-primary" id="kycSaveBtn">Simpan Data Diri &amp; Rekening Pencairan &rarr;</button>
+            <div class="rf-kyc-status" id="kycStatus"></div>
+          </div>
+        </form>
+      </section>
+
+      <section class="edb-card edb-hitl-card" aria-label="Status Penyiapan 7 Hari dan Human-in-the-Loop">
+        <h2 class="edb-card-title">PROGRES VERIFIKASI &amp; BUNDLING SAAS AI (&plusmn; 7 HARI KERJA &middot; HUMAN-IN-THE-LOOP)</h2>
+        <p class="edb-desc" id="rfHitlNote">Barang fisik ekspor Anda sedang digabungkan dengan modul AI SaaS pilihan Anda. Proses verifikasi komoditas ekspor, API AI, serta review langsung (<em>human-in-the-loop</em>) oleh tim Runnerflo memakan waktu <strong style="color:#1A1830">&plusmn; 1 minggu (7 hari kerja)</strong>. Anda tidak perlu menunggu halaman tetap terbuka &mdash; cek status kapan saja di sini atau di Agent Workspace.</p>
+        <div class="edb-steps" id="rfHitlSteps">
+          <div class="rf-hitl-step done" data-day="1"><strong>HARI 1 &middot; SELESAI</strong>Data barang ekspor &amp; kekuatan AI dikunci</div>
+          <div class="rf-hitl-step active" data-day="2"><strong>HARI 1&ndash;2 &middot; BERJALAN</strong>Agen menyusun draf toko &amp; bundling SaaS AI</div>
+          <div class="rf-hitl-step" data-day="4"><strong>HARI 3&ndash;5 &middot; REVIEW TIM</strong>Human-in-the-loop tim Runnerflo memverifikasi sistem</div>
+          <div class="rf-hitl-step" data-day="7"><strong>HARI 6&ndash;7 &middot; GO-LIVE</strong>QC akhir &amp; toko + AI SaaS resmi dirilis</div>
+        </div>
+        <a href="dashboard.html" class="edb-btn-dark">Buka Dashboard Mitra &amp; Payout &rarr;</a>
+        <a href="Agent%20Workspace.html" class="edb-btn-primary">Pantau di Agent Workspace &rarr;</a>
+      </section>
+
     </div>
 
-    <!-- Utama di /home: Form Data Diri, KTP & Rekening Pencairan -->
-    <div class="rf-kyc-box" id="rfKycBox" aria-label="Formulir Data Diri dan Pencairan Partner">
-      <div class="rf-kyc-head">
-        <span class="rf-kyc-title">1. Data Diri, KTP &amp; Rekening Pencairan Dana Penjualan</span>
-        <span class="rf-db-tag" id="rfKycSavedTag" style="color:#b45309;font-weight:700">BELUM DILENGKAPI</span>
-      </div>
-      <p class="rf-kyc-sub">
-        Barang toko dan AI SaaS Anda sudah tercatat. Lengkapi identitas resmi (KTP) dan rekening/e-wallet tujuan pencairan agar tim Runnerflo dapat memverifikasi dan menyalurkan hasil penjualan ekspor Anda.
-      </p>
-      <form id="rfKycForm" onsubmit="return window.rfSaveOwnerProfile(event)">
-        <div class="rf-kyc-fields">
-          <div class="rf-kyc-field">
-            <label for="kycName">Nama Lengkap (Sesuai KTP)</label>
-            <input id="kycName" type="text" required placeholder="Contoh: Budi Santoso">
-          </div>
-          <div class="rf-kyc-field">
-            <label for="kycKtp">Nomor KTP / NIK (16 Digit)</label>
-            <input id="kycKtp" type="text" inputmode="numeric" maxlength="16" required placeholder="Contoh: 3273xxxxxxxxxxxx">
-          </div>
-          <div class="rf-kyc-field">
-            <label for="kycPhone">Nomor WhatsApp Aktif</label>
-            <input id="kycPhone" type="tel" required placeholder="Contoh: 0812xxxxxxxx">
-          </div>
-          <div class="rf-kyc-field">
-            <label for="kycCity">Kota &amp; Kode Pos</label>
-            <input id="kycCity" type="text" required placeholder="Contoh: Bandung, 40115">
-          </div>
-          <div class="rf-kyc-field full">
-            <label for="kycAddress">Alamat Lengkap (Domisili / Gudang Partner)</label>
-            <textarea id="kycAddress" rows="2" required placeholder="Nama jalan, RT/RW, kelurahan, kecamatan..."></textarea>
-          </div>
-        </div>
+    <div class="edb-row" style="margin-top:0">
 
-        <span class="rf-payout-lbl">Pilih Bank atau E-Wallet Resmi untuk Pencairan Hasil Penjualan</span>
-        <div class="rf-payout-grid" id="rfPayoutGrid" role="radiogroup" aria-label="Metode Pencairan">
-          <button type="button" class="rf-pay-opt selected" data-pay="BCA" onclick="window.rfSelectPayout('BCA', this)">
-            <span class="rf-pay-logo" style="background:#0060AF"><svg width="30" height="14" viewBox="0 0 60 28"><text x="30" y="19" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="900" font-size="14">BCA</text></svg></span>
-            <span>Bank BCA</span>
-          </button>
-          <button type="button" class="rf-pay-opt" data-pay="Mandiri" onclick="window.rfSelectPayout('Mandiri', this)">
-            <span class="rf-pay-logo" style="background:#003D79"><svg width="30" height="16" viewBox="0 0 60 32"><path d="M8 9c12-4 28 3 44-3" stroke="#FFB700" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="30" y="24" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="800" font-size="9">mandiri</text></svg></span>
-            <span>Mandiri</span>
-          </button>
-          <button type="button" class="rf-pay-opt" data-pay="BRI" onclick="window.rfSelectPayout('BRI', this)">
-            <span class="rf-pay-logo" style="background:#00529C"><svg width="30" height="14" viewBox="0 0 60 28"><text x="30" y="19" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="900" font-size="14">BRI</text></svg></span>
-            <span>Bank BRI</span>
-          </button>
-          <button type="button" class="rf-pay-opt" data-pay="BNI" onclick="window.rfSelectPayout('BNI', this)">
-            <span class="rf-pay-logo" style="background:#005E6A"><svg width="30" height="14" viewBox="0 0 60 28"><rect x="0" y="21" width="60" height="7" fill="#F15A23"/><text x="30" y="17" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="900" font-size="13">BNI</text></svg></span>
-            <span>Bank BNI</span>
-          </button>
-          <button type="button" class="rf-pay-opt" data-pay="BSI" onclick="window.rfSelectPayout('BSI', this)">
-            <span class="rf-pay-logo" style="background:#3A7D44"><svg width="30" height="14" viewBox="0 0 60 28"><text x="30" y="19" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="900" font-size="13">BSI</text></svg></span>
-            <span>Bank BSI</span>
-          </button>
-          <button type="button" class="rf-pay-opt" data-pay="CIMB" onclick="window.rfSelectPayout('CIMB', this)">
-            <span class="rf-pay-logo" style="background:#BC0000"><svg width="30" height="14" viewBox="0 0 60 28"><text x="30" y="19" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="900" font-size="11">CIMB</text></svg></span>
-            <span>CIMB Niaga</span>
-          </button>
-          <button type="button" class="rf-pay-opt" data-pay="Permata" onclick="window.rfSelectPayout('Permata', this)">
-            <span class="rf-pay-logo" style="background:#E91E8C"><svg width="30" height="14" viewBox="0 0 60 28"><text x="30" y="19" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="800" font-size="10">PermatA</text></svg></span>
-            <span>Permata</span>
-          </button>
-          <button type="button" class="rf-pay-opt" data-pay="Danamon" onclick="window.rfSelectPayout('Danamon', this)">
-            <span class="rf-pay-logo" style="background:#EF7D00"><svg width="30" height="14" viewBox="0 0 60 28"><text x="30" y="19" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="800" font-size="9">Danamon</text></svg></span>
-            <span>Danamon</span>
-          </button>
-          <button type="button" class="rf-pay-opt" data-pay="Jago" onclick="window.rfSelectPayout('Jago', this)">
-            <span class="rf-pay-logo" style="background:#00C5B2"><svg width="30" height="14" viewBox="0 0 60 28"><text x="30" y="19" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="900" font-size="13">Jago</text></svg></span>
-            <span>Bank Jago</span>
-          </button>
-          <button type="button" class="rf-pay-opt" data-pay="SeaBank" onclick="window.rfSelectPayout('SeaBank', this)">
-            <span class="rf-pay-logo" style="background:#2D4BA0"><svg width="30" height="14" viewBox="0 0 60 28"><text x="30" y="19" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="800" font-size="10">SeaBank</text></svg></span>
-            <span>SeaBank</span>
-          </button>
-          <button type="button" class="rf-pay-opt" data-pay="Blu BCA" onclick="window.rfSelectPayout('Blu BCA', this)">
-            <span class="rf-pay-logo" style="background:#0084C8"><svg width="30" height="14" viewBox="0 0 60 28"><text x="30" y="19" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="900" font-size="12">blu</text></svg></span>
-            <span>Blu by BCA</span>
-          </button>
-          <button type="button" class="rf-pay-opt" data-pay="GoPay" onclick="window.rfSelectPayout('GoPay', this)">
-            <span class="rf-pay-logo" style="background:#00AED6"><svg width="28" height="18" viewBox="0 0 36 24"><rect x="3" y="4" width="24" height="16" rx="4" fill="#fff"/><circle cx="24" cy="12" r="3.5" fill="#00AED6"/><circle cx="11" cy="12" r="2.5" fill="#00880F"/></svg></span>
-            <span>GoPay</span>
-          </button>
-          <button type="button" class="rf-pay-opt" data-pay="OVO" onclick="window.rfSelectPayout('OVO', this)">
-            <span class="rf-pay-logo" style="background:#4C3494"><svg width="26" height="18" viewBox="0 0 36 24"><circle cx="18" cy="12" r="7.5" fill="none" stroke="#fff" stroke-width="3.2"/></svg></span>
-            <span>OVO</span>
-          </button>
-          <button type="button" class="rf-pay-opt" data-pay="DANA" onclick="window.rfSelectPayout('DANA', this)">
-            <span class="rf-pay-logo" style="background:#118EEA"><svg width="28" height="18" viewBox="0 0 36 24"><path d="M5 12c5-4 9 4 14 0s8-2 12 1" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span>
-            <span>DANA</span>
-          </button>
-          <button type="button" class="rf-pay-opt" data-pay="ShopeePay" onclick="window.rfSelectPayout('ShopeePay', this)">
-            <span class="rf-pay-logo" style="background:#EE4D2D"><svg width="28" height="18" viewBox="0 0 36 24"><rect x="7" y="4" width="22" height="16" rx="3" fill="#fff"/><text x="18" y="16" text-anchor="middle" fill="#EE4D2D" font-family="Arial,sans-serif" font-weight="900" font-size="11">S</text></svg></span>
-            <span>ShopeePay</span>
-          </button>
-          <button type="button" class="rf-pay-opt" data-pay="LinkAja" onclick="window.rfSelectPayout('LinkAja', this)">
-            <span class="rf-pay-logo" style="background:#E82529"><svg width="28" height="18" viewBox="0 0 36 24"><circle cx="11" cy="12" r="6" fill="#fff" opacity="0.9"/><rect x="19" y="8" width="12" height="8" rx="4" fill="#fff" opacity="0.9"/></svg></span>
-            <span>LinkAja</span>
-          </button>
-          <button type="button" class="rf-pay-opt" data-pay="Wise" onclick="window.rfSelectPayout('Wise', this)">
-            <span class="rf-pay-logo" style="background:#9FE870"><svg width="28" height="18" viewBox="0 0 36 24"><text x="18" y="16" text-anchor="middle" fill="#163300" font-family="Arial,sans-serif" font-weight="900" font-size="10">Wise</text></svg></span>
-            <span>Wise</span>
-          </button>
-          <button type="button" class="rf-pay-opt" data-pay="Payoneer" onclick="window.rfSelectPayout('Payoneer', this)">
-            <span class="rf-pay-logo" style="background:#FF4800"><svg width="28" height="18" viewBox="0 0 36 24"><text x="18" y="16" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="800" font-size="8">Payoneer</text></svg></span>
-            <span>Payoneer</span>
-          </button>
-        </div>
-
-        <div class="rf-kyc-fields">
-          <div class="rf-kyc-field">
-            <label for="kycAccNo" id="kycAccLbl">Nomor Rekening / No. HP (<span id="kycMethodSpan">BCA</span>)</label>
-            <input id="kycAccNo" type="text" inputmode="numeric" required placeholder="Masukkan nomor rekening / e-wallet">
-          </div>
-          <div class="rf-kyc-field">
-            <label for="kycAccHolder">Nama Pemilik Rekening / Akun</label>
-            <input id="kycAccHolder" type="text" required placeholder="Harus sesuai nama pemilik rekening">
-          </div>
-        </div>
-
-        <div class="rf-kyc-foot">
-          <button type="submit" class="rf-kyc-btn" id="kycSaveBtn">Simpan Data Diri &amp; Rekening Pencairan &rarr;</button>
-          <div class="rf-kyc-status" id="kycStatus"></div>
-        </div>
-      </form>
-    </div>
-
-    <div class="rf-hitl-box" aria-label="Status Penyiapan 7 Hari dan Human-in-the-Loop">
-      <div class="rf-hitl-head">
-        <span class="rf-hitl-title">Progres Verifikasi &amp; Bundling SaaS AI (&plusmn; 7 Hari Kerja &middot; Human-in-the-Loop)</span>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <a href="dashboard.html" class="rf-hitl-ws-btn" style="background:#111114;border-color:#111114">Buka Dashboard Mitra &amp; Payout &rarr;</a>
-          <a href="Agent%20Workspace.html" class="rf-hitl-ws-btn">Pantau di Agent Workspace &rarr;</a>
-        </div>
-      </div>
-      <p class="rf-hitl-desc" id="rfHitlNote">
-        Barang fisik ekspor Anda sedang digabungkan dengan modul AI SaaS pilihan Anda. Proses verifikasi komoditas ekspor, API AI, serta review langsung (<i>human-in-the-loop</i>) oleh tim Runnerflo memakan waktu <strong>&plusmn; 1 minggu (7 hari kerja)</strong>. Anda tidak perlu menunggu halaman tetap terbuka &mdash; cek status kapan saja di sini atau di Agent Workspace.
-      </p>
-      <div class="rf-hitl-steps" id="rfHitlSteps">
-        <div class="rf-hitl-step done" data-day="1">
-          <b>HARI 1 &middot; SELESAI</b>
-          <span>Data barang ekspor &amp; kekuatan AI dikunci</span>
-        </div>
-        <div class="rf-hitl-step active" data-day="2">
-          <b>HARI 1&ndash;2 &middot; BERJALAN</b>
-          <span>Agen menyusun draf toko &amp; bundling SaaS AI</span>
-        </div>
-        <div class="rf-hitl-step" data-day="4">
-          <b>HARI 3&ndash;5 &middot; REVIEW TIM</b>
-          <span>Human-in-the-loop tim Runnerflo memverifikasi sistem</span>
-        </div>
-        <div class="rf-hitl-step" data-day="7">
-          <b>HARI 6&ndash;7 &middot; GO-LIVE</b>
-          <span>QC akhir &amp; toko + AI SaaS resmi dirilis</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="rf-db-grid">
-      <!-- Kekuatan AI Terpilih -->
-      <div class="rf-db-panel">
-        <div class="rf-db-panel-label">
+      <section class="edb-card edb-ai-card">
+        <div class="edb-panel-label">
           <span>KEKUATAN AI TERPILIH</span>
-          <a href="ai-select.html">Ganti AI &rarr;</a>
+          <a class="edb-link" href="ai-select.html">GANTI AI &rarr;</a>
         </div>
-        <div class="rf-ai-row">
-          <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=400&q=80" alt="Asisten AI" class="rf-ai-thumb" id="rfAiImg">
-          <div>
-            <div class="rf-ai-info-name" id="rfAiName">GPT &mdash; AI Penjualan &amp; Iklan</div>
-            <div class="rf-ai-info-sub" id="rfAiEngine">ASISTEN PENJUALAN OTOMATIS</div>
-            <div class="rf-ai-info-active">&#10003; AKTIF DI TOKO ANDA</div>
+        <div class="edb-ai-row">
+          <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=400&q=80" alt="AI" class="edb-ai-thumb" id="rfAiImg">
+          <div class="edb-ai-info">
+            <strong id="rfAiName">GPT &mdash; AI Penjualan &amp; Iklan</strong>
+            <span id="rfAiEngine">ASISTEN PENJUALAN OTOMATIS</span>
+            <span class="edb-ai-active">&#10003; AKTIF DI TOKO ANDA</span>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- Katalog Produk Terpilih -->
-      <div class="rf-db-panel">
-        <div class="rf-db-panel-label">
+      <section class="edb-card edb-prod-card">
+        <div class="edb-panel-label">
           <span id="rfProdLabel">BARANG TOKO EKSPOR ($0 / $1,000 USD &middot; 0 JENIS)</span>
-          <a href="catalog.html">Kelola Barang &rarr;</a>
+          <a class="edb-link" href="catalog.html">KELOLA BARANG &rarr;</a>
         </div>
-        <div class="rf-prod-scroll" id="rfProdScroll">
+        <div class="edb-prod-scroll" id="rfProdScroll">
           <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#7b7b85;padding:12px 0;">Memuat daftar barang Anda...</div>
         </div>
-      </div>
+      </section>
+
     </div>
+
   </div>
 </section>
-<script>try{var _ri=JSON.parse(localStorage.getItem('runnerflo_invite_status')||'null');if(_ri&&_ri.verified){var _db=document.getElementById('rf-enterprise-dashboard');if(_db)_db.style.display='block';}}catch(e){}</script>
+<script>try{var _ri=JSON.parse(localStorage.getItem('runnerflo_invite_status')||'null');if(_ri&&(_ri.verified||_ri.skipped)){var _db=document.getElementById('rf-enterprise-dashboard');if(_db)_db.style.display='block';}}catch(e){}</script>
 
 <section class="hero" id="top">
   <canvas id="cv" role="img" aria-label="Over 3,500 application logos streaming data to a central AI agent"></canvas>
