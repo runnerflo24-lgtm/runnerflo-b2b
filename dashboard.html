@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Runnerflo — Partner Dashboard, Build Progress & Payouts</title>
+<title>Runnerflo â€” Partner Dashboard, Build Progress & Payouts</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -523,8 +523,8 @@ table.ledger td {
         <input id="dashSearch" type="search" placeholder="Search orders, export products, or build stages..." autocomplete="off">
       </div>
       <div class="top-right">
-        <span class="sync-pill" id="storageBadge" title="Cloudflare R2 &amp; D1 Sync Status">Loading R2/D1...</span>
-        <button type="button" class="top-icon-btn" id="btnRefreshData" title="Reload Live Partner Data from R2/D1">
+        <span class="sync-pill" id="storageBadge" title="Data Sync Status">Loading...</span>
+        <button type="button" class="top-icon-btn" id="btnRefreshData" title="Refresh Partner Data">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
         </button>
         <button type="button" class="top-icon-btn" id="btnTopAccount" title="Partner Account &amp; Payout Settings">
@@ -617,7 +617,7 @@ table.ledger td {
                 <span class="live-spinner"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg></span>
                 <span>Runnerflo Storefront Build Progress</span>
               </div>
-              <a href="Agent%20Workspace.html" class="btn-action">Open Agent Workspace →</a>
+              <a href="Agent%20Workspace.html" class="btn-action">Open Agent Workspace â†’</a>
             </div>
             <div class="dial-body">
               <div class="gauge-wrap">
@@ -682,7 +682,7 @@ table.ledger td {
           <div class="card-box">
             <div class="sec-row" style="margin-bottom:12px;">
               <h2>Verification Team &amp; Payout Account</h2>
-              <button type="button" class="mini-pill" id="btnQuickAccountTab" style="color:var(--rail-purple);border-color:#DDD6FE;">Edit Payout →</button>
+              <button type="button" class="mini-pill" id="btnQuickAccountTab" style="color:var(--rail-purple);border-color:#DDD6FE;">Edit Payout â†’</button>
             </div>
             <div class="team-strip">
               <div class="tm-item"><span class="tm-av" id="tmOwnerAv" style="background:#6534F2">PR</span><b id="tmOwnerName">Partner</b><span>100% Owner</span></div>
@@ -735,7 +735,7 @@ table.ledger td {
       <section class="card-box">
         <div class="sec-row" style="margin-bottom:12px;">
           <h2>Recorded Customer Orders &amp; Settlement</h2>
-          <span class="profile-code" id="ledgerNotice">Synced directly from Cloudflare D1 / R2</span>
+          <span class="profile-code" id="ledgerNotice">All data synced automatically by Runnerflo</span>
         </div>
         <div class="table-wrap" id="overviewOrdersWrap">
           <table class="ledger">
@@ -789,7 +789,7 @@ table.ledger td {
           </table>
         </div>
         <div class="empty-ledger" id="ordersFullEmpty" style="display:none;">
-          <b>No Live Orders in D1 / R2 Storage</b>
+          <b>No Customer Orders Recorded Yet</b>
           <p>All metrics are fetched strictly from your partner record (<span id="ordersEmptyPid" style="font-family:var(--mono)">-</span>). No simulated numbers are shown.</p>
         </div>
       </div>
@@ -799,10 +799,10 @@ table.ledger td {
     <section class="tab-panel" id="tab-payouts">
       <div class="sec-row">
         <h2>100% Revenue Split &amp; Payout Disbursements</h2>
-        <button type="button" class="btn-action purple" id="btnEditPayoutFromTab">Update Payout Account →</button>
+        <button type="button" class="btn-action purple" id="btnEditPayoutFromTab">Update Payout Account â†’</button>
       </div>
       <div class="split-banner">
-        <b>Transparent Settlement Formula:</b> Gross Customer Sales (<span id="payFormulaGross">$0.00</span>) minus Real Base Costs (<span id="payFormulaCost">$0.00</span> = COGS + Server + AI) = <b id="payFormulaNet">$0.00</b> (100% owned by Partner). Paid out to date: <b id="payFormulaPaid">$0.00</b> · Ready to payout: <b id="payFormulaReady">$0.00</b>.
+        <b>Transparent Settlement Formula:</b> Gross Customer Sales (<span id="payFormulaGross">$0.00</span>) minus Real Base Costs (<span id="payFormulaCost">$0.00</span> = COGS + Server + AI) = <b id="payFormulaNet">$0.00</b> (100% owned by Partner). Paid out to date: <b id="payFormulaPaid">$0.00</b> Â· Ready to payout: <b id="payFormulaReady">$0.00</b>.
       </div>
       <div class="card-box">
         <div class="sec-row" style="margin-bottom:12px;">
@@ -836,9 +836,9 @@ table.ledger td {
       <div class="sec-row">
         <h2>Store Catalog, AI Engine &amp; Build Files</h2>
         <div class="sec-badges">
-          <a href="catalog.html" class="btn-action light">Edit Catalog ↗</a>
-          <a href="ai-select.html" class="btn-action light">Change AI ↗</a>
-          <a href="Agent%20Workspace.html" class="btn-action purple">Open Workspace ↗</a>
+          <a href="catalog.html" class="btn-action light">Edit Catalog â†—</a>
+          <a href="ai-select.html" class="btn-action light">Change AI â†—</a>
+          <a href="Agent%20Workspace.html" class="btn-action purple">Open Workspace â†—</a>
         </div>
       </div>
       <div class="kpi-row">
@@ -858,14 +858,14 @@ table.ledger td {
           <div class="kpi-lbl" id="stAiRole">Choose AI engine for store</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-top"><span>R2 Web Output</span></div>
+          <div class="kpi-top"><span>Build Output</span></div>
           <div class="kpi-val" style="font-size:15px;" id="stSiteStatus">Pending Build</div>
           <div class="kpi-lbl" id="stMetaUpdated">Not generated yet</div>
         </div>
       </div>
       <div class="card-box">
         <div class="sec-row" style="margin-bottom:14px;">
-          <h2>Configured Export Products (from Cloudflare R2)</h2>
+          <h2>Configured Export Products</h2>
         </div>
         <div class="catalog-grid" id="storeCatalogGrid"></div>
         <div class="empty-ledger" id="storeCatalogEmpty" style="display:none;">
@@ -878,19 +878,19 @@ table.ledger td {
     <!-- TAB 5: ACCOUNT & PARTNER ID SWITCHER -->
     <section class="tab-panel" id="tab-account">
       <div class="sec-row">
-        <h2>Partner Profile, Payout Details &amp; R2/D1 Switcher</h2>
-        <span class="profile-code" id="accStorageStatus">R2: checking · D1: checking</span>
+        <h2>Partner Profile &amp; Payout Details</h2>
+        <span class="profile-code" id="accStorageStatus">R2: checking Â· D1: checking</span>
       </div>
 
       <div class="card-box">
         <div class="sec-row" style="margin-bottom:12px;">
-          <h2>Load Real Partner Record (Cloudflare R2 / D1)</h2>
+          <h2>Load Your Partner Account</h2>
         </div>
         <div class="form-grid">
           <div class="field">
-            <label for="partnerSelect">Existing Partners Found in Cloudflare Storage</label>
+            <label for="partnerSelect">Your Registered Partner Accounts</label>
             <select id="partnerSelect">
-              <option value="">-- Loading real partners from R2/D1... --</option>
+              <option value="">-- Loading your partner accounts... --</option>
             </select>
           </div>
           <div class="field">
@@ -939,8 +939,8 @@ table.ledger td {
           <div class="field"><label for="pfAccNo">Account Number / E-Wallet Phone</label><input id="pfAccNo" type="text" placeholder="e.g. 5210884920"></div>
           <div class="field full"><label for="pfAccHolder">Account Holder Name</label><input id="pfAccHolder" type="text" placeholder="Account holder name"></div>
           <div class="field full" style="flex-direction:row;justify-content:flex-end;gap:10px;">
-            <a href="home.html" class="btn-action light">Open Full Setup (/home) ↗</a>
-            <button type="submit" class="btn-action purple" id="btnSaveProfile">Save Partner Data to R2/D1</button>
+            <a href="home.html" class="btn-action light">Open Full Setup (/home) â†—</a>
+            <button type="submit" class="btn-action purple" id="btnSaveProfile">Save Partner Data</button>
           </div>
         </form>
       </div>
@@ -1019,12 +1019,12 @@ table.ledger td {
       const res = await fetch('/api/partner?action=list');
       const data = await res.json();
       if (!data.ok || !Array.isArray(data.partners) || !data.partners.length) {
-        sel.innerHTML = '<option value="">No partners found yet in Cloudflare R2/D1</option>';
+        sel.innerHTML = '<option value="">No partner accounts found yet</option>';
         return [];
       }
       sel.innerHTML = '<option value="">-- Select Partner Workspace (' + data.partners.length + ' found) --</option>' +
         data.partners.map(p => {
-          const label = (p.name && p.name !== p.paasId ? p.name + ' · ' : '') + p.paasId + (p.itemCount ? ' (' + p.itemCount + ' items)' : '');
+          const label = (p.name && p.name !== p.paasId ? p.name + ' Â· ' : '') + p.paasId + (p.itemCount ? ' (' + p.itemCount + ' items)' : '');
           const isSel = activeTenantId && activeTenantId.toLowerCase().replace(/[^a-z0-9-]+/g, '-') === p.paasId;
           return '<option value="' + esc(p.paasId) + '"' + (isSel ? ' selected' : '') + '>' + esc(label) + '</option>';
         }).join('');
@@ -1126,7 +1126,7 @@ table.ledger td {
     document.getElementById('payFormulaReady').textContent = fmtUSD(fin.readyForPayoutUSD);
 
     const destText = (profile && profile.payoutMethod && profile.accountNumber)
-      ? (profile.payoutMethod + ' · ' + profile.accountNumber + ' (' + (profile.accountHolder || profile.name || '') + ')')
+      ? (profile.payoutMethod + ' Â· ' + profile.accountNumber + ' (' + (profile.accountHolder || profile.name || '') + ')')
       : 'Not configured yet';
     document.getElementById('payoutTabDestLabel').textContent = 'Destination: ' + destText;
 
@@ -1157,8 +1157,8 @@ table.ledger td {
     document.getElementById('stBudget').textContent = fmtUSD(budget);
     document.getElementById('stAiName').textContent = aiName;
     document.getElementById('stAiRole').textContent = aiSub;
-    document.getElementById('stSiteStatus').textContent = build && build.hasGeneratedSite ? 'Saved in R2' : 'Pending Build';
-    document.getElementById('stMetaUpdated').textContent = (meta && meta.updatedAt) ? ('Updated ' + meta.updatedAt.slice(0, 10)) : 'No R2 web artifact yet';
+    document.getElementById('stSiteStatus').textContent = build && build.hasGeneratedSite ? 'Web App Ready' : 'Pending Build';
+    document.getElementById('stMetaUpdated').textContent = (meta && meta.updatedAt) ? ('Last updated ' + meta.updatedAt.slice(0, 10)) : 'Web not built yet';
 
     const grid = document.getElementById('storeCatalogGrid');
     const empty = document.getElementById('storeCatalogEmpty');
@@ -1183,17 +1183,17 @@ table.ledger td {
     const st = data.storage || {};
     const badge = document.getElementById('storageBadge');
     const accStat = document.getElementById('accStorageStatus');
-    const statusTxt = 'R2: ' + (st.r2Connected ? 'Connected' : 'Off') + ' · D1: ' + (st.d1Connected ? 'Connected' : 'Standby');
-    accStat.textContent = statusTxt + (data.paasId ? (' · ID: ' + data.paasId) : '');
+    const statusTxt = 'R2: ' + (st.r2Connected ? 'Connected' : 'Off') + ' Â· D1: ' + (st.d1Connected ? 'Connected' : 'Standby');
+    accStat.textContent = statusTxt + (data.paasId ? (' Â· ID: ' + data.paasId) : '');
     if (!data.paasId) {
       badge.className = 'sync-pill warn';
       badge.textContent = 'Select Partner ID';
     } else if (st.foundInR2 || st.foundInD1) {
       badge.className = 'sync-pill';
-      badge.textContent = 'Live ' + (st.d1Connected ? 'D1+R2' : 'R2') + ' Sync';
+      badge.textContent = 'Data Synced';
     } else {
       badge.className = 'sync-pill warn';
-      badge.textContent = 'R2 Connected (Empty Record)';
+      badge.textContent = 'No Data Yet';
     }
 
     const prof = data.profile || {};
@@ -1214,7 +1214,7 @@ table.ledger td {
     document.getElementById('wmAiBadge').textContent = aiName;
 
     if (prof.payoutMethod && prof.accountNumber) {
-      document.getElementById('payoutMethodText').textContent = prof.payoutMethod + ' · ' + prof.accountNumber;
+      document.getElementById('payoutMethodText').textContent = prof.payoutMethod + ' Â· ' + prof.accountNumber;
       document.getElementById('payoutSubText').textContent = 'Account Holder: ' + (prof.accountHolder || ownerName);
     } else {
       document.getElementById('payoutMethodText').textContent = 'Not configured yet';
@@ -1244,7 +1244,7 @@ table.ledger td {
     document.getElementById('pfAccNo').value = prof.accountNumber || '';
     document.getElementById('pfAccHolder').value = prof.accountHolder || '';
 
-    // Financials (100% Real D1/R2 Sums — Zero Fake Numbers)
+    // Financials (100% Real D1/R2 Sums â€” Zero Fake Numbers)
     const fin = data.financials || {};
     document.getElementById('kpiOrders').textContent = (fin.ordersCount || 0) + ((fin.ordersCount === 1) ? ' Order' : ' Orders');
     document.getElementById('kpiUnits').textContent = (fin.unitsSold || 0) + ' units sold';
@@ -1276,7 +1276,7 @@ table.ledger td {
 
     document.getElementById('notifContent').innerHTML =
       '<div><b>Partner ID:</b> <span style="font-family:var(--mono)">' + esc(data.paasId || 'None Selected') + '</span></div>' +
-      '<div><b>Cloud Storage:</b> ' + esc(statusTxt) + ' | Records found: <b>' + (st.foundInR2 || st.foundInD1 ? 'Yes' : 'No saved data yet') + '</b></div>' +
+
       '<div><b>Store &amp; License:</b> ' + itemCount + ' export items | Verified: <b>' + (data.license && data.license.verified ? 'Yes' : 'Pending') + '</b> | Build stage: <b>Day ' + viewDay + ' / 7</b></div>';
   }
 
@@ -1366,7 +1366,7 @@ table.ledger td {
       return;
     }
     msgEl.className = 'save-msg';
-    msgEl.textContent = 'Saving to Cloudflare R2/D1...';
+    msgEl.textContent = 'Saving partner data...';
     try {
       const res = await fetch('/api/partner?action=save_profile', {
         method: 'POST',
@@ -1376,7 +1376,7 @@ table.ledger td {
       const out = await res.json();
       if (!out.ok) throw new Error(out.error || 'Save failed');
       localStorage.setItem('runnerflo_owner_profile', JSON.stringify(out.profile));
-      msgEl.textContent = 'Saved cleanly to Cloudflare ' + (out.savedToD1 ? 'D1 + R2' : 'R2') + '!';
+      msgEl.textContent = 'Partner data saved successfully!';
       await loadPartnerList();
       await loadPartnerSummary();
     } catch (err) {
@@ -1401,3 +1401,5 @@ table.ledger td {
 </script>
 </body>
 </html>
+
+

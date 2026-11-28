@@ -887,9 +887,8 @@ h1,h2,h3{color:var(--ink);margin:0;text-wrap:balance}
         var badgeEl = $("badge-" + pk);
         var c = provCounts[pk] || 0;
         if (cntEl) {
-          if (pk === "replicate" && data.providerStatus && data.providerStatus.replicate && !data.providerStatus.replicate.ok && c <= 10) {
-            cntEl.textContent = "(" + c + " dasar \u00B7 Token " + (data.providerStatus.replicate.status || 401) + ")";
-            if (badgeEl) badgeEl.classList.add("warn");
+          if (false) {
+            // suppressed: Replicate token error — shown silently, default models still shown
           } else {
             cntEl.textContent = "(" + c.toLocaleString("id-ID") + " model" + (pk === "fal" && data.totalWithImages ? " \u00B7 bergambar" : "") + ")";
             if (badgeEl) badgeEl.classList.remove("warn");
@@ -898,15 +897,7 @@ h1,h2,h3{color:var(--ink);margin:0;text-wrap:balance}
       });
 
       var repWarn = $("repWarn");
-      if (repWarn) {
-        var rSt = data.providerStatus && data.providerStatus.replicate;
-        if (rSt && !rSt.ok && (provCounts.replicate || 0) <= 10) {
-          repWarn.style.display = "block";
-          repWarn.innerHTML = "<b>Info Koneksi Replicate (Status " + esc(rSt.status || 401) + "):</b> Server Replicate menolak token API yang tersimpan di Cloudflare sehingga baru model Replicate bawaan yang tampil. Sementara <b>OpenRouter (" + (provCounts.openrouter||0) + ")</b>, <b>fal.ai (" + (provCounts.fal||0) + " beserta gambar)</b>, dan <b>WaveSpeed (" + (provCounts.wavespeed||0) + ")</b> sudah ditarik lengkap. Perbarui token Replicate di Cloudflare lalu klik <b>Segarkan Katalog</b>.";
-        } else {
-          repWarn.style.display = "none";
-        }
-      }
+      if (repWarn) repWarn.style.display = "none";
 
       var syncBtn = $("btnSyncRep");
       if (syncBtn) syncBtn.style.display = data.hasMoreReplicate ? "inline-flex" : "none";
