@@ -352,8 +352,8 @@ h1,h2,h3{color:var(--ink);margin:0;text-wrap:balance}
   .intro{padding-block:8px 6px}
   .intro h1{font-size:19px}
   .intro p{font-size:12px;margin-top:2px}
-  .intro .facts{display:grid;grid-template-columns:repeat(3,auto);width:100%;margin-top:6px;overflow-x:auto}
-  .facts span{padding:5px 8px;font-size:10.5px;white-space:nowrap}
+  .intro .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin-top:6px}
+  .facts span{padding:5px 6px;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .vendor-health-banner{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:6px 8px!important;margin-top:8px!important;gap:6px!important}
   .vendor-health-banner::-webkit-scrollbar{display:none}
   .vbadge,.vsync-btn{flex:none!important;white-space:nowrap;padding:4px 9px!important;font-size:11px!important;height:auto!important}
