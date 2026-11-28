@@ -473,7 +473,7 @@ html, body {
           Back to product selection
         </a>
 
-        <div style="border-top:1px solid #ECECF4;padding-top:16px;text-align:center"><button type="button" id="skipBtn" style="background:none;border:none;font-family:inherit;font-size:13px;color:#8E90A6;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px 8px;">Skip for now — continue to dashboard →</button></div>
+        <div style="border-top:1px solid #ECECF4;padding-top:16px;text-align:center;position:relative;z-index:10"><a href="home.html" onclick="localStorage.setItem('runnerflo_invite_status',JSON.stringify({skipped:true,skippedAt:new Date().toISOString()}))" style="font-size:13px;color:#8E90A6;text-decoration:underline;text-underline-offset:3px;cursor:pointer;display:inline-block;padding:4px 8px;">Skip for now — continue to dashboard →</a></div>
 
       </div>
     </div>
