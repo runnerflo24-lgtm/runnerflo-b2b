@@ -2204,24 +2204,8 @@ button { cursor: pointer; }
   };
 
   // == Runnerflo Partner Auth Gate ==
-  function rfGetSession() {
-    try {
-      var s = JSON.parse(localStorage.getItem('rf_partner_session') || 'null');
-      if (!s || !s.partnerId) return null;
-      if (s.expiresAt && new Date(s.expiresAt) < new Date()) return null;
-      return s;
-    } catch(e) { return null; }
-  }
-  function rfRequireLogin(thenFn) {
-    var session = rfGetSession();
-    if (session) { thenFn(session); return; }
-    sessionStorage.setItem('rf_login_redirect', window.location.pathname + window.location.search);
-    window.location.href = 'oauth_callback.html';
-  }
-  // == End Auth Gate ==
-
   // ===== CART PREVIEW MODAL =====
-  window.openModal = function() { rfRequireLogin(function(rfSession) {
+  window.openModal = function() {
     const total = calcTotal();
     const units = calcUnits();
     const count = Object.keys(selected).length;
@@ -2278,7 +2262,7 @@ button { cursor: pointer; }
 
     document.body.style.overflow = 'hidden';
     document.getElementById('modal').classList.add('open');
-  }); };
+  };
 
   window.closeModal = function() {
     document.getElementById('modal').classList.remove('open');
