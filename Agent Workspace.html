@@ -1427,23 +1427,23 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
           <!-- Engine Mode Toggle (Simulation vs Production Cloud) -->
           <div class="engine-dock-switch" id="engineDockSwitch">
             <button type="button" class="ed-btn active" id="btnModeSim">⚡ Demo Mode</button>
-            <button type="button" class="ed-btn" id="btnModeTotalum">🚀 Production Cloud</button>
+            <button type="button" class="ed-btn" id="btnModeTotalum">💬 Diskusi Arsitektur Bisnis</button>
           </div>
           
-          <!-- SaaS AI Quick Inspiration Chips -->
-          <div class="saas-quick-chips">
-            <button type="button" class="sq-chip" onclick="window.insertSaasPrompt('chatbot')">🤖 AI Chatbot</button>
-            <button type="button" class="sq-chip" onclick="window.insertSaasPrompt('image')">🎨 AI Image</button>
-            <button type="button" class="sq-chip" onclick="window.insertSaasPrompt('video')">🎬 AI Video</button>
-            <button type="button" class="sq-chip" onclick="window.insertSaasPrompt('ocr')">📄 Invoice OCR</button>
-            <button type="button" class="sq-chip" onclick="window.insertSaasPrompt('saas')">💳 AI Subscriptions</button>
+          <!-- Discussion Topic Chips (Diskusi Arsitektur Bisnis) -->
+          <div class="saas-quick-chips" id="discussionChips">
+            <button type="button" class="sq-chip" onclick="window.insertDiscussPrompt('arsitektur')">📦 Arsitektur Toko Ekspor</button>
+            <button type="button" class="sq-chip" onclick="window.insertDiscussPrompt('bundling')">🤝 Bundling AI SaaS</button>
+            <button type="button" class="sq-chip" onclick="window.insertDiscussPrompt('marketplace')">🌍 Strategi Marketplace Global</button>
+            <button type="button" class="sq-chip" onclick="window.insertDiscussPrompt('revenue')">💰 Proyeksi Revenue &amp; Profit</button>
+            <button type="button" class="sq-chip" onclick="window.insertDiscussPrompt('timeline')">📅 Timeline 7 Hari HITL</button>
           </div>
         </div>
         <!-- Queued Messages Box (Sends after agent finishes working) -->
         <div id="queuedMessagesBox" style="display:none;margin-bottom:8px"></div>
         <form class="box" id="form">
           <label for="msg" style="position:absolute;left:-9999px">Message for agent</label>
-          <textarea id="msg" rows="2" placeholder="Describe what application or business platform you want to build... (e.g., Build an online course platform with video lessons, quizzes, and automated checkout)"></textarea>
+          <textarea id="msg" rows="2" placeholder="Tanyakan tentang arsitektur toko ekspor Anda, strategi bundling AI, proyeksi marketplace global, atau rencana bisnis Runnerflo Anda... (mis: Bagaimana arsitektur toko ekspor saya dengan produk Health &amp; Fitness dan AI Kalori?)"></textarea>
           <div id="chatAttachmentPreview" style="display:none;padding:6px 10px;background:rgba(255,255,255,0.03);border:1px solid var(--line);border-radius:8px;margin:4px 0 8px;align-items:center;gap:10px">
             <img id="chatAttachThumb" src="" alt="Attached preview" style="width:40px;height:40px;border-radius:6px;object-fit:cover;border:1px solid var(--line)" />
             <div style="flex:1;min-width:0">
@@ -1588,7 +1588,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
           </div>
           <div style="border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:12px">
             <div style="font-size:10.5px;color:var(--muted);text-transform:uppercase;font-weight:700">Cloud Database</div>
-            <div style="font-size:13px;font-weight:700;color:var(--fg);margin-top:2px">Totalum / D1</div>
+            <div style="font-size:13px;font-weight:700;color:var(--fg);margin-top:2px">Cloud Database</div>
             <div style="font-size:11px;color:#10b981;margin-top:2px">Isolated Tenant</div>
           </div>
         </div>
@@ -1829,7 +1829,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
   </div>
 </div>
 
-<!-- Modal Composio Integrations & API Catalog — Full Power PaaS → SaaS Injection -->
+<!-- Modal Runnerflo Integrations & API Catalog -->
 <div id="modalComposio" class="rf-modal-backdrop" hidden>
   <div class="rf-modal-card" style="max-width:960px;height:90vh;display:flex;flex-direction:column">
     <div class="rf-modal-head" style="align-items:center;flex-shrink:0">
@@ -2964,7 +2964,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
     // Close modal, show toast
     var modal = $('#modalComposio');
     if (modal) modal.hidden = true;
-    toast('⚡ Menginjeksi ' + api.name + ' ke "' + p.name + '" via Gemini LangSmith Deep Agent...');
+    toast('⚡ Menginjeksi ' + api.name + ' ke "' + p.name + '" via Runnerflo AIeep Agent...');
 
     // Build injection prompt — Gemini LangSmith will rewrite/extend the SaaS with this API baked in
     var injectionPrompt = 'INJECT_API: Inject the ' + api.name + ' integration into this application.\n\n' +
@@ -3476,7 +3476,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
       sub: (sub || '').replace(/&amp;/g,'&').replace(/&bull;/g,'\u2022')
     });
     var frame = $('#wsLiveFrame');
-    if (frame && pct < 100) frame.style.opacity = '0';
+    if (frame && pct < 100 && false) frame.style.opacity = '0'; /* rf-discuss: show immediately */
   }
 
   function finishWave() {
@@ -3600,7 +3600,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
     updateEngineUI();
     renderSide();
     if (mode === 'totalum') {
-      toast('🚀 Production Cloud Engine Activated!');
+      toast('💬 Mode Diskusi Arsitektur Bisnis Aktif!');
       totalumFetch('/api/totalum?action=status')
       .then(function(r){ return r.json(); })
       .then(function(d){
@@ -3613,6 +3613,23 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
     }
   }
   window.setEngineMode = setEngineMode;
+
+  // Runnerflo Discussion Mode: preset prompt chips
+  window.insertDiscussPrompt = function(type) {
+    var ta = document.getElementById('msg');
+    if (!ta) return;
+    var prompts = {
+      arsitektur: 'Buatkan diagram arsitektur lengkap toko ekspor global saya di Runnerflo, mulai dari gudang di China, proses pengiriman, marketplace global, hingga pencairan dana ke rekening saya.',
+      bundling: 'Buatkan bagan strategi bundling AI SaaS untuk toko saya. Tampilkan kategori produk ekspor saya dan rekomendasi AI SaaS yang paling sesuai beserta nilai jualnya ke pembeli global.',
+      marketplace: 'Buat infografis strategi distribusi marketplace global Runnerflo: marketplace mana yang akan dimasuki, timeline pentahapan, dan proyeksi jangkauan pembeli internasional.',
+      revenue: 'Buat proyeksi revenue dan struktur profit untuk toko ekspor Runnerflo saya: breakdown $1.000 USD modal stok, biaya server AI, margin per produk, dan estimasi profit bulanan.',
+      timeline: 'Buat infografis timeline 7 hari Human-in-the-Loop Runnerflo: apa yang dikerjakan tim + AI di setiap hari, dari verifikasi data KTP hingga toko ekspor + AI SaaS go-live.'
+    };
+    ta.value = prompts[type] || '';
+    ta.dispatchEvent(new Event('input'));
+    ta.focus();
+  };
+
 
   function updateEngineUI() {
     var planBdg = $('#topPlanBadge');
@@ -3633,7 +3650,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
     var my = ++runId;
     p.busy = true; p.suggest = []; p.dismissed = false; p.updated = Date.now();
     uiMode = 'live';
-    updateWave(10, 'LangSmith Deep Agent: Initializing Gemini UI/UX...', 'Progress: 10% &bull; Orchestrating Gemini (Google AI Studio) via LangSmith');
+    /* rf-discuss: wave skipped — showing result directly */
     renderChat(); renderTabs(); renderSide();
 
     var m = { role: 'agent', text: '', steps: [], actionHtml: '' };
@@ -3688,7 +3705,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         }
         m.steps.forEach(function(s) { s.done = true; });
         var estMin = (data.agent && data.agent.expectedMinutes) ? data.agent.expectedMinutes : 3;
-        m.text = '🚀 **PaaS Infrastructure Ready!**\nUI/UX generated by **Gemini Deep Agent** (LangSmith Orchestrated)\nHosting, Cloud Database & Stripe Connect powered by **Totalum**\nAI Engine: `' + userLlmModel + '` via `/api/gateway`\nSaaS Hub: **Composio Managed Auth** via `/api/composio`';
+        m.text = '🚀 **Runnerflo AI siap!**\nHasil diskusi diproses oleh **Gemini** via Runnerflo AI Engine.';
         renderIf(p);
 
         pollTotalumProgress(p, m, my);
@@ -3702,7 +3719,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         if (htmlCode) {
           p.busy = false;
           m.steps.forEach(function(s) { s.done = true; });
-          m.text = '✨ **UI/UX Generated by Gemini LangSmith Deep Agent!**\n\nPreview is running locally in your workspace.\n\n*(Cloud Infra Notice: ' + errMsg + ')*';
+          m.text = '✨ **Runnerflo AI menghasilkan hasil diskusi!**\n\nHasil ditampilkan di panel kanan.\n\n*(Info: ' + errMsg + ')*';
           finishWave();
           save();
           renderChat();
@@ -3721,7 +3738,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         p.busy = false;
         m.steps[0].done = false;
         m.text = '⚠️ **Notice:** ' + errMsg + '\n\nPlease ensure your API credentials are configured in Cloudflare Workers settings or under Publish > Additional Settings.';
-        m.actionHtml = '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="rf-btn rf-btn-primary" onclick="window.runClaudeFallbackAgent(cur(), ' + JSON.stringify(text) + ', \'manual\')">⚡ Run with Claude Sonnet 5.5</button><button type="button" class="rf-publish-btn" onclick="window.openPublishModal()">⚙️ Settings</button><button type="button" class="rf-btn" onclick="window.setEngineMode(\'sim\')">⚡ Switch to Demo</button></div>';
+        m.actionHtml = '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="rf-btn rf-btn-primary" onclick="window.runClaudeFallbackAgent(cur(), ' + JSON.stringify(text) + ', \'manual\')">⚡ Run with Claude Sonnet 5.5</button><button type="button" class="rf-publish-btn" onclick="window.openPublishModal()">⚙️ Settings</button><button type="button" class="rf-btn" onclick="window.setEngineMode(\'sim\')">⚡ Demo Mode</button></div>';
         finishWave();
         save();
         renderChat();
@@ -3732,16 +3749,16 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
 
     // ── If isNew: Orchestrate Gemini 3.8 Flash via LangSmith to generate UI/UX first ───
     if (isNew) {
-      m.steps.push({ label: 'LangSmith Deep Agent: Synthesizing Platform with Gemini 3.8 Flash (Google AI Studio)...', done: false });
+      m.steps.push({ label: 'Runnerflo AI: Menyiapkan hasil diskusi dengan Gemini...', done: false });
       renderIf(p);
-      updateWave(30, 'LangSmith Deep Agent: Synthesizing Platform with Gemini 3.8 Flash...', 'Progress: 30% • Blueprint synchronized with Totalum & Composio');
+      /* rf-discuss: wave skipped */
 
       fetch('/api/langsmith?action=generate-ui', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'generate-ui',
-          input: { prompt: text },
+          input: { prompt: 'Kamu adalah Runnerflo AI — konsultan bisnis ekspor global untuk mitra Runnerflo. Runnerflo adalah platform all-in-one: toko ekspor global (barang dari gudang China) + AI SaaS bundling sesuai produk (Health & Fitness → AI Kalori, Skincare → AI Skin Analyzer, Edu → AI Quiz/3D Game). Model bisnis: modal stok $1.000 USD + AI gratis untuk mitra, tanpa deposit, tanpa bayar server/tools, dibangun 7 hari oleh Runnerflo AI Agent + tim (human-in-the-loop), profit 100% mitra setelah potong HPP+server, opsi Fully Managed ada. Tugasmu: bantu mitra diskusi arsitektur toko ekspor + bundling AI mereka. Output WAJIB dalam HTML lengkap dengan CSS inline, visual diagram/bagan/chart profesional, aksen warna #6234EE. Pertanyaan mitra: \n\n' + text },
           projectName: p.name || projSlug,
           paasId: projSlug,
           endUserId: localStorage.getItem('rf_end_user_id') || 'usr_dev',
@@ -3757,7 +3774,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         // If Gemini succeeded with valid HTML code
         if (geminiRes && geminiRes.ok && geminiRes.htmlCode) {
           m.steps[0].done = true;
-          m.steps[0].label = '✨ UI/UX Synthesized by Gemini (' + (geminiRes.model || 'Google AI Studio') + ')';
+          m.steps[0].label = '✨ Hasil diskusi disiapkan oleh Runnerflo AI (' + (geminiRes.model ? 'Gemini' : 'AI Studio') + ')';
           if (geminiRes.audit) {
             m.steps.push({ label: geminiRes.audit.summary || '🛡️ Security & Zero-BYOK Audit: 0 violations, 100% compliant', done: true });
           }
@@ -3787,7 +3804,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
             }
           } catch(blobErr) {}
 
-          updateWave(60, 'UI/UX Complete • Handing off to Totalum Cloud & Syncing R2...', 'Progress: 60% • Hosting, D1 Database, Domain & R2 Bucket');
+          /* rf-discuss: wave skipped */
 
           // Auto-persist generated code to Cloudflare R2 bucket per tenant ID
           fetch('/api/storage?action=save', {
@@ -3814,14 +3831,14 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
 
         // If Gemini indicated fallback or lacked key → Fallback seamlessly to Claude
         console.warn('Gemini UI generator returned fallback/error:', geminiRes);
-        m.steps[0].label = '⚡ Gemini unavailable → Activating Claude Sonnet 5.5 Fallback...';
+        m.steps[0].label = '⚡ Beralih ke Runnerflo AI cadangan (Claude)...';
         renderIf(p);
         runClaudeFallbackAgent(p, text, 'gemini_fallback', m, my);
       })
       .catch(function(geminiErr) {
         console.warn('Gemini UI generation failed, falling back to Claude:', geminiErr);
         if (my !== runId) return;
-        m.steps[0].label = '⚡ Activating Claude Sonnet 5.5 Fallback...';
+        m.steps[0].label = '⚡ Mengaktifkan Runnerflo AI cadangan...';
         renderIf(p);
         runClaudeFallbackAgent(p, text, 'gemini_error', m, my);
       });
@@ -3830,9 +3847,9 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
 
     // ── If EXISTING project: Edit via LangSmith Deep Agent (Gemini) — NO Totalum credits needed ───
     if (!isNew) {
-      m.steps.push({ label: 'LangSmith Deep Agent: Routing edit request to Gemini (Google AI Studio)...', done: false });
+      m.steps.push({ label: 'Runnerflo AI: Memproses pertanyaan diskusi Anda...', done: false });
       renderIf(p);
-      updateWave(20, 'LangSmith Deep Agent: Analyzing existing code with Gemini...', 'Progress: 20% • Zero-credit edit via /api/langsmith');
+      /* rf-discuss: wave skipped */
 
       // Build current code context
       var editFiles = (p.projectCodeFiles && p.projectCodeFiles.length) ? p.projectCodeFiles : [];
@@ -3853,7 +3870,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'edit-code',
-          input: { prompt: text },
+          input: { prompt: 'Kamu adalah Runnerflo AI — konsultan bisnis ekspor global untuk mitra Runnerflo. Runnerflo adalah platform all-in-one: toko ekspor global (barang dari gudang China) + AI SaaS bundling sesuai produk (Health & Fitness → AI Kalori, Skincare → AI Skin Analyzer, Edu → AI Quiz/3D Game). Model bisnis: modal stok $1.000 USD + AI gratis untuk mitra, tanpa deposit, tanpa bayar server/tools, dibangun 7 hari oleh Runnerflo AI Agent + tim (human-in-the-loop), profit 100% mitra setelah potong HPP+server, opsi Fully Managed ada. Tugasmu: bantu mitra diskusi arsitektur toko ekspor + bundling AI mereka. Output WAJIB dalam HTML lengkap dengan CSS inline, visual diagram/bagan/chart profesional, aksen warna #6234EE. Pertanyaan mitra: \n\n' + text },
           projectName: p.name || projSlug,
           paasId: projSlug,
           endUserId: localStorage.getItem('rf_end_user_id') || 'usr_dev',
@@ -3873,7 +3890,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         if (editRes && editRes.ok && (editRes.htmlCode || editRes.code)) {
           var newCode = editRes.htmlCode || editRes.code;
           m.steps[0].done = true;
-          m.steps[0].label = '✨ Edit Applied by Gemini LangSmith Agent (' + (editRes.model || 'Google AI Studio') + ')';
+          m.steps[0].label = '✨ Runnerflo AI memperbarui hasil diskusi';
           if (editRes.audit) {
             m.steps.push({ label: editRes.audit.summary || '🛡️ Zero-BYOK Audit: 0 violations', done: true });
           }
@@ -3903,7 +3920,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
           } catch(blobErr) {}
 
           p.busy = false;
-          m.text = '✨ **Edit Berhasil Diterapkan oleh Gemini LangSmith Deep Agent!**\n\n'
+          m.text = '✨ **Runnerflo AI memperbarui hasil diskusi!**\n\n'
             + (editRes.summary ? '**Perubahan:** ' + editRes.summary + '\n\n' : '')
             + '> 🛡️ Zero-BYOK Verified\n> ⚡ Live preview diperbarui';
           m.actionHtml = renderHostingerDeployCard({
@@ -4006,7 +4023,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
     var targetProjectId = p.id;
     p.busy = true; p.suggest = []; p.dismissed = false; p.updated = Date.now();
     uiMode = 'live';
-    updateWave(25, (attachedImg ? '🤖 LangSmith Managed Deep Agent: Analyzing Reference Image...' : '🤖 LangSmith Managed Deep Agent: Code Reasoning & Analysis...'), 'Progress: 25% • Gemini Vision + LangSmith Deep Agent Pipeline active');
+    updateWave(25, (attachedImg ? '🤖 Runnerflo AI: Menganalisis gambar referensirence Image...' : '🤖 LangSmith Managed Deep Agent: Code Reasoning & Analysis...'), 'Progress: 25% • Gemini Vision + LangSmith Deep Agent Pipeline active');
 
     var m = existingMsg || { role: 'agent', text: '', steps: [], actionHtml: '' };
     if (!existingMsg) {
@@ -4014,10 +4031,10 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
     }
 
     m.steps = [
-      { label: (attachedImg ? '🖼️ Analyzing Reference Image via LangSmith Managed Deep Agent (Gemini Vision)' : (reason === 'credits_exhausted' ? '⚡ Switching to LangSmith Managed Deep Agent (zero-credit path)...' : '🤖 LangSmith Managed Deep Agent: Engaged')), done: true },
-      { label: (attachedImg ? 'Synthesizing UI layout to match image reference via Gemini Vision...' : 'Analyzing project codebase with LangSmith Managed Deep Agent...'), done: false }
+      { label: (attachedImg ? '🖼️ Menganalisis gambar referensi via Runnerflo AI Agent (Gemini Vision)' : (reason === 'credits_exhausted' ? '⚡ Switching to LangSmith Managed Deep Agent (zero-credit path)...' : '🤖 LangSmith Managed Deep Agent: Engaged')), done: true },
+      { label: (attachedImg ? 'Runnerflo AI menyiapkan hasil via Gemini Vision...' : 'Analyzing project codebase with LangSmith Managed Deep Agent...'), done: false }
     ];
-    m.text = (attachedImg ? '🎨 **Analyzing your reference image with LangSmith Managed Deep Agent (Gemini Vision)...**\nSynthesizing Tailwind CSS layout, components, and interactive JavaScript to match your design.\n\n' : (reason === 'credits_exhausted' ? '⚡ **Switching to LangSmith Managed Deep Agent (zero-credit path)...**\nEquipped with code editing tools, file inspection, and LangSmith orchestration pipeline.\n\n' : '')) + '🤖 **LangSmith Managed Deep Agent is reasoning and updating code...**';
+    m.text = (attachedImg ? '🎨 **Runnerflo AI menganalisis gambar referensi Anda (Gemini Vision)...**\nSynthesizing Tailwind CSS layout, components, and interactive JavaScript to match your design.\n\n' : (reason === 'credits_exhausted' ? '⚡ **Switching to LangSmith Managed Deep Agent (zero-credit path)...**\nEquipped with code editing tools, file inspection, and LangSmith orchestration pipeline.\n\n' : '')) + '🤖 **LangSmith Managed Deep Agent is reasoning and updating code...**';
     renderIf(p);
 
     var history = (p.msgs || []).slice(-6).map(function(item) {
@@ -4063,7 +4080,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         progressPct += Math.floor(Math.random() * 8) + 4;
         if (progressPct > 92) progressPct = 92;
         var stepLabel = progressPct > 70 ? 'Synthesizing application components...' : 'Reasoning & constructing UI layout...';
-        updateWave(progressPct, 'LangSmith Managed Deep Agent: ' + stepLabel, 'Progress: ' + progressPct + '% • Gemini + LangSmith orchestration active');
+        updateWave(progressPct, 'Runnerflo AI: ' + stepLabel, 'Progress: ' + progressPct + '% • Gemini + LangSmith orchestration active');
       }
     }, 1800);
 
@@ -4398,8 +4415,8 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
       var p = proj(targetProjectId) || p;
       p.busy = false;
       m.steps.forEach(function(s) { s.done = false; });
-      m.text = '⚠️ **LangSmith Managed Deep Agent tidak tersedia saat ini.**\n\nSilakan pastikan API credentials dikonfigurasi di **Cloudflare Pages → Settings → Environment Variables**. Coba ulangi instruksi Anda.\n\n*Detail: ' + err.message + '*';
-      m.actionHtml = '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="rf-btn" onclick="window.setEngineMode(\'sim\')">⚡ Switch to Demo</button></div>';
+      m.text = '⚠️ **Runnerflo AI tidak tersedia saat ini.**\n\nSilakan pastikan API credentials dikonfigurasi di **Cloudflare Pages → Settings → Environment Variables**. Coba ulangi instruksi Anda.\n\n*Detail: ' + err.message + '*';
+      m.actionHtml = '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="rf-btn" onclick="window.setEngineMode(\'sim\')">⚡ Demo Mode</button></div>';
       finishWave();
       save();
       renderChat();
@@ -5784,7 +5801,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
 
   function runConsultationTurn(p, text, attachedImg) {
     p.busy = true;
-    updateWave(25, 'LangSmith Deep Agent: Menganalisis kebutuhan & solusi...', 'Progress: 25% • Konsultasi Arsitektur Interaktif (Gemini 3.8 Flash)');
+    updateWave(25, 'Runnerflo AI: Memproses diskusi & solusi...', 'Progress: 25% • Konsultasi Arsitektur Interaktif (Gemini 3.8 Flash)');
     renderChat();
 
     var m = { role: 'agent', text: '', steps: [], actionHtml: '' };
