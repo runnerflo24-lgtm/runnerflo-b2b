@@ -1604,7 +1604,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
           </div>
           <div id="pstep-2" class="deploy-step-item" style="padding:8px 12px;border-radius:6px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)">
             <div style="flex:none;width:16px;height:16px;border-radius:50%;border:1px solid var(--muted);display:grid;place-items:center;font-size:10px;font-weight:700">2</div>
-            <div>[2/3] Alokasi Totalum Cloud Database &amp; Cloudflare R2...</div>
+            <div>[2/3] Alokasi Runnerflo Cloud Database &amp; Storage...</div>
           </div>
           <div id="pstep-3" class="deploy-step-item" style="padding:8px 12px;border-radius:6px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)">
             <div style="flex:none;width:16px;height:16px;border-radius:50%;border:1px solid var(--muted);display:grid;place-items:center;font-size:10px;font-weight:700">3</div>
@@ -1751,7 +1751,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
 
     <!-- Modal Footer -->
     <div style="padding:12px 20px;border-top:1px solid var(--line);background:var(--panel);display:flex;align-items:center;justify-content:space-between">
-      <div style="font-size:11px;color:var(--muted)">Zero-BYOK Managed Infrastructure • Powered by Cloudflare &amp; Totalum Cloud</div>
+      <div style="font-size:11px;color:var(--muted)">Runnerflo Manage Agent • Runnerflo Domain &amp; Cloud Infrastructure</div>
       <button type="button" id="btnCancelPublish" onclick="document.getElementById('modalPublish').hidden=true;document.getElementById('modalPublish').style.display='none'" style="height:30px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);font-size:12px;font-weight:700;color:var(--fg);cursor:pointer">Tutup</button>
     </div>
 
@@ -1839,7 +1839,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
           API Catalog — Inject into Your SaaS
         </h3>
         <span id="composioStatusBadge" style="font-size:11px;padding:3px 9px;border-radius:99px;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);color:#10b981;font-weight:600">Live</span>
-        <span style="font-size:11px;padding:3px 9px;border-radius:99px;background:rgba(99,102,241,0.15);border:1px solid rgba(99,102,241,0.3);color:#818cf8;font-weight:600">Composio + Claude 5.5 + Trigger.dev</span>
+        <span style="font-size:11px;padding:3px 9px;border-radius:99px;background:rgba(99,102,241,0.15);border:1px solid rgba(99,102,241,0.3);color:#818cf8;font-weight:600">Runnerflo Integrations + Claude + Gemini</span>
       </div>
       <button type="button" class="rf-modal-close" onclick="document.getElementById('modalComposio').hidden=true" aria-label="Close">&times;</button>
     </div>
@@ -2029,9 +2029,9 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
   function greet() {
     return {
       role: 'agent',
-      text: 'Halo! Selamat datang di **Runnerflo Autonomous Studio** 🚀\n\nSaya **Deep Agent Consultant** yang akan membantu merancang dan membangun platform digital bernilai tinggi untuk Anda.\n\nSebelum kita merakit kode, Anda ingin membangun platform di **jalur mana**?',
+      text: 'Halo! Selamat datang di **Runnerflo · Diskusi Arsitektur Bisnis** 🚀\n\nSelama masa penyiapan ±7 hari kerja, Anda dapat berdiskusi langsung dengan **Runnerflo AI** (Gemini & Claude) mengenai arsitektur toko ekspor global Anda.\n\nMulailah dengan memilih topik diskusi di bawah, atau ketik pertanyaan langsung:',
       steps: [],
-      actionHtml: '<div class="rf-clarify-box" style="background:var(--panel);border:1.5px solid #6366f1;border-radius:12px;padding:16px;margin-top:10px;box-shadow:0 4px 14px rgba(99,102,241,0.12)">' +
+      actionHtml: '<div class="rf-clarify-box" style="background:var(--panel);border:1.5px solid #10b981;border-radius:12px;padding:16px;margin-top:10px;box-shadow:0 4px 14px rgba(99,102,241,0.12)">' +
         '<div style="font-size:12.5px;color:var(--fg);margin-bottom:12px;line-height:1.6">' +
         '<b>🤖 Jalur 1: AI Agent (Karyawan Digital / Agensi Otonom)</b><br>' +
         '<span style="color:var(--muted);font-size:11.5px">Bekerja otomatis di background untuk tugas nyata (misal: otomatis hubungi calon klien via WhatsApp/Email, kelola tiket CS 24 jam, atau catat keuangan). Terkoneksi ke 1.700+ aplikasi via Composio + Otak Gemini 3.8 Flash.</span>' +
@@ -2789,7 +2789,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
 
   /* ═══════════════════════════════════════════════════════════════════
      API CATALOG — Full PaaS → SaaS Power Injection
-     Composio + Claude 5.5 + Trigger.dev integrated catalog
+     Runnerflo Integrations + Claude + Gemini integrated catalog
      Click any API → Claude rewrites the generated SaaS with it baked in
   ═══════════════════════════════════════════════════════════════════ */
 
@@ -2885,13 +2885,13 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
       .then(function(data) {
         if (!data || !Array.isArray(data.apps) || !data.apps.length) return;
         var badge = $('#composioStatusBadge');
-        if (badge && data.live) { badge.textContent = 'Live Composio Key'; badge.style.color = '#10b981'; }
+        if (badge && data.live) { badge.textContent = 'Runnerflo Integrations Aktif'; badge.style.color = '#10b981'; }
         // Merge live apps that aren't in local catalog
         data.apps.forEach(function(la) {
           var exists = API_CATALOG.some(function(a) { return a.id === la.id || a.name.toLowerCase() === (la.name||'').toLowerCase(); });
           if (!exists) {
             API_CATALOG.push({ id: la.id||la.name, name: la.name||la.id, cat: la.category||'Other', icon: la.icon||'🔌', color:'#6b7280',
-              desc: la.description||'SaaS integration via Composio', action:(la.popularActions&&la.popularActions[0])||'EXECUTE', inject:'saas' });
+              desc: la.description||'SaaS integration via Runnerflo Integrations', action:(la.popularActions&&la.popularActions[0])||'EXECUTE', inject:'saas' });
           }
         });
         _catalogFiltered = API_CATALOG.slice();
@@ -2964,9 +2964,9 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
     // Close modal, show toast
     var modal = $('#modalComposio');
     if (modal) modal.hidden = true;
-    toast('⚡ Menginjeksi ' + api.name + ' ke "' + p.name + '" via Runnerflo AIeep Agent...');
+    toast('⚡ Menginjeksi ' + api.name + ' ke "' + p.name + '" via Runnerflo AI Manage Agent...');
 
-    // Build injection prompt — Gemini LangSmith will rewrite/extend the SaaS with this API baked in
+    // Build injection prompt — Runnerflo AI will rewrite/extend the SaaS with this API baked in
     var injectionPrompt = 'INJECT_API: Inject the ' + api.name + ' integration into this application.\n\n' +
       'Integration ID: ' + api.id + '\n' +
       'Primary Action: ' + api.action + '\n' +
@@ -2983,7 +2983,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
     window._renderApiGrid();
     window._refreshInjectedBanner();
 
-    // Run LangSmith Gemini agent to inject the code
+    // Run Runnerflo AI agent to inject the code
     runTotalumAgent(p, injectionPrompt);
   };
 
@@ -3464,6 +3464,14 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
   }
 
   function updateWave(pct, title, sub) {
+    // Diskusi Arsitektur mode: skip wave animation entirely
+    if (typeof state !== 'undefined' && state.engineMode === 'totalum') {
+      var wHide = $('#waveLoading');
+      if (wHide) { wHide.classList.add('done'); wHide.style.display = 'none'; }
+      var frShow = $('#wsLiveFrame');
+      if (frShow) { frShow.style.opacity = '1'; frShow.style.pointerEvents = 'auto'; }
+      return;
+    }
     liveGenStatus.pct = pct;
     liveGenStatus.title = title;
     liveGenStatus.sub = sub;
@@ -3668,9 +3676,9 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
     var userLlmProvider = (esBtn && esBtn.dataset.engine) || 'google';
     if (userLlmProvider === 'totalum' || !userLlmProvider) { userLlmProvider = 'google'; }
 
-    // Helper: launch Totalum infrastructure (DB, Hosting, Stripe Connect)
+    // Helper: launch Runnerflo infrastructure (Domain, Cloud, Stripe Connect)
     function launchTotalumInfrastructure(htmlCode) {
-      m.steps.push({ label: 'Provisioning Cloud Infrastructure (Totalum DB, Hosting, Stripe)...', done: false });
+      m.steps.push({ label: 'Menyiapkan Runnerflo Domain & Cloud Infrastructure...', done: false });
       renderIf(p);
 
       var ep = isNew ? '/api/totalum?action=launch' : ('/api/totalum?action=prompt&projectId=' + encodeURIComponent(projSlug));
@@ -3747,7 +3755,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
       });
     }
 
-    // ── If isNew: Orchestrate Gemini 3.8 Flash via LangSmith to generate UI/UX first ───
+    // ── If isNew: Orchestrate Gemini via Runnerflo AI to generate UI/UX first ───
     if (isNew) {
       m.steps.push({ label: 'Runnerflo AI: Menyiapkan hasil diskusi dengan Gemini...', done: false });
       renderIf(p);
@@ -3825,6 +3833,12 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
           }).catch(function(){});
 
           // Now pass the generated UI/UX to Totalum for infrastructure
+          // Diskusi Arsitektur mode: skip infrastructure launch, show result directly
+          if (state.engineMode === 'totalum') {
+            updateWave(100, 'Diskusi selesai', '');
+            finishWave();
+            return;
+          }
           launchTotalumInfrastructure(geminiRes.htmlCode);
           return;
         }
@@ -3845,7 +3859,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
       return;
     }
 
-    // ── If EXISTING project: Edit via LangSmith Deep Agent (Gemini) — NO Totalum credits needed ───
+    // ── If EXISTING project: Edit via Runnerflo Manage Agent (Gemini) ───
     if (!isNew) {
       m.steps.push({ label: 'Runnerflo AI: Memproses pertanyaan diskusi Anda...', done: false });
       renderIf(p);
@@ -3924,7 +3938,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
             + (editRes.summary ? '**Perubahan:** ' + editRes.summary + '\n\n' : '')
             + '> 🛡️ Zero-BYOK Verified\n> ⚡ Live preview diperbarui';
           m.actionHtml = renderHostingerDeployCard({
-            title: 'Kode Diperbarui oleh Gemini LangSmith Agent',
+            title: 'Hasil Diperbarui oleh Gemini (Runnerflo Manage Agent)',
             subtitle: (editRes.summary || 'Edit diterapkan ke preview live') + ' • Zero-BYOK Verified',
             statusText: 'EDIT SELESAI',
             primaryBtnText: '🚀 Deploy ke Production',
@@ -3948,8 +3962,8 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         }
 
         // If LangSmith returned error/fallback, still use Gemini generate-ui as re-generate
-        console.warn('LangSmith edit returned fallback:', editRes);
-        m.steps[0].label = '⚡ LangSmith edit fallback → Re-generate via Gemini...';
+        console.warn('Runnerflo AI edit returned fallback:', editRes);
+        m.steps[0].label = '⚡ Runnerflo Manage Agent memproses ulang via Gemini...';
         renderIf(p);
         // Try re-generate approach — ALWAYS pass current code so it modifies instead of starting from scratch!
         fetch('/api/langsmith?action=generate-ui', {
@@ -3982,7 +3996,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
             if (idxF) { idxF.customContent = newCode; } else { p.projectCodeFiles.unshift({ path: 'index.html', name: 'index.html', customContent: newCode, size: newCode.length }); }
             var url2 = window.createPreviewBlobUrl ? window.createPreviewBlobUrl(newCode, p) : URL.createObjectURL(new Blob([newCode], { type: 'text/html' })); p.claudePreviewBlobUrl = url2; var fr = document.getElementById('wsLiveFrame'); if (fr) { fr.src = url2; }
             p.busy = false;
-            m.text = '✨ **Re-generated by Gemini LangSmith Agent!**\nPreview live diperbarui.';
+            m.text = '✨ **Diperbarui oleh Gemini (Runnerflo Manage Agent)!**\nHasil di panel kanan diperbarui.';
             m.actionHtml = renderHostingerDeployCard({ title: 'Kode Diperbarui oleh Gemini', subtitle: 'Preview live siap. Deploy ke custom domain dengan 1 klik.', statusText: 'SIAP DIDEPLOY', primaryBtnText: '🚀 Deploy & Kelola Domain', primaryOnClick: 'window.openPublishModal()', secondaryBtnText: '💻 Lihat Kode', secondaryOnClick: 'uiMode=\'code\';renderSide();' });
             finishWave(); save(); renderChat(); renderTabs(); renderSide();
             toast('✨ Re-generate berhasil!');
@@ -3990,7 +4004,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
             // Last resort: show error but don't call Claude/Totalum
             p.busy = false;
             m.steps[0].done = false;
-            m.text = '⚠️ **Gemini LangSmith Agent tidak dapat memproses permintaan ini.**\n\nCoba ulangi atau tulis ulang instruksi edit dengan lebih spesifik.';
+            m.text = '⚠️ **Runnerflo Manage Agent (Gemini) tidak dapat memproses permintaan ini.**\n\nCoba ulangi atau tulis ulang instruksi edit dengan lebih spesifik.';
             m.actionHtml = renderHostingerDeployCard({ title: 'Gagal — Coba Ulangi', subtitle: 'Tulis instruksi edit yang lebih spesifik atau gunakan Demo Mode.', statusText: 'ERROR', primaryBtnText: '🔄 Coba Lagi', primaryOnClick: 'window.setEngineMode(\'sim\')', secondaryBtnText: '', secondaryOnClick: '' });
             finishWave(); save(); renderChat(); renderTabs(); renderSide();
           }
@@ -4004,10 +4018,10 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
       })
       .catch(function(editErr) {
         if (my !== runId) return;
-        console.warn('LangSmith edit-code error:', editErr);
+        console.warn('Runnerflo AI edit-code error:', editErr);
         p.busy = false;
         m.steps[0].done = false;
-        m.text = '⚠️ **LangSmith Agent error:** ' + (editErr.message || 'Network error') + '\n\nCoba ulangi instruksi edit.';
+        m.text = '⚠️ **Runnerflo Manage Agent error:** ' + (editErr.message || 'Network error') + '\n\nCoba ulangi instruksi edit.';
         finishWave(); save(); renderChat(); renderTabs(); renderSide();
         toast('⚠️ Edit gagal, coba lagi.');
       });
@@ -4023,7 +4037,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
     var targetProjectId = p.id;
     p.busy = true; p.suggest = []; p.dismissed = false; p.updated = Date.now();
     uiMode = 'live';
-    updateWave(25, (attachedImg ? '🤖 Runnerflo AI: Menganalisis gambar referensirence Image...' : '🤖 LangSmith Managed Deep Agent: Code Reasoning & Analysis...'), 'Progress: 25% • Gemini Vision + LangSmith Deep Agent Pipeline active');
+    updateWave(25, (attachedImg ? '🤖 Runnerflo Manage Agent: Menganalisis gambar referensi...' : '🤖 Runnerflo Manage Agent: Menganalisis permintaan...'), 'Runnerflo Manage Agent (Gemini & Claude)');
 
     var m = existingMsg || { role: 'agent', text: '', steps: [], actionHtml: '' };
     if (!existingMsg) {
@@ -4031,10 +4045,10 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
     }
 
     m.steps = [
-      { label: (attachedImg ? '🖼️ Menganalisis gambar referensi via Runnerflo AI Agent (Gemini Vision)' : (reason === 'credits_exhausted' ? '⚡ Switching to LangSmith Managed Deep Agent (zero-credit path)...' : '🤖 LangSmith Managed Deep Agent: Engaged')), done: true },
-      { label: (attachedImg ? 'Runnerflo AI menyiapkan hasil via Gemini Vision...' : 'Analyzing project codebase with LangSmith Managed Deep Agent...'), done: false }
+      { label: (attachedImg ? '🖼️ Menganalisis gambar referensi via Runnerflo AI Agent (Gemini Vision)' : (reason === 'credits_exhausted' ? '⚡ Switching to Runnerflo Manage Agent (AI fallback path)...' : '🤖 Runnerflo Manage Agent: Engaged')), done: true },
+      { label: (attachedImg ? 'Runnerflo AI menyiapkan hasil via Gemini Vision...' : 'Analyzing project codebase with Runnerflo Manage Agent...'), done: false }
     ];
-    m.text = (attachedImg ? '🎨 **Runnerflo AI menganalisis gambar referensi Anda (Gemini Vision)...**\nSynthesizing Tailwind CSS layout, components, and interactive JavaScript to match your design.\n\n' : (reason === 'credits_exhausted' ? '⚡ **Switching to LangSmith Managed Deep Agent (zero-credit path)...**\nEquipped with code editing tools, file inspection, and LangSmith orchestration pipeline.\n\n' : '')) + '🤖 **LangSmith Managed Deep Agent is reasoning and updating code...**';
+    m.text = (attachedImg ? '🎨 **Runnerflo AI menganalisis gambar referensi Anda (Gemini Vision)...**\nSynthesizing Tailwind CSS layout, components, and interactive JavaScript to match your design.\n\n' : (reason === 'credits_exhausted' ? '⚡ **Switching to Runnerflo Manage Agent (AI fallback path)...**\nEquipped with code editing tools and file inspection.\n\n' : '')) + '🤖 **Runnerflo Manage Agent is reasoning and updating code...**';
     renderIf(p);
 
     var history = (p.msgs || []).slice(-6).map(function(item) {
@@ -4080,7 +4094,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         progressPct += Math.floor(Math.random() * 8) + 4;
         if (progressPct > 92) progressPct = 92;
         var stepLabel = progressPct > 70 ? 'Synthesizing application components...' : 'Reasoning & constructing UI layout...';
-        updateWave(progressPct, 'Runnerflo AI: ' + stepLabel, 'Progress: ' + progressPct + '% • Gemini + LangSmith orchestration active');
+        updateWave(progressPct, 'Runnerflo Manage Agent: ' + stepLabel, 'Gemini & Claude · Runnerflo AI');
       }
     }, 1800);
 
@@ -4225,7 +4239,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         if (!cleanText || cleanText.length < 15) {
           cleanText = 'Aplikasi dan struktur file telah berhasil dibuat dan diperbarui sesuai instruksi Anda.';
         }
-        var modelBadge = resData.model || 'Claude Sonnet 5.5 Managed Agent';
+        var modelBadge = resData.model || 'Claude (Runnerflo Manage Agent)';
         m.text = '✨ **' + modelBadge + ' — Build Complete:**\n\n' + cleanText;
 
         if (Array.isArray(resData.modifiedFiles) && resData.modifiedFiles.length > 0) {
@@ -4246,14 +4260,14 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
 
         if (resData.composioActions && resData.composioActions.length > 0) {
           resData.composioActions.forEach(function(ca) {
-            m.text += '\n\n🔌 **Composio Multi-Tenancy:** ' + (ca.app || 'SaaS').toUpperCase() + ' (' + (ca.action || '') + ') — Status: `' + (ca.status || 'EXECUTED') + '` for tenant `' + (ca.userId || 'default') + '`' + (ca.note ? '\n*' + ca.note + '*' : '');
+            m.text += '\n\n🔌 **Runnerflo Integrations:** ' + (ca.app || 'SaaS').toUpperCase() + ' (' + (ca.action || '') + ') — Status: `' + (ca.status || 'EXECUTED') + '` for tenant `' + (ca.userId || 'default') + '`' + (ca.note ? '\n*' + ca.note + '*' : '');
           });
         }
 
         var hasEdits = Array.isArray(resData.modifiedFiles) && resData.modifiedFiles.length > 0;
         m.actionHtml = renderHostingerDeployCard({
           title: 'Claude Sonnet — Kode Diperbarui & Siap Dideploy',
-          subtitle: 'Deep Agent Managed selesai. ' + (hasEdits ? resData.modifiedFiles.length + ' file diperbarui. Preview & deploy tersedia.' : 'Review kode dan deploy ke production.'),
+          subtitle: 'Runnerflo Manage Agent selesai. ' + (hasEdits ? resData.modifiedFiles.length + ' file diperbarui. Preview & deploy tersedia.' : 'Review kode dan deploy ke production.'),
           statusText: 'AGENT SELESAI',
           primaryBtnText: '🚀 Re-Deploy ke Production',
           primaryOnClick: 'window.openPublishModal()',
@@ -4286,7 +4300,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         renderChat();
         renderTabs();
         renderSide();
-        toast('⚡ Claude Managed Agent completed task successfully!');
+        toast('⚡ Runnerflo Manage Agent (Claude) selesai!');
       }
 
       // Handle clarification questions from Claude (ask_user tool)
@@ -4323,7 +4337,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         p.activeSessionId = data.sessionId;
         save();
         updateWave(50, 'Claude Sonnet 5.5: Connecting to cloud sandbox...', 'Session: ' + data.sessionId);
-        m.text = '⚡ **Claude Managed Agents (Hosted Anthropic Harness — Sonnet 5.5):** Active Session `' + data.sessionId + '`\nRunning application design & synthesis in cloud sandbox container...' + (data.sessionWasReused ? '\n\n♻️ *Session continuity active — Claude remembers your full project history.*' : '');
+        m.text = '⚡ **Runnerflo Manage Agent (Claude):** Active Session `' + data.sessionId + '`\nRunning application design & synthesis in cloud sandbox container...' + (data.sessionWasReused ? '\n\n♻️ *Session continuity active — Claude remembers your full project history.*' : '');
         renderIf(p);
         var pollAttempts = 0;
         var pollTimer = setInterval(function() {
@@ -4515,7 +4529,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
     var labels = [
       'Target Outcome',
       'AI Engine',
-      'Composio Toolkits',
+      'Runnerflo Integrations',
       'Alur Kerja Otonom',
       'Model Monetisasi'
     ];
@@ -4809,7 +4823,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
     var isPublished = isTotalum && Boolean(p.totalumPublished);
     var sandboxUrl = isTotalum ? (p.totalumPreviewUrl || '') : '';
     var targetProdRaw = isTotalum
-      ? (p.totalumProductionUrl ? p.totalumProductionUrl.replace(/^https?:\/\//, '') : (projSlug + '.totalum-project.com'))
+      ? (p.totalumProductionUrl ? p.totalumProductionUrl.replace(/^https?:\/\//, '') : (projSlug + '.runnerflo.cloud'))
       : 'runnerflo-ai.pages.dev';
     var targetProdUrl = 'https://' + targetProdRaw;
 
@@ -5067,7 +5081,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
     var p = (typeof proj === 'function') ? proj(pid) : cur();
     if (!p) return;
 
-    toast('🔄 Memeriksa status sesi Claude Managed Agent (' + sessionId.slice(0, 14) + '...)...');
+    toast('🔄 Memeriksa status sesi Runnerflo Manage Agent (' + sessionId.slice(0, 14) + '...)...');
 
     fetch('/api/agent?session=' + encodeURIComponent(sessionId))
       .then(function(r) { return r.json(); })
@@ -5146,7 +5160,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
               lastMsg.actionHtml = renderHostingerDeployCard({
                 title: 'Claude Sonnet 5.5 — Sesi Agent Selesai',
                 subtitle: 'File Cloudflare Pages deployable sudah diperbarui. Live preview & tab Code siap ditinjau.',
-                statusText: 'MANAGED AGENT DONE',
+                statusText: 'RUNNERFLO AGENT DONE',
                 primaryBtnText: '🚀 Re-Deploy ke Production',
                 primaryOnClick: 'window.openPublishModal()',
                 secondaryBtnText: '👁️ Preview Perubahan',
@@ -5250,7 +5264,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         if (isCredits) {
           var sandboxUrl = p.totalumPreviewUrl || '';
           errEl.className = 'rf-callout warning';
-          errEl.innerHTML = '<b>⚠️ Totalum Cloud Deploy Paused — Credit Balance Depleted</b>'
+          errEl.innerHTML = '<b>⚠️ Runnerflo Cloud Deploy Paused — Silakan cek konfigurasi Runnerflo Domain Anda</b>'
             + '<div style="margin-top:5px;font-size:12px;color:var(--muted)">' + esc(errMsg) + '</div>'
             + (sandboxUrl ? '<div style="margin-top:8px;padding:8px 10px;background:var(--accent-soft);border-radius:6px;font-size:12px"><b>Your application is already running live in Edge Sandbox:</b><br><a href="' + esc(sandboxUrl) + '" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;word-break:break-all">' + esc(sandboxUrl) + '</a></div>' : '')
             + '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">'
@@ -5884,16 +5898,62 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
     send(txt);
   };
 
+  function check24hInviteGate() {
+      try {
+        var invRaw = localStorage.getItem('runnerflo_invite_status');
+        var inv = invRaw ? JSON.parse(invRaw) : null;
+        if (!inv || !inv.verified || !inv.verifiedAt) {
+          return {
+            allowed: false,
+            reason: 'not_verified',
+            message: '🔒 **Masukkan Kode Undangan Terlebih Dahulu**\n\nFitur **Diskusi Arsitektur Bisnis** dengan Runnerflo AI terbuka minimal **1 × 24 jam** setelah Anda memasukkan kode undangan resmi dan terverifikasi. Silakan masukkan kode undangan Anda di halaman /home atau invite.html.'
+          };
+        }
+        var verifiedMs = new Date(inv.verifiedAt).getTime();
+        if (!Number.isFinite(verifiedMs)) return { allowed: true };
+        var elapsedMs = Date.now() - verifiedMs;
+        var requiredMs = 24 * 60 * 60 * 1000; // 1 x 24 jam
+        if (elapsedMs < requiredMs) {
+          var remMs = requiredMs - elapsedMs;
+          var remHrs = Math.floor(remMs / 3600000);
+          var remMins = Math.max(1, Math.ceil((remMs % 3600000) / 60000));
+          return {
+            allowed: false,
+            reason: 'waiting_24h',
+            remHrs: remHrs,
+            remMins: remMins,
+            message: '⏳ **Verifikasi Awal 1 × 24 Jam Sedang Berjalan**\n\nTerima kasih telah memasukkan kode undangan! Sistem dan tim Runnerflo (human-in-the-loop) sedang memverifikasi aktivasi akun toko ekspor Anda.\n\n**Diskusi Arsitektur Bisnis** akan otomatis terbuka dalam **' + remHrs + ' jam ' + remMins + ' menit**. Selama menunggu, Anda dapat melengkapi **Data Diri, KTP & Rekening Pencairan** di /home atau Dashboard.'
+          };
+        }
+        return { allowed: true };
+      } catch (e) {
+        return { allowed: true };
+      }
+    }
+
   function runAgent(p, text, attachedImg) {
       if (p.totalumCreditsExhausted) {
         p.totalumCreditsExhausted = false;
         save();
       }
 
+      // 1x24 jam gate & langsung ke Diskusi Arsitektur Bisnis saat mode Diskusi aktif
+      if (state.engineMode === 'totalum') {
+        var gate = check24hInviteGate();
+        if (!gate.allowed) {
+          p.msgs.push({ role: 'agent', text: gate.message, steps: [], actionHtml: '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><a href="home.html" style="padding:7px 14px;border-radius:8px;background:#6234EE;color:#fff;font-size:12px;font-weight:700;text-decoration:none">Ke /home &amp; Lengkapi Data &rarr;</a><a href="dashboard.html#kyc" style="padding:7px 14px;border-radius:8px;border:1px solid var(--line);color:var(--fg);font-size:12px;font-weight:600;text-decoration:none">Buka Dashboard</a></div>' });
+          save();
+          renderChat();
+          return;
+        }
+        runTotalumAgent(p, text, attachedImg);
+        return;
+      }
+
       var hasCode = Boolean(p.claudePreviewHtml || p.totalumProjectId || (p.projectCodeFiles && p.projectCodeFiles.length));
       var wantsImmediateBuild = /🚀|\b(?:bangun sekarang|buatkan sekarang|build now|start building|generate sekarang|langsung buatkan|langsung bangun)\b/i.test(text);
 
-      // KONSULTASI WAJIB: Jika belum ada kode dan user belum memilih untuk langsung bangun, lakukan konsultasi turn-by-turn
+      // KONSULTASI WAJIB (preserved for Demo/Build mode)
       if (!hasCode && !wantsImmediateBuild) {
         runConsultationTurn(p, text, attachedImg);
         return;
@@ -7762,8 +7822,21 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         ? 'VERIFIKASI SELESAI · HARI 7 / 7'
         : 'HUMAN-IN-THE-LOOP · HARI ' + elapsedDay + ' / 7';
     }
+    var discussStatusHtml = '';
+    if (!inv || !inv.verified || !inv.verifiedAt) {
+      discussStatusHtml = ' &middot; <span style="color:#b45309;font-weight:700">Diskusi AI terbuka 1&times;24 jam setelah kode undangan</span>';
+    } else {
+      var vDiff = Date.now() - new Date(inv.verifiedAt).getTime();
+      if (vDiff < 86400000) {
+        var rH = Math.floor((86400000 - vDiff) / 3600000);
+        var rM = Math.max(1, Math.ceil(((86400000 - vDiff) % 3600000) / 60000));
+        discussStatusHtml = ' &middot; <span style="color:#b45309;font-weight:700">Diskusi AI aktif dalam ' + rH + 'j ' + rM + 'm</span>';
+      } else {
+        discussStatusHtml = ' &middot; <span style="color:#047857;font-weight:700">&#10003; Diskusi Arsitektur Bisnis Aktif</span>';
+      }
+    }
     if (summary) {
-      summary.innerHTML = 'Bundle: ' + bundleText + ' &middot; <strong>Proses verifikasi &amp; review tim Runnerflo &plusmn;7 hari</strong> (aman ditutup &amp; dicek kapan saja).';
+      summary.innerHTML = 'Bundle: ' + bundleText + ' &middot; <strong>Proses verifikasi &plusmn;7 hari</strong>' + discussStatusHtml + '.';
     }
 
     function renderModalData() {

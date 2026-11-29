@@ -485,7 +485,7 @@ table.ledger td {
 <div class="dash-shell">
   <!-- LEFT VIOLET SIDE RAIL (REAL IN-DASHBOARD SUB-MENUS + MOBILE BOTTOM BAR) -->
   <aside class="side-rail" aria-label="Partner Dashboard Navigation">
-    <a href="index.html" class="rail-logo" title="Runnerflo Home">R</a>
+    <a href="home.html" class="rail-logo" title="Kembali ke /home">R</a>
     <nav class="rail-nav" id="dashSideNav">
       <button type="button" class="rail-item active" data-tab="overview" title="Overview">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
@@ -503,14 +503,14 @@ table.ledger td {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
         <span class="rail-lbl-mob">Store</span>
       </button>
-      <button type="button" class="rail-item" data-tab="account" title="Partner Profile &amp; ID Switcher">
+      <button type="button" class="rail-item" data-tab="account" title="Data Diri, KTP &amp; Rekening Pencairan">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        <span class="rail-lbl-mob">Account</span>
+        <span class="rail-lbl-mob">Data &amp; Bank</span>
       </button>
     </nav>
     <div class="rail-spacer"></div>
-    <a href="home.html" class="rail-item rail-exit-desktop" title="Open Onboarding Setup (/home)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+    <a href="home.html" class="rail-item rail-exit-desktop" title="Kembali ke /home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
     </a>
   </aside>
 
@@ -524,6 +524,9 @@ table.ledger td {
       </div>
       <div class="top-right">
         <span class="sync-pill" id="storageBadge" title="Data Sync Status">Loading...</span>
+        <a href="home.html" class="top-icon-btn" id="btnGoHome" title="Kembali ke /home" aria-label="Ke halaman Home">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </a>
         <button type="button" class="top-icon-btn" id="btnRefreshData" title="Refresh Partner Data">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
         </button>
@@ -875,32 +878,11 @@ table.ledger td {
       </div>
     </section>
 
-    <!-- TAB 5: ACCOUNT & PARTNER ID SWITCHER -->
+    <!-- TAB 5: DATA DIRI, KTP, REKENING PENCAIRAN & PARTNER ID SWITCHER -->
     <section class="tab-panel" id="tab-account">
       <div class="sec-row">
-        <h2>Partner Profile &amp; Payout Details</h2>
-        <span class="profile-code" id="accStorageStatus">R2: checking Â· D1: checking</span>
-      </div>
-
-      <div class="card-box">
-        <div class="sec-row" style="margin-bottom:12px;">
-          <h2>Load Your Partner Account</h2>
-        </div>
-        <div class="form-grid">
-          <div class="field">
-            <label for="partnerSelect">Your Registered Partner Accounts</label>
-            <select id="partnerSelect">
-              <option value="">-- Loading your partner accounts... --</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="partnerInput">Or Enter Partner / Tenant ID</label>
-            <div style="display:flex;gap:8px;">
-              <input id="partnerInput" type="text" placeholder="e.g. tenant-mwugift0-zd6w">
-              <button type="button" class="btn-action purple" id="btnLoadPartner">Load Data</button>
-            </div>
-          </div>
-        </div>
+        <h2>Data Diri, KTP &amp; Rekening Pencairan Dana Penjualan</h2>
+        <span class="profile-code" id="accStorageStatus">R2: checking &middot; D1: checking</span>
       </div>
 
       <div class="card-box">
@@ -909,7 +891,7 @@ table.ledger td {
           <span class="save-msg" id="profSaveMsg"></span>
         </div>
         <form id="partnerProfileForm" class="form-grid">
-          <div class="field"><label for="pfName">Full Legal Name</label><input id="pfName" type="text" placeholder="Full name as on ID"></div>
+          <div class="field"><label for="pfName">Full Legal Name (Sesuai KTP)</label><input id="pfName" type="text" placeholder="Full name as on ID"></div>
           <div class="field"><label for="pfKtp">National ID / KTP Number</label><input id="pfKtp" type="text" placeholder="16-digit ID number"></div>
           <div class="field"><label for="pfPhone">Active WhatsApp / Phone</label><input id="pfPhone" type="text" placeholder="+62812..."></div>
           <div class="field"><label for="pfCity">City &amp; Postal Code</label><input id="pfCity" type="text" placeholder="Jakarta, 12190"></div>
@@ -939,10 +921,31 @@ table.ledger td {
           <div class="field"><label for="pfAccNo">Account Number / E-Wallet Phone</label><input id="pfAccNo" type="text" placeholder="e.g. 5210884920"></div>
           <div class="field full"><label for="pfAccHolder">Account Holder Name</label><input id="pfAccHolder" type="text" placeholder="Account holder name"></div>
           <div class="field full" style="flex-direction:row;justify-content:flex-end;gap:10px;">
-            <a href="home.html" class="btn-action light">Open Full Setup (/home) â†—</a>
+            <a href="home.html" class="btn-action light">&larr; Kembali ke /home</a>
             <button type="submit" class="btn-action purple" id="btnSaveProfile">Save Partner Data</button>
           </div>
         </form>
+      </div>
+
+      <div class="card-box">
+        <div class="sec-row" style="margin-bottom:12px;">
+          <h2>Load Your Partner Account</h2>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="partnerSelect">Your Registered Partner Accounts</label>
+            <select id="partnerSelect">
+              <option value="">-- Loading your partner accounts... --</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="partnerInput">Or Enter Partner / Tenant ID</label>
+            <div style="display:flex;gap:8px;">
+              <input id="partnerInput" type="text" placeholder="e.g. tenant-mwugift0-zd6w">
+              <button type="button" class="btn-action purple" id="btnLoadPartner">Load Data</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -974,6 +977,7 @@ table.ledger td {
 
   // Interactive Sub-Menu Tab Switcher (Never redirects away when clicking sub-menus!)
   function switchTab(tabName) {
+    if (tabName === 'kyc') tabName = 'account';
     const valid = ['overview', 'orders', 'payouts', 'store', 'account'];
     if (!valid.includes(tabName)) tabName = 'overview';
     activeTab = tabName;
@@ -1196,7 +1200,19 @@ table.ledger td {
       badge.textContent = 'No Data Yet';
     }
 
-    const prof = data.profile || {};
+    let localProf = {};
+    try { localProf = JSON.parse(localStorage.getItem('runnerflo_owner_profile') || '{}') || {}; } catch {}
+    const apiProf = data.profile || {};
+    const prof = {
+      name: apiProf.name || localProf.name || '',
+      ktp: apiProf.ktp || localProf.ktp || '',
+      phone: apiProf.phone || localProf.phone || '',
+      city: apiProf.city || localProf.city || '',
+      address: apiProf.address || localProf.address || '',
+      payoutMethod: apiProf.payoutMethod || localProf.payoutMethod || '',
+      accountNumber: apiProf.accountNumber || localProf.accountNumber || '',
+      accountHolder: apiProf.accountHolder || localProf.accountHolder || ''
+    };
     const ownerName = prof.name || (data.paasId ? ('Partner ' + data.paasId.slice(0, 12)) : 'Partner');
     const initials = getInitials(ownerName);
     document.getElementById('dashOwnerName').textContent = ownerName;
