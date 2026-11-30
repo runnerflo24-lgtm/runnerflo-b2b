@@ -12,11 +12,11 @@
   --bg-outer: #EAE6FB;
   --surface: #FFFFFF;
   --surface-soft: #F7F7FC;
-  --rail-purple: #6534F2;
-  --rail-purple-deep: #5223DB;
+  --rail-blue: #0053e2;
+  --rail-blue-deep: #003ea8;
   --peach-bg: #FDE7C6;
   --peach-dark: #F7D4A3;
-  --tile-purple: #6C3DF4;
+  --tile-blue: #0053e2;
   --tile-yellow: #F3C433;
   --tile-orange: #FF8C5A;
   --tile-cyan: #2EC5DB;
@@ -54,7 +54,7 @@ html, body {
 
 /* LEFT VIOLET SIDE RAIL */
 .side-rail {
-  background: linear-gradient(180deg, var(--rail-purple) 0%, var(--rail-purple-deep) 100%);
+  background: linear-gradient(180deg, var(--rail-blue) 0%, var(--rail-blue-deep) 100%);
   padding: 22px 0;
   display: flex;
   flex-direction: column;
@@ -87,7 +87,7 @@ html, body {
 .rail-item svg { width: 21px; height: 21px; position: relative; z-index: 2; flex-shrink: 0; }
 .rail-item .rail-lbl-mob { display: none; }
 .rail-item:hover { color: #FFFFFF; }
-.rail-item.active { color: var(--rail-purple); }
+.rail-item.active { color: var(--rail-blue); }
 .rail-item.active::before {
   content: '';
   position: absolute;
@@ -127,7 +127,7 @@ html, body {
   font-family: inherit; font-size: 13px; color: var(--ink);
   outline: none; transition: border-color 0.15s;
 }
-.search-wrap input:focus { border-color: var(--rail-purple); background: #fff; }
+.search-wrap input:focus { border-color: var(--rail-blue); background: #fff; }
 .top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .sync-pill {
   display: inline-flex; align-items: center; gap: 6px;
@@ -143,7 +143,7 @@ html, body {
   display: grid; place-items: center; color: var(--ink-2);
   cursor: pointer; position: relative; text-decoration: none;
 }
-.top-icon-btn:hover { background: #EFEFFA; color: var(--rail-purple); }
+.top-icon-btn:hover { background: #EFEFFA; color: var(--rail-blue); }
 .top-dot {
   position: absolute; top: 9px; right: 10px; width: 7px; height: 7px;
   border-radius: 50%; background: #EF4444; border: 1.5px solid #fff;
@@ -158,7 +158,7 @@ html, body {
 }
 .profile-av {
   width: 32px; height: 32px; border-radius: 50%;
-  background: linear-gradient(135deg, #6534F2, #2EC5DB);
+  background: linear-gradient(135deg, #0053e2, #2EC5DB);
   color: #fff; font-weight: 800; font-size: 12px;
   display: grid; place-items: center;
 }
@@ -237,7 +237,7 @@ html, body {
 .kpi-top { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700; opacity: 0.85; }
 .kpi-ico {
   width: 32px; height: 32px; border-radius: 10px;
-  background: #F3F0FF; color: var(--rail-purple);
+  background: #F3F0FF; color: var(--rail-blue);
   display: grid; place-items: center;
 }
 .kpi-card.highlight .kpi-ico { background: rgba(255,255,255,0.2); color: #fff; }
@@ -259,7 +259,7 @@ html, body {
 .build-head-title { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 800; }
 .live-spinner {
   width: 24px; height: 24px; border-radius: 8px;
-  background: #F3F0FF; color: var(--rail-purple);
+  background: #F3F0FF; color: var(--rail-blue);
   display: grid; place-items: center;
 }
 .dial-body {
@@ -274,7 +274,7 @@ html, body {
   color: var(--ink); font-size: 18px; font-weight: 700; cursor: pointer;
   display: grid; place-items: center;
 }
-.gauge-btn.plus { background: var(--rail-purple); color: #fff; border-color: var(--rail-purple); }
+.gauge-btn.plus { background: var(--rail-blue); color: #fff; border-color: var(--rail-blue); }
 .gauge-svg-box { position: relative; width: 136px; height: 136px; display: grid; place-items: center; }
 .gauge-center {
   position: absolute; text-align: center;
@@ -298,7 +298,7 @@ html, body {
   background: #fff; color: var(--ink-2); border: 1px solid var(--border);
 }
 .bs-item.done .bs-tag { background: #059669; color: #fff; border-color: #059669; }
-.bs-item.active .bs-tag { background: var(--rail-purple); color: #fff; border-color: var(--rail-purple); }
+.bs-item.active .bs-tag { background: var(--rail-blue); color: #fff; border-color: var(--rail-blue); }
 
 /* 4 COLORED FINANCIAL TILES */
 .color-tiles {
@@ -327,7 +327,7 @@ html, body {
   line-height: 1.55;
   color: #36257A;
 }
-.split-banner b { color: var(--rail-purple-deep); }
+.split-banner b { color: var(--rail-blue-deep); }
 
 /* TEAM & PAYOUT DESTINATION */
 .team-strip {
@@ -370,7 +370,7 @@ table.ledger td {
 }
 .st-chip.ready { background: #ECFDF5; color: #059669; }
 .st-chip.pending { background: #FEF3C7; color: #B45309; }
-.st-chip.paid { background: #EDE9FE; color: var(--rail-purple); }
+.st-chip.paid { background: #EDE9FE; color: var(--rail-blue); }
 .empty-ledger {
   text-align: center; padding: 28px 16px; color: var(--ink-2);
   background: var(--surface-soft); border-radius: 16px; border: 1px dashed #D8D8EA;
@@ -385,7 +385,7 @@ table.ledger td {
   background: var(--ink); color: #fff; font-size: 12px; font-weight: 700;
   text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-family: inherit;
 }
-.btn-action.purple { background: var(--rail-purple); }
+.btn-action.purple { background: var(--rail-blue); }
 .btn-action.light { background: var(--surface-soft); color: var(--ink); border: 1px solid var(--border); }
 
 /* STORE PRODUCTS GRID & PARTNER FORM */
@@ -412,7 +412,7 @@ table.ledger td {
   width: 100%; padding: 10px 13px; border-radius: 12px; border: 1px solid var(--border);
   background: var(--surface-soft); color: var(--ink); font-family: inherit; font-size: 13px; outline: none;
 }
-.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--rail-purple); background: #fff; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--rail-blue); background: #fff; }
 .save-msg { font-size: 12px; font-weight: 600; color: #059669; }
 .save-msg.err { color: #DC2626; }
 
@@ -572,9 +572,9 @@ table.ledger td {
             <div class="welcome-art" aria-hidden="true">
               <svg viewBox="0 0 120 100" width="116" height="100">
                 <circle cx="88" cy="24" r="14" fill="#F59E0B" opacity="0.35"/>
-                <rect x="18" y="34" width="68" height="48" rx="10" fill="#6534F2"/>
+                <rect x="18" y="34" width="68" height="48" rx="10" fill="#0053e2"/>
                 <rect x="26" y="42" width="52" height="24" rx="5" fill="#FFFFFF"/>
-                <path d="M32 58 L42 49 L52 54 L66 44" stroke="#6534F2" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M32 58 L42 49 L52 54 L66 44" stroke="#0053e2" stroke-width="3" fill="none" stroke-linecap="round"/>
                 <circle cx="94" cy="64" r="16" fill="#2EC5DB"/>
                 <path d="M88 64 l4 4 l8 -8" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round"/>
               </svg>
@@ -632,8 +632,8 @@ table.ledger td {
                             stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)"/>
                     <defs>
                       <linearGradient id="gradPurple" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#8B5CF6"/>
-                        <stop offset="100%" stop-color="#6534F2"/>
+                        <stop offset="0%" stop-color="#1d4ed8"/>
+                        <stop offset="100%" stop-color="#0053e2"/>
                       </linearGradient>
                     </defs>
                   </svg>
@@ -685,10 +685,10 @@ table.ledger td {
           <div class="card-box">
             <div class="sec-row" style="margin-bottom:12px;">
               <h2>Verification Team &amp; Payout Account</h2>
-              <button type="button" class="mini-pill" id="btnQuickAccountTab" style="color:var(--rail-purple);border-color:#DDD6FE;">Edit Payout â†’</button>
+              <button type="button" class="mini-pill" id="btnQuickAccountTab" style="color:var(--rail-blue);border-color:#DDD6FE;">Edit Payout â†’</button>
             </div>
             <div class="team-strip">
-              <div class="tm-item"><span class="tm-av" id="tmOwnerAv" style="background:#6534F2">PR</span><b id="tmOwnerName">Partner</b><span>100% Owner</span></div>
+              <div class="tm-item"><span class="tm-av" id="tmOwnerAv" style="background:#0053e2">PR</span><b id="tmOwnerName">Partner</b><span>100% Owner</span></div>
               <div class="tm-item"><span class="tm-av" style="background:#FF8C5A">AI</span><b>AI Builder</b><span>Web &amp; SaaS</span></div>
               <div class="tm-item"><span class="tm-av" style="background:#2EC5DB">EX</span><b>Export Ops</b><span>Supply QA</span></div>
               <div class="tm-item"><span class="tm-av" style="background:#10B981">QA</span><b>HITL Team</b><span>Human Audit</span></div>
@@ -706,13 +706,13 @@ table.ledger td {
           <div class="card-box">
             <div class="sec-row" style="margin-bottom:10px;">
               <h2>Cash Inflow vs. Base Costs</h2>
-              <span style="font-size:11.5px;font-weight:700;color:var(--rail-purple);" id="chartMarginLbl">Margin: 0%</span>
+              <span style="font-size:11.5px;font-weight:700;color:var(--rail-blue);" id="chartMarginLbl">Margin: 0%</span>
             </div>
             <svg class="chart-svg" viewBox="0 0 360 112" preserveAspectRatio="none">
               <defs>
                 <linearGradient id="areaGross" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#6534F2" stop-opacity="0.3"/>
-                  <stop offset="100%" stop-color="#6534F2" stop-opacity="0.0"/>
+                  <stop offset="0%" stop-color="#0053e2" stop-opacity="0.3"/>
+                  <stop offset="100%" stop-color="#0053e2" stop-opacity="0.0"/>
                 </linearGradient>
                 <linearGradient id="areaCost" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stop-color="#FF8C5A" stop-opacity="0.32"/>
@@ -723,7 +723,7 @@ table.ledger td {
               <line x1="0" y1="55" x2="360" y2="55" stroke="#F0F0F8" stroke-width="1"/>
               <line x1="0" y1="85" x2="360" y2="85" stroke="#F0F0F8" stroke-width="1"/>
               <path id="chartGrossArea" fill="url(#areaGross)" d="M0 100 L360 100 L360 112 L0 112 Z"/>
-              <path id="chartGrossLine" fill="none" stroke="#6534F2" stroke-width="2.6" stroke-linecap="round" d="M0 100 L360 100"/>
+              <path id="chartGrossLine" fill="none" stroke="#0053e2" stroke-width="2.6" stroke-linecap="round" d="M0 100 L360 100"/>
               <path id="chartCostArea" fill="url(#areaCost)" d="M0 100 L360 100 L360 112 L0 112 Z"/>
               <path id="chartCostLine" fill="none" stroke="#FF8C5A" stroke-width="2.2" stroke-linecap="round" d="M0 100 L360 100"/>
             </svg>

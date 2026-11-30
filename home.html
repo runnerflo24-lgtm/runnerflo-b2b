@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#06080f;--bg2:#0e121d;--ink:#f1f4fa;--mut:#8f99b0;--line:rgba(255,255,255,.1);--card:rgba(16,21,34,.78);--acc:#c8ff3e;--on:#07100a;--vio:#7c5cff;
+  --bg:#06080f;--bg2:#0e121d;--ink:#f1f4fa;--mut:#8f99b0;--line:rgba(255,255,255,.1);--card:rgba(16,21,34,.78);--acc:#c8ff3e;--on:#07100a;--vio:#2563eb;
   --panel:#0e121d;--fg:#f1f4fa;--muted:#8f99b0;--accent:#c8ff3e;--accent-ink:#07100a;--accent-soft:rgba(200,255,62,.15);
   color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
 }
@@ -2332,7 +2332,7 @@ const N=isMob?900:3500,TAU=Math.PI*2;
 let W,H,D,X,Y,S,vis=true;
 const A=new Float32Array(N),U=new Float32Array(N),R=new Float32Array(N),P=new Float32Array(N),K=new Uint8Array(N);
 for(let i=0;i<N;i++){A[i]=i*2.399963;U[i]=Math.sqrt((i+.5)/N);K[i]=((i*2654435761)>>>0)%72;P[i]=Math.random()*TAU}
-const COL=["#25d366","#e1306c","#ff3d00","#4285f4","#fbbc04","#7c3aed","#0ea5e9","#f97316","#10b981","#ef4444","#6366f1","#14b8a6"];
+const COL=["#25d366","#e1306c","#ff3d00","#4285f4","#fbbc04","#003ea8","#0ea5e9","#f97316","#10b981","#ef4444","#2563eb","#14b8a6"];
 function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
 const spr=[];
 for(let c=0;c<12;c++)for(let g=0;g<6;g++){
