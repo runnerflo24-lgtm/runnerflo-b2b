@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>Runnerflo â€” Partner Dashboard, Build Progress & Payouts</title>
+<title>Runnerflo — Partner Dashboard, Build Progress & Payouts</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -620,7 +620,7 @@ table.ledger td {
                 <span class="live-spinner"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg></span>
                 <span>Runnerflo Storefront Build Progress</span>
               </div>
-              <a href="Agent%20Workspace.html" class="btn-action">Open Agent Workspace â†’</a>
+              <a href="Agent%20Workspace.html" class="btn-action">Open Agent Workspace →</a>
             </div>
             <div class="dial-body">
               <div class="gauge-wrap">
@@ -685,7 +685,7 @@ table.ledger td {
           <div class="card-box">
             <div class="sec-row" style="margin-bottom:12px;">
               <h2>Verification Team &amp; Payout Account</h2>
-              <button type="button" class="mini-pill" id="btnQuickAccountTab" style="color:var(--rail-blue);border-color:#dbeafe;">Edit Payout â†’</button>
+              <button type="button" class="mini-pill" id="btnQuickAccountTab" style="color:var(--rail-blue);border-color:#dbeafe;">Edit Payout →</button>
             </div>
             <div class="team-strip">
               <div class="tm-item"><span class="tm-av" id="tmOwnerAv" style="background:#0053e2">PR</span><b id="tmOwnerName">Partner</b><span>100% Owner</span></div>
@@ -802,10 +802,10 @@ table.ledger td {
     <section class="tab-panel" id="tab-payouts">
       <div class="sec-row">
         <h2>100% Revenue Split &amp; Payout Disbursements</h2>
-        <button type="button" class="btn-action purple" id="btnEditPayoutFromTab">Update Payout Account â†’</button>
+        <button type="button" class="btn-action purple" id="btnEditPayoutFromTab">Update Payout Account →</button>
       </div>
       <div class="split-banner">
-        <b>Transparent Settlement Formula:</b> Gross Customer Sales (<span id="payFormulaGross">$0.00</span>) minus Real Base Costs (<span id="payFormulaCost">$0.00</span> = COGS + Server + AI) = <b id="payFormulaNet">$0.00</b> (100% owned by Partner). Paid out to date: <b id="payFormulaPaid">$0.00</b> Â· Ready to payout: <b id="payFormulaReady">$0.00</b>.
+        <b>Transparent Settlement Formula:</b> Gross Customer Sales (<span id="payFormulaGross">$0.00</span>) minus Real Base Costs (<span id="payFormulaCost">$0.00</span> = COGS + Server + AI) = <b id="payFormulaNet">$0.00</b> (100% owned by Partner). Paid out to date: <b id="payFormulaPaid">$0.00</b> · Ready to payout: <b id="payFormulaReady">$0.00</b>.
       </div>
       <div class="card-box">
         <div class="sec-row" style="margin-bottom:12px;">
@@ -839,9 +839,9 @@ table.ledger td {
       <div class="sec-row">
         <h2>Store Catalog, AI Engine &amp; Build Files</h2>
         <div class="sec-badges">
-          <a href="catalog.html" class="btn-action light">Edit Catalog â†—</a>
-          <a href="ai-select.html" class="btn-action light">Change AI â†—</a>
-          <a href="Agent%20Workspace.html" class="btn-action purple">Open Workspace â†—</a>
+          <a href="catalog.html" class="btn-action light">Edit Catalog ↗</a>
+          <a href="ai-select.html" class="btn-action light">Change AI ↗</a>
+          <a href="Agent%20Workspace.html" class="btn-action purple">Open Workspace ↗</a>
         </div>
       </div>
       <div class="kpi-row">
@@ -1028,7 +1028,7 @@ table.ledger td {
       }
       sel.innerHTML = '<option value="">-- Select Partner Workspace (' + data.partners.length + ' found) --</option>' +
         data.partners.map(p => {
-          const label = (p.name && p.name !== p.paasId ? p.name + ' Â· ' : '') + p.paasId + (p.itemCount ? ' (' + p.itemCount + ' items)' : '');
+          const label = (p.name && p.name !== p.paasId ? p.name + ' · ' : '') + p.paasId + (p.itemCount ? ' (' + p.itemCount + ' items)' : '');
           const isSel = activeTenantId && activeTenantId.toLowerCase().replace(/[^a-z0-9-]+/g, '-') === p.paasId;
           return '<option value="' + esc(p.paasId) + '"' + (isSel ? ' selected' : '') + '>' + esc(label) + '</option>';
         }).join('');
@@ -1130,7 +1130,7 @@ table.ledger td {
     document.getElementById('payFormulaReady').textContent = fmtUSD(fin.readyForPayoutUSD);
 
     const destText = (profile && profile.payoutMethod && profile.accountNumber)
-      ? (profile.payoutMethod + ' Â· ' + profile.accountNumber + ' (' + (profile.accountHolder || profile.name || '') + ')')
+      ? (profile.payoutMethod + ' · ' + profile.accountNumber + ' (' + (profile.accountHolder || profile.name || '') + ')')
       : 'Not configured yet';
     document.getElementById('payoutTabDestLabel').textContent = 'Destination: ' + destText;
 
@@ -1187,8 +1187,8 @@ table.ledger td {
     const st = data.storage || {};
     const badge = document.getElementById('storageBadge');
     const accStat = document.getElementById('accStorageStatus');
-    const statusTxt = 'R2: ' + (st.r2Connected ? 'Connected' : 'Off') + ' Â· D1: ' + (st.d1Connected ? 'Connected' : 'Standby');
-    accStat.textContent = statusTxt + (data.paasId ? (' Â· ID: ' + data.paasId) : '');
+    const statusTxt = 'R2: ' + (st.r2Connected ? 'Connected' : 'Off') + ' · D1: ' + (st.d1Connected ? 'Connected' : 'Standby');
+    accStat.textContent = statusTxt + (data.paasId ? (' · ID: ' + data.paasId) : '');
     if (!data.paasId) {
       badge.className = 'sync-pill warn';
       badge.textContent = 'Select Partner ID';
@@ -1230,7 +1230,7 @@ table.ledger td {
     document.getElementById('wmAiBadge').textContent = aiName;
 
     if (prof.payoutMethod && prof.accountNumber) {
-      document.getElementById('payoutMethodText').textContent = prof.payoutMethod + ' Â· ' + prof.accountNumber;
+      document.getElementById('payoutMethodText').textContent = prof.payoutMethod + ' · ' + prof.accountNumber;
       document.getElementById('payoutSubText').textContent = 'Account Holder: ' + (prof.accountHolder || ownerName);
     } else {
       document.getElementById('payoutMethodText').textContent = 'Not configured yet';
@@ -1260,7 +1260,7 @@ table.ledger td {
     document.getElementById('pfAccNo').value = prof.accountNumber || '';
     document.getElementById('pfAccHolder').value = prof.accountHolder || '';
 
-    // Financials (100% Real D1/R2 Sums â€” Zero Fake Numbers)
+    // Financials (100% Real D1/R2 Sums — Zero Fake Numbers)
     const fin = data.financials || {};
     document.getElementById('kpiOrders').textContent = (fin.ordersCount || 0) + ((fin.ordersCount === 1) ? ' Order' : ' Orders');
     document.getElementById('kpiUnits').textContent = (fin.unitsSold || 0) + ' units sold';
