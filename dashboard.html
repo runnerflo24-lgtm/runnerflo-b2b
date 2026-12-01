@@ -9,9 +9,9 @@
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --bg-outer: #EAE6FB;
+  --bg-outer: #eff6ff;
   --surface: #FFFFFF;
-  --surface-soft: #F7F7FC;
+  --surface-soft: #f8fafc;
   --rail-blue: #0053e2;
   --rail-blue-deep: #003ea8;
   --peach-bg: #FDE7C6;
@@ -20,10 +20,10 @@
   --tile-yellow: #F3C433;
   --tile-orange: #FF8C5A;
   --tile-cyan: #2EC5DB;
-  --ink: #171726;
-  --ink-2: #5A5B6E;
-  --muted: #8E90A6;
-  --border: #ECECF4;
+  --ink: #0f172a;
+  --ink-2: #475569;
+  --muted: #64748b;
+  --border: #e2e8f0;
   --radius-xl: 28px;
   --radius-lg: 20px;
   --radius-md: 14px;
@@ -45,7 +45,7 @@ html, body {
   margin: 22px auto;
   background: var(--surface);
   border-radius: 32px;
-  box-shadow: 0 26px 70px rgba(82, 35, 219, 0.14);
+  box-shadow: 0 26px 70px rgba(0, 62, 168, 0.14);
   display: grid;
   grid-template-columns: 82px minmax(0, 1fr);
   min-height: calc(100vh - 44px);
@@ -143,7 +143,7 @@ html, body {
   display: grid; place-items: center; color: var(--ink-2);
   cursor: pointer; position: relative; text-decoration: none;
 }
-.top-icon-btn:hover { background: #EFEFFA; color: var(--rail-blue); }
+.top-icon-btn:hover { background: #eff6ff; color: var(--rail-blue); }
 .top-dot {
   position: absolute; top: 9px; right: 10px; width: 7px; height: 7px;
   border-radius: 50%; background: #EF4444; border: 1.5px solid #fff;
@@ -190,7 +190,7 @@ html, body {
   overflow: hidden;
 }
 .welcome-card h1 {
-  font-size: 25px; font-weight: 800; color: #1F1B2E; letter-spacing: -0.02em; margin-bottom: 6px;
+  font-size: 25px; font-weight: 800; color: #0f172a; letter-spacing: -0.02em; margin-bottom: 6px;
 }
 .welcome-card p {
   font-size: 13.5px; line-height: 1.55; color: #544637; max-width: 440px;
@@ -198,7 +198,7 @@ html, body {
 .welcome-metrics {
   display: flex; flex-wrap: wrap; gap: 18px; margin-top: 16px; align-items: baseline;
 }
-.wm-item b { font-size: 20px; font-weight: 800; color: #1F1B2E; }
+.wm-item b { font-size: 20px; font-weight: 800; color: #0f172a; }
 .wm-item span { font-size: 12px; color: #6B563E; margin-left: 4px; font-weight: 600; }
 
 /* SECTION HEADER + FILTER PILLS */
@@ -230,14 +230,14 @@ html, body {
   display: flex; flex-direction: column; gap: 10px;
 }
 .kpi-card.highlight {
-  background: linear-gradient(155deg, #6F42F5 0%, #5727E2 100%);
+  background: linear-gradient(155deg, #0053e2 0%, #0053e2 100%);
   color: #fff; border-color: transparent;
-  box-shadow: 0 12px 24px rgba(101, 52, 242, 0.25);
+  box-shadow: 0 12px 24px rgba(0, 83, 226, 0.25);
 }
 .kpi-top { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700; opacity: 0.85; }
 .kpi-ico {
   width: 32px; height: 32px; border-radius: 10px;
-  background: #F3F0FF; color: var(--rail-blue);
+  background: #eff6ff; color: var(--rail-blue);
   display: grid; place-items: center;
 }
 .kpi-card.highlight .kpi-ico { background: rgba(255,255,255,0.2); color: #fff; }
@@ -259,7 +259,7 @@ html, body {
 .build-head-title { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 800; }
 .live-spinner {
   width: 24px; height: 24px; border-radius: 8px;
-  background: #F3F0FF; color: var(--rail-blue);
+  background: #eff6ff; color: var(--rail-blue);
   display: grid; place-items: center;
 }
 .dial-body {
@@ -289,7 +289,7 @@ html, body {
   font-size: 12.5px;
 }
 .bs-item.done { background: #ECFDF5; }
-.bs-item.active { background: #F3F0FF; border: 1px solid #DDD6FE; }
+.bs-item.active { background: #eff6ff; border: 1px solid #dbeafe; }
 .bs-item b { display: block; font-size: 12px; font-weight: 700; color: var(--ink); }
 .bs-item small { font-size: 11px; color: var(--ink-2); }
 .bs-tag {
@@ -309,7 +309,7 @@ html, body {
   display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
   box-shadow: 0 10px 22px rgba(17, 24, 39, 0.08);
 }
-.ctile.purple { background: linear-gradient(135deg, #7446F7, #612EF0); }
+.ctile.purple { background: linear-gradient(135deg, #0053e2, #0053e2); }
 .ctile.yellow { background: linear-gradient(135deg, #F4CA3E, #EAB308); color: #2B2103; }
 .ctile.orange { background: linear-gradient(135deg, #FF9466, #F97342); }
 .ctile.cyan { background: linear-gradient(135deg, #32CBE0, #12B0C7); }
@@ -319,13 +319,13 @@ html, body {
 
 /* TRANSPARENCY SPLIT NOTICE */
 .split-banner {
-  background: #F4F1FF;
-  border: 1px solid #E2D9FF;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
   border-radius: 16px;
   padding: 13px 15px;
   font-size: 12.2px;
   line-height: 1.55;
-  color: #36257A;
+  color: #0f172a;
 }
 .split-banner b { color: var(--rail-blue-deep); }
 
@@ -370,10 +370,10 @@ table.ledger td {
 }
 .st-chip.ready { background: #ECFDF5; color: #059669; }
 .st-chip.pending { background: #FEF3C7; color: #B45309; }
-.st-chip.paid { background: #EDE9FE; color: var(--rail-blue); }
+.st-chip.paid { background: #eff6ff; color: var(--rail-blue); }
 .empty-ledger {
   text-align: center; padding: 28px 16px; color: var(--ink-2);
-  background: var(--surface-soft); border-radius: 16px; border: 1px dashed #D8D8EA;
+  background: var(--surface-soft); border-radius: 16px; border: 1px dashed #e2e8f0;
   margin-top: 8px;
 }
 .empty-ledger b { display: block; font-size: 14px; color: var(--ink); margin-bottom: 4px; }
@@ -444,7 +444,7 @@ table.ledger td {
     padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px));
     height: auto;
     border-radius: 20px 20px 0 0;
-    box-shadow: 0 -8px 26px rgba(82, 35, 219, 0.24);
+    box-shadow: 0 -8px 26px rgba(0, 62, 168, 0.24);
     gap: 2px;
   }
   .rail-logo, .rail-spacer, .rail-exit-desktop { display: none; }
@@ -627,7 +627,7 @@ table.ledger td {
                 <button type="button" class="gauge-btn" id="btnPrevStep" title="Inspect previous day">&minus;</button>
                 <div class="gauge-svg-box">
                   <svg viewBox="0 0 120 120" width="132" height="132">
-                    <circle cx="60" cy="60" r="50" fill="none" stroke="#F0EEFA" stroke-width="10"/>
+                    <circle cx="60" cy="60" r="50" fill="none" stroke="#eff6ff" stroke-width="10"/>
                     <circle id="dialArc" cx="60" cy="60" r="50" fill="none" stroke="url(#gradPurple)" stroke-width="10"
                             stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)"/>
                     <defs>
@@ -685,7 +685,7 @@ table.ledger td {
           <div class="card-box">
             <div class="sec-row" style="margin-bottom:12px;">
               <h2>Verification Team &amp; Payout Account</h2>
-              <button type="button" class="mini-pill" id="btnQuickAccountTab" style="color:var(--rail-blue);border-color:#DDD6FE;">Edit Payout â†’</button>
+              <button type="button" class="mini-pill" id="btnQuickAccountTab" style="color:var(--rail-blue);border-color:#dbeafe;">Edit Payout â†’</button>
             </div>
             <div class="team-strip">
               <div class="tm-item"><span class="tm-av" id="tmOwnerAv" style="background:#0053e2">PR</span><b id="tmOwnerName">Partner</b><span>100% Owner</span></div>
@@ -719,9 +719,9 @@ table.ledger td {
                   <stop offset="100%" stop-color="#FF8C5A" stop-opacity="0.0"/>
                 </linearGradient>
               </defs>
-              <line x1="0" y1="25" x2="360" y2="25" stroke="#F0F0F8" stroke-width="1"/>
-              <line x1="0" y1="55" x2="360" y2="55" stroke="#F0F0F8" stroke-width="1"/>
-              <line x1="0" y1="85" x2="360" y2="85" stroke="#F0F0F8" stroke-width="1"/>
+              <line x1="0" y1="25" x2="360" y2="25" stroke="#e2e8f0" stroke-width="1"/>
+              <line x1="0" y1="55" x2="360" y2="55" stroke="#e2e8f0" stroke-width="1"/>
+              <line x1="0" y1="85" x2="360" y2="85" stroke="#e2e8f0" stroke-width="1"/>
               <path id="chartGrossArea" fill="url(#areaGross)" d="M0 100 L360 100 L360 112 L0 112 Z"/>
               <path id="chartGrossLine" fill="none" stroke="#0053e2" stroke-width="2.6" stroke-linecap="round" d="M0 100 L360 100"/>
               <path id="chartCostArea" fill="url(#areaCost)" d="M0 100 L360 100 L360 112 L0 112 Z"/>

@@ -21,17 +21,17 @@
 :root {
   --top-a: #93c5fd;
   --top-b: #dbeafe;
-  --bg: #f4f3fb;
+  --bg: #f1f5f9;
   --panel: #ffffff;
-  --fg: #1f1d33;
-  --muted: #67657f;
-  --line: #e4e2f1;
+  --fg: #0f172a;
+  --muted: #64748b;
+  --line: #e2e8f0;
   --accent: #0053e2;
   --accent-ink: #ffffff;
   --accent-soft: #eff6ff;
   --bubble: #eff6ff;
-  --bubble-fg: #2a2370;
-  --dark: #24213a;
+  --bubble-fg: #0f172a;
+  --dark: #0f172a;
   --dark-fg: #ffffff;
   --ok: #16a35f;
   --warn: #f2c14e;
@@ -39,25 +39,25 @@
   --danger: #d6455d;
   --s-accent: #0e9f8e;
   --s-soft: #d7f3ee;
-  --code-bg: #14131f;
-  --code-fg: #d9d6f0;
+  --code-bg: #0f172a;
+  --code-fg: #dbeafe;
   --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --top-a: #2a2660; --top-b: #1d3358; --bg: #12111c; --panel: #1b1a29; --fg: #ecebf6; --muted: #a09eb8;
-    --line: #2c2a40; --accent: #8f84ff; --accent-ink: #14113a; --accent-soft: #2a2750; --bubble: #2a2750;
-    --bubble-fg: #e2defc; --dark: #ecebf6; --dark-fg: #14131f; --ok: #3ccf8a; --warn: #f0c75a; --warn-fg: #2f2400;
-    --danger: #ff7a90; --s-accent: #3ed1bd; --s-soft: #153a36; --code-bg: #0c0b14; --code-fg: #d9d6f0;
+    --top-a: #0f172a; --top-b: #1d3358; --bg: #0f172a; --panel: #1e293b; --fg: #eff6ff; --muted: #94a3b8;
+    --line: #334155; --accent: #2563eb; --accent-ink: #0f172a; --accent-soft: #0f172a; --bubble: #0f172a;
+    --bubble-fg: #dbeafe; --dark: #eff6ff; --dark-fg: #0f172a; --ok: #3ccf8a; --warn: #f0c75a; --warn-fg: #2f2400;
+    --danger: #ff7a90; --s-accent: #3ed1bd; --s-soft: #153a36; --code-bg: #06080f; --code-fg: #dbeafe;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --top-a: #2a2660; --top-b: #1d3358; --bg: #12111c; --panel: #1b1a29; --fg: #ecebf6; --muted: #a09eb8;
-  --line: #2c2a40; --accent: #8f84ff; --accent-ink: #14113a; --accent-soft: #2a2750; --bubble: #2a2750;
-  --bubble-fg: #e2defc; --dark: #ecebf6; --dark-fg: #14131f; --ok: #3ccf8a; --warn: #f0c75a; --warn-fg: #2f2400;
-  --danger: #ff7a90; --s-accent: #3ed1bd; --s-soft: #153a36; --code-bg: #0c0b14; --code-fg: #d9d6f0;
+  --top-a: #0f172a; --top-b: #1d3358; --bg: #0f172a; --panel: #1e293b; --fg: #eff6ff; --muted: #94a3b8;
+  --line: #334155; --accent: #2563eb; --accent-ink: #0f172a; --accent-soft: #0f172a; --bubble: #0f172a;
+  --bubble-fg: #dbeafe; --dark: #eff6ff; --dark-fg: #0f172a; --ok: #3ccf8a; --warn: #f0c75a; --warn-fg: #2f2400;
+  --danger: #ff7a90; --s-accent: #3ed1bd; --s-soft: #153a36; --code-bg: #06080f; --code-fg: #dbeafe;
   color-scheme: dark;
 }
 
@@ -362,7 +362,7 @@ pre.code { margin: 0; background: transparent; color: var(--code-fg, #c9d1d9); p
   z-index: 10;
   overflow: hidden;
   transition: opacity .7s cubic-bezier(.16,1,.3,1), visibility .7s;
-  background: #0a0d29;
+  background: #0f172a;
 }
 .wave-loading-wrap.done {
   opacity: 0;
@@ -1598,7 +1598,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
 
         <!-- Deploy Steps (Progress Pipeline) -->
         <div id="pubStepsList" hidden style="display:flex;flex-direction:column;gap:6px">
-          <div id="pstep-1" class="deploy-step-item active" style="padding:8px 12px;border-radius:6px;background:rgba(99,102,241,0.08);border:1px solid #2563eb;display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;color:var(--fg)">
+          <div id="pstep-1" class="deploy-step-item active" style="padding:8px 12px;border-radius:6px;background:rgba(37, 99, 235,0.08);border:1px solid #2563eb;display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;color:var(--fg)">
             <svg style="flex:none;animation:spin 1.2s linear infinite" width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#cbd5e1" stroke-width="3"/><path d="M12 3a9 9 0 0 1 9 9" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/></svg>
             <div>[1/3] Verifikasi Zero-BYOK, kode responsif &amp; runtime...</div>
           </div>
@@ -1613,7 +1613,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         </div>
 
         <!-- Sandbox Preview Row -->
-        <div id="pubModalSandboxRow" hidden style="padding:10px 12px;border-radius:6px;background:rgba(79,70,229,0.08);border:1px solid rgba(79,70,229,0.25);font-size:12px;color:var(--fg)">
+        <div id="pubModalSandboxRow" hidden style="padding:10px 12px;border-radius:6px;background:rgba(0, 83, 226,0.08);border:1px solid rgba(0, 83, 226,0.25);font-size:12px;color:var(--fg)">
           <span style="font-weight:700">⚡ Sandbox Preview Live:</span>
           <a id="pubSandboxLink" href="#" target="_blank" rel="noopener" style="color:#0053e2;word-break:break-all;text-decoration:underline;font-family:ui-monospace,monospace;font-size:11.5px;margin-left:6px"></a>
         </div>
@@ -1628,7 +1628,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         </div>
 
         <!-- Primary Deploy Action Button -->
-        <button type="button" id="btnExecutePublish" onclick="window.executePublish && window.executePublish()" style="width:100%;height:42px;border-radius:8px;background:#0053e2;border:none;color:#ffffff;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 12px rgba(79,70,229,0.3);transition:all 0.15s ease">
+        <button type="button" id="btnExecutePublish" onclick="window.executePublish && window.executePublish()" style="width:100%;height:42px;border-radius:8px;background:#0053e2;border:none;color:#ffffff;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 12px rgba(0, 83, 226,0.3);transition:all 0.15s ease">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 15c-1.5 1.2-2 4-2 6 2 0 4.8-.5 6-2"/><path d="M12 15l-3-3a22 22 0 0 1 2-4 12 12 0 0 1 11-5c0 3-1 8-5 11a22 22 0 0 1-4 2z"/><circle cx="15.5" cy="8.5" r="1.2"/></svg>
           <span id="pubActionBtnText">🚀 Publish to Global Edge Production</span>
         </button>
@@ -1668,7 +1668,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
             <button type="button" onclick="window.pickTld && window.pickTld('.com')" style="height:24px;padding:0 8px;border-radius:4px;border:1px solid var(--line);background:var(--bg);font-size:11px;font-weight:700;color:var(--fg);cursor:pointer">.com ($11.99)</button>
             <button type="button" onclick="window.pickTld && window.pickTld('.id')" style="height:24px;padding:0 8px;border-radius:4px;border:1px solid var(--line);background:var(--bg);font-size:11px;font-weight:700;color:var(--fg);cursor:pointer">.id (Rp 225k)</button>
             <button type="button" onclick="window.pickTld && window.pickTld('.store')" style="height:24px;padding:0 8px;border-radius:4px;border:1px solid #10b981;background:rgba(16,185,129,0.08);font-size:11px;font-weight:700;color:#10b981;cursor:pointer">.store ($4.99 - PROMO)</button>
-            <button type="button" onclick="window.pickTld && window.pickTld('.ai')" style="height:24px;padding:0 8px;border-radius:4px;border:1px solid #1d4ed8;background:rgba(139,92,246,0.08);font-size:11px;font-weight:700;color:#1d4ed8;cursor:pointer">.ai ($65 - AI STARTUP)</button>
+            <button type="button" onclick="window.pickTld && window.pickTld('.ai')" style="height:24px;padding:0 8px;border-radius:4px;border:1px solid #1d4ed8;background:rgba(29, 78, 216,0.08);font-size:11px;font-weight:700;color:#1d4ed8;cursor:pointer">.ai ($65 - AI STARTUP)</button>
             <button type="button" onclick="window.pickTld && window.pickTld('.site')" style="height:24px;padding:0 8px;border-radius:4px;border:1px solid var(--line);background:var(--bg);font-size:11px;font-weight:700;color:var(--fg);cursor:pointer">.site ($2.99)</button>
           </div>
 
@@ -1839,7 +1839,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
           API Catalog — Inject into Your SaaS
         </h3>
         <span id="composioStatusBadge" style="font-size:11px;padding:3px 9px;border-radius:99px;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);color:#10b981;font-weight:600">Live</span>
-        <span style="font-size:11px;padding:3px 9px;border-radius:99px;background:rgba(99,102,241,0.15);border:1px solid rgba(99,102,241,0.3);color:#818cf8;font-weight:600">Runnerflo Integrations + Claude + Gemini</span>
+        <span style="font-size:11px;padding:3px 9px;border-radius:99px;background:rgba(37, 99, 235,0.15);border:1px solid rgba(37, 99, 235,0.3);color:#60a5fa;font-weight:600">Runnerflo Integrations + Claude + Gemini</span>
       </div>
       <button type="button" class="rf-modal-close" onclick="document.getElementById('modalComposio').hidden=true" aria-label="Close">&times;</button>
     </div>
@@ -1950,7 +1950,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
       + '<span style="font-size:11px;font-weight:800;letter-spacing:0.06em;color:#10b981;text-transform:uppercase">' + esc(statusText) + '</span>'
       + '</div>'
       + '<div style="display:inline-flex;align-items:center;gap:6px">'
-      + '<span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:4px;background:rgba(99,102,241,0.1);color:#2563eb;border:1px solid rgba(99,102,241,0.25)">Zero-BYOK Verified</span>'
+      + '<span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:4px;background:rgba(37, 99, 235,0.1);color:#2563eb;border:1px solid rgba(37, 99, 235,0.25)">Zero-BYOK Verified</span>'
       + '<span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:4px;background:rgba(16,185,129,0.1);color:#059669;border:1px solid rgba(16,185,129,0.25)">Cloudflare Edge</span>'
       + '</div>'
       + '</div>'
@@ -1958,7 +1958,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
       + '<div style="font-size:13.5px;font-weight:800;color:var(--fg);letter-spacing:-0.01em">' + esc(title) + '</div>'
       + '<div style="font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4">' + esc(subtitle) + '</div>'
       + '<div style="margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
-      + '<button type="button" onclick="' + primaryOnClick + '" style="height:36px;padding:0 16px;border-radius:6px;background:#0053e2;border:none;color:#ffffff;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(79,70,229,0.3);letter-spacing:0.02em;transition:all 0.15s ease">' + primaryBtnText + '</button>'
+      + '<button type="button" onclick="' + primaryOnClick + '" style="height:36px;padding:0 16px;border-radius:6px;background:#0053e2;border:none;color:#ffffff;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 6px rgba(0, 83, 226,0.3);letter-spacing:0.02em;transition:all 0.15s ease">' + primaryBtnText + '</button>'
       + (secondaryBtnText ? '<button type="button" onclick="' + secondaryOnClick + '" style="height:36px;padding:0 14px;border-radius:6px;background:var(--bg);border:1.5px solid var(--line);color:var(--fg);font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px">' + secondaryBtnText + '</button>' : '')
       + (extraBtnText ? '<button type="button" onclick="' + extraOnClick + '" style="height:36px;padding:0 14px;border-radius:6px;background:var(--bg);border:1.5px solid var(--line);color:var(--fg);font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px">' + extraBtnText + '</button>' : '')
       + (extraBtn2Text ? '<button type="button" onclick="' + extraBtn2OnClick + '" style="height:36px;padding:0 14px;border-radius:6px;background:var(--bg);border:1.5px solid var(--line);color:var(--fg);font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px">' + extraBtn2Text + '</button>' : '')
@@ -2031,7 +2031,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
       role: 'agent',
       text: 'Halo! Selamat datang di **Runnerflo · Diskusi Arsitektur Bisnis** 🚀\n\nSelama masa penyiapan ±7 hari kerja, Anda dapat berdiskusi langsung dengan **Runnerflo AI** (Gemini & Claude) mengenai arsitektur toko ekspor global Anda.\n\nMulailah dengan memilih topik diskusi di bawah, atau ketik pertanyaan langsung:',
       steps: [],
-      actionHtml: '<div class="rf-clarify-box" style="background:var(--panel);border:1.5px solid #10b981;border-radius:12px;padding:16px;margin-top:10px;box-shadow:0 4px 14px rgba(99,102,241,0.12)">' +
+      actionHtml: '<div class="rf-clarify-box" style="background:var(--panel);border:1.5px solid #10b981;border-radius:12px;padding:16px;margin-top:10px;box-shadow:0 4px 14px rgba(37, 99, 235,0.12)">' +
         '<div style="font-size:12.5px;color:var(--fg);margin-bottom:12px;line-height:1.6">' +
         '<b>🤖 Jalur 1: AI Agent (Karyawan Digital / Agensi Otonom)</b><br>' +
         '<span style="color:var(--muted);font-size:11.5px">Bekerja otomatis di background untuk tugas nyata (misal: otomatis hubungi calon klien via WhatsApp/Email, kelola tiket CS 24 jam, atau catat keuangan). Terkoneksi ke 1.700+ aplikasi via Composio + Otak Gemini 3.8 Flash.</span>' +
@@ -2797,7 +2797,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
   var API_CATALOG = [
     // 🤖 AI / LLM
     { id:'openai',      name:'OpenAI GPT-4o',   cat:'AI',       icon:'🤖', color:'#10a37f', desc:'Chat completion, vision, TTS, Whisper, DALL·E image generation', action:'OPENAI_CHAT_COMPLETION',      inject:'chatbot,ai-reply,vision' },
-    { id:'anthropic',   name:'Anthropic Claude', cat:'AI',       icon:'🧠', color:'#c778d4', desc:'Claude 3.5 Sonnet reasoning, code gen, multi-step agents',          action:'ANTHROPIC_MESSAGES',          inject:'reasoning,code-gen,agent' },
+    { id:'anthropic',   name:'Anthropic Claude', cat:'AI',       icon:'🧠', color:'#38bdf8', desc:'Claude 3.5 Sonnet reasoning, code gen, multi-step agents',          action:'ANTHROPIC_MESSAGES',          inject:'reasoning,code-gen,agent' },
     { id:'perplexity',  name:'Perplexity AI',    cat:'AI',       icon:'🔍', color:'#20808d', desc:'Real-time web search with cited AI answers',                        action:'PERPLEXITY_SEARCH',           inject:'web-search,cited-answers' },
     { id:'elevenlabs',  name:'ElevenLabs TTS',   cat:'AI',       icon:'🎙️', color:'#ff6b35', desc:'Ultra-realistic text-to-speech, voice cloning, dubbing',           action:'ELEVENLABS_TEXT_TO_SPEECH',   inject:'tts,voice-clone,audio' },
     { id:'stability',   name:'Stability AI',     cat:'AI',       icon:'🎨', color:'#003ea8', desc:'SDXL & SD3 image generation, inpainting, upscaling',               action:'STABILITY_GENERATE_IMAGE',    inject:'image-gen,inpainting' },
@@ -2808,7 +2808,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
     { id:'meshy',       name:'Meshy 3D',         cat:'3D',       icon:'🔷', color:'#3b82f6', desc:'Text-to-3D and image-to-3D mesh generation with PBR textures',      action:'MESHY_TEXT_TO_3D',            inject:'text-to-3d,mesh,pbr' },
     { id:'canva',       name:'Canva',            cat:'3D',       icon:'🎭', color:'#00c4cc', desc:'Create designs, presentations, social media assets via API',         action:'CANVA_CREATE_DESIGN',         inject:'design,presentations,brand' },
     // 💳 Payments
-    { id:'stripe',      name:'Stripe',           cat:'Payments', icon:'💳', color:'#635bff', desc:'Subscriptions, one-time payments, invoices, webhooks',              action:'STRIPE_CREATE_PAYMENT_INTENT',inject:'billing,subscriptions,invoices' },
+    { id:'stripe',      name:'Stripe',           cat:'Payments', icon:'💳', color:'#0053e2', desc:'Subscriptions, one-time payments, invoices, webhooks',              action:'STRIPE_CREATE_PAYMENT_INTENT',inject:'billing,subscriptions,invoices' },
     { id:'lemonsqueezy',name:'Lemon Squeezy',    cat:'Payments', icon:'🍋', color:'#fbbf24', desc:'Digital products, SaaS billing, license keys, affiliate',           action:'LEMONSQUEEZY_CREATE_ORDER',   inject:'digital-products,saas-billing' },
     { id:'paddle',      name:'Paddle',           cat:'Payments', icon:'🏓', color:'#06b6d4', desc:'B2B SaaS billing, tax handling, global payments',                   action:'PADDLE_CREATE_TRANSACTION',   inject:'b2b-billing,tax,global' },
     // 📧 Email / Communication
@@ -2816,9 +2816,9 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
     { id:'sendgrid',    name:'SendGrid',         cat:'Email',    icon:'✉️', color:'#1a82e2', desc:'Transactional email, templates, marketing campaigns',               action:'SENDGRID_SEND_EMAIL',         inject:'transactional-email,campaigns' },
     { id:'resend',      name:'Resend',           cat:'Email',    icon:'📨', color:'#000000', desc:'Developer email API with React templates, analytics',               action:'RESEND_SEND_EMAIL',           inject:'react-email,dev-email' },
     // 💬 Messaging
-    { id:'slack',       name:'Slack',            cat:'Messaging',icon:'💬', color:'#4a154b', desc:'Send messages, create channels, bot interactions, workflows',       action:'SLACK_SENDS_A_MESSAGE',       inject:'team-chat,notifications,bot' },
+    { id:'slack',       name:'Slack',            cat:'Messaging',icon:'💬', color:'#0f172a', desc:'Send messages, create channels, bot interactions, workflows',       action:'SLACK_SENDS_A_MESSAGE',       inject:'team-chat,notifications,bot' },
     { id:'whatsapp',    name:'WhatsApp Business',cat:'Messaging',icon:'📱', color:'#25d366', desc:'Send WhatsApp messages, templates, media, notifications',           action:'WHATSAPP_SEND_MESSAGE',       inject:'whatsapp-notify,templates' },
-    { id:'discord',     name:'Discord',          cat:'Messaging',icon:'🎮', color:'#5865f2', desc:'Post messages, manage channels, webhooks, bot commands',            action:'DISCORD_SEND_MESSAGE',        inject:'discord-bot,webhooks,gaming' },
+    { id:'discord',     name:'Discord',          cat:'Messaging',icon:'🎮', color:'#2563eb', desc:'Post messages, manage channels, webhooks, bot commands',            action:'DISCORD_SEND_MESSAGE',        inject:'discord-bot,webhooks,gaming' },
     // 🗄️ Data / Sheets
     { id:'googlesheets',name:'Google Sheets',   cat:'Data',     icon:'📊', color:'#0f9d58', desc:'Read, write, append rows; real-time spreadsheet as database',       action:'GOOGLESHEETS_SHEET_FROM_ID',  inject:'spreadsheet-db,reporting' },
     { id:'airtable',    name:'Airtable',         cat:'Data',     icon:'🗂️', color:'#f59e0b', desc:'Flexible database, views, automations, Airtable API',              action:'AIRTABLE_LIST_RECORDS',       inject:'flexible-db,airtable,no-code' },
@@ -2826,10 +2826,10 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
     { id:'supabase',    name:'Supabase',         cat:'Data',     icon:'⚡', color:'#3ecf8e', desc:'Postgres DB, auth, storage, realtime subscriptions',               action:'SUPABASE_INSERT_ROW',         inject:'postgres,auth,realtime' },
     // 🔧 Dev / DevOps
     { id:'github',      name:'GitHub',           cat:'Dev',      icon:'🐙', color:'#24292f', desc:'Repos, issues, PRs, Actions, file commits via API',                action:'GITHUB_CREATE_ISSUE',         inject:'ci-cd,repos,issues' },
-    { id:'linear',      name:'Linear',           cat:'Dev',      icon:'📐', color:'#5e6ad2', desc:'Issues, projects, sprints, teams — engineering workflow',           action:'LINEAR_CREATE_ISSUE',         inject:'project-mgmt,sprints,issues' },
+    { id:'linear',      name:'Linear',           cat:'Dev',      icon:'📐', color:'#2563eb', desc:'Issues, projects, sprints, teams — engineering workflow',           action:'LINEAR_CREATE_ISSUE',         inject:'project-mgmt,sprints,issues' },
     { id:'jira',        name:'Jira',             cat:'Dev',      icon:'🎯', color:'#0052cc', desc:'Create issues, sprints, boards; Jira Software API',                action:'JIRA_CREATE_ISSUE',           inject:'jira-issues,sprints' },
     // 📦 Storage / CDN
-    { id:'cloudinary',  name:'Cloudinary',       cat:'Storage',  icon:'☁️', color:'#3448c5', desc:'Image/video upload, transform, optimize, CDN delivery',            action:'CLOUDINARY_UPLOAD_MEDIA',     inject:'media-upload,cdn,transform' },
+    { id:'cloudinary',  name:'Cloudinary',       cat:'Storage',  icon:'☁️', color:'#0053e2', desc:'Image/video upload, transform, optimize, CDN delivery',            action:'CLOUDINARY_UPLOAD_MEDIA',     inject:'media-upload,cdn,transform' },
     { id:'googledrive', name:'Google Drive',     cat:'Storage',  icon:'💾', color:'#1fa463', desc:'Upload, list, share files and folders in Google Drive',            action:'GOOGLEDRIVE_UPLOAD_FILE',     inject:'file-storage,gdrive' },
     { id:'dropbox',     name:'Dropbox',          cat:'Storage',  icon:'📦', color:'#0061ff', desc:'Upload files, create shared links, folder management',             action:'DROPBOX_UPLOAD_FILE',         inject:'file-sync,dropbox' },
     // 📅 Productivity
@@ -2838,7 +2838,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
     { id:'hubspot',     name:'HubSpot CRM',      cat:'Productivity',icon:'🏢',color:'#ff7a59',desc:'Contacts, deals, pipelines, email sequences, CRM automation',      action:'HUBSPOT_CREATE_CONTACT',      inject:'crm,deals,contacts' },
     // 🔐 Auth
     { id:'auth0',       name:'Auth0',            cat:'Auth',     icon:'🔐', color:'#eb5424', desc:'User auth, SSO, MFA, social login, roles/permissions',             action:'AUTH0_GET_USER',              inject:'auth,sso,mfa,roles' },
-    { id:'clerk',       name:'Clerk',            cat:'Auth',     icon:'🪪', color:'#6c47ff', desc:'Complete user management, auth UI components, orgs, B2B',          action:'CLERK_GET_USER',              inject:'user-mgmt,b2b-auth,clerk' },
+    { id:'clerk',       name:'Clerk',            cat:'Auth',     icon:'🪪', color:'#0053e2', desc:'Complete user management, auth UI components, orgs, B2B',          action:'CLERK_GET_USER',              inject:'user-mgmt,b2b-auth,clerk' },
     // 🗺️ Maps / Location
     { id:'googlemaps',  name:'Google Maps',      cat:'Maps',     icon:'🗺️', color:'#4285f4', desc:'Geocoding, directions, places search, distance matrix',           action:'GOOGLEMAPS_GEOCODE_ADDRESS',  inject:'maps,geocoding,directions' },
     // 📞 Telephony
@@ -3766,7 +3766,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'generate-ui',
-          input: { prompt: 'Kamu adalah Runnerflo AI — konsultan bisnis ekspor global untuk mitra Runnerflo. Runnerflo adalah platform all-in-one: toko ekspor global (barang dari gudang China) + AI SaaS bundling sesuai produk (Health & Fitness → AI Kalori, Skincare → AI Skin Analyzer, Edu → AI Quiz/3D Game). Model bisnis: modal stok $1.000 USD + AI gratis untuk mitra, tanpa deposit, tanpa bayar server/tools, dibangun 7 hari oleh Runnerflo AI Agent + tim (human-in-the-loop), profit 100% mitra setelah potong HPP+server, opsi Fully Managed ada. Tugasmu: bantu mitra diskusi arsitektur toko ekspor + bundling AI mereka. Output WAJIB dalam HTML lengkap dengan CSS inline, visual diagram/bagan/chart profesional, aksen warna #6234EE. Pertanyaan mitra: \n\n' + text },
+          input: { prompt: 'Kamu adalah Runnerflo AI — konsultan bisnis ekspor global untuk mitra Runnerflo. Runnerflo adalah platform all-in-one: toko ekspor global (barang dari gudang China) + AI SaaS bundling sesuai produk (Health & Fitness → AI Kalori, Skincare → AI Skin Analyzer, Edu → AI Quiz/3D Game). Model bisnis: modal stok $1.000 USD + AI gratis untuk mitra, tanpa deposit, tanpa bayar server/tools, dibangun 7 hari oleh Runnerflo AI Agent + tim (human-in-the-loop), profit 100% mitra setelah potong HPP+server, opsi Fully Managed ada. Tugasmu: bantu mitra diskusi arsitektur toko ekspor + bundling AI mereka. Output WAJIB dalam HTML lengkap dengan CSS inline, visual diagram/bagan/chart profesional, aksen warna #0053e2. Pertanyaan mitra: \n\n' + text },
           projectName: p.name || projSlug,
           paasId: projSlug,
           endUserId: localStorage.getItem('rf_end_user_id') || 'usr_dev',
@@ -3884,7 +3884,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'edit-code',
-          input: { prompt: 'Kamu adalah Runnerflo AI — konsultan bisnis ekspor global untuk mitra Runnerflo. Runnerflo adalah platform all-in-one: toko ekspor global (barang dari gudang China) + AI SaaS bundling sesuai produk (Health & Fitness → AI Kalori, Skincare → AI Skin Analyzer, Edu → AI Quiz/3D Game). Model bisnis: modal stok $1.000 USD + AI gratis untuk mitra, tanpa deposit, tanpa bayar server/tools, dibangun 7 hari oleh Runnerflo AI Agent + tim (human-in-the-loop), profit 100% mitra setelah potong HPP+server, opsi Fully Managed ada. Tugasmu: bantu mitra diskusi arsitektur toko ekspor + bundling AI mereka. Output WAJIB dalam HTML lengkap dengan CSS inline, visual diagram/bagan/chart profesional, aksen warna #6234EE. Pertanyaan mitra: \n\n' + text },
+          input: { prompt: 'Kamu adalah Runnerflo AI — konsultan bisnis ekspor global untuk mitra Runnerflo. Runnerflo adalah platform all-in-one: toko ekspor global (barang dari gudang China) + AI SaaS bundling sesuai produk (Health & Fitness → AI Kalori, Skincare → AI Skin Analyzer, Edu → AI Quiz/3D Game). Model bisnis: modal stok $1.000 USD + AI gratis untuk mitra, tanpa deposit, tanpa bayar server/tools, dibangun 7 hari oleh Runnerflo AI Agent + tim (human-in-the-loop), profit 100% mitra setelah potong HPP+server, opsi Fully Managed ada. Tugasmu: bantu mitra diskusi arsitektur toko ekspor + bundling AI mereka. Output WAJIB dalam HTML lengkap dengan CSS inline, visual diagram/bagan/chart profesional, aksen warna #0053e2. Pertanyaan mitra: \n\n' + text },
           projectName: p.name || projSlug,
           paasId: projSlug,
           endUserId: localStorage.getItem('rf_end_user_id') || 'usr_dev',
@@ -5024,7 +5024,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
       '      if (!t) {\n' +
       '        t = document.createElement("div");\n' +
       '        t.id = "__rf_bridge_toast";\n' +
-      '        t.style.cssText = "position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1e1b4b;color:#e0e7ff;padding:9px 18px;border-radius:999px;font-family:sans-serif;font-size:12px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,0.35);z-index:999999;transition:all .25s ease;border:1px solid #0053e2;pointer-events:none;";\n' +
+      '        t.style.cssText = "position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0f172a;color:#dbeafe;padding:9px 18px;border-radius:999px;font-family:sans-serif;font-size:12px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,0.35);z-index:999999;transition:all .25s ease;border:1px solid #0053e2;pointer-events:none;";\n' +
       '        document.body.appendChild(t);\n' +
       '      }\n' +
       '      t.textContent = "⚡ " + msg;\n' +
@@ -5560,7 +5560,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
           : (d.promo
             ? '<span style="background:#10b981;color:#fff;font-size:10px;padding:2px 7px;border-radius:4px;font-weight:800;letter-spacing:0.04em">HOT PROMO</span>'
             : (d.premium
-              ? '<span style="background:#f59e0b;color:#1e1b4b;font-size:10px;padding:2px 7px;border-radius:4px;font-weight:800;letter-spacing:0.04em">PREMIUM</span>'
+              ? '<span style="background:#f59e0b;color:#0f172a;font-size:10px;padding:2px 7px;border-radius:4px;font-weight:800;letter-spacing:0.04em">PREMIUM</span>'
               : ''));
 
         var statusTag = avail
@@ -5586,7 +5586,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
           + '<div style="font-size:10px;color:var(--muted)">Perpanjangan normal</div>'
           + '</div>'
           + (avail
-            ? '<button type="button" onclick="window.buyDomain(\'' + esc(d.domain) + '\',\'' + d.priceUsd + '\', this)" style="height:32px;padding:0 14px;border-radius:5px;background:#0053e2;border:none;color:#ffffff;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;box-shadow:0 2px 6px rgba(79,70,229,0.25)"><span>Beli &amp; Hubungkan</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>'
+            ? '<button type="button" onclick="window.buyDomain(\'' + esc(d.domain) + '\',\'' + d.priceUsd + '\', this)" style="height:32px;padding:0 14px;border-radius:5px;background:#0053e2;border:none;color:#ffffff;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;box-shadow:0 2px 6px rgba(0, 83, 226,0.25)"><span>Beli &amp; Hubungkan</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>'
             : '<button type="button" disabled style="height:32px;padding:0 12px;border-radius:5px;background:var(--panel);border:1px solid var(--line);color:var(--muted);font-size:11.5px;font-weight:600;cursor:not-allowed">Tidak Tersedia</button>')
           + '</div>'
           + '</div>';
@@ -5869,7 +5869,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
 
       if (cData.readyToBuild) {
         actionBox += '<div style="margin-top:10px">'
-          + '<button type="button" onclick="window.handleConsultChip(\'🚀 Langsung Bangun Platform Sekarang\')" style="padding:8px 18px;background:#0053e2;color:#fff;border:none;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(79,70,229,0.3)">🚀 Langsung Bangun Platform Sekarang</button>'
+          + '<button type="button" onclick="window.handleConsultChip(\'🚀 Langsung Bangun Platform Sekarang\')" style="padding:8px 18px;background:#0053e2;color:#fff;border:none;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(0, 83, 226,0.3)">🚀 Langsung Bangun Platform Sekarang</button>'
           + '</div>';
       }
 
@@ -5941,7 +5941,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
       if (state.engineMode === 'totalum') {
         var gate = check24hInviteGate();
         if (!gate.allowed) {
-          p.msgs.push({ role: 'agent', text: gate.message, steps: [], actionHtml: '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><a href="home.html" style="padding:7px 14px;border-radius:8px;background:#6234EE;color:#fff;font-size:12px;font-weight:700;text-decoration:none">Ke /home &amp; Lengkapi Data &rarr;</a><a href="dashboard.html#kyc" style="padding:7px 14px;border-radius:8px;border:1px solid var(--line);color:var(--fg);font-size:12px;font-weight:600;text-decoration:none">Buka Dashboard</a></div>' });
+          p.msgs.push({ role: 'agent', text: gate.message, steps: [], actionHtml: '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><a href="home.html" style="padding:7px 14px;border-radius:8px;background:#0053e2;color:#fff;font-size:12px;font-weight:700;text-decoration:none">Ke /home &amp; Lengkapi Data &rarr;</a><a href="dashboard.html#kyc" style="padding:7px 14px;border-radius:8px;border:1px solid var(--line);color:var(--fg);font-size:12px;font-weight:600;text-decoration:none">Buka Dashboard</a></div>' });
           save();
           renderChat();
           return;
@@ -6004,7 +6004,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
     h += '<div onclick="window.toggleQueueCollapse()" style="padding:8px 12px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;background:color-mix(in srgb, var(--panel) 92%, var(--bg))">'
        + '<div style="display:flex;align-items:center;gap:8px">'
        + '<span style="font-size:12.5px;font-weight:700;color:var(--fg)">Queued Messages</span>'
-       + '<span style="font-size:11px;font-weight:800;background:rgba(99,102,241,0.12);color:#2563eb;padding:1px 7px;border-radius:12px">' + count + '</span>'
+       + '<span style="font-size:11px;font-weight:800;background:rgba(37, 99, 235,0.12);color:#2563eb;padding:1px 7px;border-radius:12px">' + count + '</span>'
        + '<span style="font-size:11.5px;color:var(--muted)">Sends after agent finishes working</span>'
        + '</div>'
        + '<button type="button" style="background:none;border:none;color:var(--muted);cursor:pointer;padding:2px;display:flex;align-items:center" aria-label="Toggle collapse">'
@@ -6247,7 +6247,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
     // Italic *text*
     out = out.replace(/(^|[^*])\*([^*]+)\*/g, '$1<em>$2</em>');
     // Inline code `code`
-    out = out.replace(/`([^`]+)`/g, '<code style="background:rgba(99,102,241,0.08);color:#0053e2;padding:1px 5px;border-radius:4px;font-size:12px;font-family:monospace">$1</code>');
+    out = out.replace(/`([^`]+)`/g, '<code style="background:rgba(37, 99, 235,0.08);color:#0053e2;padding:1px 5px;border-radius:4px;font-size:12px;font-family:monospace">$1</code>');
     return out;
   }
 
@@ -6259,7 +6259,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
       // Blockquotes with "> "
       if (p.indexOf('&gt;') === 0 || p.indexOf('>') === 0) {
         var cleanQuote = p.replace(/^(&gt;|>)\s*/gm, '');
-        return '<blockquote style="border-left:3px solid var(--accent);margin:6px 0;padding:5px 12px;background:rgba(99,102,241,0.05);border-radius:0 8px 8px 0;font-size:12.5px;color:var(--fg)">' + formatChatInline(cleanQuote) + '</blockquote>';
+        return '<blockquote style="border-left:3px solid var(--accent);margin:6px 0;padding:5px 12px;background:rgba(37, 99, 235,0.05);border-radius:0 8px 8px 0;font-size:12.5px;color:var(--fg)">' + formatChatInline(cleanQuote) + '</blockquote>';
       }
       return '<p style="margin:4px 0">' + formatChatInline(p).replace(/\n/g, '<br>') + '</p>';
     }).join('');
@@ -6569,7 +6569,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         '  <style>body { font-family: "Plus Jakarta Sans", sans-serif; }</style>\n' +
         '</head>\n<body class="min-h-screen bg-slate-50 text-slate-800 flex items-center justify-center p-6">\n' +
         '  <div class="max-w-md w-full bg-white rounded-2xl shadow-lg border border-slate-200/80 p-8 text-center space-y-4">\n' +
-        '    <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl font-bold">⚡</div>\n' +
+        '    <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl font-bold">⚡</div>\n' +
         '    <h2 class="text-xl font-bold text-slate-900">' + projTitle + '</h2>\n' +
         '    <p class="text-sm text-slate-500">Ketik instruksi di chat untuk mulai membuat aplikasi Anda dengan Claude Sonnet 5.5 Managed Agent.</p>\n' +
         '  </div>\n' +

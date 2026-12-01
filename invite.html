@@ -9,15 +9,15 @@
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --bg-outer: #EAE6FB;
+  --bg-outer: #eff6ff;
   --surface: #FFFFFF;
-  --surface-soft: #F7F7FC;
+  --surface-soft: #f8fafc;
   --rail-blue: #0053e2;
   --rail-blue-deep: #003ea8;
-  --ink: #171726;
-  --ink-2: #5A5B6E;
-  --muted: #8E90A6;
-  --border: #ECECF4;
+  --ink: #0f172a;
+  --ink-2: #475569;
+  --muted: #64748b;
+  --border: #e2e8f0;
   --accent: #0053e2;
   --success: #047857;
   --radius-xl: 28px;
@@ -42,7 +42,7 @@ html, body {
   margin: 22px auto;
   background: var(--surface);
   border-radius: 32px;
-  box-shadow: 0 26px 70px rgba(82,35,219,0.14);
+  box-shadow: 0 26px 70px rgba(0, 62, 168,0.14);
   display: grid;
   grid-template-columns: 82px minmax(0,1fr);
   min-height: calc(100vh - 44px);
@@ -185,7 +185,7 @@ html, body {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  box-shadow: 0 4px 24px rgba(101,52,242,0.08);
+  box-shadow: 0 4px 24px rgba(0, 83, 226,0.08);
   overflow: hidden;
   max-width: 680px;
 }
@@ -232,7 +232,7 @@ html, body {
 .code-input::placeholder { color: var(--muted); font-size: 13px; }
 .code-input:focus {
   border-color: var(--rail-blue);
-  box-shadow: 0 0 0 3px rgba(101,52,242,0.12);
+  box-shadow: 0 0 0 3px rgba(0, 83, 226,0.12);
   background: #fff;
 }
 .btn-verify {
@@ -243,7 +243,7 @@ html, body {
   font-size: 13px; letter-spacing: 0.03em;
   cursor: pointer; white-space: nowrap;
   transition: background 0.15s, transform 0.1s;
-  box-shadow: 0 4px 14px rgba(101,52,242,0.3);
+  box-shadow: 0 4px 14px rgba(0, 83, 226,0.3);
 }
 .btn-verify:hover { background: var(--rail-blue-deep); transform: translateY(-1px); }
 .btn-verify:active { transform: translateY(0); }
@@ -301,7 +301,7 @@ html, body {
   text-decoration: none; cursor: pointer;
   transition: background 0.15s;
 }
-.btn-contact:hover { background: #EFEBFF; }
+.btn-contact:hover { background: #eff6ff; }
 
 /* ── Back link ── */
 .back-link {
@@ -315,7 +315,7 @@ html, body {
 /* ── Loading Overlay ── */
 .modal-overlay {
   position: fixed; inset: 0; z-index: 9999;
-  background: rgba(234,230,251,0.75);
+  background: rgba(239, 246, 255,0.75);
   backdrop-filter: blur(6px);
   display: none; align-items: center; justify-content: center;
 }
@@ -325,7 +325,7 @@ html, body {
   border-radius: var(--radius-xl);
   padding: 36px 40px;
   text-align: center;
-  box-shadow: 0 20px 60px rgba(82,35,219,0.15);
+  box-shadow: 0 20px 60px rgba(0, 62, 168,0.15);
   max-width: 340px; width: 90%;
 }
 .modal-spinner {
@@ -473,7 +473,7 @@ html, body {
           Back to product selection
         </a>
 
-        <div style="border-top:1px solid #ECECF4;padding-top:16px;text-align:center;position:relative;z-index:10"><a href="home.html" onclick="localStorage.setItem('runnerflo_invite_status',JSON.stringify({skipped:true,skippedAt:new Date().toISOString()}))" style="font-size:13px;color:#8E90A6;text-decoration:underline;text-underline-offset:3px;cursor:pointer;display:inline-block;padding:4px 8px;">Skip for now — continue to dashboard →</a></div>
+        <div style="border-top:1px solid #e2e8f0;padding-top:16px;text-align:center;position:relative;z-index:10"><a href="home.html" onclick="localStorage.setItem('runnerflo_invite_status',JSON.stringify({skipped:true,skippedAt:new Date().toISOString()}))" style="font-size:13px;color:#64748b;text-decoration:underline;text-underline-offset:3px;cursor:pointer;display:inline-block;padding:4px 8px;">Skip for now — continue to dashboard →</a></div>
 
       </div>
     </div>
