@@ -1497,6 +1497,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
       <a href="catalog.html" onclick="closeMobMenu()">Runnerflo Warehouse</a>
       <a href="ui-select.html" onclick="closeMobMenu()">Storefront UI</a>
       <a href="ai-select.html" onclick="closeMobMenu()">Choose AI</a>
+      <a href="flow-engine.html" onclick="closeMobMenu()">Flow Engine UI</a>
       <a href="Agent%20Workspace.html" onclick="closeMobMenu()">Agent Workspace</a>
       <a href="#ide" onclick="closeMobMenu()">10,284+ Ideas</a>
       <a href="#contact" class="mob-cta" onclick="closeMobMenu()">Get Started &rarr;</a>
@@ -2817,22 +2818,17 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el))}catch(e){document.d
   var fsProgressText = document.getElementById('fsProgressText');
   var progressTimer = null;
 
-  function openFullscreen(box) {
-    var url = box.getAttribute('data-src') || box.getAttribute('data-url');
-    var thumb = (box.querySelector('.game-box-thumb') || {}).src || '';
-    var title = (box.querySelector('.game-box-title-bar') || {}).innerText || 'Interactive Asset';
-    var tag = (box.querySelector('.game-box-tag') || {}).innerText || 'Live Preview';
-
+  function openFullscreenUrl(url, title, tag, thumb, onLoaded) {
     if (!url) return;
 
     isFsActive = true;
     document.body.classList.add('fs-view-active');
 
     // Set info & tab link
-    if (fsTitle) fsTitle.innerText = title;
-    if (fsTag) fsTag.innerText = tag;
+    if (fsTitle) fsTitle.innerText = title || 'Interactive Preview';
+    if (fsTag) fsTag.innerText = tag || 'Live Preview';
     if (fsOpenTab) fsOpenTab.href = url;
-    if (fsLoadingTitle) fsLoadingTitle.innerText = 'Loading ' + title + '...';
+    if (fsLoadingTitle) fsLoadingTitle.innerText = 'Loading ' + (title || 'Preview') + '...';
     if (fsLoadingBg && thumb) fsLoadingBg.src = thumb;
 
     // Reset & Animate Progress Bar
@@ -2860,12 +2856,24 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el))}catch(e){document.d
         if (progressTimer) clearInterval(progressTimer);
         if (fsProgressBar) fsProgressBar.style.width = '100%';
         if (fsProgressText) fsProgressText.innerText = '100%';
+        if (typeof onLoaded === 'function') {
+          try { onLoaded(fsIframe); } catch (e) {}
+        }
         setTimeout(function(){
           if (fsLoading) fsLoading.classList.add('is-hidden');
         }, 300);
       };
       fsIframe.src = url;
     }
+  }
+  window.rfOpenFullscreenUrl = openFullscreenUrl;
+
+  function openFullscreen(box) {
+    var url = box.getAttribute('data-src') || box.getAttribute('data-url');
+    var thumb = (box.querySelector('.game-box-thumb') || {}).src || '';
+    var title = (box.querySelector('.game-box-title-bar') || {}).innerText || 'Interactive Asset';
+    var tag = (box.querySelector('.game-box-tag') || {}).innerText || 'Live Preview';
+    openFullscreenUrl(url, title, tag, thumb);
   }
 
   function closeFullscreen() {
@@ -3330,6 +3338,387 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el))}catch(e){document.d
   });
   if(backdrop) backdrop.addEventListener('click', window.closeMobMenu);
   document.addEventListener('keydown', function(e){ if(e.key==='Escape') window.closeMobMenu(); });
+})();
+</script>
+
+<!-- Floating Quick Preview Launcher: Gabungan SaaS + Chat AI & UI/UX Toko -->
+<style>
+#rfFloatingPreviewRoot {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 100020;
+  font-family: 'Archivo', system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+body.fs-view-active #rfFloatingPreviewRoot {
+  display: none !important;
+}
+.rf-fab-panel {
+  width: min(390px, calc(100vw - 28px));
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 18px;
+  box-shadow: 0 24px 56px rgba(15, 23, 42, 0.28);
+  overflow: hidden;
+  display: none;
+  flex-direction: column;
+}
+.rf-fab-panel.open {
+  display: flex;
+  animation: rfFabIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes rfFabIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.rf-fab-head {
+  background: #003ea8;
+  color: #ffffff;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.rf-fab-head-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.rf-fab-head-sub {
+  font-size: 11px;
+  color: #dbeafe;
+  margin-top: 2px;
+}
+.rf-fab-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.28);
+  background: rgba(255,255,255,0.14);
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.rf-fab-close:hover { background: rgba(255,255,255,0.25); }
+.rf-fab-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #f8fafc;
+}
+.rf-fp-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.rf-fp-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rf-fp-thumb {
+  width: 68px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+  object-position: top center;
+  border: 1px solid #e2e8f0;
+  background: #f1f5f9;
+  flex-shrink: 0;
+}
+.rf-fp-meta {
+  min-width: 0;
+  flex: 1;
+}
+.rf-fp-kicker {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0053e2;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+.rf-fp-kicker.warn {
+  color: #92400e;
+  background: #fef3c7;
+  border-color: #fcd34d;
+}
+.rf-fp-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rf-fp-sub {
+  font-size: 11.5px;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rf-fp-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.rf-fp-btn-pri {
+  flex: 1;
+  min-width: 150px;
+  border: none;
+  background: #0053e2;
+  color: #ffffff;
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s;
+}
+.rf-fp-btn-pri:hover { background: #003ea8; }
+.rf-fp-btn-sec {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  padding: 7px 10px;
+  border-radius: 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.rf-fp-btn-sec:hover { border-color: #0f172a; color: #0f172a; }
+.rf-fab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1.5px solid rgba(255,255,255,0.22);
+  background: linear-gradient(135deg, #0053e2 0%, #003ea8 100%);
+  color: #ffffff;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 14px 34px rgba(0, 62, 168, 0.42), 0 0 0 3px rgba(0, 83, 226, 0.18);
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.rf-fab-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(0, 62, 168, 0.52), 0 0 0 4px rgba(0, 83, 226, 0.25);
+}
+.rf-fab-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 8px #4ade80;
+  flex-shrink: 0;
+}
+.rf-fab-pill {
+  background: rgba(255,255,255,0.18);
+  color: #ffffff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+@media (max-width: 600px) {
+  #rfFloatingPreviewRoot { right: 14px; bottom: 14px; }
+  .rf-fab-btn { padding: 11px 14px; font-size: 12px; gap: 8px; }
+}
+</style>
+
+<div id="rfFloatingPreviewRoot">
+  <div class="rf-fab-panel" id="rfFloatingPreviewPanel" role="dialog" aria-label="Preview Pilihan SaaS + Chat AI dan UI Toko">
+    <div class="rf-fab-head">
+      <div>
+        <div class="rf-fab-head-title">Preview Desain Pilihan Anda</div>
+        <div class="rf-fab-head-sub">Buka langsung UI/UX Toko &amp; Gabungan SaaS + Chat AI</div>
+      </div>
+      <button type="button" class="rf-fab-close" id="rfFloatingCloseBtn" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="rf-fab-body" id="rfFloatingPanelBody"></div>
+  </div>
+  <button type="button" class="rf-fab-btn" id="rfFloatingPreviewFab" aria-expanded="false" aria-controls="rfFloatingPreviewPanel">
+    <span class="rf-fab-dot" aria-hidden="true"></span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+    <span>Preview SaaS+AI &amp; UI Toko</span>
+    <span class="rf-fab-pill" id="rfFabCountBadge">2</span>
+  </button>
+</div>
+
+<script>
+(function(){
+  var fab = document.getElementById('rfFloatingPreviewFab');
+  var panel = document.getElementById('rfFloatingPreviewPanel');
+  var closeBtn = document.getElementById('rfFloatingCloseBtn');
+  var bodyEl = document.getElementById('rfFloatingPanelBody');
+  var badgeEl = document.getElementById('rfFabCountBadge');
+  if (!fab || !panel || !bodyEl) return;
+
+  function escHtml(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  function readState() {
+    var flow = null, ui = null, store = null;
+    try { flow = JSON.parse(localStorage.getItem('runnerflo_flow_choice') || 'null'); } catch(e){}
+    try { ui = JSON.parse(localStorage.getItem('runnerflo_ui_choice') || 'null'); } catch(e){}
+    try { store = JSON.parse(localStorage.getItem('runnerflo_store_config') || 'null'); } catch(e){}
+    return { flow: flow, ui: ui, store: store };
+  }
+
+  function syncProductsToIframe(frameEl) {
+    try {
+      var st = readState();
+      var items = (st.store && Array.isArray(st.store.items)) ? st.store.items : [];
+      if (items.length && frameEl && frameEl.contentWindow) {
+        var mapped = items.map(function(it){
+          var price = Number(it.priceUSD || it.price || 15);
+          return {
+            id: it.id,
+            title: it.title,
+            category: it.category || 'Export',
+            costPrice: price,
+            retailPrice: Number(it.retailPriceUSD || it.suggestedRetail || price * 2.4),
+            qty: Number(it.qty || 1),
+            image: it.image
+          };
+        });
+        frameEl.contentWindow.postMessage({ type: 'RF_SYNC_PRODUCTS', items: mapped }, '*');
+      }
+    } catch(e){}
+  }
+
+  function renderPanel() {
+    var st = readState();
+    var hasFlow = Boolean(st.flow && st.flow.landingTemplate && st.flow.chatAgent);
+    var hasUi = Boolean(st.ui && st.ui.templateUrl);
+    var readyCnt = (hasFlow ? 1 : 0) + (hasUi ? 1 : 0);
+    if (badgeEl) badgeEl.textContent = readyCnt > 0 ? (readyCnt + ' Dipilih') : 'Demo';
+
+    // 1. Flow Engine combined SaaS + AI Chat UI
+    var pairedUrl = hasFlow
+      ? (st.flow.pairedUrl || (st.flow.landingTemplate.previewUrl + '?agent=' + encodeURIComponent(st.flow.chatAgent.id) + '&template=' + encodeURIComponent(st.flow.landingTemplate.id)))
+      : '/templates/talentpulse.html?agent=nara&template=talentpulse';
+    var flowTitle = hasFlow
+      ? (st.flow.landingTemplate.word + ' × ' + st.flow.chatAgent.word)
+      : 'Talent AI × Nara UI (Default Demo)';
+    var flowThumb = hasFlow
+      ? (st.flow.landingTemplate.previewImage || '/template-previews/talentpulse.png')
+      : '/template-previews/talentpulse.png';
+    var chatOnlyUrl = hasFlow
+      ? (st.flow.chatAgent.url + '?template=' + encodeURIComponent(st.flow.landingTemplate.id))
+      : '/ai-agents/nara-chat.html?template=talentpulse';
+
+    // 2. Storefront UI
+    var uiUrl = hasUi ? st.ui.templateUrl : 'ui-templates/gocart.html';
+    var uiName = hasUi ? st.ui.name : 'GoCart Multi-Vendor UI (Default)';
+    var uiThumb = hasUi ? (st.ui.screenshot || 'assets/ui-previews/gocart.png') : 'assets/ui-previews/gocart.png';
+    var itemCnt = (st.store && st.store.items) ? st.store.items.length : 0;
+
+    bodyEl.innerHTML =
+      '<div class="rf-fp-card">' +
+        '<div class="rf-fp-top">' +
+          '<img class="rf-fp-thumb" src="' + escHtml(flowThumb) + '" alt="SaaS + Chat AI">' +
+          '<div class="rf-fp-meta">' +
+            '<span class="rf-fp-kicker ' + (hasFlow ? '' : 'warn') + '">' + (hasFlow ? '✓ SaaS + Chat AI Terpilih' : 'Belum Dipilih · Demo') + '</span>' +
+            '<div class="rf-fp-name" title="' + escHtml(flowTitle) + '">' + escHtml(flowTitle) + '</div>' +
+            '<div class="rf-fp-sub">Gabungan Template SaaS &amp; AI Chat UI</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="rf-fp-actions">' +
+          '<button type="button" class="rf-fp-btn-pri" id="rfOpenFlowFs">&#9654; Preview Gabungan</button>' +
+          '<a class="rf-fp-btn-sec" href="' + escHtml(chatOnlyUrl) + '" target="_blank" rel="noopener">Chat AI &#8599;</a>' +
+          '<a class="rf-fp-btn-sec" href="flow-engine.html">Ubah</a>' +
+        '</div>' +
+      '</div>' +
+      '<div class="rf-fp-card">' +
+        '<div class="rf-fp-top">' +
+          '<img class="rf-fp-thumb" src="' + escHtml(uiThumb) + '" alt="UI Toko">' +
+          '<div class="rf-fp-meta">' +
+            '<span class="rf-fp-kicker ' + (hasUi ? '' : 'warn') + '">' + (hasUi ? '✓ UI/UX Toko Terpilih' : 'Belum Dipilih · Demo') + '</span>' +
+            '<div class="rf-fp-name" title="' + escHtml(uiName) + '">' + escHtml(uiName) + '</div>' +
+            '<div class="rf-fp-sub">' + (itemCnt > 0 ? (itemCnt + ' Barang Warehouse Terpasang') : 'Etalase Toko Warehouse') + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="rf-fp-actions">' +
+          '<button type="button" class="rf-fp-btn-pri" id="rfOpenStoreFs">&#9654; Preview UI Toko</button>' +
+          '<a class="rf-fp-btn-sec" href="' + escHtml(uiUrl) + '" target="_blank" rel="noopener">Tab Baru &#8599;</a>' +
+          '<a class="rf-fp-btn-sec" href="ui-select.html">Ubah</a>' +
+        '</div>' +
+      '</div>';
+
+    var btnFlow = document.getElementById('rfOpenFlowFs');
+    var btnStore = document.getElementById('rfOpenStoreFs');
+    if (btnFlow) {
+      btnFlow.onclick = function () {
+        togglePanel(false);
+        if (typeof window.rfOpenFullscreenUrl === 'function') {
+          window.rfOpenFullscreenUrl(pairedUrl, flowTitle, 'Gabungan Template SaaS + AI Chat', flowThumb);
+        } else {
+          window.open(pairedUrl, '_blank', 'noopener');
+        }
+      };
+    }
+    if (btnStore) {
+      btnStore.onclick = function () {
+        togglePanel(false);
+        if (typeof window.rfOpenFullscreenUrl === 'function') {
+          window.rfOpenFullscreenUrl(uiUrl, uiName, 'UI/UX Toko Warehouse', uiThumb, syncProductsToIframe);
+        } else {
+          window.open(uiUrl, '_blank', 'noopener');
+        }
+      };
+    }
+  }
+
+  function togglePanel(forceOpen) {
+    var willOpen = typeof forceOpen === 'boolean' ? forceOpen : !panel.classList.contains('open');
+    if (willOpen) renderPanel();
+    panel.classList.toggle('open', willOpen);
+    fab.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+  }
+
+  fab.addEventListener('click', function (e) {
+    e.stopPropagation();
+    togglePanel();
+  });
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      togglePanel(false);
+    });
+  }
+  panel.addEventListener('click', function (e) { e.stopPropagation(); });
+  document.addEventListener('click', function () { togglePanel(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') togglePanel(false); });
+
+  renderPanel();
 })();
 </script>
 </body>
