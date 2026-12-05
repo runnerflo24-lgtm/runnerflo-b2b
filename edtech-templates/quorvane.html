@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QUORVANE — Build AI Boldly</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080b16;--fg:#eef1ff;--mut:#8b93b3;--acc:#b8ff5a;--acc2:#7a5cff;--line:#1c2240;--card:#0f1428;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#080b16;--fg:#eef1ff}}
+:root[data-theme="dark"]{--bg:#080b16;--fg:#eef1ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:400 15px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.disp{font-family:Unbounded,Inter,sans-serif;font-weight:700;letter-spacing:-.02em}
+section{position:relative;padding:120px 6vw}
+.tiny{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+/* nav */
+nav{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:0 5vw}
+.logo{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:var(--card);color:var(--acc);font-size:18px}
+.pill{display:flex;gap:4px;padding:5px;border-radius:12px;background:rgba(15,20,40,.75);backdrop-filter:blur(12px);border:1px solid var(--line)}
+.pill a{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg);text-decoration:none;padding:8px 14px;border-radius:8px}
+.pill a:first-child{background:var(--acc);color:#0a0d18}
+.btn{font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);padding:11px 18px;border-radius:10px;color:var(--fg);text-decoration:none;background:transparent;cursor:pointer;font-family:inherit}
+.btn.f{background:var(--acc);color:#0a0d18;border-color:var(--acc)}
+/* hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:110px}
+.wm{font-size:clamp(44px,13vw,190px);line-height:1;display:flex;overflow:hidden;padding:0 .05em}
+.wm span{display:inline-block;transform:translateY(110%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{transform:none}}
+.thumbs{display:flex;gap:12px;margin:34px 0 26px;flex-wrap:wrap;justify-content:center}
+.thumbs i{width:clamp(64px,9vw,120px);aspect-ratio:1.25;border-radius:10px;animation:fl 5s ease-in-out infinite}
+.thumbs i:nth-child(even){animation-delay:-2.5s}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.avail{display:flex;gap:18px;align-items:center}
+.avail b{width:7px;height:7px;border-radius:50%;background:var(--acc);display:inline-block;margin-right:8px;animation:pl 1.6s infinite}
+@keyframes pl{50%{opacity:.25}}
+.side{position:absolute;top:50%;font-size:10px;letter-spacing:.2em;color:var(--mut);writing-mode:vertical-rl}
+/* art */
+.a1{background:radial-gradient(circle at 30% 30%,#ff7a59,transparent 45%),radial-gradient(circle at 75% 70%,#7a5cff,#1a1040)}
+.a2{background:conic-gradient(from 40deg,#b8ff5a,#0e3d3a,#b8ff5a)}
+.a3{background:linear-gradient(135deg,#ffd166 0 40%,#ef476f 40% 70%,#26133f 70%)}
+.a4{background:radial-gradient(circle at 50% 120%,#4cc9f0,#101a45 60%)}
+.a5{background:repeating-linear-gradient(60deg,#7a5cff 0 14px,#2b1a78 14px 28px)}
+.a6{background:radial-gradient(circle at 70% 30%,#b8ff5a 0 18%,transparent 19%),linear-gradient(#152a52,#0a1226)}
+/* trust */
+.trust{padding:60px 0;text-align:center;border-top:1px solid var(--line)}
+.mq{overflow:hidden;white-space:nowrap;margin-top:22px}
+.mq div{display:inline-block;animation:mq 30s linear infinite}
+.mq span{font-family:Unbounded;font-size:20px;color:var(--mut);margin:0 34px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* reveal text */
+.rev{min-height:80vh;display:flex;align-items:center;justify-content:center;text-align:center}
+.rev h2{font-size:clamp(26px,5vw,64px);max-width:980px;line-height:1.15}
+.rev h2 span{opacity:.15;transition:opacity .4s}
+.rev h2 span.on{opacity:1}
+/* mentor */
+.mentor{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;min-height:90vh}
+.mentor h2{font-size:clamp(34px,6vw,84px);color:var(--acc)}
+.mentor p{color:var(--mut);max-width:380px;margin-left:auto}
+.bar{margin-top:30px;height:150px;border-radius:14px;margin-left:auto;max-width:380px}
+/* paths */
+.pt{text-align:center;font-size:clamp(48px,11vw,150px);display:flex;justify-content:center;padding:60px 0 40px}
+.pt span{display:inline-block;animation:wv 2.4s ease-in-out infinite}
+@keyframes wv{50%{transform:translateY(-.16em) rotate(-6deg)}}
+.stack{display:flex;flex-direction:column;gap:26px;padding:0 3vw 80px}
+.card{height:min(52vw,420px);border-radius:16px;overflow:hidden;position:relative;transform:perspective(1200px) rotateX(var(--r,0deg)) skewY(var(--s,0deg));transition:transform .15s linear}
+.card .m{position:absolute;inset:0;display:flex;align-items:center;white-space:nowrap}
+.card .m div{animation:mq 14s linear infinite;font:700 clamp(32px,6vw,72px) Unbounded;color:#fff;mix-blend-mode:difference}
+.card .m.r div{animation-direction:reverse}
+.card .m div span{margin:0 .4em}
+/* pricing */
+.plan{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:30px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:40px}
+.plan h3{font-size:44px}.plan ul{list-style:none;padding:0;display:grid;gap:10px}
+.plan li:before{content:"◆";color:var(--acc);margin-right:10px;font-size:10px}
+.sec-t{font-size:clamp(28px,5vw,64px);text-align:center;margin-bottom:50px}
+/* journal */
+.jr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;max-width:1000px;margin:0 auto}
+.jr div i{display:block;aspect-ratio:1.5;border-radius:14px;margin-bottom:14px;transition:transform .4s}
+.jr div:hover i{transform:scale(.97) rotate(-1deg)}
+/* faq */
+.faq{max-width:760px;margin:0 auto}
+.q{border-bottom:1px solid var(--line);padding:22px 0;cursor:pointer}
+.q h4{font:500 17px Inter;display:flex;justify-content:space-between}
+.q p{max-height:0;overflow:hidden;color:var(--mut);transition:max-height .4s,margin .4s}
+.q.o p{max-height:120px;margin-top:12px}.q.o h4 b{transform:rotate(45deg)}
+.q h4 b{transition:transform .3s;color:var(--acc)}
+/* cta */
+.cta{height:100vh;min-height:560px;overflow:hidden;padding:0;display:flex;align-items:center;justify-content:center}
+.cols{position:absolute;inset:-10% 0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;opacity:.55}
+.cols div{display:grid;gap:10px;animation:cd 18s linear infinite alternate}
+.cols div:nth-child(even){animation-direction:alternate-reverse}
+.cols i{height:34vh;border-radius:10px}
+@keyframes cd{from{transform:translateY(-12%)}to{transform:translateY(12%)}}
+.cta h2{position:relative;font-size:clamp(28px,5.5vw,72px);text-align:center;text-shadow:0 4px 40px #000}
+/* footer */
+footer{padding:60px 6vw 40px;border-top:1px solid var(--line);display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:30px}
+footer h5{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:14px;font-weight:500}
+footer a{display:block;color:var(--fg);text-decoration:none;margin-bottom:8px;font-size:13px}
+.copy{grid-column:1/-1;display:flex;justify-content:space-between;color:var(--mut);font-size:12px;flex-wrap:wrap;gap:8px}
+@media(max-width:760px){.mentor,.plan{grid-template-columns:1fr}.mentor p,.bar{margin:0}footer{grid-template-columns:1fr 1fr}.pill a:nth-child(n+3),.side{display:none}.cols{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.wm span{transform:none}}
+</style></head><body>
+<nav><div class="logo">✦</div><div class="pill"><a href="#top">Home</a><a href="#paths">Paths</a><a href="#plan">Plans</a><a href="#journal">Journal</a></div><a class="btn" href="#join">Join Now</a></nav>
+
+<section class="hero" id="top">
+<span class="side" style="left:3vw">GPU TIER — LIVE</span><span class="side" style="right:3vw">01 / 06</span>
+<h1 class="wm" id="wm"></h1>
+<div class="thumbs"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i><i class="a5"></i><i class="a6"></i></div>
+<div class="avail tiny"><span><b></b>Seats Open</span><span>Starts October 14</span></div>
+<div data-rf-hero-chat data-align="center" data-theme="dark" data-compact="true" data-max-width="620px" data-placeholder="Describe the GPU-accelerated AI workflow or app to build…" data-status="Attach workflow diagram or UI mockup" style="position:relative;z-index:4;padding:0 16px"></div>
+</section>
+
+<div class="trust"><p class="tiny">Trusted by 48,000+ builders at</p>
+<div class="mq"><div id="logos"></div></div></div>
+
+<section class="rev"><h2 id="rev">Knowledge should change your Monday, not just your résumé. We build habits that stick.</h2></section>
+
+<section class="mentor"><h2>Architecture support</h2><div><p>Every team is paired with a production operator who reviews live workflows, unblocks implementation decisions, and keeps delivery moving from first run to deployment day.</p><div class="bar a4"></div></div></section>
+
+<section id="paths" style="padding-bottom:0"><div class="pt disp" id="pt"></div></section>
+<div class="stack">
+<div class="card a1"><div class="m"><div class="mm"></div></div></div>
+<div class="card a2"><div class="m r"><div class="mm"></div></div></div>
+<div class="card a3"><div class="m"><div class="mm"></div></div></div>
+<div class="card a5"><div class="m r"><div class="mm"></div></div></div>
+</div>
+
+<section id="plan"><p class="tiny" style="text-align:center;margin-bottom:14px">Simple pricing</p><h2 class="sec-t">One Plan. Everything Inside.</h2>
+<div class="plan"><div><span class="tiny">Full Access</span><h3>$249<small style="font-size:14px;color:var(--mut)"> /month</small></h3><ul style="margin:22px 0"><li>Unlimited implementation sessions</li><li>Weekly dedicated AI tuning</li><li>Workflow architecture reviews</li></ul><a class="btn f" href="#join">Get Started</a></div>
+<ul style="align-content:center"><li>Cancel anytime, no penalty</li><li>Production-ready blueprints</li><li>Private operator community</li><li>Persistent run history</li></ul></div></section>
+
+<section id="journal"><h2 class="sec-t">From The Journal</h2>
+<div class="jr"><div><i class="a6"></i><h3 style="font-size:17px">How to Validate an AI Workflow in 30 Days</h3><p class="tiny">Guide · 6 min</p></div><div><i class="a3"></i><h3 style="font-size:17px">Building API Products Customers Remember</h3><p class="tiny">Operations · 8 min</p></div><div><i class="a2"></i><h3 style="font-size:17px">Why Shared Workspaces Beat Solo Experiments</h3><p class="tiny">Insight · 5 min</p></div></div></section>
+
+<section><h2 class="sec-t">FAQ</h2><div class="faq" id="faq"></div></section>
+
+<section class="cta" id="join"><div class="cols" id="cols"></div><h2 class="disp">Start Your Journey Today!</h2></section>
+
+<footer><div><div class="logo" style="margin-bottom:14px">✦</div><p style="color:var(--mut);max-width:220px;font-size:13px">Practical AI automation for people who like to build things.</p></div>
+<div><h5>Explore</h5><a href="#top">Home</a><a href="#paths">Paths</a><a href="#plan">Plans</a></div>
+<div><h5>Read</h5><a href="#journal">Journal</a><a href="#journal">Guides</a><a href="#faq">Help</a></div>
+<div><h5>Company</h5><a href="#join">Contact</a><a href="#join">Careers</a><a href="#join">Press</a></div>
+<div><h5>Follow</h5><a href="#top">Instagram</a><a href="#top">YouTube</a><a href="#top">LinkedIn</a></div>
+<div class="copy"><span>© 2026 Quorvane. All rights reserved.</span><span>Crafted with care</span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+"QUORVANE".split("").forEach((c,i)=>{const s=document.createElement("span");s.textContent=c;s.style.animationDelay=i*.07+"s";$("#wm").append(s)});
+$("#wm").insertAdjacentHTML("beforeend",'<sup style="font-size:.18em;align-self:flex-start;margin-top:.4em">®</sup>');
+"PATHS".split("").forEach((c,i)=>{const s=document.createElement("span");s.textContent=c;s.style.animationDelay=i*.15+"s";$("#pt").append(s)});
+const lg=["Northfield","Lumen&Co","Paxton","Helio","Brightwave","Marlow","Tessera","Oakridge"].map(x=>`<span>${x}</span>`).join("");$("#logos").innerHTML=lg+lg;
+["Design","Data","Code","Growth"].forEach((w,i)=>{});
+const words=[["Design","Craft","Create"],["Data","Decide","Discover"],["Code","Ship","Iterate"],["Growth","Lead","Launch"]];
+document.querySelectorAll(".mm").forEach((el,i)=>{const t=words[i].map(w=>`<span>${w}</span>`).join("");el.innerHTML=t+t+t+t});
+const r=$("#rev");r.innerHTML=r.textContent.split(" ").map(w=>`<span>${w}</span>`).join(" ");
+const rs=[...r.children];
+const faq=[["Do I need prior AI experience?","No. Start with a blueprint and expand it as your production needs grow."],["How much time is required?","Most teams start with a few focused hours per week, then automate repeatable work."],["Are sessions live or recorded?","Both. Implementation sessions run weekly and each one is recorded."],["Can I switch plans?","Yes, you can move between plans as your workload changes."]];
+$("#faq").innerHTML=faq.map(f=>`<div class="q"><h4>${f[0]}<b>+</b></h4><p>${f[1]}</p></div>`).join("");
+document.querySelectorAll(".q").forEach(q=>q.onclick=()=>q.classList.toggle("o"));
+const ar=["a1","a2","a3","a4","a5","a6"];
+$("#cols").innerHTML=[0,1,2,3].map(c=>`<div>${[0,1,2,3].map(k=>`<i class="${ar[(c*2+k)%6]}"></i>`).join("")}</div>`).join("");
+const cards=[...document.querySelectorAll(".card")];
+function tick(){const h=innerHeight;
+ rs.forEach(s=>{const b=s.getBoundingClientRect();s.classList.toggle("on",b.top<h*.68)});
+ cards.forEach(c=>{const b=c.getBoundingClientRect();const p=(b.top+b.height/2-h/2)/h;c.style.setProperty("--r",(p*10)+"deg");c.style.setProperty("--s",(p*-3)+"deg")})}
+addEventListener("scroll",tick,{passive:true});tick();
+</script><script src="/template-hero-chat.js" defer></script></body></html>

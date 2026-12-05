@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunorive — Applied AI Invention Lab</title>
+<meta name="description" content="Lunorive — Applied AI Invention Lab">
+<style>
+:root{
+  --paper:#eeeee9;--paper2:#e4e4de;--ink:#0b0d0d;--muted:#72756e;--line:rgba(11,13,13,.14);
+  --white:#f8f8f3;--orange:#ff6546;--green:#173a32;--acid:#d7ff53;--violet:#a995ff;--blue:#9bcfff;
+  --dark:#0a0c0c;--max:1260px;--ease:cubic-bezier(.2,.82,.2,1)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;letter-spacing:-.025em}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.wrap{width:min(calc(100% - 30px),var(--max));margin:auto}
+.eyebrow{font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:#74766f}
+.mini{font-size:8px;line-height:1.4}.muted{color:var(--muted)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+/* NAV */
+header{position:absolute;inset:0 0 auto 0;z-index:30;padding:13px 0}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.brand{font-size:10px;font-weight:800;letter-spacing:-.05em}
+.brand i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--orange);margin-right:4px}
+.navlinks{display:flex;gap:19px;font-size:8px;color:#666961}
+.navlinks a:hover{color:#111}
+.nav-right{justify-self:end;display:flex;gap:8px;align-items:center}
+.nav-status{font-size:7px;color:#777970;border-bottom:1px solid var(--line);padding-bottom:2px}
+.nav-cta{background:#090b0b;color:#fff;border-radius:3px;padding:8px 12px;font-size:8px}
+
+/* HERO */
+.hero{min-height:840px;position:relative;display:flex;align-items:center;padding:88px 0 30px}
+.hero-grid{display:grid;grid-template-columns:1fr 1.03fr;gap:42px;align-items:center}
+.hero-words{padding-top:12px}
+.hero-kicker{display:flex;align-items:center;gap:7px;margin-bottom:16px}
+.hero-kicker i{width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.hero-title{font-size:clamp(56px,8.2vw,116px);line-height:.78;letter-spacing:-.10em;margin:0;max-width:620px}
+.hero-title .line{display:block}
+.hero-title .thin{font-weight:400}
+.hero-title .accent{color:var(--orange);position:relative}
+.hero-title .accent:after{content:"";position:absolute;left:0;right:7%;bottom:-3px;height:6px;background:var(--orange);transform:skewX(-20deg);opacity:.2}
+.hero-under{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end;max-width:650px;border-top:1px solid var(--line);padding-top:12px;margin-top:32px}
+.hero-under p{margin:0;color:#686a63;font-size:10px;line-height:1.5;max-width:320px}
+.hero-cta{background:var(--orange);color:#fff;border-radius:999px;padding:10px 15px;font-size:8px;font-weight:700}
+.hero-visual{height:520px;position:relative}
+.command-shell{
+  position:absolute;inset:36px 28px 40px 12px;border:1px solid rgba(11,13,13,.18);background:#f7f7f2;
+  box-shadow:22px 24px 70px rgba(0,0,0,.08);overflow:hidden
+}
+.command-top{height:34px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 12px}
+.window-dots{display:flex;gap:4px}.window-dots span{width:5px;height:5px;border-radius:50%;background:#111;opacity:.2}.window-title{font-size:7px;color:#7c7d76}
+.command-body{display:grid;grid-template-columns:86px 1fr;height:calc(100% - 34px)}
+.command-nav{border-right:1px solid var(--line);padding:12px 8px}
+.command-nav b{display:block;font-size:8px;margin-bottom:16px}
+.command-nav span{display:block;font-size:7px;color:#85867f;padding:6px 2px}.command-nav span.active{color:#111;font-weight:700}
+.command-main{padding:18px 20px;position:relative;overflow:hidden}
+.mini-note{font-size:7px;color:#7c7d76}
+.prompt{font-size:25px;line-height:.95;letter-spacing:-.06em;max-width:250px;margin:10px 0 18px;font-weight:700}
+.cursor{display:inline-block;width:9px;height:22px;background:var(--orange);vertical-align:-3px;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.input-line{height:30px;border:1px solid rgba(11,13,13,.15);display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:7px;color:#8b8c85}
+.input-line .chip{background:#111;color:#fff;padding:5px 8px;border-radius:999px}
+.live-map{position:absolute;right:18px;bottom:16px;width:220px;height:170px;border:1px solid var(--line);background:#e8e8e2;overflow:hidden}
+.live-map svg{width:100%;height:100%}
+.map-dot{animation:mapPulse 2.2s infinite}
+@keyframes mapPulse{0%,100%{r:5;opacity:.8}50%{r:9;opacity:1}}
+.skill-tag{position:absolute;padding:6px 9px;border:1px solid rgba(11,13,13,.16);font-size:7px;background:rgba(255,255,255,.86);backdrop-filter:blur(3px);box-shadow:0 7px 20px rgba(0,0,0,.05)}
+.st1{left:-2%;top:15%;transform:rotate(-7deg);background:var(--blue)}.st2{right:-1%;top:6%;transform:rotate(6deg);background:var(--acid)}.st3{left:0;bottom:10%;transform:rotate(5deg);background:var(--violet)}.st4{right:2%;bottom:3%;transform:rotate(-4deg);background:var(--green);color:#fff}
+.hero-index{position:absolute;left:0;bottom:0;font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:#767870}
+.hero-index span{padding-right:12px}.hero-index .now{color:#111}
+.hero-rail{display:flex;justify-content:space-between;position:absolute;left:0;right:0;bottom:-2px;border-top:1px solid var(--line);padding-top:8px;font-size:7px;color:#777971}
+
+/* dark "signal" section */
+.signal{background:var(--dark);color:#fff;padding:85px 0 90px}
+.signal-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:end}
+.signal h2{font-size:clamp(44px,7vw,92px);line-height:.83;letter-spacing:-.09em;margin:10px 0}
+.signal h2 .ghost{color:#3d413e}
+.signal-copy{color:#9a9d96;font-size:10px;line-height:1.5;max-width:300px}
+.signal-board{margin-top:54px;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)}
+.signal-row{display:grid;grid-template-columns:100px 1fr auto;gap:16px;align-items:center;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:9px}
+.signal-row:last-child{border-bottom:0}.signal-row .num{color:#777a74}.signal-row .state{color:#d7ff53}
+.wave{height:2px;background:#fff;opacity:.12;position:relative;overflow:hidden}
+.wave:after{content:"";position:absolute;left:-30%;top:0;width:30%;height:100%;background:var(--orange);animation:scan 2.4s linear infinite}
+@keyframes scan{to{left:110%}}
+
+/* experimental marquee */
+.ticker{background:var(--orange);color:#111;overflow:hidden;border-bottom:1px solid rgba(0,0,0,.15);border-top:1px solid rgba(0,0,0,.15)}
+.ticker-track{display:flex;width:max-content;animation:marquee 22s linear infinite}
+.ticker-item{padding:12px 22px;font-size:9px;font-weight:800;letter-spacing:.04em}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* learning map */
+.map-section{padding:96px 0 90px}
+.map-head{display:grid;grid-template-columns:1fr .8fr;gap:35px}
+.map-head h2{font-size:clamp(42px,6.5vw,86px);line-height:.83;letter-spacing:-.09em;margin:8px 0}
+.map-head p{font-size:10px;line-height:1.5;color:#71736c;max-width:290px}
+.learning-map{position:relative;margin-top:62px;min-height:520px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+.path-line{position:absolute;left:9%;right:9%;top:50%;height:1px;background:rgba(11,13,13,.17)}
+.path-line:before{content:"";position:absolute;left:0;top:-1px;height:3px;width:35%;background:var(--orange);animation:grow 3s ease-in-out infinite alternate}
+@keyframes grow{to{width:76%}}
+.milestone{position:absolute;width:155px;height:155px;border:1px solid rgba(11,13,13,.15);background:var(--paper);display:flex;flex-direction:column;justify-content:space-between;padding:13px;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.milestone:hover{transform:translateY(-9px) rotate(0deg)!important;box-shadow:0 20px 38px rgba(0,0,0,.1)}
+.milestone .mnum{font-size:38px;font-weight:800;letter-spacing:-.09em}
+.milestone b{font-size:10px}.milestone small{font-size:7px;color:#797a73;line-height:1.35}
+.m1{left:4%;top:19%;transform:rotate(-8deg);background:var(--blue)}.m2{left:28%;top:55%;transform:rotate(4deg);background:var(--white)}.m3{left:52%;top:12%;transform:rotate(-3deg);background:var(--acid)}.m4{right:5%;top:50%;transform:rotate(7deg);background:var(--violet)}
+.pulse-node{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 8px rgba(255,100,70,.1);animation:pnode 2s infinite}
+.p1{left:16%;top:49%}.p2{left:41%;top:49%}.p3{left:65%;top:49%}.p4{right:15%;top:49%}
+@keyframes pnode{50%{box-shadow:0 0 0 18px rgba(255,100,70,.03);transform:scale(.8)}}
+.map-label{position:absolute;font-size:7px;color:#81827b;text-transform:uppercase;letter-spacing:.08em}.ml1{left:5%;bottom:13%}.ml2{right:5%;top:14%}
+
+/* case study / interactive split */
+.case{background:var(--green);color:#fff;padding:92px 0}
+.case-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:46px;align-items:center}
+.case h2{font-size:clamp(42px,6.4vw,78px);line-height:.84;letter-spacing:-.09em;margin:10px 0}
+.case p{color:#b3c0ba;font-size:10px;line-height:1.55;max-width:300px}
+.case-button{display:inline-block;color:#111;background:var(--acid);border-radius:999px;padding:10px 14px;font-size:8px;font-weight:700;margin-top:10px}
+.before-after{height:420px;position:relative;border:1px solid rgba(255,255,255,.14);background:#112820;overflow:hidden}
+.ba-left,.ba-right{position:absolute;inset:0}.ba-left{width:50%;overflow:hidden;border-right:2px solid #fff;z-index:2}
+.ba-art{position:absolute;inset:0}.ba-art svg{width:100%;height:100%}
+.ba-handle{position:absolute;left:50%;top:50%;z-index:4;width:38px;height:38px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;transform:translate(-50%,-50%);font-size:14px;cursor:ew-resize;box-shadow:0 8px 18px rgba(0,0,0,.2)}
+.ba-caption{position:absolute;top:12px;left:12px;z-index:5;font-size:7px;padding:5px 7px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18)}
+.ba-caption.r{left:auto;right:12px}
+
+/* principles */
+.principles{padding:100px 0}
+.principle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:40px}
+.principle{min-height:310px;border-top:1px solid var(--line);padding:13px;position:relative}
+.principle .glyph{font-size:74px;letter-spacing:-.12em;line-height:.7}
+.principle h3{font-size:16px;margin:65px 0 8px}.principle p{font-size:9px;color:#75776f;line-height:1.5;max-width:220px}
+.principle .index{position:absolute;right:12px;top:14px;font-size:7px;color:#8b8c84}
+.principle:nth-child(1){background:var(--paper2)}.principle:nth-child(2){background:#e9e2f7}.principle:nth-child(3){background:#e6f4e9}
+
+/* plans reimagined as switchboard */
+.plans{background:#dadad4;padding:92px 0}
+.plan-intro{display:flex;justify-content:space-between;gap:20px;align-items:end}
+.plan-intro h2{font-size:clamp(44px,6.5vw,82px);line-height:.83;letter-spacing:-.09em;margin:8px 0}
+.plan-intro p{max-width:270px;color:#70726b;font-size:9px;line-height:1.5}
+.switchboard{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:48px;background:rgba(0,0,0,.12)}
+.plan-row{background:#efefea;padding:18px;min-height:235px;display:flex;flex-direction:column;justify-content:space-between;transition:background .3s,transform .3s}
+.plan-row:hover{background:#f9f9f4;transform:translateY(-3px)}
+.plan-row.darkp{background:#0b0d0d;color:#fff}.plan-row.darkp:hover{background:#101313}
+.plan-topline{display:flex;justify-content:space-between;font-size:7px;color:#7b7c75}.darkp .plan-topline{color:#8e918b}
+.plan-name{font-size:14px;margin-top:15px}.bigprice{font-size:48px;font-weight:800;letter-spacing:-.09em;margin:11px 0}.plan-desc{font-size:8px;color:#777871;max-width:220px}.darkp .plan-desc{color:#989b95}
+.plan-features{display:flex;gap:5px;flex-wrap:wrap;margin-top:14px}.feature{border:1px solid rgba(0,0,0,.12);padding:5px 7px;font-size:7px;border-radius:999px}.darkp .feature{border-color:rgba(255,255,255,.16)}
+.plan-button{border:0;background:#111;color:#fff;padding:10px;font-size:8px;font-weight:700}.darkp .plan-button{background:#fff;color:#111}
+
+/* FAQ + footer */
+.faq{padding:100px 0}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px}
+.faq-title{font-size:clamp(46px,6vw,78px);line-height:.82;letter-spacing:-.09em;margin:8px 0}
+.faq-list{border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;border:0;background:none;padding:18px 0;display:flex;justify-content:space-between;text-align:left;font-size:9px;cursor:pointer}
+.faq-q span:last-child{font-size:16px}.faq-a{height:0;overflow:hidden;color:#71736c;font-size:8px;line-height:1.5;transition:height .4s var(--ease)}.faq-a p{margin:0;padding:0 0 16px;max-width:450px}
+
+footer{background:#070909;color:#fff;padding:70px 0 20px}
+.footer-grid{display:grid;grid-template-columns:1.35fr .7fr .7fr .85fr;gap:30px;padding-bottom:60px;border-bottom:1px solid rgba(255,255,255,.13)}
+.footer-brand{font-size:clamp(70px,10vw,150px);font-weight:800;letter-spacing:-.1em;line-height:.73}
+.footer-col h4{font-size:8px;text-transform:uppercase;letter-spacing:.12em;color:#858981;margin:0 0 13px}.footer-col a{font-size:8px;display:block;margin:7px 0;color:#ddd}.footer-note{font-size:8px;color:#898c85;line-height:1.4;max-width:180px}
+.footer-bottom{display:flex;justify-content:space-between;gap:20px;color:#73766f;font-size:7px;padding-top:15px}
+
+/* responsive */
+@media(max-width:900px){
+  .navlinks{display:none}.nav{grid-template-columns:1fr auto}.nav-right{grid-column:2}
+  .hero{min-height:1050px}.hero-grid,.signal-grid,.case-grid,.map-head,.faq-grid{grid-template-columns:1fr}
+  .hero-visual{height:500px}.hero-under{max-width:none}
+  .signal-board{margin-top:35px}.principle-grid{grid-template-columns:1fr}.principle{min-height:220px}.principle h3{margin-top:36px}
+  .learning-map{min-height:620px}.m1{left:1%;top:8%}.m2{left:36%;top:38%}.m3{left:1%;top:62%}.m4{right:2%;top:76%}.p1{left:19%;top:51%}.p2{left:49%;top:51%}.p3{left:74%;top:51%}.p4{right:8%;top:86%}
+  .switchboard{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}
+}
+@media(max-width:560px){
+  .wrap{width:min(calc(100% - 20px),var(--max))}.hero{min-height:900px;padding-top:72px}.hero-title{font-size:55px}.hero-under{grid-template-columns:1fr}.hero-visual{height:410px}.command-shell{inset:24px 4px 40px}.command-body{grid-template-columns:63px 1fr}.command-nav{padding:10px 5px}.command-main{padding:14px 12px}.prompt{font-size:20px;max-width:180px}.live-map{width:160px;height:125px;right:10px;bottom:10px}
+  .skill-tag{font-size:6px;padding:5px 7px}.st1{left:-4%}.st2{right:-3%}.st3{left:-3%}.st4{right:-2%}
+  .signal h2,.map-head h2,.case h2,.plan-intro h2,.faq-title{font-size:48px}.signal-row{grid-template-columns:56px 1fr auto;gap:8px}
+  .learning-map{min-height:600px}.milestone{width:128px;height:128px}.milestone .mnum{font-size:32px}.milestone b{font-size:9px}
+  .before-after{height:330px}.plan-intro{align-items:start;flex-direction:column}.footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#home"><i></i>LUNORIVE</a>
+      <div class="navlinks">
+        <a href="#paths">Paths</a><a href="#method">Method</a><a href="#proof">Proof</a><a href="#plans">Plans</a>
+      </div>
+      <div class="nav-right"><span class="nav-status">studio open</span><a class="nav-cta" href="#plans">Start a project ↗</a></div>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-words reveal">
+      <div class="hero-kicker eyebrow"><i></i> Applied AI R&amp;D Lab for Product Teams</div>
+      <h1 class="hero-title">
+        <span class="line">Don't</span>
+        <span class="line thin">just <span class="accent">prompt.</span></span>
+        <span class="line">ship it</span>
+        <span class="line">live.</span>
+      </h1>
+      <div class="hero-under">
+        <p>Pick one production bottleneck. Wire a multi-model DAG in minutes. Keep full observability. Lunorive is an applied AI lab built for teams that ship.</p>
+        <a class="hero-cta" href="#paths">Explore pipelines ↗</a>
+      </div>
+      <div data-rf-hero-chat data-align="left" data-theme="light" data-compact="true" data-max-width="540px" data-placeholder="Describe the multi-model DAG pipeline you want to ship…" data-status="Attach pipeline node map or mockup"></div>
+    </div>
+
+    <div class="hero-visual reveal d1" id="heroVisual">
+      <div class="command-shell">
+        <div class="command-top">
+          <div class="window-dots"><span></span><span></span><span></span></div>
+          <div class="window-title">LUNORIVE / RUN #014</div>
+          <div class="mini">LIVE</div>
+        </div>
+        <div class="command-body">
+          <aside class="command-nav">
+            <b>STUDIO</b>
+            <span class="active">Overview</span><span>Workflows</span><span>Eval Runs</span><span>Failover</span><span>Logs</span>
+          </aside>
+          <div class="command-main">
+            <div class="mini-note">ACTIVE PIPELINE</div>
+            <div class="prompt">Chain voice clone, ASR &amp; video render in 1 API<span class="cursor"></span></div>
+            <div class="input-line"><span>select 21-model node…</span><span class="chip">Deploy</span></div>
+            <div class="live-map">
+              <svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="260" height="200" fill="#e4e5df"/>
+                <path d="M24 140C61 108 64 54 107 73s47 55 79 19 28-43 49-45" fill="none" stroke="#b8b9b2" stroke-width="2"/>
+                <path d="M20 167c41-14 55-44 82-28s38 38 68 17 34-32 70-22" fill="none" stroke="#b1b3aa" stroke-width="2"/>
+                <path d="M22 30h72M22 44h48M177 30h55M181 43h35" stroke="#111" stroke-opacity=".22" stroke-width="5" stroke-linecap="round"/>
+                <circle class="map-dot" cx="95" cy="118" r="7" fill="#ff6546"/>
+                <circle cx="176" cy="89" r="4" fill="#173a32"/>
+                <circle cx="201" cy="142" r="4" fill="#a995ff"/>
+                <text x="20" y="184" font-family="Arial" font-size="9" fill="#777">dag graph / live</text>
+              </svg>
+            </div>
+            <div class="mini-note" style="position:absolute;left:20px;bottom:17px">3 nodes · 1 gateway · zero glue</div>
+          </div>
+        </div>
+      </div>
+      <div class="skill-tag st1">vision</div><div class="skill-tag st2">voice</div>
+      <div class="skill-tag st3">video</div><div class="skill-tag st4">agents</div>
+      <div class="hero-index"><span class="now">01 / trigger</span><span>02 / inference</span><span>03 / telemetry</span></div>
+    </div>
+  </div>
+  <div class="wrap hero-rail mini"><span>Zero GPU ops required</span><span>Sub-200ms edge routing</span><span>↓ explore the architecture</span></div>
+</section>
+
+<section class="dark signal" id="method">
+  <div class="wrap">
+    <div class="signal-grid reveal">
+      <div><div class="eyebrow">The inference loop</div><h2>Less <span class="ghost">glue code.</span><br>More throughput.</h2></div>
+      <p class="signal-copy">Lunorive treats applied AI like precision engineering: ingest, route, infer, verify, then ship with full trace telemetry across every worker.</p>
+    </div>
+    <div class="signal-board reveal d1">
+      <div class="signal-row"><span class="num">01 / INGEST</span><span>Validate JSON inputs against strict data contracts.</span><span class="state">ready</span></div>
+      <div class="signal-row"><span class="num">02 / ROUTE</span><div class="wave"></div><span class="state">active</span></div>
+      <div class="signal-row"><span class="num">03 / EXECUTE</span><span>Dispatch across 21 GPU &amp; Cloud Run models with failover.</span><span class="state">queued</span></div>
+      <div class="signal-row"><span class="num">04 / DELIVER</span><span>Store outputs in R2 and fire webhook callbacks automatically.</span><span class="state">queued</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <div class="ticker-item">INGEST →</div><div class="ticker-item">ROUTE →</div><div class="ticker-item">INFER →</div><div class="ticker-item">SHIP →</div><div class="ticker-item">INGEST →</div><div class="ticker-item">ROUTE →</div><div class="ticker-item">INFER →</div><div class="ticker-item">SHIP →</div>
+  </div>
+</div>
+
+<section class="map-section" id="paths">
+  <div class="wrap">
+    <div class="map-head reveal">
+      <div><div class="eyebrow">The R&amp;D pipeline map</div><h2>Pick one modality.<br>Ship an API.</h2></div>
+      <p>Each blueprint is a production DAG sequence. No sprawling boilerplate to wire together — just typed nodes, deterministic retries, and clean endpoints.</p>
+    </div>
+    <div class="learning-map reveal d1">
+      <div class="path-line"></div>
+      <div class="pulse-node p1"></div><div class="pulse-node p2"></div><div class="pulse-node p3"></div><div class="pulse-node p4"></div>
+      <article class="milestone m1"><div class="mnum">01</div><b>Multimodal vision</b><small>Extract structured context, segment scenes, and 4× upscale media via API.</small></article>
+      <article class="milestone m2"><div class="mnum">02</div><b>Voice &amp; dubbing</b><small>Zero-shot cloning, streaming ASR, and multi-speaker lip sync in milliseconds.</small></article>
+      <article class="milestone m3"><div class="mnum">03</div><b>Autonomous agents</b><small>Chain V8 FaaS sandboxes, code synthesis, and structured tool outputs safely.</small></article>
+      <article class="milestone m4"><div class="mnum">04</div><b>Remotion rendering</b><small>Compile dynamic React compositions straight to MP4 on serverless workers.</small></article>
+      <span class="map-label ml1">deploy in minutes</span><span class="map-label ml2">99.98% edge uptime</span>
+    </div>
+  </div>
+</section>
+
+<section class="case" id="proof">
+  <div class="wrap case-grid">
+    <div class="reveal">
+      <div class="eyebrow" style="color:#9fb5ae">Before / after pipeline optimization</div>
+      <h2>Latency drops when routing is deterministic.</h2>
+      <p>Drag the divider. On the left: brittle single-vendor queues. On the right: a unified Lunorive DAG with automated Modal-to-RunPod failover.</p>
+      <a class="case-button" href="#plans">Benchmark your flow ↗</a>
+    </div>
+    <div class="before-after reveal d1" id="compare">
+      <div class="ba-right"><div class="ba-art">
+        <svg viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg">
+          <rect width="760" height="420" fill="#d7ff53"/><rect x="42" y="42" width="676" height="336" rx="20" fill="#f8f8f3"/>
+          <rect x="75" y="76" width="260" height="15" rx="7" fill="#111"/><rect x="75" y="110" width="472" height="8" rx="4" fill="#b9bcb5"/>
+          <path d="M75 180c66-45 122 50 193 5 59-37 90-19 140 7 54 28 103 8 167-53" fill="none" stroke="#173a32" stroke-width="11" stroke-linecap="round"/>
+          <circle cx="575" cy="270" r="47" fill="#ff6546"/><path d="M553 270l15 16 29-34" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="75" y="330" font-family="Arial" font-size="18" fill="#173a32">clear decision · visible evidence · next action</text>
+        </svg>
+      </div></div>
+      <div class="ba-left" id="baLeft"><div class="ba-art">
+        <svg viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg">
+          <rect width="760" height="420" fill="#a995ff"/><rect x="42" y="42" width="676" height="336" rx="20" fill="#edece7"/>
+          <rect x="75" y="76" width="430" height="15" rx="7" fill="#777"/><rect x="75" y="110" width="520" height="8" rx="4" fill="#c9c9c1"/>
+          <path d="M75 195l130-67 92 77 95-104 123 78" fill="none" stroke="#8a8c84" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="75" y="286" width="300" height="21" rx="10" fill="#c7c8c1"/><rect x="75" y="320" width="220" height="13" rx="6" fill="#d2d3cc"/>
+          <text x="75" y="355" font-family="Arial" font-size="18" fill="#676a63">idea · rough draft · unclear next step</text>
+        </svg>
+      </div></div>
+      <div class="ba-caption">FIRST PASS</div><div class="ba-caption r">REVISED PASS</div>
+      <div class="ba-handle" id="baHandle">↔</div>
+    </div>
+  </div>
+</section>
+
+<section class="principles">
+  <div class="wrap">
+    <div class="reveal"><div class="eyebrow">Three lab principles</div><h2 style="font-size:clamp(42px,6vw,76px);line-height:.85;letter-spacing:-.09em;margin:8px 0">Keep every DAG<br>fast enough to scale.</h2></div>
+    <div class="principle-grid">
+      <article class="principle reveal"><div class="index">01</div><div class="glyph">↘</div><h3>Start with contracts</h3><p>Validate schemas before spending GPU cycles. Every model node enforces strict input and output types at the edge.</p></article>
+      <article class="principle reveal d1"><div class="index">02</div><div class="glyph">∿</div><h3>Fail over silently</h3><p>When a primary Modal worker queues up, requests automatically spill over to RunPod or Cloud Run in milliseconds.</p></article>
+      <article class="principle reveal d2"><div class="index">03</div><div class="glyph">↗</div><h3>Meter every tenant</h3><p>Track cost per invocation, p95 latency, and R2 output artifacts per API key without external observability glue.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="plans" id="plans">
+  <div class="wrap">
+    <div class="plan-intro reveal"><div><div class="eyebrow">Infrastructure</div><h2>One studio.<br>Two deployment tiers.</h2></div><p>Start on shared multi-tenant GPUs while iterating on prototypes, then graduate to dedicated isolated workers in one click.</p></div>
+    <div class="switchboard">
+      <article class="plan-row reveal"><div><div class="plan-topline"><span>01 / SERVERLESS</span><span>pay-as-you-go</span></div><div class="plan-name">Developer API</div><div class="bigprice">$49</div><div class="plan-desc">Full visual DAG studio, 21 AI model nodes, R2 storage, and instant webhook endpoints.</div><div class="plan-features"><span class="feature">21 AI models</span><span class="feature">D1 key auth</span><span class="feature">edge traces</span></div></div><button class="plan-button">Start building ↗</button></article>
+      <article class="plan-row darkp reveal d1"><div><div class="plan-topline"><span>02 / DEDICATED</span><span>SLA-backed</span></div><div class="plan-name">Production Cloud</div><div class="bigprice">$249</div><div class="plan-desc">Everything in Developer API, plus warm GPU pools, custom FaaS workers, and priority support.</div><div class="plan-features"><span class="feature">warm H100s</span><span class="feature">3-tier failover</span><span class="feature">99.9% SLA</span></div></div><button class="plan-button">Deploy cluster ↗</button></article>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap faq-grid">
+    <div class="reveal"><div class="eyebrow">Questions</div><h2 class="faq-title">Before you<br>begin.</h2><p class="mini muted" style="max-width:240px;margin-top:18px">The studio is designed to fit around a full calendar, not compete with it.</p></div>
+    <div class="faq-list reveal d1">
+      <div class="faq-item"><button class="faq-q"><span>What should I bring to the first session?</span><span>+</span></button><div class="faq-a"><p>Bring one real problem, messy question, or piece of work you want to make clearer. That becomes your first prompt.</p></div></div>
+      <div class="faq-item"><button class="faq-q"><span>How quickly can workflows deploy?</span><span>+</span></button><div class="faq-a"><p>Most engineering teams wire and publish their first multi-model API endpoint within two hours using our visual DAG studio.</p></div></div>
+      <div class="faq-item"><button class="faq-q"><span>Do we need dedicated ML Ops engineers?</span><span>+</span></button><div class="faq-a"><p>No. Cold-start warming, Modal-to-RunPod failover, and D1 API key provisioning are handled automatically.</p></div></div>
+      <div class="faq-item"><button class="faq-q"><span>Do we own our generated assets and endpoints?</span><span>+</span></button><div class="faq-a"><p>Yes. Your workflow definitions, R2 storage buckets, and tenant analytics remain yours with zero vendor lock-in.</p></div></div>
+      <div class="faq-item"><button class="faq-q"><span>Can multiple SaaS tenants share one cluster?</span><span>+</span></button><div class="faq-a"><p>Yes. Built-in multi-tenant metering isolates API quotas, rate limits, and execution logs per workspace.</p></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><div class="eyebrow" style="color:#878a83">Applied AI R&amp;D Lab</div><div class="footer-brand">LUNORIVE</div></div>
+      <div class="footer-col"><h4>Explore</h4><a href="#paths">Pipeline map</a><a href="#method">Architecture</a><a href="#proof">Benchmarks</a><a href="#plans">Pricing</a></div>
+      <div class="footer-col"><h4>Platform</h4><a href="#">Docs ↗</a><a href="#">Changelog ↗</a><a href="#">Contact ↗</a><a href="#">Enterprise ↗</a></div>
+      <div><div class="footer-col"><h4>Keep shipping faster</h4></div><div class="footer-note">One workflow. Three fallback tiers. Zero glue code.</div><div style="margin-top:16px;font-size:8px;color:#d5d6d0">hello@lunorive.example</div></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Lunorive</span><span>Built for production AI teams</span><span>Privacy · Terms</span></div>
+  </div>
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+document.querySelectorAll('.faq-q').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.parentElement,panel=item.querySelector('.faq-a'),open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(o=>{o.classList.remove('open');o.querySelector('.faq-a').style.height='0px';o.querySelector('.faq-q span:last-child').textContent='+'});
+    if(!open){item.classList.add('open');panel.style.height=panel.scrollHeight+'px';btn.querySelector('span:last-child').textContent='−'}
+  });
+});
+
+const compare=document.getElementById('compare'), left=document.getElementById('baLeft'), handle=document.getElementById('baHandle');
+function setCompare(x){
+  const r=compare.getBoundingClientRect();
+  let p=Math.max(8,Math.min(92,((x-r.left)/r.width)*100));
+  left.style.width=p+'%';handle.style.left=p+'%';
+}
+let dragging=false;
+handle.addEventListener('pointerdown',e=>{dragging=true;handle.setPointerCapture(e.pointerId)});
+handle.addEventListener('pointermove',e=>{if(dragging)setCompare(e.clientX)});
+handle.addEventListener('pointerup',()=>dragging=false);
+compare.addEventListener('pointermove',e=>{if(e.buttons===1)setCompare(e.clientX)});
+
+const hero=document.getElementById('heroVisual'), shell=document.querySelector('.command-shell');
+hero.addEventListener('pointermove',e=>{
+  const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  shell.style.transform=`perspective(900px) rotateY(${x*4}deg) rotateX(${y*-3}deg) translate(${x*5}px,${y*5}px)`;
+});
+hero.addEventListener('pointerleave',()=>{shell.style.transform='none'});
+</script>
+<script src="/template-hero-chat.js" defer></script>
+</body>
+</html>

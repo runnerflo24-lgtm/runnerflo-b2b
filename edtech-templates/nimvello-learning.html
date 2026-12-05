@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nimvello — Adaptive AI Health & Fitness Coach</title>
+<meta name="description" content="Nimvello — Adaptive AI Health & Fitness Coach" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#171716;
+  --muted:#75756f;
+  --paper:#fbfaf7;
+  --soft:#f1f0eb;
+  --line:#deddd7;
+  --accent:#cadc57;
+  --accent2:#dbe7a3;
+  --warm:#e6d9c7;
+  --radius:18px;
+  --max:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit}
+.container{width:min(calc(100% - 48px),var(--max));margin:auto}
+.mono{font-family:'DM Mono',monospace;letter-spacing:.02em}
+.eyebrow{font:500 11px/1 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.display{font:600 clamp(54px,7.2vw,100px)/.94 'Playfair Display',serif;letter-spacing:-.045em}
+.display em{font-weight:500}
+.serif{font-family:'Playfair Display',serif}
+.btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--ink);border-radius:999px;padding:13px 18px;font-size:13px;font-weight:600;transition:.25s transform,.25s background,.25s color}
+.btn:hover{transform:translateY(-2px)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-lime{background:var(--accent);border-color:var(--accent)}
+.btn-ghost{border-color:var(--line);background:#fff}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:40;background:rgba(251,250,247,.86);backdrop-filter:blur(12px);border-bottom:1px solid rgba(222,221,215,.75)}
+.nav-inner{height:74px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
+.brand{font:700 18px/1 'DM Sans',sans-serif;letter-spacing:-.05em}
+.brand span{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-left:4px;box-shadow:0 0 0 4px rgba(202,220,87,.2)}
+.navlinks{display:flex;gap:28px;justify-content:center;font-size:12px;color:#444}
+.navlinks a{position:relative}
+.navlinks a:after{content:"";position:absolute;left:0;right:100%;height:1px;bottom:-5px;background:var(--ink);transition:.25s}
+.navlinks a:hover:after{right:0}
+.navcta{justify-self:end}
+.mobile-toggle{display:none}
+
+/* HERO */
+.hero{padding:78px 0 28px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:46px;align-items:end}
+.hero-copy{padding:10px 0 36px}
+.hero-copy .lead{max-width:530px;color:#60605b;font-size:17px;line-height:1.65;margin:24px 0 28px}
+.hero-kicker{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.hero-kicker i{display:block;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.hero-art{position:relative;min-height:550px}
+.hero-card{position:absolute;inset:0 0 0 7%;overflow:hidden;border-radius:26px}
+.hero-card img{width:100%;height:100%;object-fit:cover;filter:saturate(.86) contrast(1.02)}
+.hero-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.22))}
+.hero-note{position:absolute;left:0;bottom:28px;background:#fff;border:1px solid var(--line);padding:18px 18px 14px;width:220px;border-radius:16px;z-index:2;box-shadow:0 18px 45px rgba(0,0,0,.08)}
+.hero-note strong{display:block;font-size:12px}
+.hero-note small{display:block;color:var(--muted);margin-top:5px;font-size:11px}
+.hero-badge{position:absolute;right:-4px;top:24px;width:104px;height:104px;border-radius:50%;background:var(--accent);display:grid;place-items:center;z-index:2;font-size:11px;text-align:center;line-height:1.2;transform:rotate(9deg);animation:float 4.4s ease-in-out infinite}
+.hero-badge b{font-size:18px}
+.hero-ruler{display:flex;justify-content:space-between;color:#9d9d97;font:10px 'DM Mono',monospace;padding-top:12px}
+
+/* MARQUEE */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:#fff}
+.marquee-track{display:flex;white-space:nowrap;animation:marquee 22s linear infinite;width:max-content}
+.marquee span{padding:15px 34px;font:500 10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:#4d4d48}
+.marquee span b{color:var(--ink)}
+
+/* INTRO */
+.intro{padding:110px 0 92px}
+.intro-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:72px;align-items:start}
+.intro-copy h2{font:600 clamp(39px,4.8vw,65px)/1 'Playfair Display',serif;letter-spacing:-.035em;margin:10px 0 24px}
+.intro-copy p{max-width:470px;color:#696964;font-size:15px}
+.microline{display:flex;gap:18px;margin-top:28px;font:10px 'DM Mono',monospace;color:#8a8a84}
+.microline span{display:inline-flex;align-items:center;gap:6px}
+.microline i{width:6px;height:6px;border:1px solid var(--ink);border-radius:50%;display:inline-block}
+.intro-panel{display:grid;grid-template-columns:1.35fr .65fr;gap:12px;min-height:400px}
+.intro-photo{height:340px;overflow:hidden;border-radius:20px}
+.intro-photo img{width:100%;height:100%;object-fit:cover}
+.intro-stack{display:grid;gap:12px}
+.mini-photo{height:164px;border-radius:20px;overflow:hidden}
+.mini-photo img{width:100%;height:100%;object-fit:cover}
+.quote-card{background:var(--accent);padding:20px;border-radius:20px;display:flex;align-items:end;font-size:14px;line-height:1.4}
+
+/* PATHWAYS */
+.pathways{background:var(--soft);padding:92px 0 100px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:34px}
+.section-head h2{font:600 clamp(42px,5.3vw,74px)/.98 'Playfair Display',serif;letter-spacing:-.04em;margin:8px 0 0;max-width:620px}
+.section-head p{margin:0;color:#73736e;max-width:340px;font-size:13px}
+.path-grid{display:grid;gap:10px}
+.path{display:grid;grid-template-columns:1.15fr .85fr;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;min-height:160px;transition:.3s transform,.3s box-shadow}
+.path:hover{transform:translateY(-4px);box-shadow:0 22px 60px rgba(21,21,19,.09)}
+.path:nth-child(even){grid-template-columns:.85fr 1.15fr}
+.path:nth-child(even) .path-copy{order:2}
+.path:nth-child(even) .path-image{order:1}
+.path-copy{padding:25px 24px;display:flex;flex-direction:column;justify-content:space-between}
+.path-copy h3{font:600 24px/1.05 'Playfair Display',serif;margin:4px 0 10px}
+.path-copy p{font-size:12px;color:#797973;max-width:420px;margin:0}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}
+.tag{padding:7px 10px;border:1px solid var(--line);border-radius:999px;font:9px 'DM Mono',monospace;color:#5f5f59;background:#fafaf7}
+.path-image{min-height:160px;overflow:hidden}
+.path-image img{width:100%;height:100%;object-fit:cover;transition:.55s transform}
+.path:hover .path-image img{transform:scale(1.05)}
+
+/* STATS */
+.stats{padding:100px 0}
+.stats-wrap{display:grid;grid-template-columns:.7fr 1.3fr;gap:60px;align-items:end}
+.stats-title h2{font:600 42px/.98 'Playfair Display',serif;margin:7px 0 0;max-width:330px}
+.stats-note{font-size:12px;color:var(--muted);max-width:290px;margin-top:18px}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{border:1px solid var(--line);border-radius:18px;padding:28px;background:#fff;min-height:180px;display:flex;flex-direction:column;justify-content:space-between}
+.stat:nth-child(2){background:#f7f5ee}
+.stat:nth-child(3){background:var(--accent2)}
+.stat:nth-child(4){background:#fff}
+.stat-num{font:500 clamp(40px,5vw,68px)/.9 'Playfair Display',serif;letter-spacing:-.04em}
+.stat-label{font-size:12px;color:#62625d}
+
+/* STORIES */
+.stories{background:#fff;padding:96px 0}
+.story-row{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:start;margin-top:25px}
+.story{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fbfaf7}
+.story.hero-story{grid-row:span 2}
+.story-img{height:300px;overflow:hidden}
+.story:not(.hero-story) .story-img{height:190px}
+.story-img img{width:100%;height:100%;object-fit:cover;transition:.45s transform}
+.story:hover .story-img img{transform:scale(1.045)}
+.story-body{padding:17px 18px 18px}
+.story-body .eyebrow{margin-bottom:10px}
+.story-body h3{font:500 22px/1.12 'Playfair Display',serif;margin:0 0 8px}
+.story-body p{font-size:12px;color:#74746f;margin:0}
+.story-body a{display:inline-flex;margin-top:15px;font:10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.06em}
+
+/* MENTORS */
+.mentors{padding:104px 0}
+.mentor-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:28px}
+.mentor-head h2{font:600 clamp(42px,5vw,72px)/.96 'Playfair Display',serif;margin:8px 0 0}
+.mentor-head p{font-size:13px;color:#72726d;max-width:420px;margin:0 0 6px}
+.mentor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mentor{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;transition:.3s transform}
+.mentor:hover{transform:translateY(-5px)}
+.mentor-photo{height:250px;overflow:hidden}
+.mentor-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.8)}
+.mentor-info{padding:14px 14px 16px}
+.mentor-info strong{display:block;font-size:13px}
+.mentor-info span{display:block;color:#878780;font-size:11px;margin-top:3px}
+
+/* TESTIMONIALS */
+.testimonials{background:var(--soft);padding:96px 0 104px}
+.test-head{text-align:center;max-width:660px;margin:0 auto 36px}
+.test-head h2{font:600 clamp(42px,5vw,70px)/.97 'Playfair Display',serif;margin:10px 0 14px}
+.test-head p{color:#73736d;font-size:13px}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.test{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between}
+.test:nth-child(2){margin-top:34px}
+.test:nth-child(3){margin-top:68px}
+.test q{font:500 18px/1.22 'Playfair Display',serif;quotes:'“' '”' '‘' '’';letter-spacing:-.01em}
+.test q:before{content:open-quote}.test q:after{content:close-quote}
+.person{display:flex;align-items:center;gap:10px;margin-top:18px}
+.avatar{width:34px;height:34px;border-radius:50%;overflow:hidden;flex:0 0 auto}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.person b{font-size:11px}.person span{display:block;color:#898983;font-size:10px;margin-top:2px}
+
+/* PRICING */
+.pricing{padding:108px 0}
+.price-head{text-align:center;margin-bottom:34px}.price-head h2{font:600 clamp(40px,4.8vw,66px)/1 'Playfair Display',serif;margin:9px 0 12px}.price-head p{color:#75756f;font-size:13px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:stretch}
+.plan{border:1px solid var(--line);border-radius:18px;padding:24px;background:#fff;display:flex;flex-direction:column;min-height:360px}
+.plan.featured{background:var(--ink);color:#fff;transform:translateY(-12px)}
+.plan.featured .muted,.plan.featured .plan-note{color:#bbb}
+.plan-top{display:flex;justify-content:space-between;align-items:center}.plan-name{font-size:13px;font-weight:700}.plan-badge{font:9px 'DM Mono',monospace;border:1px solid currentColor;border-radius:999px;padding:6px 8px}
+.price{font:500 56px/.9 'Playfair Display',serif;margin:34px 0 8px}.price small{font:12px 'DM Sans',sans-serif;color:inherit;font-family:'DM Sans'}
+.muted{color:#8a8a82;font-size:11px}.plan-list{margin:22px 0;padding:0;list-style:none;display:grid;gap:9px}.plan-list li{font-size:11px;color:inherit;opacity:.92}.plan-list li:before{content:'×';margin-right:8px;color:var(--accent)}
+.plan .btn{margin-top:auto;justify-content:center}.featured .btn{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.plan-note{font-size:10px;color:#7c7c76;margin-top:10px}
+
+/* CTA */
+.cta{padding:70px 0 110px}
+.cta-box{position:relative;overflow:hidden;border-radius:26px;background:var(--warm);padding:56px;display:grid;grid-template-columns:1fr .72fr;gap:36px;align-items:end}
+.cta-box:before{content:"";position:absolute;width:320px;height:320px;border:1px solid rgba(23,23,22,.18);border-radius:50%;right:4%;top:-160px}
+.cta-box:after{content:"";position:absolute;width:480px;height:480px;border:1px solid rgba(23,23,22,.12);border-radius:50%;right:-2%;bottom:-320px}
+.cta-box h2{font:600 clamp(44px,5.8vw,82px)/.95 'Playfair Display',serif;margin:10px 0 22px;letter-spacing:-.04em;position:relative;z-index:1}
+.cta-box p{font-size:13px;color:#5f5e59;max-width:460px;position:relative;z-index:1}
+.cta-actions{justify-self:end;display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+
+/* INSIGHTS */
+.insights{padding:96px 0 104px;background:#fff}
+.insight-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:28px}.insight-head h2{font:600 clamp(42px,5vw,70px)/.96 'Playfair Display',serif;margin:8px 0 0}.insight-head p{max-width:340px;color:#73736e;font-size:12px}
+.insight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.insight{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--paper);transition:.3s transform}.insight:hover{transform:translateY(-5px)}
+.insight-img{height:185px;overflow:hidden}.insight-img img{width:100%;height:100%;object-fit:cover;transition:.5s transform}.insight:hover .insight-img img{transform:scale(1.05)}
+.insight-body{padding:16px 18px 19px}.insight-body h3{font:500 21px/1.1 'Playfair Display',serif;margin:4px 0 8px}.insight-body p{margin:0;color:#74746e;font-size:11px}.insight-body .meta{margin-top:14px;font:9px 'DM Mono',monospace;color:#90908a;display:flex;justify-content:space-between}
+
+/* FOOTER */
+.footer{background:var(--ink);color:#fff;padding:70px 0 32px}.footer-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr .9fr;gap:30px}.footer h4{font:500 12px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:#a9a9a2;margin:0 0 16px}.footer p{color:#c3c3bd;font-size:12px;max-width:330px}.footer a{color:#d9d9d4;font-size:12px;display:block;margin:9px 0}.footer-brand{font:700 20px 'DM Sans',sans-serif;letter-spacing:-.05em}.footer-bottom{border-top:1px solid #333;margin-top:52px;padding-top:18px;display:flex;justify-content:space-between;gap:20px;color:#888;font:10px 'DM Mono',monospace}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .75s ease,transform .75s ease}.reveal.in{opacity:1;transform:none}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(9deg)}50%{transform:translateY(-9px) rotate(7deg)}}
+
+/* RESPONSIVE */
+@media (max-width: 900px){
+  .container{width:min(calc(100% - 28px),var(--max))}
+  .nav-inner{grid-template-columns:1fr auto}.navlinks,.navcta{display:none}.mobile-toggle{display:block;justify-self:end;border:0;background:none;font-size:20px;cursor:pointer}
+  .hero-grid,.intro-grid,.stats-wrap,.mentor-head,.cta-box{grid-template-columns:1fr}
+  .hero{padding-top:50px}.hero-art{min-height:460px}.hero-card{inset:0}.hero-note{left:12px;bottom:15px}
+  .intro-panel{grid-template-columns:1fr 1fr}.intro-stack{grid-template-rows:1fr 1fr}
+  .path{grid-template-columns:1fr!important}.path-copy{order:1!important}.path-image{order:2!important;height:220px}
+  .story-row{grid-template-columns:1fr}.story.hero-story{grid-row:auto}.story:not(.hero-story) .story-img,.story-img{height:250px}
+  .mentor-grid{grid-template-columns:repeat(2,1fr)}
+  .plans{grid-template-columns:1fr}.plan.featured{transform:none}
+  .cta-actions{justify-self:start}
+  .footer-grid{grid-template-columns:1.3fr 1fr 1fr}
+}
+@media (max-width: 560px){
+  .display{font-size:50px}.hero-copy .lead{font-size:15px}.hero-art{min-height:380px}.hero-badge{width:80px;height:80px;font-size:9px}
+  .intro{padding:78px 0}.intro-panel{grid-template-columns:1fr}.intro-photo{height:280px}.mini-photo{height:140px}
+  .section-head,.insight-head{display:block}.section-head p,.insight-head p{margin-top:14px}
+  .stats-grid{grid-template-columns:1fr 1fr}.stat{min-height:150px;padding:19px}.stat-num{font-size:38px}
+  .mentor-grid,.test-grid,.insight-grid{grid-template-columns:1fr}.test:nth-child(2),.test:nth-child(3){margin-top:0}
+  .cta-box{padding:34px 24px}.cta-actions{gap:8px}.footer-grid{grid-template-columns:1fr 1fr}.footer-brand-wrap{grid-column:1/-1}.footer-bottom{display:block}.footer-bottom span{display:block;margin-top:8px}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="brand">Nimvello<span></span></a>
+    <nav class="navlinks" aria-label="Primary navigation">
+      <a href="#pathways">Coaching</a><a href="#stories">Stories</a><a href="#plans">Membership</a><a href="#insights">Notes</a>
+    </nav>
+    <a href="#start" class="btn btn-dark navcta">Get started <span>↗</span></a>
+    <button class="mobile-toggle" aria-label="Open navigation" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <div class="hero-kicker"><i></i><span class="eyebrow">A calmer way to guide daily health</span></div>
+      <h1 class="display">Make space for <em>balanced vitality.</em></h1>
+      <p class="lead">Nimvello brings adaptive nutrition insights, recovery loops, and AI health coaching into one quiet place—so measurable progress feels effortless.</p>
+      <div style="display:flex;gap:9px;flex-wrap:wrap"><a class="btn btn-dark" href="#pathways">Explore AI Coach</a><a class="btn btn-ghost" href="#stories">See real outcomes</a></div>
+      <div class="hero-ruler"><span>01 — Scan</span><span>02 — Adapt</span><span>03 — Thrive</span></div>
+      <div data-rf-hero-chat data-align="left" data-theme="light" data-compact="true" data-max-width="560px" data-placeholder="Describe the AI wellness coach or meal scan flow to create…" data-status="Attach health app screen or reference"></div>
+    </div>
+    <div class="hero-art reveal">
+      <div class="hero-card"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjUwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMTkyMzFmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjljODZhIi8+PC9saW5lYXJHcmFkaWVudD48ZmlsdGVyIGlkPSJibHVyIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxOCIvPjwvZmlsdGVyPjwvZGVmcz48cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjY1MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjE2MCIgY3k9IjEzMCIgcj0iMTYwIiBmaWxsPSIjZTVkNWJkIiBvcGFjaXR5PSIuMjUiIGZpbHRlcj0idXJsKCNibHVyKSIvPjxjaXJjbGUgY3g9Ijc2MCIgY3k9IjUzMCIgcj0iMjAwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMTQiLz48cmVjdCB4PSI4MCIgeT0iNDEwIiB3aWR0aD0iNzQwIiBoZWlnaHQ9IjM0IiByeD0iMTciIGZpbGw9IiMxMjE1MTQiIG9wYWNpdHk9Ii41NSIvPjxyZWN0IHg9IjE0NSIgeT0iMjUwIiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE1NSIgcng9IjI2IiBmaWxsPSIjZjJlZWU1IiBvcGFjaXR5PSIuOTIiLz48Y2lyY2xlIGN4PSIyMzUiIGN5PSIyMDUiIHI9IjQ4IiBmaWxsPSIjZDVhOTgyIi8+PHBhdGggZD0iTTE4NSAzOTBjMTgtNjAgODgtODQgMTA1LTZ2NDBIMTg1eiIgZmlsbD0iIzFiMjYyNSIvPjxyZWN0IHg9IjM2MCIgeT0iMjkwIiB3aWR0aD0iMTcwIiBoZWlnaHQ9IjExMiIgcng9IjIwIiBmaWxsPSIjZjVmM2ViIiBvcGFjaXR5PSIuODgiLz48Y2lyY2xlIGN4PSI0NDUiIGN5PSIyNTAiIHI9IjQyIiBmaWxsPSIjYjg4NzZjIi8+PHBhdGggZD0iTTM5OCAzOTBjMjAtNjAgNzUtNzggOTQtMTJ2MTJ6IiBmaWxsPSIjNmY3YzYyIi8+PHJlY3QgeD0iNTcwIiB5PSIyNzAiIHdpZHRoPSIxOTAiIGhlaWdodD0iMTMyIiByeD0iMjAiIGZpbGw9IiNmNmYzZTkiIG9wYWNpdHk9Ii45MyIvPjxjaXJjbGUgY3g9IjY2NSIgY3k9IjIyNSIgcj0iNDQiIGZpbGw9IiNjMjlhNzUiLz48cGF0aCBkPSJNNjE1IDM5NWMxNS01OCA4NS03OCAxMDItNHY0eiIgZmlsbD0iIzZjNTg3NCIvPjxwYXRoIGQ9Ik04MCA0ODJjMTUwLTMwIDI1MC0xMiA0MDAgNnMzMDAgMzAgMzQwLTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIuMjIiLz48L3N2Zz4=" alt="Health coaching visualization"></div>
+      <div class="hero-note"><strong>Weekly recovery pulse</strong><small>18 min mobility flow · 3 macro goals synced</small></div>
+      <div class="hero-badge"><div><b>20k+</b><br>active members<br>in motion</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <span><b>Nutrition AI</b> that adapts</span><span>Smart recovery rhythms</span><span><b>Clinical</b> grade signals</span><span>Macro vision scans</span><span>Move at your own pace</span>
+  <span><b>Nutrition AI</b> that adapts</span><span>Smart recovery rhythms</span><span><b>Clinical</b> grade signals</span><span>Macro vision scans</span><span>Move at your own pace</span>
+</div></div>
+
+<section class="intro">
+  <div class="container intro-grid">
+    <div class="intro-copy reveal">
+      <div class="eyebrow">The Nimvello approach</div>
+      <h2>Wellness AI should <em>fit real life.</em></h2>
+      <p>We combine wearable telemetry, meal photo analysis, and adaptive voice nudges so every check-in builds sustainable momentum.</p>
+      <div class="microline"><span><i></i>Meal Vision</span><span><i></i>HRV Sync</span><span><i></i>AI Coach notes</span></div>
+    </div>
+    <div class="intro-panel reveal">
+      <div class="intro-photo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjUwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB4Mj0iMSIgeTE9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZjJlMGM1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTczNDRhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI2NTAiIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSI3MCIgeT0iODAiIHdpZHRoPSI3NjAiIGhlaWdodD0iNDkwIiByeD0iMzYiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4xNiIvPjxwYXRoIGQ9Ik0xMTAgNDcwaDY4MCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjgiIG9wYWNpdHk9Ii4zOCIvPjxyZWN0IHg9IjE1MCIgeT0iMTY1IiB3aWR0aD0iNTIwIiBoZWlnaHQ9IjI1MCIgcng9IjIyIiBmaWxsPSIjZjZmMmVhIiBvcGFjaXR5PSIuOSIvPjxwYXRoIGQ9Ik0xNzUgMzU1bDEyMC0xMjUgMTEwIDkyIDkwLTcwIDE1MCAxMzAiIGZpbGw9IiM5ZGM3ZDQiIG9wYWNpdHk9Ii45Ii8+PGNpcmNsZSBjeD0iNjIwIiBjeT0iMjIwIiByPSI1NCIgZmlsbD0iI2Q0YWE4MCIvPjxwYXRoIGQ9Ik01NDUgNDAwYzI2LTEyOCAxMjgtMTMwIDE1NCAwIiBmaWxsPSIjMjQzMDMwIi8+PGNpcmNsZSBjeD0iMzMwIiBjeT0iMjQ1IiByPSI0NiIgZmlsbD0iI2JmOTE2ZCIvPjxwYXRoIGQ9Ik0yNTAgNDEwYzE4LTExMCAxMjAtMTI4IDE1OCAwIiBmaWxsPSIjNjc3OTVkIi8+PC9zdmc+" alt="AI wellness planning workspace"></div>
+      <div class="intro-stack">
+        <div class="mini-photo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjUwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB4Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzNiMmEzNiIvPjxzdG9wIG9mZnNldD0iLjUyIiBzdG9wLWNvbG9yPSIjZTRjZGE1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZDVhNWI0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI2NTAiIGZpbGw9InVybCgjZykiLz48Y2lyY2xlIGN4PSI3MjAiIGN5PSIxNzAiIHI9IjEyMCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+PHJlY3QgeD0iMTAwIiB5PSIxMTAiIHdpZHRoPSIyOTAiIGhlaWdodD0iMzkwIiByeD0iMTQ1IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMjMiLz48cmVjdCB4PSI0MzAiIHk9IjM2MCIgd2lkdGg9IjM1MCIgaGVpZ2h0PSI0NCIgcng9IjIyIiBmaWxsPSIjMTYxYTE4IiBvcGFjaXR5PSIuNyIvPjxjaXJjbGUgY3g9IjIyMCIgY3k9IjIzMCIgcj0iNjYiIGZpbGw9IiNjOTk5NzYiLz48cGF0aCBkPSJNMTIwIDQ4MGM4LTE0MiAxOTYtMTQyIDIwNCAwIiBmaWxsPSIjNTg2ZDY2Ii8+PHJlY3QgeD0iNTAwIiB5PSIxNzAiIHdpZHRoPSIxNzAiIGhlaWdodD0iMTIwIiByeD0iMTYiIGZpbGw9IiNmNWYyZTgiIG9wYWNpdHk9Ii44NiIvPjxwYXRoIGQ9Ik01MjAgMjYwbDY1LTU1IDU1IDQyIDU1LTQwIiBzdHJva2U9IiNkNWE1YjQiIHN0cm9rZS13aWR0aD0iMTIiIGZpbGw9Im5vbmUiLz48L3N2Zz4=" alt="Wearable health dashboard"></div>
+        <div class="quote-card"><span>“The best health coach is the one that adapts as your week changes.”</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pathways" id="pathways">
+  <div class="container">
+    <div class="section-head reveal"><div><div class="eyebrow">Choose a focus</div><h2>Different goals. One <em>adaptive</em> AI coach.</h2></div><p>Start with nutrition vision, tune sleep recovery, or combine biometric webhooks into a unified coaching API.</p></div>
+    <div class="path-grid">
+      <article class="path reveal"><div class="path-copy"><div><div class="eyebrow">Module 01</div><h3>Photo-to-macro meal intelligence</h3><p>Analyze plated meals, restaurant orders, and hidden cooking oils in seconds with Qwen3-VL vision.</p></div><div class="tags"><span class="tag">2s Vision</span><span class="tag">Macro JSON</span><span class="tag">API ready</span></div></div><div class="path-image"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjUwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMjQzMTJmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjdjOWIyIi8+PC9saW5lYXJHcmFkaWVudD48ZmlsdGVyIGlkPSJibHVyIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxOCIvPjwvZmlsdGVyPjwvZGVmcz48cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjY1MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjE2MCIgY3k9IjEzMCIgcj0iMTYwIiBmaWxsPSIjZTdlMWQwIiBvcGFjaXR5PSIuMjUiIGZpbHRlcj0idXJsKCNibHVyKSIvPjxjaXJjbGUgY3g9Ijc2MCIgY3k9IjUzMCIgcj0iMjAwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMTQiLz48cmVjdCB4PSI4MCIgeT0iNDEwIiB3aWR0aD0iNzQwIiBoZWlnaHQ9IjM0IiByeD0iMTciIGZpbGw9IiMxMjE1MTQiIG9wYWNpdHk9Ii41NSIvPjxyZWN0IHg9IjE0NSIgeT0iMjUwIiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE1NSIgcng9IjI2IiBmaWxsPSIjZjJlZWU1IiBvcGFjaXR5PSIuOTIiLz48Y2lyY2xlIGN4PSIyMzUiIGN5PSIyMDUiIHI9IjQ4IiBmaWxsPSIjZDVhOTgyIi8+PHBhdGggZD0iTTE4NSAzOTBjMTgtNjAgODgtODQgMTA1LTZ2NDBIMTg1eiIgZmlsbD0iIzFiMjYyNSIvPjxyZWN0IHg9IjM2MCIgeT0iMjkwIiB3aWR0aD0iMTcwIiBoZWlnaHQ9IjExMiIgcng9IjIwIiBmaWxsPSIjZjVmM2ViIiBvcGFjaXR5PSIuODgiLz48Y2lyY2xlIGN4PSI0NDUiIGN5PSIyNTAiIHI9IjQyIiBmaWxsPSIjYjg4NzZjIi8+PHBhdGggZD0iTTM5OCAzOTBjMjAtNjAgNzUtNzggOTQtMTJ2MTJ6IiBmaWxsPSIjNmY3YzYyIi8+PHJlY3QgeD0iNTcwIiB5PSIyNzAiIHdpZHRoPSIxOTAiIGhlaWdodD0iMTMyIiByeD0iMjAiIGZpbGw9IiNmNmYzZTkiIG9wYWNpdHk9Ii45MyIvPjxjaXJjbGUgY3g9IjY2NSIgY3k9IjIyNSIgcj0iNDQiIGZpbGw9IiNjMjlhNzUiLz48cGF0aCBkPSJNNjE1IDM5NWMxNS01OCA4NS03OCAxMDItNHY0eiIgZmlsbD0iIzZjNTg3NCIvPjxwYXRoIGQ9Ik04MCA0ODJjMTUwLTMwIDI1MC0xMiA0MDAgNnMzMDAgMzAgMzQwLTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIuMjIiLz48L3N2Zz4=" alt="Meal nutrition vision card"></div></article>
+      <article class="path reveal"><div class="path-copy"><div><div class="eyebrow">Module 02</div><h3>Adaptive training &amp; recovery</h3><p>Dynamically scale workout volume based on sleep scores, resting heart rate, and travel fatigue.</p></div><div class="tags"><span class="tag">HRV sync</span><span class="tag">Voice cue</span><span class="tag">Daily nudge</span></div></div><div class="path-image"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjUwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB4Mj0iMSIgeTE9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZWNlNGQxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMmMyZTUxIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI2NTAiIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSI3MCIgeT0iODAiIHdpZHRoPSI3NjAiIGhlaWdodD0iNDkwIiByeD0iMzYiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4xNiIvPjxwYXRoIGQ9Ik0xMTAgNDcwaDY4MCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjgiIG9wYWNpdHk9Ii4zOCIvPjxyZWN0IHg9IjE1MCIgeT0iMTY1IiB3aWR0aD0iNTIwIiBoZWlnaHQ9IjI1MCIgcng9IjIyIiBmaWxsPSIjZjZmMmVhIiBvcGFjaXR5PSIuOSIvPjxwYXRoIGQ9Ik0xNzUgMzU1bDEyMC0xMjUgMTEwIDkyIDkwLTcwIDE1MCAxMzAiIGZpbGw9IiNjNmI5ZWIiIG9wYWNpdHk9Ii45Ii8+PGNpcmNsZSBjeD0iNjIwIiBjeT0iMjIwIiByPSI1NCIgZmlsbD0iI2Q0YWE4MCIvPjxwYXRoIGQ9Ik01NDUgNDAwYzI2LTEyOCAxMjgtMTMwIDE1NCAwIiBmaWxsPSIjMjQzMDMwIi8+PGNpcmNsZSBjeD0iMzMwIiBjeT0iMjQ1IiByPSI0NiIgZmlsbD0iI2JmOTE2ZCIvPjxwYXRoIGQ9Ik0yNTAgNDEwYzE4LTExMCAxMjAtMTI4IDE1OCAwIiBmaWxsPSIjNjc3OTVkIi8+PC9zdmc+" alt="Recovery metrics overview"></div></article>
+      <article class="path reveal"><div class="path-copy"><div><div class="eyebrow">Module 03</div><h3>Turn telemetry into habit streaks</h3><p>Translate daily steps, macros, and sleep consistency into clear conversational summaries.</p></div><div class="tags"><span class="tag">8 biomarkers</span><span class="tag">Webhook sync</span><span class="tag">White-label</span></div></div><div class="path-image"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjUwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB4Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzQyMmQxZCIvPjxzdG9wIG9mZnNldD0iLjUyIiBzdG9wLWNvbG9yPSIjZWZlMGNkIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZGViNDdjIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI2NTAiIGZpbGw9InVybCgjZykiLz48Y2lyY2xlIGN4PSI3MjAiIGN5PSIxNzAiIHI9IjEyMCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+PHJlY3QgeD0iMTAwIiB5PSIxMTAiIHdpZHRoPSIyOTAiIGhlaWdodD0iMzkwIiByeD0iMTQ1IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMjMiLz48cmVjdCB4PSI0MzAiIHk9IjM2MCIgd2lkdGg9IjM1MCIgaGVpZ2h0PSI0NCIgcng9IjIyIiBmaWxsPSIjMTYxYTE4IiBvcGFjaXR5PSIuNyIvPjxjaXJjbGUgY3g9IjIyMCIgY3k9IjIzMCIgcj0iNjYiIGZpbGw9IiNjOTk5NzYiLz48cGF0aCBkPSJNMTIwIDQ4MGM4LTE0MiAxOTYtMTQyIDIwNCAwIiBmaWxsPSIjNTg2ZDY2Ii8+PHJlY3QgeD0iNTAwIiB5PSIxNzAiIHdpZHRoPSIxNzAiIGhlaWdodD0iMTIwIiByeD0iMTYiIGZpbGw9IiNmNWYyZTgiIG9wYWNpdHk9Ii44NiIvPjxwYXRoIGQ9Ik01MjAgMjYwbDY1LTU1IDU1IDQyIDU1LTQwIiBzdHJva2U9IiNkZWI0N2MiIHN0cm9rZS13aWR0aD0iMTIiIGZpbGw9Im5vbmUiLz48L3N2Zz4=" alt="Wellness analytics dashboard"></div></article>
+      <article class="path reveal"><div class="path-copy"><div><div class="eyebrow">Module 04</div><h3>Conversational voice check-ins</h3><p>Hands-free OmniVoice summaries that check mood, hydration, and meal satisfaction in under a minute.</p></div><div class="tags"><span class="tag">OmniVoice</span><span class="tag">&lt;350ms</span><span class="tag">Multilingual</span></div></div><div class="path-image"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjUwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMjAzMzQ0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOTBiM2JhIi8+PC9saW5lYXJHcmFkaWVudD48ZmlsdGVyIGlkPSJibHVyIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxOCIvPjwvZmlsdGVyPjwvZGVmcz48cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjY1MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjE2MCIgY3k9IjEzMCIgcj0iMTYwIiBmaWxsPSIjZGZjNTlhIiBvcGFjaXR5PSIuMjUiIGZpbHRlcj0idXJsKCNibHVyKSIvPjxjaXJjbGUgY3g9Ijc2MCIgY3k9IjUzMCIgcj0iMjAwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMTQiLz48cmVjdCB4PSI4MCIgeT0iNDEwIiB3aWR0aD0iNzQwIiBoZWlnaHQ9IjM0IiByeD0iMTciIGZpbGw9IiMxMjE1MTQiIG9wYWNpdHk9Ii41NSIvPjxyZWN0IHg9IjE0NSIgeT0iMjUwIiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE1NSIgcng9IjI2IiBmaWxsPSIjZjJlZWU1IiBvcGFjaXR5PSIuOTIiLz48Y2lyY2xlIGN4PSIyMzUiIGN5PSIyMDUiIHI9IjQ4IiBmaWxsPSIjZDVhOTgyIi8+PHBhdGggZD0iTTE4NSAzOTBjMTgtNjAgODgtODQgMTA1LTZ2NDBIMTg1eiIgZmlsbD0iIzFiMjYyNSIvPjxyZWN0IHg9IjM2MCIgeT0iMjkwIiB3aWR0aD0iMTcwIiBoZWlnaHQ9IjExMiIgcng9IjIwIiBmaWxsPSIjZjVmM2ViIiBvcGFjaXR5PSIuODgiLz48Y2lyY2xlIGN4PSI0NDUiIGN5PSIyNTAiIHI9IjQyIiBmaWxsPSIjYjg4NzZjIi8+PHBhdGggZD0iTTM5OCAzOTBjMjAtNjAgNzUtNzggOTQtMTJ2MTJ6IiBmaWxsPSIjNmY3YzYyIi8+PHJlY3QgeD0iNTcwIiB5PSIyNzAiIHdpZHRoPSIxOTAiIGhlaWdodD0iMTMyIiByeD0iMjAiIGZpbGw9IiNmNmYzZTkiIG9wYWNpdHk9Ii45MyIvPjxjaXJjbGUgY3g9IjY2NSIgY3k9IjIyNSIgcj0iNDQiIGZpbGw9IiNjMjlhNzUiLz48cGF0aCBkPSJNNjE1IDM5NWMxNS01OCA4NS03OCAxMDItNHY0eiIgZmlsbD0iIzZjNTg3NCIvPjxwYXRoIGQ9Ik04MCA0ODJjMTUwLTMwIDI1MC0xMiA0MDAgNnMzMDAgMzAgMzQwLTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIuMjIiLz48L3N2Zz4=" alt="Voice check-in interface"></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="container stats-wrap">
+    <div class="stats-title reveal"><div class="eyebrow">Signals of progress</div><h2>Small habits can add up to a <em>big shift.</em></h2><p class="stats-note">Metrics from digital health apps powered by Nimvello coaching APIs.</p></div>
+    <div class="stats-grid">
+      <div class="stat reveal"><div class="stat-num" data-count="148">0</div><div class="stat-label">thousand daily meal photos analyzed</div></div>
+      <div class="stat reveal"><div class="stat-num" data-count="92">0</div><div class="stat-label">of members keep a 30-day logging streak</div></div>
+      <div class="stat reveal"><div class="stat-num" data-count="37">0</div><div class="stat-label">minutes saved per week vs manual logging</div></div>
+      <div class="stat reveal"><div class="stat-num" data-count="86">0</div><div class="stat-label">clinical nutrition integrations live</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="stories" id="stories">
+  <div class="container">
+    <div class="section-head reveal"><div><div class="eyebrow">Real-world outcomes</div><h2>Coaching that works when it <em>fits your day.</em></h2></div><p>How wellness brands use Nimvello AI coaching to drive lasting member adherence.</p></div>
+    <div class="story-row">
+      <article class="story hero-story reveal"><div class="story-img"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjUwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB4Mj0iMSIgeTE9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZWZlYWQ5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMmUzNTI0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI2NTAiIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSI3MCIgeT0iODAiIHdpZHRoPSI3NjAiIGhlaWdodD0iNDkwIiByeD0iMzYiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4xNiIvPjxwYXRoIGQ9Ik0xMTAgNDcwaDY4MCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjgiIG9wYWNpdHk9Ii4zOCIvPjxyZWN0IHg9IjE1MCIgeT0iMTY1IiB3aWR0aD0iNTIwIiBoZWlnaHQ9IjI1MCIgcng9IjIyIiBmaWxsPSIjZjZmMmVhIiBvcGFjaXR5PSIuOSIvPjxwYXRoIGQ9Ik0xNzUgMzU1bDEyMC0xMjUgMTEwIDkyIDkwLTcwIDE1MCAxMzAiIGZpbGw9IiNjOGQxOGQiIG9wYWNpdHk9Ii45Ii8+PGNpcmNsZSBjeD0iNjIwIiBjeT0iMjIwIiByPSI1NCIgZmlsbD0iI2Q0YWE4MCIvPjxwYXRoIGQ9Ik01NDUgNDAwYzI2LTEyOCAxMjgtMTMwIDE1NCAwIiBmaWxsPSIjMjQzMDMwIi8+PGNpcmNsZSBjeD0iMzMwIiBjeT0iMjQ1IiByPSI0NiIgZmlsbD0iI2JmOTE2ZCIvPjxwYXRoIGQ9Ik0yNTAgNDEwYzE4LTExMCAxMjAtMTI4IDE1OCAwIiBmaWxsPSIjNjc3OTVkIi8+PC9zdmc+" alt="Members celebrating health milestone"></div><div class="story-body"><div class="eyebrow">Case note · retention lift</div><h3>From manual calorie spreadsheets to one-tap photo tracking.</h3><p>Replacing complex food databases with Qwen3-VL meal vision helped one telehealth app double its 60-day member retention.</p><a href="#">Read the case study →</a></div></article>
+      <article class="story reveal"><div class="story-img"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjUwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB4Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzNiMmYyYSIvPjxzdG9wIG9mZnNldD0iLjUyIiBzdG9wLWNvbG9yPSIjZTdkZGQ0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzQ5YjdhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI2NTAiIGZpbGw9InVybCgjZykiLz48Y2lyY2xlIGN4PSI3MjAiIGN5PSIxNzAiIHI9IjEyMCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+PHJlY3QgeD0iMTAwIiB5PSIxMTAiIHdpZHRoPSIyOTAiIGhlaWdodD0iMzkwIiByeD0iMTQ1IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMjMiLz48cmVjdCB4PSI0MzAiIHk9IjM2MCIgd2lkdGg9IjM1MCIgaGVpZ2h0PSI0NCIgcng9IjIyIiBmaWxsPSIjMTYxYTE4IiBvcGFjaXR5PSIuNyIvPjxjaXJjbGUgY3g9IjIyMCIgY3k9IjIzMCIgcj0iNjYiIGZpbGw9IiNjOTk5NzYiLz48cGF0aCBkPSJNMTIwIDQ4MGM4LTE0MiAxOTYtMTQyIDIwNCAwIiBmaWxsPSIjNTg2ZDY2Ii8+PHJlY3QgeD0iNTAwIiB5PSIxNzAiIHdpZHRoPSIxNzAiIGhlaWdodD0iMTIwIiByeD0iMTYiIGZpbGw9IiNmNWYyZTgiIG9wYWNpdHk9Ii44NiIvPjxwYXRoIGQ9Ik01MjAgMjYwbDY1LTU1IDU1IDQyIDU1LTQwIiBzdHJva2U9IiNjNDliN2EiIHN0cm9rZS13aWR0aD0iMTIiIGZpbGw9Im5vbmUiLz48L3N2Zz4=" alt="Morning recovery routine"></div><div class="story-body"><div class="eyebrow">Field note · consistency</div><h3>Adaptive recovery became a daily ritual.</h3><p>Short morning readiness briefs adjust workout intensity automatically without overwhelming users.</p><a href="#">Open note →</a></div></article>
+      <article class="story reveal"><div class="story-img"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjUwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMjAyNjJkIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOGRiNmNhIi8+PC9saW5lYXJHcmFkaWVudD48ZmlsdGVyIGlkPSJibHVyIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxOCIvPjwvZmlsdGVyPjwvZGVmcz48cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjY1MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjE2MCIgY3k9IjEzMCIgcj0iMTYwIiBmaWxsPSIjZTFlOGUzIiBvcGFjaXR5PSIuMjUiIGZpbHRlcj0idXJsKCNibHVyKSIvPjxjaXJjbGUgY3g9Ijc2MCIgY3k9IjUzMCIgcj0iMjAwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMTQiLz48cmVjdCB4PSI4MCIgeT0iNDEwIiB3aWR0aD0iNzQwIiBoZWlnaHQ9IjM0IiByeD0iMTciIGZpbGw9IiMxMjE1MTQiIG9wYWNpdHk9Ii41NSIvPjxyZWN0IHg9IjE0NSIgeT0iMjUwIiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE1NSIgcng9IjI2IiBmaWxsPSIjZjJlZWU1IiBvcGFjaXR5PSIuOTIiLz48Y2lyY2xlIGN4PSIyMzUiIGN5PSIyMDUiIHI9IjQ4IiBmaWxsPSIjZDVhOTgyIi8+PHBhdGggZD0iTTE4NSAzOTBjMTgtNjAgODgtODQgMTA1LTZ2NDBIMTg1eiIgZmlsbD0iIzFiMjYyNSIvPjxyZWN0IHg9IjM2MCIgeT0iMjkwIiB3aWR0aD0iMTcwIiBoZWlnaHQ9IjExMiIgcng9IjIwIiBmaWxsPSIjZjVmM2ViIiBvcGFjaXR5PSIuODgiLz48Y2lyY2xlIGN4PSI0NDUiIGN5PSIyNTAiIHI9IjQyIiBmaWxsPSIjYjg4NzZjIi8+PHBhdGggZD0iTTM5OCAzOTBjMjAtNjAgNzUtNzggOTQtMTJ2MTJ6IiBmaWxsPSIjNmY3YzYyIi8+PHJlY3QgeD0iNTcwIiB5PSIyNzAiIHdpZHRoPSIxOTAiIGhlaWdodD0iMTMyIiByeD0iMjAiIGZpbGw9IiNmNmYzZTkiIG9wYWNpdHk9Ii45MyIvPjxjaXJjbGUgY3g9IjY2NSIgY3k9IjIyNSIgcj0iNDQiIGZpbGw9IiNjMjlhNzUiLz48cGF0aCBkPSJNNjE1IDM5NWMxNS01OCA4NS03OCAxMDItNHY0eiIgZmlsbD0iIzZjNTg3NCIvPjxwYXRoIGQ9Ik04MCA0ODJjMTUwLTMwIDI1MC0xMiA0MDAgNnMzMDAgMzAgMzQwLTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIuMjIiLz48L3N2Zz4=" alt="Voice summary widget"></div><div class="story-body"><div class="eyebrow">Field note · adherence</div><h3>Voice summaries that fit busy weeks.</h3><p>60-second audio check-ins help busy professionals stay aligned with macro goals on the go.</p><a href="#">Open note →</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="mentors">
+  <div class="container">
+    <div class="mentor-head"><div class="reveal"><div class="eyebrow">Clinical advisory</div><h2>Grounded in <em>real</em> physiology.</h2></div><p class="reveal">Dietitians, sports scientists, and AI researchers shape every rubric behind Nimvello’s adaptive health models.</p></div>
+    <div class="mentor-grid">
+      <article class="mentor reveal"><div class="mentor-photo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjUwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB4Mj0iMSIgeTE9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZjBlOWRlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjM2IzMDJjIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI2NTAiIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSI3MCIgeT0iODAiIHdpZHRoPSI3NjAiIGhlaWdodD0iNDkwIiByeD0iMzYiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4xNiIvPjxwYXRoIGQ9Ik0xMTAgNDcwaDY4MCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjgiIG9wYWNpdHk9Ii4zOCIvPjxyZWN0IHg9IjE1MCIgeT0iMTY1IiB3aWR0aD0iNTIwIiBoZWlnaHQ9IjI1MCIgcng9IjIyIiBmaWxsPSIjZjZmMmVhIiBvcGFjaXR5PSIuOSIvPjxwYXRoIGQ9Ik0xNzUgMzU1bDEyMC0xMjUgMTEwIDkyIDkwLTcwIDE1MCAxMzAiIGZpbGw9IiNkM2MxOWIiIG9wYWNpdHk9Ii45Ii8+PGNpcmNsZSBjeD0iNjIwIiBjeT0iMjIwIiByPSI1NCIgZmlsbD0iI2Q0YWE4MCIvPjxwYXRoIGQ9Ik01NDUgNDAwYzI2LTEyOCAxMjgtMTMwIDE1NCAwIiBmaWxsPSIjMjQzMDMwIi8+PGNpcmNsZSBjeD0iMzMwIiBjeT0iMjQ1IiByPSI0NiIgZmlsbD0iI2JmOTE2ZCIvPjxwYXRoIGQ9Ik0yNTAgNDEwYzE4LTExMCAxMjAtMTI4IDE1OCAwIiBmaWxsPSIjNjc3OTVkIi8+PC9zdmc+" alt="Advisor portrait"></div><div class="mentor-info"><strong>Alex Rowan</strong><span>Metabolic Health Advisor</span></div></article>
+      <article class="mentor reveal"><div class="mentor-photo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjUwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB4Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzI2MzUyZCIvPjxzdG9wIG9mZnNldD0iLjUyIiBzdG9wLWNvbG9yPSIjZThkZWM5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOWZiYmE1Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI2NTAiIGZpbGw9InVybCgjZykiLz48Y2lyY2xlIGN4PSI3MjAiIGN5PSIxNzAiIHI9IjEyMCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+PHJlY3QgeD0iMTAwIiB5PSIxMTAiIHdpZHRoPSIyOTAiIGhlaWdodD0iMzkwIiByeD0iMTQ1IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMjMiLz48cmVjdCB4PSI0MzAiIHk9IjM2MCIgd2lkdGg9IjM1MCIgaGVpZ2h0PSI0NCIgcng9IjIyIiBmaWxsPSIjMTYxYTE4IiBvcGFjaXR5PSIuNyIvPjxjaXJjbGUgY3g9IjIyMCIgY3k9IjIzMCIgcj0iNjYiIGZpbGw9IiNjOTk5NzYiLz48cGF0aCBkPSJNMTIwIDQ4MGM4LTE0MiAxOTYtMTQyIDIwNCAwIiBmaWxsPSIjNTg2ZDY2Ii8+PHJlY3QgeD0iNTAwIiB5PSIxNzAiIHdpZHRoPSIxNzAiIGhlaWdodD0iMTIwIiByeD0iMTYiIGZpbGw9IiNmNWYyZTgiIG9wYWNpdHk9Ii44NiIvPjxwYXRoIGQ9Ik01MjAgMjYwbDY1LTU1IDU1IDQyIDU1LTQwIiBzdHJva2U9IiM5ZmJiYTUiIHN0cm9rZS13aWR0aD0iMTIiIGZpbGw9Im5vbmUiLz48L3N2Zz4=" alt="Advisor portrait"></div><div class="mentor-info"><strong>Mina Hart</strong><span>Registered Dietitian · MS</span></div></article>
+      <article class="mentor reveal"><div class="mentor-photo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjUwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjM2EzYTMxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjY2JkMGEzIi8+PC9saW5lYXJHcmFkaWVudD48ZmlsdGVyIGlkPSJibHVyIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxOCIvPjwvZmlsdGVyPjwvZGVmcz48cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjY1MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjE2MCIgY3k9IjEzMCIgcj0iMTYwIiBmaWxsPSIjZWZlOGRiIiBvcGFjaXR5PSIuMjUiIGZpbHRlcj0idXJsKCNibHVyKSIvPjxjaXJjbGUgY3g9Ijc2MCIgY3k9IjUzMCIgcj0iMjAwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMTQiLz48cmVjdCB4PSI4MCIgeT0iNDEwIiB3aWR0aD0iNzQwIiBoZWlnaHQ9IjM0IiByeD0iMTciIGZpbGw9IiMxMjE1MTQiIG9wYWNpdHk9Ii41NSIvPjxyZWN0IHg9IjE0NSIgeT0iMjUwIiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE1NSIgcng9IjI2IiBmaWxsPSIjZjJlZWU1IiBvcGFjaXR5PSIuOTIiLz48Y2lyY2xlIGN4PSIyMzUiIGN5PSIyMDUiIHI9IjQ4IiBmaWxsPSIjZDVhOTgyIi8+PHBhdGggZD0iTTE4NSAzOTBjMTgtNjAgODgtODQgMTA1LTZ2NDBIMTg1eiIgZmlsbD0iIzFiMjYyNSIvPjxyZWN0IHg9IjM2MCIgeT0iMjkwIiB3aWR0aD0iMTcwIiBoZWlnaHQ9IjExMiIgcng9IjIwIiBmaWxsPSIjZjVmM2ViIiBvcGFjaXR5PSIuODgiLz48Y2lyY2xlIGN4PSI0NDUiIGN5PSIyNTAiIHI9IjQyIiBmaWxsPSIjYjg4NzZjIi8+PHBhdGggZD0iTTM5OCAzOTBjMjAtNjAgNzUtNzggOTQtMTJ2MTJ6IiBmaWxsPSIjNmY3YzYyIi8+PHJlY3QgeD0iNTcwIiB5PSIyNzAiIHdpZHRoPSIxOTAiIGhlaWdodD0iMTMyIiByeD0iMjAiIGZpbGw9IiNmNmYzZTkiIG9wYWNpdHk9Ii45MyIvPjxjaXJjbGUgY3g9IjY2NSIgY3k9IjIyNSIgcj0iNDQiIGZpbGw9IiNjMjlhNzUiLz48cGF0aCBkPSJNNjE1IDM5NWMxNS01OCA4NS03OCAxMDItNHY0eiIgZmlsbD0iIzZjNTg3NCIvPjxwYXRoIGQ9Ik04MCA0ODJjMTUwLTMwIDI1MC0xMiA0MDAgNnMzMDAgMzAgMzQwLTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIuMjIiLz48L3N2Zz4=" alt="Advisor portrait"></div><div class="mentor-info"><strong>Jon Bell</strong><span>Performance Biomechanics</span></div></article>
+      <article class="mentor reveal"><div class="mentor-photo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjUwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB4Mj0iMSIgeTE9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZThkZmQyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzUyZjQ4Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI2NTAiIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSI3MCIgeT0iODAiIHdpZHRoPSI3NjAiIGhlaWdodD0iNDkwIiByeD0iMzYiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4xNiIvPjxwYXRoIGQ9Ik0xMTAgNDcwaDY4MCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjgiIG9wYWNpdHk9Ii4zOCIvPjxyZWN0IHg9IjE1MCIgeT0iMTY1IiB3aWR0aD0iNTIwIiBoZWlnaHQ9IjI1MCIgcng9IjIyIiBmaWxsPSIjZjZmMmVhIiBvcGFjaXR5PSIuOSIvPjxwYXRoIGQ9Ik0xNzUgMzU1bDEyMC0xMjUgMTEwIDkyIDkwLTcwIDE1MCAxMzAiIGZpbGw9IiNiNmE0ZDAiIG9wYWNpdHk9Ii45Ii8+PGNpcmNsZSBjeD0iNjIwIiBjeT0iMjIwIiByPSI1NCIgZmlsbD0iI2Q0YWE4MCIvPjxwYXRoIGQ9Ik01NDUgNDAwYzI2LTEyOCAxMjgtMTMwIDE1NCAwIiBmaWxsPSIjMjQzMDMwIi8+PGNpcmNsZSBjeD0iMzMwIiBjeT0iMjQ1IiByPSI0NiIgZmlsbD0iI2JmOTE2ZCIvPjxwYXRoIGQ9Ik0yNTAgNDEwYzE4LTExMCAxMjAtMTI4IDE1OCAwIiBmaWxsPSIjNjc3OTVkIi8+PC9zdmc+" alt="Advisor portrait"></div><div class="mentor-info"><strong>Rae Lewis</strong><span>Vision &amp; Nutrition AI Lead</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="container">
+    <div class="test-head reveal"><div class="eyebrow">In their own words</div><h2>What teams say after shipping <em>Nimvello.</em></h2><p>Feedback from product teams using Nimvello AI coaching to lift daily health adherence without friction.</p></div>
+    <div class="test-grid">
+      <article class="test reveal"><q>The vision scanner made macro tracking effortless. Users stopped quitting after three days of manual entry.</q><div class="person"><div class="avatar"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjUwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB4Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzIxMzIzYiIvPjxzdG9wIG9mZnNldD0iLjUyIiBzdG9wLWNvbG9yPSIjZWFkYmM3Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOWZjN2MwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI2NTAiIGZpbGw9InVybCgjZykiLz48Y2lyY2xlIGN4PSI3MjAiIGN5PSIxNzAiIHI9IjEyMCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+PHJlY3QgeD0iMTAwIiB5PSIxMTAiIHdpZHRoPSIyOTAiIGhlaWdodD0iMzkwIiByeD0iMTQ1IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMjMiLz48cmVjdCB4PSI0MzAiIHk9IjM2MCIgd2lkdGg9IjM1MCIgaGVpZ2h0PSI0NCIgcng9IjIyIiBmaWxsPSIjMTYxYTE4IiBvcGFjaXR5PSIuNyIvPjxjaXJjbGUgY3g9IjIyMCIgY3k9IjIzMCIgcj0iNjYiIGZpbGw9IiNjOTk5NzYiLz48cGF0aCBkPSJNMTIwIDQ4MGM4LTE0MiAxOTYtMTQyIDIwNCAwIiBmaWxsPSIjNTg2ZDY2Ii8+PHJlY3QgeD0iNTAwIiB5PSIxNzAiIHdpZHRoPSIxNzAiIGhlaWdodD0iMTIwIiByeD0iMTYiIGZpbGw9IiNmNWYyZTgiIG9wYWNpdHk9Ii44NiIvPjxwYXRoIGQ9Ik01MjAgMjYwbDY1LTU1IDU1IDQyIDU1LTQwIiBzdHJva2U9IiM5ZmM3YzAiIHN0cm9rZS13aWR0aD0iMTIiIGZpbGw9Im5vbmUiLz48L3N2Zz4=" alt="Customer avatar"></div><div><b>Jamie Cole</b><span>Head of Product</span></div></div></article>
+      <article class="test reveal"><q>Connecting Apple Health recovery signals to our macro recommendations boosted paid upgrades by 34%.</q><div class="person"><div class="avatar"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjUwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjM2QzMTMwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZDVhZDk1Ii8+PC9saW5lYXJHcmFkaWVudD48ZmlsdGVyIGlkPSJibHVyIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxOCIvPjwvZmlsdGVyPjwvZGVmcz48cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjY1MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjE2MCIgY3k9IjEzMCIgcj0iMTYwIiBmaWxsPSIjZWRlMWQ0IiBvcGFjaXR5PSIuMjUiIGZpbHRlcj0idXJsKCNibHVyKSIvPjxjaXJjbGUgY3g9Ijc2MCIgY3k9IjUzMCIgcj0iMjAwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMTQiLz48cmVjdCB4PSI4MCIgeT0iNDEwIiB3aWR0aD0iNzQwIiBoZWlnaHQ9IjM0IiByeD0iMTciIGZpbGw9IiMxMjE1MTQiIG9wYWNpdHk9Ii41NSIvPjxyZWN0IHg9IjE0NSIgeT0iMjUwIiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE1NSIgcng9IjI2IiBmaWxsPSIjZjJlZWU1IiBvcGFjaXR5PSIuOTIiLz48Y2lyY2xlIGN4PSIyMzUiIGN5PSIyMDUiIHI9IjQ4IiBmaWxsPSIjZDVhOTgyIi8+PHBhdGggZD0iTTE4NSAzOTBjMTgtNjAgODgtODQgMTA1LTZ2NDBIMTg1eiIgZmlsbD0iIzFiMjYyNSIvPjxyZWN0IHg9IjM2MCIgeT0iMjkwIiB3aWR0aD0iMTcwIiBoZWlnaHQ9IjExMiIgcng9IjIwIiBmaWxsPSIjZjVmM2ViIiBvcGFjaXR5PSIuODgiLz48Y2lyY2xlIGN4PSI0NDUiIGN5PSIyNTAiIHI9IjQyIiBmaWxsPSIjYjg4NzZjIi8+PHBhdGggZD0iTTM5OCAzOTBjMjAtNjAgNzUtNzggOTQtMTJ2MTJ6IiBmaWxsPSIjNmY3YzYyIi8+PHJlY3QgeD0iNTcwIiB5PSIyNzAiIHdpZHRoPSIxOTAiIGhlaWdodD0iMTMyIiByeD0iMjAiIGZpbGw9IiNmNmYzZTkiIG9wYWNpdHk9Ii45MyIvPjxjaXJjbGUgY3g9IjY2NSIgY3k9IjIyNSIgcj0iNDQiIGZpbGw9IiNjMjlhNzUiLz48cGF0aCBkPSJNNjE1IDM5NWMxNS01OCA4NS03OCAxMDItNHY0eiIgZmlsbD0iIzZjNTg3NCIvPjxwYXRoIGQ9Ik04MCA0ODJjMTUwLTMwIDI1MC0xMiA0MDAgNnMzMDAgMzAgMzQwLTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIuMjIiLz48L3N2Zz4=" alt="Customer avatar"></div><div><b>Priya Shah</b><span>Wellness Founder</span></div></div></article>
+      <article class="test reveal"><q>The coaching tone feels calm and supportive. Enough adaptation to stay consistent without nagging alerts.</q><div class="person"><div class="avatar"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjUwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB4Mj0iMSIgeTE9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZWFkOGM0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMmUzOTQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI2NTAiIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSI3MCIgeT0iODAiIHdpZHRoPSI3NjAiIGhlaWdodD0iNDkwIiByeD0iMzYiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4xNiIvPjxwYXRoIGQ9Ik0xMTAgNDcwaDY4MCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjgiIG9wYWNpdHk9Ii4zOCIvPjxyZWN0IHg9IjE1MCIgeT0iMTY1IiB3aWR0aD0iNTIwIiBoZWlnaHQ9IjI1MCIgcng9IjIyIiBmaWxsPSIjZjZmMmVhIiBvcGFjaXR5PSIuOSIvPjxwYXRoIGQ9Ik0xNzUgMzU1bDEyMC0xMjUgMTEwIDkyIDkwLTcwIDE1MCAxMzAiIGZpbGw9IiNhOGM0Y2YiIG9wYWNpdHk9Ii45Ii8+PGNpcmNsZSBjeD0iNjIwIiBjeT0iMjIwIiByPSI1NCIgZmlsbD0iI2Q0YWE4MCIvPjxwYXRoIGQ9Ik01NDUgNDAwYzI2LTEyOCAxMjgtMTMwIDE1NCAwIiBmaWxsPSIjMjQzMDMwIi8+PGNpcmNsZSBjeD0iMzMwIiBjeT0iMjQ1IiByPSI0NiIgZmlsbD0iI2JmOTE2ZCIvPjxwYXRoIGQ9Ik0yNTAgNDEwYzE4LTExMCAxMjAtMTI4IDE1OCAwIiBmaWxsPSIjNjc3OTVkIi8+PC9zdmc+" alt="Customer avatar"></div><div><b>Owen Park</b><span>Product Architect</span></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="plans">
+  <div class="container">
+    <div class="price-head reveal"><div class="eyebrow">Simple pricing</div><h2>API tiers built for <em>clarity.</em></h2><p>Start free with meal vision, or unlock full multi-tenant health coaching infrastructure.</p></div>
+    <div class="plans">
+      <article class="plan reveal"><div class="plan-top"><span class="plan-name">Open</span></div><div class="price">$0 <small>/ forever</small></div><div class="muted">Sandbox access for prototyping wellness AI.</div><ul class="plan-list"><li>1,000 meal vision calls</li><li>Basic macro JSON schema</li><li>Public REST docs</li><li>Community support</li></ul><a class="btn btn-ghost" href="#start">Start free</a></article>
+      <article class="plan featured reveal"><div class="plan-top"><span class="plan-name">Growth</span><span class="plan-badge">Most used</span></div><div class="price">$49 <small>/ month</small></div><div class="muted">Full AI vision &amp; recovery coaching suite.</div><ul class="plan-list"><li>All health AI modules</li><li>HRV &amp; wearable webhooks</li><li>Adaptive voice check-ins</li><li>Modal zero-cold-start GPUs</li></ul><a class="btn" href="#start">Join Growth</a></article>
+      <article class="plan reveal"><div class="plan-top"><span class="plan-name">Clinic</span></div><div class="price">$199 <small>/ month</small></div><div class="muted">Multi-tenant architecture for digital clinics.</div><ul class="plan-list"><li>Isolated tenant workspaces</li><li>Dietitian escalation queues</li><li>HIPAA audit exports</li><li>Priority GPU SLA</li></ul><a class="btn btn-ghost" href="#start">For a team</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="start">
+  <div class="container">
+    <div class="cta-box reveal">
+      <div><div class="eyebrow">Deploy in minutes</div><h2>Give your wellness app an <em>intelligent core.</em></h2><p>Connect meal vision, recovery telemetry, and OmniVoice nudges through one hosted endpoint.</p></div>
+      <div class="cta-actions"><a class="btn btn-dark" href="#pathways">Browse modules</a><a class="btn btn-ghost" href="#insights">Read field notes</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="insights" id="insights">
+  <div class="container">
+    <div class="insight-head reveal"><div><div class="eyebrow">Latest field notes</div><h2>Research worth <em>building with.</em></h2></div><p>Practical notes on nutrition vision, HRV recovery modeling, and calm conversational coaching.</p></div>
+    <div class="insight-grid">
+      <article class="insight reveal"><div class="insight-img"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjUwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB4Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzMzMzAyYiIvPjxzdG9wIG9mZnNldD0iLjUyIiBzdG9wLWNvbG9yPSIjZWVlNmRiIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzZiNThhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI2NTAiIGZpbGw9InVybCgjZykiLz48Y2lyY2xlIGN4PSI3MjAiIGN5PSIxNzAiIHI9IjEyMCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+PHJlY3QgeD0iMTAwIiB5PSIxMTAiIHdpZHRoPSIyOTAiIGhlaWdodD0iMzkwIiByeD0iMTQ1IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMjMiLz48cmVjdCB4PSI0MzAiIHk9IjM2MCIgd2lkdGg9IjM1MCIgaGVpZ2h0PSI0NCIgcng9IjIyIiBmaWxsPSIjMTYxYTE4IiBvcGFjaXR5PSIuNyIvPjxjaXJjbGUgY3g9IjIyMCIgY3k9IjIzMCIgcj0iNjYiIGZpbGw9IiNjOTk5NzYiLz48cGF0aCBkPSJNMTIwIDQ4MGM4LTE0MiAxOTYtMTQyIDIwNCAwIiBmaWxsPSIjNTg2ZDY2Ii8+PHJlY3QgeD0iNTAwIiB5PSIxNzAiIHdpZHRoPSIxNzAiIGhlaWdodD0iMTIwIiByeD0iMTYiIGZpbGw9IiNmNWYyZTgiIG9wYWNpdHk9Ii44NiIvPjxwYXRoIGQ9Ik01MjAgMjYwbDY1LTU1IDU1IDQyIDU1LTQwIiBzdHJva2U9IiNjNmI1OGEiIHN0cm9rZS13aWR0aD0iMTIiIGZpbGw9Im5vbmUiLz48L3N2Zz4=" alt="Meal logging UX"></div><div class="insight-body"><div class="eyebrow">Nutrition vision</div><h3>Why one-tap meal logging outperforms barcode databases.</h3><p>Estimating portion weight and cooking oils directly from plated photos.</p><div class="meta"><span>6 min read</span><span>01 / 08</span></div></div></article>
+      <article class="insight reveal"><div class="insight-img"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjUwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMmIzNDM5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOWJiYWIwIi8+PC9saW5lYXJHcmFkaWVudD48ZmlsdGVyIGlkPSJibHVyIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxOCIvPjwvZmlsdGVyPjwvZGVmcz48cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjY1MCIgZmlsbD0idXJsKCNnKSIvPjxjaXJjbGUgY3g9IjE2MCIgY3k9IjEzMCIgcj0iMTYwIiBmaWxsPSIjZTdkZWQwIiBvcGFjaXR5PSIuMjUiIGZpbHRlcj0idXJsKCNibHVyKSIvPjxjaXJjbGUgY3g9Ijc2MCIgY3k9IjUzMCIgcj0iMjAwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMTQiLz48cmVjdCB4PSI4MCIgeT0iNDEwIiB3aWR0aD0iNzQwIiBoZWlnaHQ9IjM0IiByeD0iMTciIGZpbGw9IiMxMjE1MTQiIG9wYWNpdHk9Ii41NSIvPjxyZWN0IHg9IjE0NSIgeT0iMjUwIiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE1NSIgcng9IjI2IiBmaWxsPSIjZjJlZWU1IiBvcGFjaXR5PSIuOTIiLz48Y2lyY2xlIGN4PSIyMzUiIGN5PSIyMDUiIHI9IjQ4IiBmaWxsPSIjZDVhOTgyIi8+PHBhdGggZD0iTTE4NSAzOTBjMTgtNjAgODgtODQgMTA1LTZ2NDBIMTg1eiIgZmlsbD0iIzFiMjYyNSIvPjxyZWN0IHg9IjM2MCIgeT0iMjkwIiB3aWR0aD0iMTcwIiBoZWlnaHQ9IjExMiIgcng9IjIwIiBmaWxsPSIjZjVmM2ViIiBvcGFjaXR5PSIuODgiLz48Y2lyY2xlIGN4PSI0NDUiIGN5PSIyNTAiIHI9IjQyIiBmaWxsPSIjYjg4NzZjIi8+PHBhdGggZD0iTTM5OCAzOTBjMjAtNjAgNzUtNzggOTQtMTJ2MTJ6IiBmaWxsPSIjNmY3YzYyIi8+PHJlY3QgeD0iNTcwIiB5PSIyNzAiIHdpZHRoPSIxOTAiIGhlaWdodD0iMTMyIiByeD0iMjAiIGZpbGw9IiNmNmYzZTkiIG9wYWNpdHk9Ii45MyIvPjxjaXJjbGUgY3g9IjY2NSIgY3k9IjIyNSIgcj0iNDQiIGZpbGw9IiNjMjlhNzUiLz48cGF0aCBkPSJNNjE1IDM5NWMxNS01OCA4NS03OCAxMDItNHY0eiIgZmlsbD0iIzZjNTg3NCIvPjxwYXRoIGQ9Ik04MCA0ODJjMTUwLTMwIDI1MC0xMiA0MDAgNnMzMDAgMzAgMzQwLTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIuMjIiLz48L3N2Zz4=" alt="Recovery adjustment curves"></div><div class="insight-body"><div class="eyebrow">Wearable sync</div><h3>Adapting daily training loads from overnight HRV shifts.</h3><p>How simple recovery thresholds prevent burnout in consumer fitness apps.</p><div class="meta"><span>5 min read</span><span>02 / 08</span></div></div></article>
+      <article class="insight reveal"><div class="insight-img"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjUwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB4Mj0iMSIgeTE9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZTlkZmQ1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjM2IyZTNhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI2NTAiIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSI3MCIgeT0iODAiIHdpZHRoPSI3NjAiIGhlaWdodD0iNDkwIiByeD0iMzYiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4xNiIvPjxwYXRoIGQ9Ik0xMTAgNDcwaDY4MCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjgiIG9wYWNpdHk9Ii4zOCIvPjxyZWN0IHg9IjE1MCIgeT0iMTY1IiB3aWR0aD0iNTIwIiBoZWlnaHQ9IjI1MCIgcng9IjIyIiBmaWxsPSIjZjZmMmVhIiBvcGFjaXR5PSIuOSIvPjxwYXRoIGQ9Ik0xNzUgMzU1bDEyMC0xMjUgMTEwIDkyIDkwLTcwIDE1MCAxMzAiIGZpbGw9IiNjOWE3YmQiIG9wYWNpdHk9Ii45Ii8+PGNpcmNsZSBjeD0iNjIwIiBjeT0iMjIwIiByPSI1NCIgZmlsbD0iI2Q0YWE4MCIvPjxwYXRoIGQ9Ik01NDUgNDAwYzI2LTEyOCAxMjgtMTMwIDE1NCAwIiBmaWxsPSIjMjQzMDMwIi8+PGNpcmNsZSBjeD0iMzMwIiBjeT0iMjQ1IiByPSI0NiIgZmlsbD0iI2JmOTE2ZCIvPjxwYXRoIGQ9Ik0yNTAgNDEwYzE4LTExMCAxMjAtMTI4IDE1OCAwIiBmaWxsPSIjNjc3OTVkIi8+PC9zdmc+" alt="Audio check-in workflow"></div><div class="insight-body"><div class="eyebrow">Voice AI</div><h3>Designing calm conversational nudges people actually welcome.</h3><p>Structuring daily health prompts that respect context and attention.</p><div class="meta"><span>7 min read</span><span>03 / 08</span></div></div></article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand-wrap"><div class="footer-brand">Nimvello<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-left:4px"></span></div><p>Adaptive AI health &amp; nutrition coaching built for calmer daily adherence and real outcomes.</p></div>
+      <div><h4>Explore</h4><a href="#pathways">Coaching</a><a href="#stories">Stories</a><a href="#plans">Membership</a></div>
+      <div><h4>Company</h4><a href="#">About</a><a href="#">Journal</a><a href="#">Contact</a></div>
+      <div><h4>Social</h4><a href="#">Instagram ↗</a><a href="#">LinkedIn ↗</a><a href="#">YouTube ↗</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Nimvello. All rights reserved.</span><span>Built for calmer health intelligence, one check-in at a time.</span></div>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach((entry)=>{ if(entry.isIntersecting){ entry.target.classList.add('in'); observer.unobserve(entry.target); } });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+  const counters = document.querySelectorAll('[data-count]');
+  const counterObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting) return;
+      const el=entry.target, target=Number(el.dataset.count), start=performance.now(), duration=1250;
+      const tick=(now)=>{
+        const p=Math.min((now-start)/duration,1), eased=1-Math.pow(1-p,3);
+        el.textContent=Math.round(target*eased)+(target===92?'%':'+');
+        if(p<1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick); counterObserver.unobserve(el);
+    });
+  },{threshold:.6});
+  counters.forEach(el=>counterObserver.observe(el));
+
+  // mobile nav dropdown
+  const toggle=document.querySelector('.mobile-toggle');
+  toggle.addEventListener('click',()=>{
+    const n=document.querySelector('.navlinks');
+    if(n.classList.contains('open')){
+      n.style.display='none'; n.classList.remove('open');
+    }else{
+      n.style.display='flex'; n.style.position='absolute'; n.style.left='14px'; n.style.right='14px'; n.style.top='70px'; n.style.padding='18px'; n.style.background='#fff'; n.style.border='1px solid var(--line)'; n.style.borderRadius='16px'; n.style.flexDirection='column'; n.style.alignItems='flex-start'; n.classList.add('open');
+    }
+  });
+</script>
+<script src="/template-hero-chat.js" defer></script>
+</body>
+</html>

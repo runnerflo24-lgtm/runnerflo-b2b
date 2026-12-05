@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arclight — AI Built for Production Teams</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12172A; --ink2:#1D2542; --cream:#F6F2E9; --paper:#FBF9F4; --gold:#E3A33E; --gold2:#F2C879; --teal:#2E6F63;
+    --slate:#5B6478; --white:#FFFFFF; --line:rgba(20,26,46,0.1);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-padding-top:env(safe-area-inset-top,0px);}
+  body{
+    font-family:'Inter',sans-serif; color:var(--ink); background:var(--cream);
+    padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Fraunces',serif; font-weight:500; line-height:1.05; letter-spacing:-0.01em;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  img,svg{max-width:100%; display:block;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; padding:13px 24px; border-radius:999px;
+    background:var(--ink); color:var(--cream); font-size:14px; font-weight:600; border:1px solid var(--ink);
+    box-shadow:0 8px 20px -8px rgba(20,26,46,0.4); transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px); box-shadow:0 14px 26px -10px rgba(20,26,46,0.5);}
+  .btn.gold{background:var(--gold); color:var(--ink); border-color:var(--gold); box-shadow:0 8px 20px -8px rgba(227,163,62,0.5);}
+  .link{border-bottom:1px solid currentColor; padding-bottom:3px; font-weight:600; font-size:14px; display:inline-flex; align-items:center; gap:6px;}
+  .kicker{display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:600; color:var(--gold); letter-spacing:.02em;}
+  .kicker::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--gold);}
+  section{position:relative;}
+
+  /* NAV */
+  nav{position:sticky; top:0; z-index:20; background:rgba(18,23,42,0.9); backdrop-filter:blur(10px); color:var(--cream); padding-top:env(safe-area-inset-top,0px); border-bottom:1px solid rgba(245,241,232,.08);}
+  .navrow{display:flex; align-items:center; justify-content:space-between; padding:18px 32px;}
+  .logo{font-family:'Fraunces',serif; font-size:21px; font-weight:600; display:flex; align-items:center; gap:8px;}
+  .logo-mark{width:22px; height:22px;}
+  .navlinks{display:flex; gap:32px; font-size:14px; font-weight:500;}
+  .navlinks a{opacity:.75; transition:opacity .2s;}
+  .navlinks a:hover{opacity:1;}
+  .nav-cta{background:var(--gold); color:var(--ink); padding:10px 20px; border-radius:999px; font-size:13px; font-weight:600; transition:transform .2s;}
+  .nav-cta:hover{transform:translateY(-1px);}
+  @media(max-width:760px){.navlinks{display:none;}}
+
+  /* HERO */
+  .hero{
+    background:radial-gradient(120% 140% at 82% -10%, #26325C 0%, var(--ink2) 38%, var(--ink) 72%);
+    color:var(--cream); position:relative; overflow:hidden; padding:56px 0 90px;
+  }
+  .hero::after{content:""; position:absolute; inset:0; opacity:.05; background-image:radial-gradient(circle,#fff 1px,transparent 1px); background-size:22px 22px; pointer-events:none;}
+  .hero-orbit{position:absolute; right:-100px; top:-40px; width:460px; height:460px; opacity:.65;}
+  .hero-orbit .ring{fill:none; stroke:var(--gold); stroke-width:1;}
+  .hero-orbit .ring2{fill:none; stroke:rgba(245,241,232,.35); stroke-width:1;}
+  .spin{animation:spin 50s linear infinite; transform-origin:center;}
+  .spin-rev{animation:spin 70s linear infinite reverse; transform-origin:center;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion:reduce){.spin,.spin-rev{animation:none;}}
+  .hero-top{display:flex; justify-content:space-between; align-items:center;}
+  .hero-badge{border:1px solid rgba(245,241,232,.25); border-radius:999px; padding:7px 16px; font-size:12px; color:rgba(245,241,232,.8);}
+  h1.wordmark{
+    font-size:clamp(60px,13.5vw,158px); letter-spacing:-0.035em; font-weight:600; position:relative; margin-top:18px;
+    background:linear-gradient(180deg,#FFFDF8 0%, #E9E2D2 100%); -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero-sub{max-width:540px; font-size:clamp(18px,2.4vw,25px); margin-top:16px; font-family:'Fraunces',serif; font-style:italic; font-weight:300; color:#EFEAE0;}
+  .hero-foot{display:flex; align-items:flex-end; justify-content:space-between; margin-top:60px; flex-wrap:wrap; gap:20px;}
+  .hero-stats{display:flex; gap:44px;}
+  .hero-stats div b{display:block; font-family:'Fraunces',serif; font-size:26px; font-weight:600;}
+  .hero-stats div span{font-size:12px; color:rgba(245,241,232,.55);}
+  .down{width:38px; height:38px; border-radius:50%; border:1px solid rgba(245,241,232,.4); display:flex; align-items:center; justify-content:center; animation:bob 2.4s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+  @media (prefers-reduced-motion:reduce){.down{animation:none;}}
+
+  /* STRIP */
+  .strip{background:var(--paper); border-bottom:1px solid var(--line); padding:22px 0;}
+  .strip .wrap{display:flex; gap:40px; align-items:center; overflow-x:auto; font-family:'Fraunces',serif; font-style:italic; color:var(--slate); font-size:15px;}
+  .strip span{white-space:nowrap; opacity:.75;}
+
+  /* INTRO */
+  .intro{padding:100px 0 96px;}
+  .intro-grid{display:grid; grid-template-columns:0.8fr 1.6fr; gap:60px;}
+  .eyebrow{max-width:190px;}
+  .intro h2{font-size:clamp(28px,3.6vw,44px); max-width:580px; margin-top:14px;}
+  .intro p{font-size:15px; color:var(--slate); max-width:520px; margin-top:16px; line-height:1.7;}
+  .intro .link{margin-top:24px;}
+  @media(max-width:820px){.intro-grid{grid-template-columns:1fr;}}
+
+  /* PROGRAMS */
+  .programs{padding:20px 0 100px;}
+  .prog-head{display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:40px; flex-wrap:wrap; gap:12px;}
+  .prog-head h2{font-size:clamp(56px,10vw,110px); letter-spacing:-0.02em;}
+  .prog-head span{color:var(--slate); font-size:14px;}
+  .prog-cards{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  .card{background:var(--white); border:1px solid var(--line); border-radius:20px; overflow:hidden; box-shadow:0 1px 2px rgba(20,26,46,.04); transition:transform .25s ease, box-shadow .25s ease;}
+  .card:hover{transform:translateY(-4px); box-shadow:0 20px 40px -18px rgba(20,26,46,.28);}
+  .card-art{height:270px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;}
+  .card-art.one{background:linear-gradient(135deg,#F2DFB6,#E3A33E 75%);}
+  .card-art.two{background:linear-gradient(135deg,#233257,#2E6F63 85%);}
+  .card-art::before{content:""; position:absolute; inset:0; opacity:.15; background-image:radial-gradient(circle,#fff 1px,transparent 1px); background-size:16px 16px;}
+  .card-tag{position:absolute; top:16px; left:16px; background:rgba(255,255,255,.85); color:var(--ink); font-size:11px; font-weight:600; padding:5px 12px; border-radius:999px;}
+  .card-body{padding:22px 24px; display:flex; justify-content:space-between; gap:12px; align-items:flex-start;}
+  .card-body h3{font-size:18px; font-weight:600; font-family:'Fraunces',serif; }
+  .card-body p{font-size:13px; color:var(--slate); margin-top:5px;}
+  .card-body .yr{font-size:12px; color:var(--slate); white-space:nowrap; border:1px solid var(--line); padding:5px 11px; border-radius:999px;}
+  .see-all{margin-top:44px;}
+  @media(max-width:760px){.prog-cards{grid-template-columns:1fr;}}
+
+  /* APPROACH */
+  .approach{background:var(--white); padding:96px 0;}
+  .ap-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:48px; flex-wrap:wrap; gap:12px;}
+  .ap-head h2{font-size:clamp(28px,3.6vw,42px); max-width:480px;}
+  .ap-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:center;}
+  .ap-art{background:linear-gradient(160deg,#F2EADA,var(--cream)); border-radius:24px; padding:36px; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; box-shadow:inset 0 1px 0 rgba(255,255,255,.6);}
+  .ap-items{display:flex; flex-direction:column; gap:0;}
+  .ap-item{padding:22px 0; border-top:1px solid var(--line);}
+  .ap-item:first-child{border-top:none; padding-top:0;}
+  .ap-item h3{font-size:17px; font-family:'Fraunces',serif; font-weight:600;}
+  .ap-item p{font-size:14px; color:var(--slate); margin-top:6px; line-height:1.65; max-width:420px;}
+  @media(max-width:820px){.ap-grid{grid-template-columns:1fr;}}
+
+  /* ARTICLES */
+  .articles{padding:96px 0;}
+  .art-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:40px; flex-wrap:wrap; gap:12px;}
+  .art-head h2{font-size:clamp(28px,3.6vw,42px); max-width:460px;}
+  .art-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  .art-card{transition:transform .25s ease;}
+  .art-card:hover{transform:translateY(-4px);}
+  .art-card .thumb{border-radius:18px; height:190px; display:flex; align-items:flex-start; padding:16px; position:relative; overflow:hidden;}
+  .thumb::after{content:""; position:absolute; right:-10px; bottom:-24px; width:90px; height:90px; border-radius:50%; opacity:.5;}
+  .thumb.a{background:linear-gradient(150deg,#F1E3BE,#E3A33E 120%);} .thumb.a::after{background:#fff;}
+  .thumb.b{background:linear-gradient(150deg,#DCEAE4,#2E6F63 130%);} .thumb.b::after{background:#141A2E; opacity:.15;}
+  .thumb.c{background:linear-gradient(150deg,#E1E5F0,#3B4A78 140%);} .thumb.c::after{background:#F2C879; opacity:.5;}
+  .tag{background:rgba(255,255,255,.85); color:var(--ink); font-size:11px; font-weight:600; padding:5px 12px; border-radius:999px; position:relative; z-index:1;}
+  .art-card h3{font-size:17px; font-weight:600; margin-top:18px; font-family:'Fraunces',serif; line-height:1.4;}
+  .art-card p{font-size:13px; color:var(--slate); margin-top:8px;}
+  @media(max-width:820px){.art-grid{grid-template-columns:1fr;}}
+
+  /* CTA */
+  .cta{padding:20px 0 100px;}
+  .cta-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;}
+  .cta h2{font-size:clamp(28px,4vw,44px); max-width:420px;}
+  .cta p{font-size:15px; color:var(--slate); margin:18px 0 24px; max-width:420px; line-height:1.6;}
+  .cta-art{background:radial-gradient(120% 140% at 15% 0%,#26325C,var(--ink) 70%); border-radius:22px; aspect-ratio:16/11; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;}
+  .cta-art::before{content:""; position:absolute; inset:0; opacity:.06; background-image:radial-gradient(circle,#fff 1px,transparent 1px); background-size:18px 18px;}
+  @media(max-width:820px){.cta-grid{grid-template-columns:1fr;}}
+
+  /* FOOTER */
+  footer{background:radial-gradient(120% 100% at 100% 0%,#20294A,var(--ink) 60%); color:var(--cream); padding:76px 0 26px;}
+  .foot-top{display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr; gap:30px; padding-bottom:50px; border-bottom:1px solid rgba(245,241,232,.15);}
+  .foot-brand h3{font-family:'Fraunces',serif; font-size:23px; font-weight:600; display:flex; align-items:center; gap:8px;}
+  .foot-brand p{font-size:13px; color:rgba(245,241,232,.6); margin:14px 0 20px; max-width:220px; line-height:1.6;}
+  .subscribe{display:flex; border-bottom:1px solid rgba(245,241,232,.4); max-width:260px; padding-bottom:10px; transition:border-color .2s;}
+  .subscribe:focus-within{border-color:var(--gold);}
+  .subscribe input{background:none; border:none; color:var(--cream); font-size:13px; flex:1; outline:none;}
+  .subscribe button{background:none; border:none; color:var(--gold); font-size:16px; cursor:pointer;}
+  .foot-col h4{font-size:12px; color:rgba(245,241,232,.45); margin-bottom:16px; font-weight:600;}
+  .foot-col a{display:block; font-size:14px; margin-bottom:11px; color:rgba(245,241,232,.85); transition:color .2s;}
+  .foot-col a:hover{color:var(--gold);}
+  .foot-bottom{display:flex; justify-content:space-between; padding-top:22px; font-size:12px; color:rgba(245,241,232,.45); flex-wrap:wrap; gap:10px;}
+  @media(max-width:760px){.foot-top{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="navrow wrap" style="padding-left:0;padding-right:0;">
+    <div class="logo">
+      <svg class="logo-mark" viewBox="0 0 24 24"><polygon points="12,2 22,20 2,20" fill="none" stroke="#F2C879" stroke-width="2"/><circle cx="12" cy="14" r="3" fill="#F2C879"/></svg>
+      Arclight<sup style="font-size:11px;">®</sup>
+    </div>
+    <div class="navlinks">
+      <a href="#programs">Blueprints</a>
+      <a href="#approach">Architecture</a>
+      <a href="#articles">Changelog</a>
+    </div>
+    <a class="nav-cta" href="#cta">Deploy now</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <svg class="hero-orbit" viewBox="0 0 400 400">
+    <g class="spin"><circle class="ring" cx="200" cy="200" r="170"/><circle cx="370" cy="200" r="6" fill="#E3A33E"/></g>
+    <g class="spin-rev"><circle class="ring2" cx="200" cy="200" r="120" stroke-dasharray="3 9"/><circle cx="200" cy="80" r="4" fill="#F5F1E8"/></g>
+    <polygon points="200,150 224,196 176,196" fill="none" stroke="#F2C879" stroke-width="1.5" opacity="0.8"/>
+  </svg>
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="hero-badge">H100 clusters · Online</span>
+      <span class="hero-badge">US &amp; EU edge regions</span>
+    </div>
+    <h1 class="wordmark">ARCLIGHT</h1>
+    <p class="hero-sub">Modular, low-latency AI workflows built for production engineering teams that ship real features.</p>
+    <div data-rf-hero-chat data-align="left" data-theme="dark" data-compact="true" data-max-width="640px" data-placeholder="Describe the AI workflow or H100 cluster app to launch…" data-status="Attach schema or UI screenshot"></div>
+    <div class="hero-foot">
+      <div class="hero-stats">
+        <div><b>1,200+</b><span>SaaS Teams</span></div>
+        <div><b>99.98%</b><span>Uptime SLA</span></div>
+        <div><b>38ms</b><span>Edge dispatch</span></div>
+      </div>
+      <div style="display:flex; align-items:center; gap:20px;">
+        <a class="link" href="#cta">Pick your AI stack</a>
+        <div class="down">↓</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <span>Teams ship Arclight across fintech apps</span>
+    <span>·</span><span>media studios</span>
+    <span>·</span><span>autonomous agent fleets</span>
+    <span>·</span><span>and lean AI-native SaaS startups</span>
+  </div>
+</div>
+
+<section class="intro">
+  <div class="wrap intro-grid">
+    <div class="eyebrow"><span class="kicker">Arclight®</span><p style="font-size:14px;color:var(--slate);margin-top:10px;">Production AI without the glue code.</p></div>
+    <div>
+      <h2>We handle the AI infrastructure nobody puts in a starter kit.</h2>
+      <p>Every production feature starts with reliable execution, not fragile webhook scripts. Your pipelines dispatch across Modal GPUs with automated RunPod and Cloud Run failover.</p>
+      <p>We enforce strict schemas, isolated V8 FaaS transforms, and direct R2 artifact links — signed callbacks, D1 tenant keys, and predictable unit economics.</p>
+      <a class="link" href="#approach">More on our architecture</a>
+    </div>
+  </div>
+</section>
+
+<section class="programs" id="programs">
+  <div class="wrap">
+    <div class="prog-head">
+      <h2>BLUEPRINTS</h2>
+      <span>(Production pipelines)</span>
+    </div>
+    <div class="prog-cards">
+      <div class="card">
+        <div class="card-art one">
+          <span class="card-tag">Vision + OCR DAG</span>
+          <svg width="130" height="130" viewBox="0 0 130 130">
+            <rect x="24" y="34" width="82" height="62" rx="8" fill="#141A2E"/>
+            <rect x="36" y="48" width="58" height="7" rx="2" fill="#F5F1E8"/>
+            <rect x="36" y="62" width="38" height="7" rx="2" fill="#F5F1E8" opacity=".8"/>
+            <rect x="36" y="76" width="46" height="7" rx="2" fill="#F5F1E8" opacity=".6"/>
+            <circle cx="103" cy="30" r="10" fill="#F5F1E8"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div><h3>Vision Extraction Foundry</h3><p>From raw uploads to typed JSON outputs</p></div>
+          <div class="yr">Qwen3-VL</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-art two">
+          <span class="card-tag" style="background:rgba(18,23,42,.55); color:#F5F1E8;">Voice + Lip Sync</span>
+          <svg width="130" height="130" viewBox="0 0 130 130">
+            <circle cx="65" cy="50" r="26" fill="#F5F1E8"/>
+            <circle cx="65" cy="50" r="26" fill="none" stroke="#E3A33E" stroke-width="2"/>
+            <rect x="32" y="88" width="66" height="10" rx="5" fill="#F5F1E8" opacity="0.75"/>
+            <rect x="46" y="102" width="38" height="7" rx="3.5" fill="#F5F1E8" opacity="0.45"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div><h3>Global Dubbing Studio</h3><p>Zero-shot cloning wired for multi-tenant SaaS</p></div>
+          <div class="yr">OmniVoice</div>
+        </div>
+      </div>
+    </div>
+    <a class="link see-all" href="#">→ Explore all blueprints</a>
+  </div>
+</section>
+
+<section class="approach" id="approach">
+  <div class="wrap">
+    <div class="ap-head">
+      <h2>Engineered for production load, not toy demos.</h2>
+      <a class="link" href="#">More on reliability</a>
+    </div>
+    <div class="ap-grid">
+      <div class="ap-art">
+        <svg width="78%" viewBox="0 0 220 220">
+          <polygon points="110,26 195,178 25,178" fill="none" stroke="#141A2E" stroke-width="2"/>
+          <polygon points="110,70 158,150 62,150" fill="none" stroke="#2E6F63" stroke-width="1.5" opacity="0.7"/>
+          <circle cx="110" cy="118" r="24" fill="#E3A33E"/>
+          <circle cx="110" cy="118" r="24" fill="none" stroke="#141A2E" stroke-width="1.5"/>
+          <circle cx="60" cy="150" r="4" fill="#141A2E"/>
+          <circle cx="160" cy="150" r="4" fill="#141A2E"/>
+        </svg>
+      </div>
+      <div class="ap-items">
+        <div class="ap-item">
+          <h3>Production by design</h3>
+          <p>Every graph compiles into a versioned REST endpoint — typed contracts, webhook retries, and Durable Object run logs out of the box.</p>
+        </div>
+        <div class="ap-item">
+          <h3>Failover that's automatic</h3>
+          <p>When primary Modal GPUs queue up under traffic spikes, requests route cleanly to RunPod or Cloud Run before your SLA breaks.</p>
+        </div>
+        <div class="ap-item">
+          <h3>Models that compose</h3>
+          <p>Wire 21 voice, vision, video, and 3D models into one visual DAG with inline V8 JavaScript transforms.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="articles" id="articles">
+  <div class="wrap">
+    <div class="art-head">
+      <h2>Notes from engineering.</h2>
+      <a class="link" href="#">See all releases</a>
+    </div>
+    <div class="art-grid">
+      <div class="art-card">
+        <div class="thumb a"><span class="tag">Audio</span></div>
+        <h3>Multi-speaker OmniVoice dubbing with LatentSync lip alignment</h3>
+        <p>September 18, 2026</p>
+      </div>
+      <div class="art-card">
+        <div class="thumb b"><span class="tag">Infrastructure</span></div>
+        <h3>Warm H100 inference pools now live across US and EU regions</h3>
+        <p>September 12, 2026</p>
+      </div>
+      <div class="art-card">
+        <div class="thumb c"><span class="tag">Benchmarks</span></div>
+        <h3>Sub-150ms failover across 10M production DAG invocations</h3>
+        <p>September 4, 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="cta">
+  <div class="wrap cta-grid">
+    <div>
+      <h2>Ready to ship AI workflows that scale cleanly?</h2>
+      <p>Tell us which modalities you're shipping. We'll map the right DAG blueprint, failover budget, and API key quotas for your stack.</p>
+      <a class="btn gold" href="#">Book an architecture call</a>
+    </div>
+    <div class="cta-art">
+      <svg width="58%" viewBox="0 0 200 140" style="position:relative; z-index:1;">
+        <rect x="10" y="10" width="180" height="110" rx="10" fill="none" stroke="#E3A33E" stroke-width="2"/>
+        <line x1="10" y1="95" x2="190" y2="95" stroke="#E3A33E" stroke-width="2"/>
+        <rect x="30" y="38" width="64" height="7" rx="2" fill="#F5F1E8"/>
+        <rect x="30" y="54" width="96" height="7" rx="2" fill="#F5F1E8" opacity="0.6"/>
+        <rect x="30" y="70" width="46" height="7" rx="2" fill="#F5F1E8" opacity="0.4"/>
+        <circle cx="160" cy="55" r="16" fill="#F2C879"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <h3>Arclight®</h3>
+        <p>Engineering notes on distributed GPU inference, DAG routing, and production AI.</p>
+        <div class="subscribe">
+          <input type="email" placeholder="Your email"/>
+          <button aria-label="Subscribe">→</button>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="#">Programs</a><a href="#">AI Agents</a><a href="#">Stories</a><a href="#">Pricing</a>
+      </div>
+      <div class="foot-col">
+        <h4>Platform</h4>
+        <a href="#">Docs</a><a href="#">SLA</a><a href="#">Status</a><a href="#">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h4>Resources</h4>
+        <a href="#">Brand kit</a><a href="#">Changelog</a><a href="#">Terms</a><a href="#">Help</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Sitemap</span>
+      <span>Instagram · X · Facebook</span>
+      <span>2026</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/template-hero-chat.js" defer></script>
+</body>
+</html>

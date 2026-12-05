@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lucenta — Think Sharper With AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f2ea; --panel:#fff; --ink:#0e0e10; --sub:#6b6b6f;
+  --accent:#7c3aed; --accent2:#ff5ec7; --accent3:#33e6c8;
+  --accent-ink:#f4ecff; --line:#e6e1d3; --dark:#0a0a0c;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  box-sizing:border-box;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#121214; --panel:#1a1a1d; --ink:#f2f2f0; --sub:#9a9a9e; --line:#2a2a2e; --accent-ink:#241a3a; }
+}
+:root[data-theme="dark"]{ --bg:#121214; --panel:#1a1a1d; --ink:#f2f2f0; --sub:#9a9a9e; --line:#2a2a2e; --accent-ink:#241a3a; }
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-padding-top:env(safe-area-inset-top,0px); scroll-behavior:smooth;}
+body{background:var(--bg); color:var(--ink); font-family:'Inter',system-ui,sans-serif; overflow-x:hidden;}
+h1,h2,.disp{font-family:'Space Grotesk',system-ui,sans-serif;}
+a{color:inherit; text-decoration:none;}
+.wrap{max-width:1160px; margin:0 auto; padding:0 24px;}
+.btn{display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:100px; font-size:13px; font-weight:600; border:1px solid var(--ink); white-space:nowrap;}
+.btn-dark{background:var(--ink); color:var(--bg);}
+.btn-ghost{background:transparent;}
+
+/* NAV */
+nav{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; display:flex; align-items:center; justify-content:space-between; padding:18px 24px; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+.logo{font-family:'Space Grotesk'; font-weight:700; font-size:19px; letter-spacing:-0.02em;}
+.logo span{color:var(--accent);}
+.navlinks{display:flex; gap:28px; font-size:13px; color:var(--sub); font-weight:500;}
+.navlinks a:hover{color:var(--ink);}
+@media(max-width:720px){.navlinks{display:none;}}
+
+/* HERO */
+.hero{padding:64px 0 0; text-align:center; position:relative; overflow:hidden;}
+.glow{position:absolute; inset:-20% -10% auto -10%; height:520px; z-index:-1; filter:blur(60px); opacity:.55;
+  background:
+    radial-gradient(circle at 22% 30%, var(--accent) 0%, transparent 45%),
+    radial-gradient(circle at 75% 20%, var(--accent2) 0%, transparent 40%),
+    radial-gradient(circle at 50% 70%, var(--accent3) 0%, transparent 42%);
+  animation:drift 9s ease-in-out infinite alternate;}
+@keyframes drift{from{transform:translateY(0) scale(1);}to{transform:translateY(20px) scale(1.06);}}
+.pill{display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:100px; padding:6px 14px; font-size:12px; color:var(--sub); margin-bottom:26px; background:var(--panel);}
+.dot{width:6px; height:6px; border-radius:50%; background:var(--accent2); box-shadow:0 0 8px var(--accent2); animation:pulse 1.6s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+.hero h1{font-size:clamp(36px,7vw,80px); line-height:1; letter-spacing:-0.03em; font-weight:700;}
+.hero h1 .grad{background:linear-gradient(100deg,var(--accent),var(--accent2) 55%,var(--accent3)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.hero p{max-width:480px; margin:22px auto 0; color:var(--sub); font-size:15px; line-height:1.6;}
+.hero .actions{margin-top:30px; margin-bottom:56px; display:flex; gap:12px; justify-content:center;}
+.actions .btn-dark{background:linear-gradient(100deg,var(--accent),var(--accent2)); color:#fff; border:none; box-shadow:0 8px 24px -8px color-mix(in srgb, var(--accent) 70%, transparent);}
+
+/* MARQUEE */
+.marquee{border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:14px 0; overflow:hidden; white-space:nowrap;}
+.marquee div{display:inline-block; animation:scroll 22s linear infinite; font-family:'Space Grotesk'; font-size:14px; color:var(--sub);}
+.marquee span{margin:0 22px;}
+@keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* COURSE LIST */
+.section{padding:64px 0;}
+.section-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:30px; gap:20px; flex-wrap:wrap;}
+.section-head h2{font-size:clamp(24px,4vw,34px); letter-spacing:-0.02em;}
+.section-head p{color:var(--sub); font-size:14px; max-width:280px;}
+.course{display:flex; align-items:center; gap:18px; padding:22px 6px; border-top:1px solid var(--line);}
+.course:last-child{border-bottom:1px solid var(--line);}
+.course .num{font-size:12px; color:var(--sub); font-family:'Space Grotesk'; width:26px;}
+.course .name{flex:1; font-family:'Space Grotesk'; font-weight:600; font-size:17px;}
+.course .tag{color:var(--sub); font-size:12px; display:none;}
+@media(min-width:640px){.course .tag{display:block; width:140px;}}
+.course .go{width:34px; height:34px; border-radius:50%; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:14px; transition:.2s;}
+.course:hover .go{background:var(--ink); color:var(--bg); transform:rotate(45deg);}
+
+/* STATEMENT */
+.statement{padding:90px 0; text-align:center;}
+.statement h2{font-size:clamp(26px,5.5vw,52px); line-height:1.15; letter-spacing:-0.02em; font-weight:600;}
+.statement .hl{background:var(--accent); color:#fff; padding:2px 14px; border-radius:8px; display:inline-block;}
+
+/* CTA BANNER */
+.banner{background:linear-gradient(120deg,var(--accent),var(--accent2) 60%,var(--accent3)); color:#fff; border-radius:22px; padding:50px 30px; text-align:center; margin:0 24px; box-shadow:0 20px 50px -20px color-mix(in srgb, var(--accent) 60%, transparent);}
+.banner h3{font-family:'Space Grotesk'; font-size:clamp(22px,4vw,36px); margin-bottom:18px;}
+.banner .btn{border-color:#fff;}
+.banner .btn-dark{background:#fff; color:var(--accent); border:none;}
+
+/* STATS */
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; text-align:center;}
+@media(max-width:640px){.stats{grid-template-columns:1fr;}}
+.stat{padding:30px 10px; border:1px solid var(--line); border-radius:18px; background:var(--panel);}
+.stat b{font-family:'Space Grotesk'; font-size:clamp(32px,5vw,46px); display:block; background:linear-gradient(100deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.stat span{color:var(--sub); font-size:13px;}
+
+/* VISUAL BLOCK */
+.visual{border-radius:24px; height:280px; background:
+  radial-gradient(circle at 18% 25%, var(--accent) 0%, transparent 42%),
+  radial-gradient(circle at 80% 30%, var(--accent2) 0%, transparent 40%),
+  radial-gradient(circle at 55% 85%, var(--accent3) 0%, transparent 40%), #0a0a0c;
+  position:relative; overflow:hidden; margin:0 24px;}
+.visual .grid{position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px); background-size:38px 38px;}
+.visual .cap{position:absolute; bottom:18px; left:22px; color:#fff; font-family:'Space Grotesk'; font-size:14px; opacity:.85;}
+
+/* TESTIMONIALS */
+.tgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+@media(max-width:800px){.tgrid{grid-template-columns:1fr;}}
+.tcard{border:1px solid var(--line); border-radius:18px; padding:24px; background:var(--panel);}
+.tcard .stars{color:var(--accent); font-size:13px; margin-bottom:12px;}
+.tcard p{font-size:14px; line-height:1.6; margin-bottom:16px;}
+.who{display:flex; align-items:center; gap:10px;}
+.avatar{width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent2));}
+.who b{font-size:13px; display:block;}
+.who span{font-size:12px; color:var(--sub);}
+
+/* FOOTER */
+footer{background:var(--dark); color:#eee; padding:70px 24px 30px; margin-top:20px;}
+.fgrid{max-width:1160px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:40px; padding-bottom:50px; border-bottom:1px solid #2a2a2e;}
+.fbig{font-size:clamp(30px,6vw,52px); font-family:'Space Grotesk'; font-weight:700; max-width:520px; letter-spacing:-0.02em;}
+.fcol{font-size:13px; color:#9a9a9e; display:flex; flex-direction:column; gap:10px;}
+.fcol b{color:#fff; font-size:12px; text-transform:uppercase; letter-spacing:.06em; margin-bottom:4px;}
+.fbottom{max-width:1160px; margin:24px auto 0; display:flex; justify-content:space-between; font-size:12px; color:#7a7a7e; flex-wrap:wrap; gap:10px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">LUCENTA<span>.</span></div>
+  <div class="navlinks">
+    <a href="#courses">Solutions</a>
+    <a href="#approach">Approach</a>
+    <a href="#stories">Stories</a>
+  </div>
+  <a href="#start" class="btn btn-dark">Get started</a>
+</nav>
+
+<header class="hero">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="pill"><span class="dot"></span> Dedicated GPU SaaS tier live</div>
+    <h1>AI workflows that <span class="grad">actually</span> scale</h1>
+    <p>An AI SaaS platform built for teams that would rather deploy reliable systems than collect prototype demos. Practical, agent-driven blueprints.</p>
+    <div class="actions">
+      <a href="#courses" class="btn btn-dark">Browse blueprints</a>
+      <a href="#approach" class="btn btn-ghost">How it works</a>
+    </div>
+    <div data-rf-hero-chat data-align="center" data-theme="light" data-compact="true" data-max-width="620px" data-placeholder="Describe the GPU-backed AI SaaS workflow to launch…" data-status="Attach blueprint spec or UI mockup" style="margin-bottom:44px"></div>
+  </div>
+</header>
+
+<div class="marquee"><div>
+  <span>DATA & AI</span><span>·</span><span>PRODUCT DESIGN</span><span>·</span><span>NO-CODE</span><span>·</span><span>GROWTH MARKETING</span><span>·</span>
+  <span>DATA & AI</span><span>·</span><span>PRODUCT DESIGN</span><span>·</span><span>NO-CODE</span><span>·</span><span>GROWTH MARKETING</span><span>·</span>
+</div></div>
+
+<section class="section wrap" id="courses">
+  <div class="section-head">
+    <h2>Solutions we run</h2>
+    <p>Five production blueprints, maintained by practitioners from the field.</p>
+  </div>
+  <div class="course"><span class="num">01</span><span class="name">Applied Data Analytics</span><span class="tag">8 weeks · Remote</span><span class="go">↗</span></div>
+  <div class="course"><span class="num">02</span><span class="name">Product & UX Design</span><span class="tag">6 weeks · Remote</span><span class="go">↗</span></div>
+  <div class="course"><span class="num">03</span><span class="name">No-Code App Building</span><span class="tag">4 weeks · Remote</span><span class="go">↗</span></div>
+  <div class="course"><span class="num">04</span><span class="name">Growth & Performance Marketing</span><span class="tag">6 weeks · Remote</span><span class="go">↗</span></div>
+  <div class="course"><span class="num">05</span><span class="name">Career Prep & Portfolio Lab</span><span class="tag">3 weeks · Remote</span><span class="go">↗</span></div>
+</section>
+
+<section class="statement wrap" id="approach">
+  <h2>We're an AI SaaS studio <span class="hl">built</span><br>to make reliable automation ship faster.</h2>
+</section>
+
+<section class="wrap" style="padding-bottom:64px;">
+  <div class="banner">
+    <h3>Not sure which workflow fits you?</h3>
+    <a href="#start" class="btn btn-dark">Book a 15-min chat</a>
+  </div>
+</section>
+
+<section class="wrap section" style="padding-top:0;">
+  <div class="visual"><div class="grid"></div><div class="cap">Live studio session · Workspace 12</div></div>
+</section>
+
+<section class="wrap section">
+  <div class="stats">
+    <div class="stat"><b>94%</b><span>Builders who finish their workspace</span></div>
+    <div class="stat"><b>120+</b><span>AI Agent-led sessions run to date</span></div>
+    <div class="stat"><b>6,400</b><span>Founders across 5 tracks</span></div>
+  </div>
+</section>
+
+<section class="wrap section" id="stories">
+  <div class="section-head">
+    <h2>What founders say</h2>
+  </div>
+  <div class="tgrid">
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p>"The workspace pace kept me honest. I shipped a real portfolio piece in week four."</p>
+      <div class="who"><div class="avatar"></div><div><b>Rani A.</b><span>Data Analytics track</span></div></div>
+    </div>
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p>"AI Agents actually review your work line by line — that's rare at this price."</p>
+      <div class="who"><div class="avatar"></div><div><b>Diego M.</b><span>Product Design track</span></div></div>
+    </div>
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <p>"Landed a junior role two weeks after the career lab wrapped up."</p>
+      <div class="who"><div class="avatar"></div><div><b>Priya S.</b><span>Career Prep Lab</span></div></div>
+    </div>
+  </div>
+</section>
+
+<footer id="start">
+  <div class="fgrid">
+    <div class="fbig">Ready to start<br>your next chapter?</div>
+    <div class="fcol"><b>Programs</b><a href="#courses">Data Analytics</a><a href="#courses">Product Design</a><a href="#courses">No-Code</a></div>
+    <div class="fcol"><b>AI Studio</b><a href="#approach">Approach</a><a href="#stories">Stories</a><a href="#">Contact</a></div>
+  </div>
+  <div class="fbottom"><span>© 2026 Lucenta AI Studio</span><span>Instagram · LinkedIn · YouTube</span></div>
+</footer>
+
+<script src="/template-hero-chat.js" defer></script>
+</body>
+</html>

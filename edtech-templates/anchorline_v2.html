@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anchorline — AI Workflow Design Studio</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚓</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital@1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14182b;
+    --ink-soft:#2a3050;
+    --paper:#f1ede3;
+    --paper-2:#e8e2d3;
+    --amber:#d98a3d;
+    --teal:#35706b;
+    --line: rgba(20,24,43,0.16);
+    --line-light: rgba(241,237,227,0.18);
+    --mx: 50%; --my: 50%;
+    box-sizing:border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *,*::before,*::after{box-sizing:inherit;}
+  html{scroll-behavior:smooth; scroll-padding-top: env(safe-area-inset-top, 0px);}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    position:relative;
+  }
+  a{color:inherit;}
+  img,svg{max-width:100%;display:block;}
+  .wrap{max-width:1360px; margin:0 auto; padding:0 40px; position:relative;}
+  @media (max-width:760px){ .wrap{padding:0 20px;} }
+
+  /* grain overlay for texture */
+  .grain{
+    position:fixed; inset:0; z-index:200; pointer-events:none;
+    opacity:0.05; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .progress{
+    position:fixed; top:0; left:0; height:2px; width:0%; z-index:300;
+    background:linear-gradient(90deg,var(--amber),var(--teal));
+    transition:width .08s linear;
+  }
+
+  .eyebrow{ font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft); font-weight:600; }
+  .eyebrow.on-dark{color:rgba(241,237,227,0.65);}
+
+  .link-underline{
+    text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:2px;
+    font-size:13px; font-weight:500; letter-spacing:.02em; transition:opacity .2s ease;
+  }
+  .link-underline:hover{opacity:.6;}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50; background:var(--paper);
+    border-bottom:1px solid var(--line);
+    transition:box-shadow .3s ease, background .3s ease;
+  }
+  header.nav.scrolled{ box-shadow:0 8px 24px rgba(20,24,43,0.08); }
+  .nav-row{ display:flex; align-items:center; justify-content:space-between; padding:22px 0; }
+  .brand{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:19px; letter-spacing:.02em; display:flex; align-items:center; gap:8px;}
+  .brand .pulse-dot{
+    width:7px;height:7px;border-radius:50%;background:var(--amber);
+    animation:dotPulse 2.2s ease-in-out infinite;
+  }
+  @keyframes dotPulse{ 0%,100%{transform:scale(1); opacity:1;} 50%{transform:scale(1.7); opacity:.4;} }
+  nav.links{display:flex; gap:34px;}
+  nav.links a{ font-size:13px; font-weight:500; text-decoration:none; letter-spacing:.02em; position:relative; }
+  nav.links a::after{
+    content:''; position:absolute; left:0; right:0; bottom:-4px; height:1px;
+    background:currentColor; transform:scaleX(0); transform-origin:left; transition:transform .25s ease;
+  }
+  nav.links a:hover::after{transform:scaleX(1);}
+  @media (max-width:640px){ nav.links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding:64px 0 30px; position:relative; overflow:hidden; }
+  .orb{
+    position:absolute; border-radius:50%; filter:blur(60px); z-index:0; opacity:.55;
+    pointer-events:none;
+  }
+  .orb1{ width:420px; height:420px; background:radial-gradient(circle,var(--amber),transparent 70%);
+    top:-140px; right:-80px; animation:driftA 16s ease-in-out infinite; }
+  .orb2{ width:340px; height:340px; background:radial-gradient(circle,var(--teal),transparent 70%);
+    top:120px; left:-100px; animation:driftB 20s ease-in-out infinite; }
+  @keyframes driftA{ 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(-40px,50px) scale(1.15);} }
+  @keyframes driftB{ 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(50px,-30px) scale(1.1);} }
+
+  .hero-inner{ position:relative; z-index:2; }
+  .hero h1{
+    font-family:'Space Grotesk',sans-serif; font-weight:700;
+    font-size:clamp(46px,9.4vw,128px); line-height:.94; margin:0; letter-spacing:-0.01em;
+    display:flex; flex-wrap:wrap;
+  }
+  .hero h1 span{
+    display:inline-block; opacity:0; transform:translateY(40px) rotate(4deg);
+    animation:letterUp .8s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  @keyframes letterUp{ to{opacity:1; transform:translateY(0) rotate(0);} }
+
+  .hero .flourish{
+    font-family:'Playfair Display', serif; font-style:italic; font-weight:400;
+    font-size:clamp(22px,4vw,42px); margin:6px 0 0 6px; color:var(--ink-soft);
+    opacity:0; transform:translateY(14px); animation:riseIn .9s cubic-bezier(.2,.7,.2,1) 1.1s forwards;
+  }
+  @keyframes riseIn{ to{ opacity:1; transform:translateY(0);} }
+
+  .intro-row{
+    display:grid; grid-template-columns: 1.1fr 1.1fr 0.8fr; gap:40px;
+    margin-top:56px; padding-top:26px; border-top:1px solid var(--line); position:relative; z-index:2;
+  }
+  .intro-row p{ font-size:14px; line-height:1.55; margin:0; color:var(--ink-soft); max-width:34ch; }
+  .intro-row .col3{ display:flex; align-items:flex-start; justify-content:flex-end; }
+  @media (max-width:900px){ .intro-row{grid-template-columns:1fr 1fr;} .intro-row .col3{grid-column:1/3; justify-content:flex-start;} }
+  @media (max-width:560px){ .intro-row{grid-template-columns:1fr;} }
+
+  /* ---------- DUAL ART ---------- */
+  .dual{ display:grid; grid-template-columns:1fr 1fr; margin-top:48px; height:min(58vw,560px); min-height:340px; perspective:1200px; }
+  @media (max-width:760px){ .dual{grid-template-columns:1fr; height:auto;} .dual > div{height:340px;} }
+  .art-panel{ position:relative; overflow:hidden; transition:transform .3s ease; will-change:transform; }
+  .art-panel svg{ width:100%; height:100%; display:block; }
+
+  /* ---------- STUDIO / CONTACT BAND ---------- */
+  .studio-band{ padding:120px 0 100px; }
+  .studio-grid{ display:grid; grid-template-columns: 1fr 1fr 1fr; gap:30px; align-items:end; margin-top:70px; }
+  .studio-grid .addr{ font-size:13px; line-height:1.7; color:var(--ink-soft); }
+  .studio-grid .btn{
+    display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:600;
+    letter-spacing:.06em; text-transform:uppercase; text-decoration:none; padding:12px 0;
+    border-top:1px solid var(--ink); width:100%; position:relative; overflow:hidden;
+  }
+  .studio-grid .btn::before{
+    content:''; position:absolute; left:0; top:0; height:1px; width:0; background:var(--amber);
+    transition:width .35s ease;
+  }
+  .studio-grid .btn:hover::before{ width:100%; }
+  @media (max-width:760px){ .studio-grid{grid-template-columns:1fr; gap:26px;} }
+
+  /* ---------- PROJECTS ---------- */
+  .projects{ padding:20px 0 110px; }
+  .section-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:34px; }
+  .project-grid{ display:grid; grid-template-columns:1fr 1fr; gap:22px; perspective:1000px; }
+  @media (max-width:760px){ .project-grid{grid-template-columns:1fr;} }
+  .project-card{
+    position:relative; overflow:hidden; border-radius:2px; height:min(46vw,460px); min-height:300px;
+    background:var(--ink); transition:transform .25s ease; will-change:transform;
+  }
+  .project-card svg{ width:100%; height:100%; transition:transform .5s ease; }
+  .project-card:hover svg{ transform:scale(1.08); }
+  .project-card .tag{
+    position:absolute; left:20px; bottom:18px; color:#f1ede3;
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:19px;
+  }
+
+  /* ---------- SERVICES (dark) ---------- */
+  .services{ background:var(--ink); color:var(--paper); padding:90px 0 70px; }
+  .service-list{ margin-top:40px; border-top:1px solid var(--line-light); }
+  .service-row{
+    display:flex; align-items:baseline; justify-content:space-between; padding:26px 0;
+    border-bottom:1px solid var(--line-light); transition:padding-left .3s ease, color .3s ease;
+    cursor:default;
+  }
+  .service-row:hover{ padding-left:14px; color:var(--amber); }
+  .service-row h3{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:clamp(22px,3.6vw,34px); margin:0; }
+  .service-row span{ font-size:12px; color:rgba(241,237,227,0.5); font-weight:500; }
+
+  .stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:90px; }
+  @media (max-width:760px){ .stats{grid-template-columns:1fr 1fr;} }
+  .stat b{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(40px,6vw,64px); display:block; color:var(--amber); }
+  .stat p{ font-size:12px; color:rgba(241,237,227,0.6); margin:8px 0 0; line-height:1.5; max-width:20ch;}
+
+  /* ---------- ABOUT ---------- */
+  .about{ padding:120px 0; }
+  .about h2{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:clamp(26px,4.4vw,44px); line-height:1.15; max-width:16ch; margin:22px 0 0; }
+  .about-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:60px; margin-top:64px; align-items:start; }
+  @media (max-width:860px){ .about-grid{grid-template-columns:1fr;} }
+  .about-art{ height:min(50vw,480px); min-height:300px; border-radius:2px; overflow:hidden; background:#0e1120; }
+  .about-side p{ font-size:14px; line-height:1.6; color:var(--ink-soft); margin:0 0 22px; max-width:34ch;}
+
+  /* ---------- PARTNERS ---------- */
+  .partners{ padding:90px 0 60px; border-top:1px solid var(--line); }
+  .quote{ font-family:'Space Grotesk',sans-serif; font-weight:500; font-size:clamp(20px,3.2vw,30px); line-height:1.3; max-width:20ch; margin:26px 0 0; }
+  .quote-by{ display:flex; align-items:center; gap:12px; margin-top:30px; }
+  .quote-by .avatar{ width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg,var(--amber),var(--teal)); }
+  .quote-by span{ display:block; font-size:12px; color:var(--ink-soft); }
+  .quote-by b{ font-size:13px; }
+
+  .logo-strip{ margin-top:64px; overflow:hidden; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .logo-track{ display:flex; gap:70px; padding:26px 0; width:max-content; animation:scrollLogos 22s linear infinite; }
+  .logo-strip:hover .logo-track{ animation-play-state:paused; }
+  @media (prefers-reduced-motion: reduce){ .logo-track{animation:none;} }
+  @keyframes scrollLogos{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  .logo-track span{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:17px; color:var(--ink-soft); opacity:.7; white-space:nowrap; transition:opacity .2s ease, color .2s ease; }
+  .logo-track span:hover{ opacity:1; color:var(--amber); }
+
+  /* ---------- JOURNAL ---------- */
+  .journal{ padding:100px 0 120px; }
+  .journal-grid{ display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:34px; }
+  @media (max-width:760px){ .journal-grid{grid-template-columns:1fr;} }
+  .article-art{ height:300px; border-radius:2px; overflow:hidden; margin-bottom:16px; }
+  .article-art svg{ transition:transform .5s ease; }
+  .article:hover .article-art svg{ transform:scale(1.06) rotate(0.4deg); }
+  .article h4{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:17px; margin:0 0 12px; max-width:30ch; }
+
+  /* ---------- FOOTER ---------- */
+  footer.cta{ background:var(--ink); color:var(--paper); padding:90px 0 40px; position:relative; overflow:hidden; }
+  footer.cta h2{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(26px,5vw,50px); margin:0 0 10px; max-width:16ch; }
+  footer.cta .email{
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:clamp(20px,3.4vw,30px);
+    color:var(--amber); text-decoration:none; background-image:linear-gradient(var(--amber),var(--amber));
+    background-repeat:no-repeat; background-size:0% 2px; background-position:0 100%;
+    transition:background-size .35s ease;
+  }
+  footer.cta .email:hover{ background-size:100% 2px; }
+  .social{ display:flex; gap:16px; margin-top:30px; }
+  .social a{
+    width:34px;height:34px;border:1px solid var(--line-light);border-radius:50%;
+    display:flex;align-items:center;justify-content:center; text-decoration:none; font-size:13px;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .social a:hover{ background:rgba(241,237,227,0.1); transform:translateY(-3px); }
+  .foot-grid{
+    display:grid; grid-template-columns:1fr 1fr 1fr; gap:24px; margin-top:80px; padding-top:26px;
+    border-top:1px solid var(--line-light); font-size:12px; color:rgba(241,237,227,0.55); line-height:1.7;
+  }
+  @media (max-width:760px){ .foot-grid{grid-template-columns:1fr; gap:14px;} }
+  .foot-bottom{
+    display:flex; justify-content:space-between; margin-top:26px; padding-top:20px;
+    border-top:1px solid var(--line-light); font-size:11px; color:rgba(241,237,227,0.45);
+  }
+  @media (max-width:560px){ .foot-bottom{flex-direction:column; gap:10px;} }
+  .foot-bottom nav{ display:flex; gap:18px; }
+  .foot-bottom a{ text-decoration:none; }
+
+  [data-reveal]{ opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+  [data-reveal].in{ opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="progress" id="progress"></div>
+
+<header class="nav" id="siteNav">
+  <div class="wrap nav-row">
+    <div class="brand"><span class="pulse-dot"></span>ANCHORLINE</div>
+    <nav class="links">
+      <a href="#work">Blueprints</a>
+      <a href="#about">Studio</a>
+      <a href="#journal">Changelog</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="hero-inner">
+    <h1 id="heroTitle"></h1>
+    <div class="flourish">AI systems, orchestrated</div>
+
+    <div class="intro-row" data-reveal>
+      <p>We help engineering teams turn fragmented scripts into unified AI DAGs they actually scale cleanly.</p>
+      <p>We do it through typed data contracts, resilient GPU failover, and workflow interfaces built for production traffic.</p>
+      <div class="col3"><a class="link-underline" href="#work">Explore blueprints</a></div>
+    </div>
+    <div data-rf-hero-chat data-align="left" data-theme="light" data-compact="true" data-max-width="720px" data-placeholder="Describe the AI DAG pipeline or workflow blueprint to build…" data-status="Attach architecture sketch or UI mockup"></div>
+  </div>
+</section>
+
+<div class="dual" data-reveal>
+  <div class="art-panel tilt" style="background:var(--paper-2)">
+    <svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice">
+      <rect width="600" height="560" fill="#e8e2d3"/>
+      <g stroke="#14182b" stroke-width="1.4" opacity="0.55" fill="none" id="mapLines">
+        <path class="draw" d="M120 120 L300 220"/>
+        <path class="draw" d="M300 220 L470 140"/>
+        <path class="draw" d="M300 220 L230 360"/>
+        <path class="draw" d="M300 220 L400 380"/>
+        <path class="draw" d="M230 360 L120 440"/>
+        <path class="draw" d="M400 380 L470 470"/>
+        <path class="draw" d="M230 360 L400 380"/>
+      </g>
+      <g fill="#d98a3d">
+        <circle cx="300" cy="220" r="10">
+          <animate attributeName="r" values="10;14;10" dur="2.4s" repeatCount="indefinite"/>
+        </circle>
+      </g>
+      <g fill="#14182b">
+        <circle cx="120" cy="120" r="6"/>
+        <circle cx="470" cy="140" r="6"/>
+        <circle cx="230" cy="360" r="6"/>
+        <circle cx="400" cy="380" r="6"/>
+        <circle cx="120" cy="440" r="6"/>
+        <circle cx="470" cy="470" r="6"/>
+      </g>
+      <circle r="5" fill="#35706b">
+        <animateMotion dur="4.5s" repeatCount="indefinite" path="M120 120 L300 220 L470 140"/>
+      </circle>
+      <circle r="5" fill="#35706b">
+        <animateMotion dur="5.5s" begin="1s" repeatCount="indefinite" path="M300 220 L400 380 L470 470"/>
+      </circle>
+      <text x="120" y="500" font-family="Space Grotesk" font-size="13" fill="#14182b" opacity="0.6">DAG TOPOLOGY — v3</text>
+    </svg>
+  </div>
+  <div class="art-panel tilt" style="background:var(--ink)">
+    <svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="glow" cx="55%" cy="45%" r="60%">
+          <animate attributeName="cx" values="55%;40%;60%;55%" dur="9s" repeatCount="indefinite"/>
+          <animate attributeName="cy" values="45%;55%;38%;45%" dur="11s" repeatCount="indefinite"/>
+          <stop offset="0%" stop-color="#d98a3d" stop-opacity="0.9"/>
+          <stop offset="45%" stop-color="#35706b" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#14182b" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="600" height="560" fill="#14182b"/>
+      <rect width="600" height="560" fill="url(#glow)"/>
+      <g stroke="#f1ede3" stroke-opacity="0.16" fill="none">
+        <circle cx="330" cy="250" r="70" transform-origin="330 250">
+          <animateTransform attributeName="transform" type="rotate" from="0 330 250" to="360 330 250" dur="30s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="330" cy="250" r="130" stroke-dasharray="4 10" transform-origin="330 250">
+          <animateTransform attributeName="transform" type="rotate" from="360 330 250" to="0 330 250" dur="46s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="330" cy="250" r="190" stroke-dasharray="1 14" transform-origin="330 250">
+          <animateTransform attributeName="transform" type="rotate" from="0 330 250" to="360 330 250" dur="60s" repeatCount="indefinite"/>
+        </circle>
+      </g>
+      <text x="60" y="500" font-family="Space Grotesk" font-size="13" fill="#f1ede3" opacity="0.55">FOCUS FIELD — SESSION 04</text>
+    </svg>
+  </div>
+</div>
+
+<section class="studio-band wrap" id="about">
+  <div class="eyebrow">Our studio</div>
+  <div class="studio-grid">
+    <div>
+      <div class="addr">
+        Anchorline Studio<br>
+        84 Fen Court, 4th floor<br>
+        Boston, MA 02110
+      </div>
+    </div>
+    <div>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+    <div class="addr" style="text-align:right;">
+      Mon – Fri, 9:00 – 18:00 EST<br>
+      hello@anchorline.studio
+    </div>
+  </div>
+</section>
+
+<section class="projects wrap" id="work">
+  <div class="section-head">
+    <div class="eyebrow">Featured blueprints</div>
+    <a class="link-underline" href="#">See all workflows</a>
+  </div>
+  <div class="project-grid" data-reveal>
+    <div class="project-card tilt">
+      <svg viewBox="0 0 500 480" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="p1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#d98a3d"/>
+            <stop offset="100%" stop-color="#7a3d1a"/>
+          </linearGradient>
+        </defs>
+        <rect width="500" height="480" fill="url(#p1)"/>
+        <g stroke="#14182b" stroke-opacity="0.3" fill="none" stroke-width="2">
+          <path d="M0 380 C 100 340, 160 420, 260 360 S 420 300, 500 340">
+            <animate attributeName="d" dur="6s" repeatCount="indefinite"
+              values="M0 380 C 100 340, 160 420, 260 360 S 420 300, 500 340;
+                      M0 390 C 110 360, 150 400, 260 380 S 410 320, 500 360;
+                      M0 380 C 100 340, 160 420, 260 360 S 420 300, 500 340"/>
+          </path>
+          <path d="M0 420 C 120 380, 180 440, 280 400 S 420 340, 500 380">
+            <animate attributeName="d" dur="7s" repeatCount="indefinite"
+              values="M0 420 C 120 380, 180 440, 280 400 S 420 340, 500 380;
+                      M0 410 C 130 400, 170 420, 280 420 S 410 360, 500 400;
+                      M0 420 C 120 380, 180 440, 280 400 S 420 340, 500 380"/>
+          </path>
+        </g>
+      </svg>
+      <div class="tag">Workspace Design System</div>
+    </div>
+    <div class="project-card tilt">
+      <svg viewBox="0 0 500 480" preserveAspectRatio="xMidYMid slice">
+        <rect width="500" height="480" fill="#f1ede3"/>
+        <g fill="none" stroke="#35706b" stroke-width="1.6">
+          <circle cx="250" cy="240" r="60">
+            <animate attributeName="r" values="60;66;60" dur="3.5s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="250" cy="240" r="100"/>
+          <circle cx="250" cy="240" r="140" stroke-dasharray="3 8">
+            <animateTransform attributeName="transform" type="rotate" from="0 250 240" to="360 250 240" dur="24s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="250" cy="240" r="180" stroke-dasharray="1 10">
+            <animateTransform attributeName="transform" type="rotate" from="360 250 240" to="0 250 240" dur="34s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+        <circle cx="250" cy="240" r="14" fill="#14182b"/>
+      </svg>
+      <div class="tag" style="color:#14182b">Multi-Tier GPU Routing</div>
+    </div>
+  </div>
+</section>
+
+<section class="services">
+  <div class="wrap">
+    <div class="eyebrow on-dark">What we build</div>
+    <div class="service-list">
+      <div class="service-row"><h3>Pipeline Architecture</h3><span>01</span></div>
+      <div class="service-row"><h3>Visual DAG Interface Design</h3><span>02</span></div>
+      <div class="service-row"><h3>Modal &amp; RunPod Failover</h3><span>03</span></div>
+      <div class="service-row"><h3>V8 FaaS &amp; Data Contracts</h3><span>04</span></div>
+      <div class="service-row"><h3>Multi-Tenant Key Metering</h3><span>05</span></div>
+    </div>
+
+    <div class="eyebrow on-dark" style="margin-top:70px;">Our impact</div>
+    <div class="stats" data-reveal>
+      <div class="stat"><b data-count="120" data-suffix="+">0</b><p>Production DAG graphs mapped end to end</p></div>
+      <div class="stat"><b data-count="11">0</b><p>Years designing developer tools and infra UI</p></div>
+      <div class="stat"><b data-count="80" data-suffix="+">0</b><p>AI endpoints launched, actively scaled by us</p></div>
+      <div class="stat"><b data-count="24">0</b><p>Partner SaaS companies scaling on our stack</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="about wrap">
+  <div class="eyebrow">About anchorline</div>
+  <h2>We architect AI pipelines that stay resilient, even when traffic spikes 10× overnight.</h2>
+
+  <div class="about-grid">
+    <div class="about-art">
+      <svg viewBox="0 0 700 600" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+        <defs>
+          <linearGradient id="motion" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#14182b"/>
+            <stop offset="50%" stop-color="#35706b"/>
+            <stop offset="100%" stop-color="#d98a3d"/>
+          </linearGradient>
+          <filter id="blurA"><feGaussianBlur stdDeviation="14"/></filter>
+        </defs>
+        <rect width="700" height="600" fill="#0e1120"/>
+        <g filter="url(#blurA)">
+          <rect x="-300" y="60" width="900" height="18" fill="url(#motion)" opacity="0.8">
+            <animate attributeName="x" values="-300;700;-300" dur="14s" repeatCount="indefinite"/>
+          </rect>
+          <rect x="700" y="180" width="900" height="10" fill="#d98a3d" opacity="0.6">
+            <animate attributeName="x" values="700;-900;700" dur="18s" repeatCount="indefinite"/>
+          </rect>
+          <rect x="-300" y="300" width="900" height="26" fill="#35706b" opacity="0.7">
+            <animate attributeName="x" values="-300;700;-300" dur="11s" repeatCount="indefinite"/>
+          </rect>
+          <rect x="700" y="420" width="900" height="14" fill="#f1ede3" opacity="0.35">
+            <animate attributeName="x" values="700;-900;700" dur="16s" repeatCount="indefinite"/>
+          </rect>
+          <rect x="-300" y="500" width="900" height="8" fill="#d98a3d" opacity="0.5">
+            <animate attributeName="x" values="-300;700;-300" dur="9s" repeatCount="indefinite"/>
+          </rect>
+        </g>
+      </svg>
+    </div>
+    <div class="about-side">
+      <p>Our work turns complex model graphs into clean SaaS interfaces and fast REST endpoints teams actually deploy — never another fragile prototype left in a notebook.</p>
+      <a class="link-underline" href="#contact">About the studio</a>
+    </div>
+  </div>
+</section>
+
+<section class="partners wrap">
+  <div class="eyebrow">Engineering partners</div>
+  <div class="quote">They brought determinism and craft to our AI stack — and cut cold-start failures in half across every tenant.</div>
+  <div class="quote-by">
+    <div class="avatar"></div>
+    <div>
+      <b>Renata Kovač</b>
+      <span>VP Engineering, Northwell AI</span>
+    </div>
+  </div>
+
+  <div class="logo-strip">
+    <div class="logo-track">
+      <span>Northwell AI</span><span>Cursive Labs</span><span>Openbench</span><span>Marrow</span><span>Fieldstone</span><span>Loomview</span>
+      <span>Northwell AI</span><span>Cursive Labs</span><span>Openbench</span><span>Marrow</span><span>Fieldstone</span><span>Loomview</span>
+    </div>
+  </div>
+</section>
+
+<section class="journal wrap" id="journal">
+  <div class="section-head">
+    <div class="eyebrow">From engineering</div>
+    <a class="link-underline" href="#">See all articles</a>
+  </div>
+  <div class="journal-grid">
+    <div class="article">
+      <div class="article-art">
+        <svg viewBox="0 0 500 300" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+          <rect width="500" height="300" fill="#e8e2d3"/>
+          <g stroke="#14182b" stroke-opacity="0.5" fill="none">
+            <path d="M40 240 L120 120 L200 200 L280 80 L360 180 L440 60"/>
+          </g>
+          <g fill="#d98a3d">
+            <circle cx="120" cy="120" r="5"><animate attributeName="r" values="5;7;5" dur="2s" repeatCount="indefinite"/></circle>
+            <circle cx="280" cy="80" r="5"><animate attributeName="r" values="5;7;5" dur="2.4s" begin=".4s" repeatCount="indefinite"/></circle>
+            <circle cx="440" cy="60" r="5"><animate attributeName="r" values="5;7;5" dur="2.2s" begin=".8s" repeatCount="indefinite"/></circle>
+          </g>
+        </svg>
+      </div>
+      <h4>What makes an AI workflow reliable in production</h4>
+      <a class="link-underline" href="#">Continue reading</a>
+    </div>
+    <div class="article">
+      <div class="article-art">
+        <svg viewBox="0 0 500 300" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+          <rect width="500" height="300" fill="#14182b"/>
+          <g fill="none" stroke="#f1ede3" stroke-opacity="0.4">
+            <rect x="60" y="60" width="80" height="80"/>
+            <rect x="180" y="100" width="80" height="80"/>
+            <rect x="300" y="70" width="80" height="80"/>
+          </g>
+          <rect x="180" y="100" width="80" height="80" fill="#d98a3d" opacity="0.85">
+            <animate attributeName="y" values="100;90;100" dur="3s" repeatCount="indefinite"/>
+          </rect>
+        </svg>
+      </div>
+      <h4>Designing DAG failover like a product, not a script</h4>
+      <a class="link-underline" href="#">Continue reading</a>
+    </div>
+  </div>
+</section>
+
+<footer class="cta" id="contact">
+  <div class="wrap">
+    <h2>Want to ship AI workflows teams actually scale?</h2>
+    <a class="email" href="mailto:hello@anchorline.studio">HELLO@ANCHORLINE.STUDIO</a>
+    <div class="social">
+      <a href="#" aria-label="Instagram">IG</a>
+      <a href="#" aria-label="LinkedIn">IN</a>
+      <a href="#" aria-label="Dribbble">DR</a>
+    </div>
+
+    <div class="foot-grid">
+      <div>
+        Studio address<br>
+        84 Fen Court, 4th floor<br>
+        Boston, MA 02110
+      </div>
+      <div></div>
+      <div style="text-align:right;">
+        <nav style="display:flex; gap:18px; justify-content:flex-end;">
+          <a href="#work" style="text-decoration:none;">Blueprints</a>
+          <a href="#about" style="text-decoration:none;">Studio</a>
+          <a href="#journal" style="text-decoration:none;">Changelog</a>
+          <a href="#contact" style="text-decoration:none;">Contact</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 Anchorline Studio</span>
+      <span>Built in-house</span>
+      <nav>
+        <a href="#">License</a>
+        <a href="#">Style guide</a>
+        <a href="#">Changelog</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // scroll reveal
+  const els = document.querySelectorAll('[data-reveal]');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:0.15});
+  els.forEach(el=>io.observe(el));
+
+  // hero letters
+  const title = document.getElementById('heroTitle');
+  const word = "ANCHORLINE";
+  word.split('').forEach((ch,i)=>{
+    const span = document.createElement('span');
+    span.textContent = ch;
+    span.style.animationDelay = (i*0.05)+'s';
+    title.appendChild(span);
+  });
+
+  // scroll progress bar
+  const progress = document.getElementById('progress');
+  const nav = document.getElementById('siteNav');
+  window.addEventListener('scroll', ()=>{
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progress.style.width = scrolled + '%';
+    nav.classList.toggle('scrolled', h.scrollTop > 10);
+  });
+
+  // count-up stats
+  const stats = document.querySelectorAll('.stat b');
+  const statIO = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const el = e.target;
+        const target = parseInt(el.dataset.count,10);
+        const suffix = el.dataset.suffix || '';
+        let start = 0;
+        const dur = 1400;
+        const t0 = performance.now();
+        function step(t){
+          const p = Math.min(1, (t - t0)/dur);
+          const eased = 1 - Math.pow(1-p, 3);
+          el.textContent = Math.round(eased*target) + suffix;
+          if(p<1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+        statIO.unobserve(el);
+      }
+    });
+  }, {threshold:0.4});
+  stats.forEach(s=>statIO.observe(s));
+
+  // tilt effect on pointer-capable devices
+  if(window.matchMedia('(pointer:fine)').matches){
+    document.querySelectorAll('.tilt').forEach(card=>{
+      card.addEventListener('mousemove', (e)=>{
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left)/r.width - 0.5;
+        const py = (e.clientY - r.top)/r.height - 0.5;
+        card.style.transform = `rotateY(${px*8}deg) rotateX(${-py*8}deg) scale(1.02)`;
+      });
+      card.addEventListener('mouseleave', ()=>{ card.style.transform = 'rotateY(0) rotateX(0) scale(1)'; });
+    });
+  }
+</script>
+
+<script src="/template-hero-chat.js" defer></script>
+</body>
+</html>

@@ -64,6 +64,31 @@ button{font-family:inherit;cursor:pointer}
 .intro-box h1{font-size:clamp(24px,2.8vw,34px);font-weight:800;letter-spacing:-.025em;line-height:1.15}
 .intro-box p{color:var(--muted);font-size:14.5px;max-width:66ch;margin-top:6px}
 
+/* Roadmap & Urgency Callout */
+.roadmap-banner{
+  background:linear-gradient(135deg,#eff6ff 0%,#fffbeb 100%);
+  border:1.5px solid #93c5fd;border-radius:16px;padding:16px 20px;margin-bottom:22px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  box-shadow:0 6px 20px rgba(0,83,226,.06);
+}
+.rb-left{display:flex;flex-direction:column;gap:5px;flex:1;min-width:260px}
+.rb-kicker{
+  display:inline-flex;align-items:center;gap:8px;width:fit-content;
+  background:#0053e2;color:#fff;font-family:var(--mono);font-size:10.5px;font-weight:700;
+  padding:4px 10px;border-radius:999px;letter-spacing:.04em;
+}
+.rb-title{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.rb-desc{font-size:13.5px;color:var(--text);line-height:1.55}
+.rb-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+.rb-urgency-pill{
+  background:#fef3c7;border:1px solid #f59e0b;color:#92400e;
+  font-size:12px;font-weight:800;padding:8px 14px;border-radius:10px;white-space:nowrap;
+}
+@media (max-width:760px){
+  .rb-right{align-items:flex-start;width:100%}
+  .rb-urgency-pill{white-space:normal}
+}
+
 /* Selected Products Strip */
 .chosen-strip{
   background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:26px;
@@ -178,14 +203,15 @@ button{font-family:inherit;cursor:pointer}
 <div class="top-strip">
   <div class="top-strip-in">
     <div class="strip-info">
-      <span class="strip-badge">TAHAP 2 DARI 4</span>
+      <span class="strip-badge">TAHAP 2 DARI 5</span>
       <span>Pilih Tampilan Etalase Toko · Barang Warehouse Terpasang Otomatis</span>
     </div>
     <nav class="steps-pill" aria-label="Tahapan Pembuatan Toko">
       <a class="step-item done" href="catalog.html">&#10003; 1. Pilih Barang</a>
-      <div class="step-item on">2. Pilih UI/UX Toko</div>
-      <a class="step-item" href="ai-select.html">3. Pilih Asisten AI</a>
-      <a class="step-item" href="invite.html">4. Aktivasi Toko</a>
+      <div class="step-item on">2. UI/UX Toko</div>
+      <a class="step-item" href="ai-select.html">3. Asisten AI</a>
+      <a class="step-item" href="flow-engine.html">4. UI/UX Landing &amp; Chat AI</a>
+      <a class="step-item" href="invite.html">5. Aktivasi Toko</a>
     </nav>
   </div>
 </div>
@@ -209,9 +235,20 @@ button{font-family:inherit;cursor:pointer}
 <main class="wrap">
   <div class="intro-box">
     <div>
-      <div class="eyebrow">Webflow-Style Storefront Showcase</div>
+      <div class="eyebrow">Webflow-Style Storefront Showcase · Rilis Perdana</div>
       <h1>Pilih 1 Desain UI/UX Toko Anda</h1>
       <p>Keempat template di bawah sudah diisi contoh produk <b>Runnerflo Warehouse</b>. Begitu Anda klik salah satu kotak UI/UX, seluruh barang yang Anda pilih tadi akan <b>otomatis masuk &amp; menyesuaikan tata letak</b> dalam mode <b>Fullscreen Preview</b> sebelum lanjut memilih Asisten AI.</p>
+    </div>
+  </div>
+
+  <div class="roadmap-banner" role="region" aria-label="Informasi Update Ribuan UI/UX Toko">
+    <div class="rb-left">
+      <span class="rb-kicker">ROADMAP EKSPANSI · TERUS DIUPDATE HINGGA RIBUAN UI/UX</span>
+      <div class="rb-title">Mengapa saat ini tampil 4 template UI/UX toko? Akan terus diupdate hingga berjumlah ribuan!</div>
+      <div class="rb-desc">Keempat desain di bawah ini adalah paket perdana siap pakai. Koleksi <b>UI/UX toko akan terus diupdate secara rutin hingga berjumlah ribuan template</b> untuk berbagai industri &amp; gaya brand. Setelah memilih Asisten AI nanti, Anda juga langsung mendapatkan akses ke <b>Flow Engine (48 Landing Page + 5 UI Chat AI)</b>.</div>
+    </div>
+    <div class="rb-right">
+      <div class="rb-urgency-pill">&#9203; Segera booking sekarang selama masa undangan (Gratis), sebelum semuanya berbayar!</div>
     </div>
   </div>
 

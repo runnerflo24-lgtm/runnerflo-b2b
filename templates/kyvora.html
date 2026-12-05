@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calorie AI — Instant Food Vision & Macro Intelligence SaaS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --fg:#111111; --muted:#8b8b8b; --soft:#f3f3f3; --line:#e6e6e6;
+  --dark:#050505; --card:#ffffff; --accent:#e5382e;
+  --head:'Inter Tight','Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#0d0d0d;--fg:#f4f4f4;--muted:#7d7d7d;--soft:#181818;--line:#262626;--card:#141414}
+}
+:root[data-theme="dark"]{--bg:#0d0d0d;--fg:#f4f4f4;--muted:#7d7d7d;--soft:#181818;--line:#262626;--card:#141414}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:500;letter-spacing:-.035em;line-height:1.05}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 20px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--soft);font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.badge i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block}
+
+/* HERO */
+.hero{margin:14px;border-radius:26px;background:#0a0a0a;color:#fff;position:relative;overflow:hidden;min-height:760px;display:flex;flex-direction:column}
+.hero-art{position:absolute;inset:0}
+.hero-art svg{width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.25) 55%,rgba(0,0,0,.05) 100%),linear-gradient(0deg,rgba(0,0,0,.65),transparent 45%)}
+nav{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:22px 34px}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--head);font-weight:600;font-size:18px;letter-spacing:-.02em}
+.logo svg{width:20px;height:20px;color:var(--accent)}
+.menu{display:flex;gap:30px;font-size:13px;font-weight:500;align-items:center;position:absolute;left:50%;transform:translateX(-50%)}
+.menu a{display:flex;align-items:center;gap:5px;color:#fff;opacity:.92}
+.menu a.on{color:var(--accent);opacity:1}
+.menu sup{background:var(--accent);color:#fff;border-radius:99px;font-size:8px;padding:1px 5px;position:relative;top:-6px;font-weight:600}
+.call{display:flex;align-items:center;gap:10px;background:#fff;color:#111;border-radius:999px;padding:6px 16px 6px 6px;font-size:12px;font-weight:600}
+.call .av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#f7a04b,#e5382e);display:grid;place-items:center;color:#fff;font-size:11px}
+.hero-body{position:relative;z-index:2;margin-top:auto;padding:0 44px 64px;max-width:900px}
+.hero .tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);border-radius:999px;padding:7px 13px;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:26px}
+.hero .tag i{width:7px;height:7px;background:var(--accent);border-radius:50%}
+.hero h1{font-size:clamp(46px,7.4vw,112px);letter-spacing:-.05em;line-height:.98;max-width:880px}
+.hero p{margin-top:24px;font-size:13px;opacity:.85;max-width:520px}
+
+/* LOGOS */
+.logos{overflow:hidden;padding:44px 0 50px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;gap:80px;width:max-content;animation:slide 28s linear infinite;align-items:center}
+.track span{display:flex;align-items:center;gap:8px;font-family:var(--head);font-weight:600;font-size:15px;color:var(--fg);white-space:nowrap}
+.track svg{width:18px;height:18px}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.track{animation:none}}
+
+/* ABOUT */
+.about{padding:80px 0 60px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:30px}
+.about .badge{margin-bottom:22px}
+.about h2{font-size:clamp(32px,4.4vw,60px);color:#b7b7b7;max-width:760px;letter-spacing:-.04em;line-height:1.06}
+.about a{font-size:14px;font-weight:500;border-bottom:1px solid currentColor;padding-bottom:2px;margin-bottom:10px;white-space:nowrap}
+
+/* STRIP */
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:0;overflow:hidden;height:340px}
+.strip .p{position:relative;overflow:hidden}
+.strip svg{width:100%;height:100%;display:block}
+.strip .p:nth-child(1){margin-left:-8%;}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;padding:100px 0 110px}
+.stat small{display:block;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.stat b{display:block;font-family:var(--head);font-weight:500;font-size:64px;letter-spacing:-.05em;line-height:1;color:var(--fg)}
+.stat:nth-child(n+2) b{color:#c9c9c9}
+.stat hr{border:0;border-top:1px solid var(--line);margin:18px 0 12px}
+.stat p{font-size:10px;color:var(--muted);max-width:190px;line-height:1.5}
+.stat strong{display:block;font-size:11px;color:var(--fg);font-weight:600;margin-bottom:3px}
+
+/* SERVICES */
+.services{margin:14px;background:var(--dark);border-radius:26px;color:#fff;padding:90px 44px;min-height:720px;position:relative;overflow:hidden}
+.services .top{display:flex;justify-content:space-between;align-items:flex-start;font-family:var(--head)}
+.services h2{font-size:clamp(34px,5vw,72px);color:#3b3b3b;letter-spacing:-.045em;max-width:760px}
+.services .top small{font-size:11px;color:#555;margin-top:20px}
+.svc-list{margin-top:120px;display:flex;flex-direction:column;gap:6px}
+.svc{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid #1a1a1a;padding:22px 0;cursor:default;transition:color .3s}
+.svc h3{font-size:clamp(38px,6vw,92px);color:#262626;letter-spacing:-.05em;transition:color .3s}
+.svc span{font-size:11px;color:#555}
+.svc:hover h3,.svc.on h3{color:#4a4a4a}
+.svc.on h3{color:#5a5a5a}
+.svc.on sup{font-size:12px;color:#5a5a5a;margin-left:6px;font-weight:400}
+
+/* WORK */
+.work{padding:100px 0 30px;text-align:center}
+.work h2{font-size:clamp(34px,4.4vw,56px);margin:22px 0 14px}
+.work>p{font-size:11px;color:var(--muted);max-width:350px;margin:0 auto}
+.proj{margin-top:84px;text-align:left}
+.pr{display:grid;gap:14px;margin-bottom:40px}
+.pr .cap{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.pr .cap b{font-family:var(--head);font-weight:500;font-size:17px;letter-spacing:-.02em}
+.pr .cap em{font-style:normal;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--fg)}
+.pr .img{border-radius:0;overflow:hidden}
+.pr .img svg{display:block;width:100%;height:100%}
+.pr1{grid-template-columns:1fr 1fr 1fr}
+.pr1 .img{grid-column:1/3;height:220px;margin-left:-20px}
+.pr1 .side{display:flex;justify-content:space-between;align-items:flex-start}
+.pr2{grid-template-columns:1fr 1fr}
+.pr3{max-width:60%;margin:0 auto 40px}
+.pr3 .img{height:390px;border-radius:0}
+.allcases{display:flex;justify-content:center;padding:40px 0 60px;font-family:var(--head);font-size:20px;font-weight:500;letter-spacing:-.02em}
+.allcases sup{font-size:9px;color:var(--accent);font-weight:600;margin-left:2px}
+
+/* PRICING */
+.pricing{padding:90px 0 30px}
+.pricing h2{font-size:clamp(34px,5vw,72px);color:#c9c9c9;text-align:left;letter-spacing:-.045em;margin-bottom:32px;max-width:900px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;position:relative}
+.plan.pop{border:1.5px solid var(--accent);box-shadow:0 10px 40px rgba(229,56,46,.12)}
+.plan .hd{display:flex;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;margin-bottom:24px;color:var(--fg)}
+.plan .hd span{display:flex;align-items:center;gap:8px}
+.plan .ico{width:22px;height:22px;border-radius:6px;background:var(--soft);display:grid;place-items:center;font-size:11px}
+.plan .pill{background:var(--accent);color:#fff;padding:3px 8px;border-radius:99px;font-size:8px}
+.plan .price{font-family:var(--head);font-size:32px;font-weight:600;letter-spacing:-.04em}
+.plan .price small{font-size:14px;font-weight:500;letter-spacing:0}
+.plan .sub{font-size:10px;color:var(--muted);margin:4px 0 20px}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:26px;flex:1}
+.plan li{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--fg)}
+.plan li svg{width:14px;height:14px;flex:none;color:#555}
+.plan .btn{align-self:flex-start;background:#111;color:#fff;font-size:10px;font-weight:600;padding:9px 14px;border-radius:8px;text-transform:uppercase;letter-spacing:.04em}
+.plan.pop .btn{background:var(--accent)}
+.plan.ghost{opacity:.4}
+
+/* FAQ */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding:130px 0 110px;align-items:start}
+.faq h2{font-size:clamp(34px,4.6vw,64px);color:#c2c2c2;letter-spacing:-.045em}
+.faq .l p{font-size:11px;color:var(--muted);margin-top:22px;max-width:320px}
+.acc{display:flex;flex-direction:column;gap:10px}
+.qa{background:var(--soft);border-radius:10px}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:20px 22px;font-size:13px;font-weight:500;text-align:left;color:#9a9a9a;transition:color .2s}
+.qa.open button,.qa button:hover{color:var(--fg)}
+.qa button span{font-size:18px;transition:transform .25s;line-height:1;color:#777}
+.qa.open button span{transform:rotate(45deg)}
+.qa .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
+.qa.open .a{grid-template-rows:1fr}
+.qa .a div{overflow:hidden}
+.qa .a p{padding:0 22px 20px;font-size:12px;color:var(--muted);max-width:520px}
+
+/* TESTIMONIALS */
+.testi{margin:14px;background:var(--dark);border-radius:26px;padding:150px 34px 40px;color:#fff;overflow:hidden}
+.tcards{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:10px}
+.tcards::-webkit-scrollbar{display:none}
+.tc{flex:0 0 calc(33.333% - 11px);min-width:300px;scroll-snap-align:start;background:#141414;border:1px solid #1e1e1e;border-radius:14px;padding:22px;min-height:290px;display:flex;flex-direction:column}
+.tc .row{display:flex;justify-content:space-between;align-items:flex-start}
+.tc .av{width:44px;height:44px;border-radius:8px;overflow:hidden}
+.tc .av svg{width:100%;height:100%;display:block}
+.tc .co{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600}
+.tc q{quotes:none;display:block;margin-top:auto;font-size:13px;line-height:1.5;color:#e9e9e9}
+.tc q::before{content:"\201C\201C";color:var(--accent);font-size:20px;display:inline-block;margin-right:4px;font-family:var(--head);letter-spacing:-2px;vertical-align:-3px}
+.tc .who{margin-top:22px}
+.tc .who b{font-family:var(--head);font-weight:500;font-size:20px;letter-spacing:-.03em;display:block}
+.tc .who small{font-size:9px;color:#8a8a8a}
+.tnav{display:flex;justify-content:space-between;align-items:center;margin-top:34px}
+.dots{display:flex;gap:6px}
+.dots i{width:5px;height:5px;border-radius:50%;background:#444;display:block}
+.dots i.on{background:#fff}
+.arrows{display:flex;gap:10px}
+.arrows button{width:34px;height:34px;border-radius:50%;background:#1d1d1d;display:grid;place-items:center;color:#fff}
+.arrows button:hover{background:#2a2a2a}
+
+/* BLOG */
+.blog{padding:90px 0 80px}
+.blog .hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:34px}
+.blog h2{font-size:clamp(32px,4.4vw,60px);color:#c2c2c2;letter-spacing:-.045em}
+.blog .hd a{font-family:var(--head);font-size:15px;font-weight:500;letter-spacing:-.02em;white-space:nowrap;padding-bottom:10px}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.post{background:var(--soft);border-radius:14px;padding:16px 16px 22px;display:flex;flex-direction:column;gap:14px}
+.post .top{display:flex;justify-content:space-between;align-items:flex-start;font-size:10px;color:#666}
+.post .top .img{width:120px;height:120px;border-radius:12px;overflow:hidden;order:2}
+.post .top .img svg{width:100%;height:100%;display:block}
+.post .meta{display:flex;justify-content:space-between;font-size:9px;color:#777;margin-top:26px}
+.post .meta span{display:flex;align-items:center;gap:6px}
+.post .meta i{width:4px;height:4px;background:var(--accent);border-radius:50%;display:block}
+.post h3{font-size:19px;letter-spacing:-.03em;line-height:1.15}
+.post p{font-size:10px;color:var(--muted);line-height:1.5}
+
+/* RESPONSIVE */
+@media (max-width:900px){
+  .menu{display:none}
+  .hero{min-height:640px}
+  .hero-body{padding:0 24px 44px}
+  .about{grid-template-columns:1fr}
+  .strip{grid-template-columns:repeat(3,1fr);height:280px}
+  .strip .p:nth-child(n+4){display:none}
+  .stats{grid-template-columns:repeat(2,1fr);padding:70px 0}
+  .services{padding:60px 24px}
+  .pr1{grid-template-columns:1fr}.pr1 .img{grid-column:auto;margin-left:0}
+  .pr2{grid-template-columns:1fr}.pr3{max-width:100%}.pr3 .img{height:280px}
+  .plans{grid-template-columns:1fr}
+  .faq{grid-template-columns:1fr;padding:80px 0}
+  .posts{grid-template-columns:1fr}
+  .testi{padding:70px 16px 30px}
+  .tc{flex-basis:85%}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-art" id="heroArt"></div>
+  <nav>
+    <a class="logo" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.6L21 9l-5 4.4L17.6 21 12 17.3 6.4 21 8 13.4 3 9l6.6-.4z"/></svg>Calorie AI</a>
+    <div class="menu">
+      <a class="on" href="#">Meal Scanner</a>
+      <a href="#work">Macros</a>
+      <a href="#work">Recipes<sup>12</sup></a>
+      <a href="#pricing">AI Coach <svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3.5l3 3 3-3"/></svg></a>
+      <a href="#blog">Insights</a>
+      <a href="#faq">API</a>
+    </div>
+    <a class="call" href="#faq"><span class="av">C</span>Scan a Meal <svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2l3.5 3L3 8"/></svg></a>
+  </nav>
+  <div class="hero-body">
+    <span class="tag"><i></i>AI NUTRITION VISION SAAS</span>
+    <h1>Scan Any Meal. Track Calories &amp; Macros in 2 Seconds.</h1>
+    <p>Computer vision food analysis powered by multimodal AI — snap a photo or speak what you ate for instant calorie, protein, carb, and fat breakdowns.</p>
+    <div data-rf-hero-chat data-align="left" data-theme="dark" data-compact="true" data-max-width="640px" data-placeholder="Describe a meal, calorie target, or AI nutrition feature to build…" data-status="Attach a meal photo or UI mockup"></div>
+  </div>
+</header>
+
+<!-- LOGOS -->
+<section class="logos" aria-label="Partners">
+  <div class="track" id="track"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="wrap about">
+  <div>
+    <span class="badge"><i></i>CALORIE AI ENGINE</span>
+    <h2>Real-time food recognition, hidden oil estimation, and personalized AI diet coaching via one API.</h2>
+  </div>
+  <a href="#work">Explore Food Models</a>
+</section>
+
+<!-- STRIP -->
+<section class="strip" id="strip" aria-hidden="true"></section>
+
+<!-- STATS -->
+<section class="wrap stats">
+  <div class="stat"><small>Average Consistency Boost</small><b>+3.4x</b><hr><strong>Goal Reached</strong><p>94% of active users stay within their daily macro window in under 6 weeks.</p></div>
+  <div class="stat"><small>Recognized Dishes</small><b>120,000+</b><hr><p>Global &amp; Indonesian cuisines calibrated down to sauce and portion weights.</p></div>
+  <div class="stat"><small>Vision Precision</small><b>98.6%</b><hr><p>Multimodal vision AI detects ingredients, cooking method, and calorie density.</p></div>
+  <div class="stat"><small>Meals Scanned</small><b>4.5M</b><hr><p>Trusted by wellness apps, telehealth clinics, and fitness SaaS teams.</p></div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="top">
+    <h2>4 Core Calorie AI Vision Modules</h2>
+    <small>Capabilities</small>
+  </div>
+  <div class="svc-list">
+    <div class="svc"><h3>Snap-to-Calorie Vision</h3><span>&lt;1.2s</span></div>
+    <div class="svc on"><h3>Voice &amp; Chat Food Logger</h3><span>Real-time</span></div>
+    <div class="svc"><h3>Adaptive Macro &amp; Deficit Coach</h3><span>24/7 AI</span></div>
+    <div class="svc"><h3>Grocery &amp; Menu Label Scanner</h3><span>Multi-lang</span></div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="wrap work" id="work">
+  <span class="badge"><i></i>LIVE WORKFLOWS</span>
+  <h2>Featured AI pipelines &amp;<br>product experiences</h2>
+  <p>We don't just estimate calories, we power full-stack nutrition SaaS workflows that keep users healthy and engaged every day.</p>
+
+  <div class="proj">
+    <div class="pr pr1">
+      <div class="img" data-art="a1"></div>
+      <div class="side"><b style="font-family:var(--head);font-weight:500;font-size:17px;letter-spacing:-.02em">Aetherline</b><em style="font-style:normal;font-size:11px;letter-spacing:.04em">WEB DESIGN</em></div>
+    </div>
+    <div class="pr pr2">
+      <div class="cap"><b>Xenova</b></div>
+      <div class="cap"><em style="margin-left:0">BRAND STRATEGY</em></div>
+    </div>
+    <div class="pr pr3">
+      <div class="img" data-art="a2"></div>
+      <div class="cap"><b>Kryon</b><em>PRODUCT INTERFACE (UI)</em></div>
+    </div>
+  </div>
+  <a class="allcases" href="#work"><svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" style="margin-right:6px;margin-top:6px"><path d="M2 6h8M7 3l3 3-3 3"/></svg>All Cases<sup>(10)</sup></a>
+</section>
+
+<!-- PRICING -->
+<section class="wrap pricing" id="pricing">
+  <h2>Simple plans that grow with your AI SaaS</h2>
+  <div class="plans">
+    <div class="plan">
+      <div class="hd"><span><i class="ico">◎</i>STARTER</span></div>
+      <div class="price">$49 <small>/mo</small></div>
+      <div class="sub">Ideal for early-stage nutrition apps</div>
+      <ul>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="3" width="12" height="10" rx="2"/></svg>10,000 meal vision scans/mo</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6"/><path d="M8 4v4l3 2"/></svg>Sub-1.2s average inference</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 8a6 6 0 0112 0v3H2z"/></svg>Macro &amp; micronutrient JSON</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="3" width="12" height="10" rx="2"/></svg>Voice meal logging endpoint</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 13V6l5-3 5 3v7z"/></svg>Full white-label frontend</li>
+      </ul>
+      <a class="btn" href="#faq">LAUNCH CALORIE AI →</a>
+    </div>
+    <div class="plan pop">
+      <div class="hd"><span><i class="ico">★</i>GROWTH</span><b class="pill">POPULAR</b></div>
+      <div class="price">$199 <small>/mo</small></div>
+      <div class="sub">Scaling high-volume consumer apps</div>
+      <ul>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="3" width="12" height="10" rx="2"/></svg>100,000 meal vision scans/mo</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6"/><path d="M8 4v4l3 2"/></svg>Priority Modal GPU warm pool</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 13V6l5-3 5 3v7z"/></svg>Custom regional food fine-tuning</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6 7l4 2"/></svg>24/7 AI Diet Coach memory</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 2l2 4 4 .6-3 3 .7 4.4L8 12l-3.7 2 .7-4.4-3-3L6 6z"/></svg>Multi-tenant billing &amp; SLA</li>
+      </ul>
+      <a class="btn" href="#faq">GET STARTED →</a>
+    </div>
+    <div class="plan ghost">
+      <div class="hd"><span><i class="ico">∞</i>ENTERPRISE</span></div>
+      <div class="price" style="font-size:20px;color:#bbb">Custom Pricing</div>
+      <div class="sub">Tailored GPU clusters for health platforms</div>
+      <ul>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="3" width="12" height="10" rx="2"/></svg>Unlimited vision &amp; voice scans</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6"/></svg>Dedicated Modal &amp; RunPod cluster</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 8a6 6 0 0112 0v3H2z"/></svg>Dedicated solutions engineer</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="3" width="12" height="10" rx="2"/></svg>HIPAA/SOC2-ready edge routing</li>
+        <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 13V6l5-3 5 3v7z"/></svg>24/7 VIP private channel</li>
+      </ul>
+      <a class="btn" href="#faq">Reach out →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="wrap faq" id="faq">
+  <div class="l">
+    <h2>Got questions? We've got answers.</h2>
+    <p>Everything you need to know about our food vision models, accuracy, API endpoints and SaaS deployment.</p>
+  </div>
+  <div class="acc" id="acc">
+    <div class="qa open"><button aria-expanded="true">How does the food calorie vision AI work?<span>+</span></button><div class="a"><div><p>Users snap a photo of any plate, and our vision pipeline segments every ingredient, estimates portion weight, and returns calories and macros in under 1.2 seconds.</p></div></div></div>
+    <div class="qa"><button aria-expanded="false">Can it recognize local or homemade dishes?<span>+</span></button><div class="a"><div><p>Yes. Our multimodal model handles Nusantara dishes, mixed street food, bowls, and restaurant menus with optional user voice refinement.</p></div></div></div>
+    <div class="qa"><button aria-expanded="false">How fast can I deploy this as my own SaaS?<span>+</span></button><div class="a"><div><p>With Runnerflo SaaS AI Studio, you can customize this landing page, wire the interactive AI flow, and deploy to Cloudflare Pages in minutes.</p></div></div></div>
+    <div class="qa"><button aria-expanded="false">Does it include multi-tenant usage tracking?<span>+</span></button><div class="a"><div><p>Yes, every end-user scan is metered through our edge gateway with per-tenant API keys and quota controls.</p></div></div></div>
+    <div class="qa"><button aria-expanded="false">How much do your plans cost?<span>+</span></button><div class="a"><div><p>Plans start at $49 per month for 10,000 AI scans, with custom dedicated GPU tiers available for enterprise apps.</p></div></div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi" id="testi">
+  <div class="tcards" id="tcards">
+    <article class="tc"><div class="row"><div class="av" data-av="0"></div><div class="co"><svg width="16" height="16" viewBox="0 0 16 16" fill="#fff"><path d="M8 1l2 5h5l-4 3 1.5 5L8 11l-4.5 3L5 9 1 6h5z"/></svg>Zentrik</div></div><q>They shipped away the noise and gave our team a real, truly exceptional way of thinking.</q><div class="who"><b>Julian Vance</b><small>CEO, Vertex Media</small></div></article>
+    <article class="tc"><div class="row"><div class="av" data-av="1"></div><div class="co"><svg width="16" height="16" viewBox="0 0 16 16" fill="#fff"><path d="M9 1L3 9h4l-1 6 7-8H9z"/></svg>Energetix</div></div><q>They delivered a stunning result. Professional, creative, and highly efficient from start to finish.</q><div class="who"><b>Tom Crose</b><small>CEO, Studio Agency</small></div></article>
+    <article class="tc"><div class="row"><div class="av" data-av="2"></div><div class="co"></div></div><q>A perfect blend of design performance. They turned a premium product that truly works.</q><div class="who"><b>Marcus Bell</b><small>Product Manager, Lumina Tech</small></div></article>
+    <article class="tc"><div class="row"><div class="av" data-av="3"></div><div class="co"><svg width="16" height="16" viewBox="0 0 16 16" fill="#fff"><circle cx="8" cy="8" r="6"/></svg>Orbital</div></div><q>Our engineers grew faster in eight weeks than they had in the whole year before.</q><div class="who"><b>Daniel Okoye</b><small>CTO, Orbital Labs</small></div></article>
+  </div>
+  <div class="tnav">
+    <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <div class="arrows">
+      <button id="prev" aria-label="Previous"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 6H2M5 3L2 6l3 3"/></svg></button>
+      <button id="next" aria-label="Next"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6h8M7 3l3 3-3 3"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="wrap blog" id="blog">
+  <div class="hd"><h2>Insights and digital thinking.</h2><a href="#blog">View All Blogs</a></div>
+  <div class="posts">
+    <article class="post">
+      <div class="top"><span>Design</span><div class="img" data-art="b1"></div></div>
+      <div class="meta"><span>▤ January 10, 2026</span><span><i></i>3 min read</span></div>
+      <h3>The Power of Minimalist Design</h3>
+      <p>Explore innovative trends influencing design across industries worldwide today.</p>
+    </article>
+    <article class="post">
+      <div class="top"><span>Trends</span><div class="img" data-art="b2"></div></div>
+      <div class="meta"><span>▤ January 10, 2026</span><span><i></i>3 min read</span></div>
+      <h3>Digital Trends to Watch in 2026</h3>
+      <p>Explore innovative trends influencing design across industries worldwide today.</p>
+    </article>
+    <article class="post">
+      <div class="top"><span>Process</span><div class="img" data-art="b3"></div></div>
+      <div class="meta"><span>▤ January 10, 2026</span><span><i></i>3 min read</span></div>
+      <h3>Our Creative Workflow Defined</h3>
+      <p>Explore innovative trends influencing design across industries worldwide today.</p>
+    </article>
+  </div>
+</section>
+
+<script>
+/* ---------- Generated abstract artwork (no people) ---------- */
+var PAL=[
+ ['#f4b400','#e5382e','#2b1a0e'],
+ ['#3fa34d','#1c5d2b','#0f2a16'],
+ ['#ff8a3d','#c2410c','#3a1405'],
+ ['#8bd450','#3d7a1d','#12240a'],
+ ['#5b8def','#1e3a8a','#0a1230'],
+ ['#ef4444','#7f1d1d','#1a0505']
+];
+var uid=0;
+function art(kind,p,w,h){
+  var id='g'+(uid++);var c=PAL[p%PAL.length];w=w||400;h=h||400;
+  var s='<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'+
+  '<defs><linearGradient id="'+id+'a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient>'+
+  '<radialGradient id="'+id+'b" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></radialGradient>'+
+  '<linearGradient id="'+id+'c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c[2]+'"/><stop offset="1" stop-color="#000"/></linearGradient></defs>'+
+  '<rect width="'+w+'" height="'+h+'" fill="url(#'+id+'c)"/>';
+  var cx=w/2,cy=h/2,r=Math.min(w,h)*.3;
+  if(kind==='sphere'){
+    s+='<ellipse cx="'+cx+'" cy="'+(h*.86)+'" rx="'+(r*1.1)+'" ry="'+(r*.14)+'" fill="#000" opacity=".5"/>'+
+       '<circle cx="'+cx+'" cy="'+(cy)+'" r="'+r+'" fill="url(#'+id+'b)"/>'+
+       '<circle cx="'+(cx-r*.35)+'" cy="'+(cy-r*.4)+'" r="'+(r*.16)+'" fill="#fff" opacity=".5"/>';
+  } else if(kind==='arch'){
+    s+='<path d="M'+(cx-r)+' '+(h*.85)+'V'+cy+'a'+r+' '+r+' 0 0 1 '+(2*r)+' 0V'+(h*.85)+'z" fill="url(#'+id+'a)"/>'+
+       '<path d="M'+(cx-r*.5)+' '+(h*.85)+'V'+(cy+4)+'a'+(r*.5)+' '+(r*.5)+' 0 0 1 '+r+' 0V'+(h*.85)+'z" fill="#000" opacity=".55"/>';
+  } else if(kind==='cube'){
+    var a=r*.9;
+    s+='<polygon points="'+cx+','+(cy-a)+' '+(cx+a)+','+(cy-a*.5)+' '+cx+','+cy+' '+(cx-a)+','+(cy-a*.5)+'" fill="'+c[0]+'"/>'+
+       '<polygon points="'+(cx-a)+','+(cy-a*.5)+' '+cx+','+cy+' '+cx+','+(cy+a)+' '+(cx-a)+','+(cy+a*.5)+'" fill="'+c[1]+'"/>'+
+       '<polygon points="'+cx+','+cy+' '+(cx+a)+','+(cy-a*.5)+' '+(cx+a)+','+(cy+a*.5)+' '+cx+','+(cy+a)+'" fill="#000" opacity=".45"/>';
+  } else if(kind==='rings'){
+    for(var i=0;i<5;i++){s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(r*(.4+i*.28))+'" fill="none" stroke="url(#'+id+'a)" stroke-width="'+(6+i*2)+'" opacity="'+(1-i*.15)+'"/>';}
+  } else if(kind==='waves'){
+    for(var j=0;j<7;j++){var y=h*(.2+j*.11);s+='<path d="M0 '+y+' C '+(w*.25)+' '+(y-40)+' '+(w*.5)+' '+(y+40)+' '+w+' '+(y-10)+' V'+h+' H0z" fill="'+(j%2?c[0]:c[1])+'" opacity=".55"/>';}
+  } else if(kind==='blocks'){
+    var n=4,bw=w/n;
+    for(var k=0;k<n;k++){var bh=h*(.3+((k*37)%5)*.12);s+='<rect x="'+(k*bw+8)+'" y="'+(h-bh)+'" width="'+(bw-16)+'" height="'+bh+'" rx="'+(bw/2-8)+'" fill="'+(k%2?'url(#'+id+'a)':c[0])+'"/>';}
+  } else if(kind==='hero'){
+    s='<svg viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs>'+
+    '<radialGradient id="h1" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#ff6a3d"/><stop offset=".45" stop-color="#b3200f"/><stop offset="1" stop-color="#1a0503"/></radialGradient>'+
+    '<radialGradient id="h2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".4" stop-color="#ffb37a"/><stop offset="1" stop-color="#8f1d0d"/></radialGradient>'+
+    '<linearGradient id="h3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2a2a"/><stop offset="1" stop-color="#050505"/></linearGradient></defs>'+
+    '<rect width="1400" height="800" fill="#080808"/><rect width="1400" height="800" fill="url(#h1)" opacity=".55"/>'+
+    '<circle cx="1030" cy="330" r="240" fill="url(#h2)"/>'+
+    '<ellipse cx="1030" cy="330" rx="380" ry="70" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" transform="rotate(-18 1030 330)"/>'+
+    '<ellipse cx="1030" cy="330" rx="330" ry="120" fill="none" stroke="#ff8a5a" stroke-opacity=".55" stroke-width="1.5" transform="rotate(24 1030 330)"/>'+
+    '<path d="M700 800 L900 560 L1150 800z" fill="url(#h3)"/><path d="M980 800 L1200 500 L1400 800z" fill="#111"/>'+
+    '<circle cx="1230" cy="140" r="34" fill="#ff8a5a" opacity=".85"/><circle cx="780" cy="200" r="14" fill="#fff" opacity=".6"/></svg>';
+    return s;
+  } else if(kind==='wide'){
+    s+='<circle cx="'+(w*.3)+'" cy="'+(h*.7)+'" r="'+(h*.7)+'" fill="url(#'+id+'b)"/><circle cx="'+(w*.7)+'" cy="'+(h*.3)+'" r="'+(h*.45)+'" fill="url(#'+id+'a)" opacity=".9"/>';
+  } else if(kind==='sky'){
+    s+='<rect width="'+w+'" height="'+h+'" fill="url(#'+id+'a)"/><circle cx="'+(w*.6)+'" cy="'+(h*.45)+'" r="'+(h*.26)+'" fill="#fff" opacity=".9"/><path d="M0 '+h+' L'+(w*.3)+' '+(h*.55)+' L'+(w*.55)+' '+h+'z" fill="#000" opacity=".5"/><path d="M'+(w*.4)+' '+h+' L'+(w*.75)+' '+(h*.5)+' L'+w+' '+h+'z" fill="#000" opacity=".7"/>';
+  }
+  return s+'</svg>';
+}
+function avatar(i){
+  var c=PAL[(i*2+1)%PAL.length];
+  return '<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><rect width="44" height="44" fill="'+c[2]+'"/><circle cx="22" cy="22" r="13" fill="'+c[0]+'"/><path d="M9 44a13 13 0 0126 0z" fill="'+c[1]+'"/><rect x="18" y="16" width="8" height="12" rx="4" fill="#fff" opacity=".6"/></svg>';
+}
+document.getElementById('heroArt').innerHTML=art('hero',0);
+
+/* Photo strip: five abstract panels */
+var kinds=['sphere','arch','cube','rings','blocks'];
+document.getElementById('strip').innerHTML=kinds.map(function(k,i){return '<div class="p">'+art(k,[2,1,0,4,3][i],380,340)+'</div>'}).join('');
+
+/* Projects + blog art */
+document.querySelectorAll('[data-art]').forEach(function(el){
+  var m={a1:['wide',0,900,220],a2:['sky',5,800,390],b1:['sphere',1,120,120],b2:['waves',4,120,120],b3:['blocks',3,120,120]}[el.dataset.art];
+  el.innerHTML=art(m[0],m[1],m[2],m[3]);
+});
+document.querySelectorAll('[data-av]').forEach(function(el){el.innerHTML=avatar(+el.dataset.av)});
+
+/* Partner marquee */
+var logos=[
+ ['Nexlify','<path d="M3 3h5l7 12V3h4v18h-5L7 9v12H3z" fill="currentColor"/>'],
+ ['Corvane','<circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="4" r="2" fill="currentColor"/><circle cx="20" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="20" r="2" fill="currentColor"/><circle cx="4" cy="12" r="2" fill="currentColor"/>'],
+ ['Brightloop','<path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z" fill="currentColor"/>'],
+ ['Pelagic','<path d="M12 3a9 9 0 100 18 9 9 0 000-18zm0 4a5 5 0 110 10 5 5 0 010-10z" fill="currentColor"/>'],
+ ['Tessera','<rect x="3" y="3" width="8" height="8" fill="currentColor"/><rect x="13" y="13" width="8" height="8" fill="currentColor"/>']
+];
+var h=logos.map(function(l){return '<span><svg viewBox="0 0 24 24">'+l[1]+'</svg>'+l[0]+'</span>'}).join('');
+document.getElementById('track').innerHTML=h+h;
+
+/* FAQ accordion */
+document.querySelectorAll('.qa button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var q=b.parentElement,open=q.classList.contains('open');
+    document.querySelectorAll('.qa').forEach(function(x){x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false')});
+    if(!open){q.classList.add('open');b.setAttribute('aria-expanded','true')}
+  });
+});
+
+/* Testimonial slider */
+var tc=document.getElementById('tcards'),dots=document.querySelectorAll('#dots i');
+function step(d){var w=tc.querySelector('.tc').offsetWidth+16;tc.scrollBy({left:d*w,behavior:'smooth'})}
+document.getElementById('next').onclick=function(){step(1)};
+document.getElementById('prev').onclick=function(){step(-1)};
+tc.addEventListener('scroll',function(){
+  var w=tc.querySelector('.tc').offsetWidth+16,i=Math.min(dots.length-1,Math.round(tc.scrollLeft/w));
+  dots.forEach(function(d,n){d.classList.toggle('on',n===i)});
+});
+</script>
+<script src="/templates/runnerflo-wysiwyg.js?v=layout-10-v1"></script>
+<script src="/template-hero-chat.js" defer></script>
+</body>
+</html>

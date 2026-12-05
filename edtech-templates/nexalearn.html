@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nexalearn — AI Models That Ship to Production</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1116; --ink2:#171B24; --paper:#F7F4EC; --paper2:#EFE9D9;
+  --gold:#F0B429; --blue:#5B6EF5; --coral:#EF6A5B; --moss:#3F7D5C;
+  --muted:#9A9CA8; --muted-d:#6B6E7C; --line:rgba(255,255,255,.09); --lineL:#E4DFCE;
+  --shadow:0 40px 80px -30px rgba(14,17,22,.4);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;overflow-x:hidden;}
+h1,h2,h3{font-family:'Fraunces',serif;margin:0;letter-spacing:-.015em;}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px;}
+a{color:inherit;text-decoration:none;}
+img,svg{display:block;max-width:100%;}
+.grain{position:fixed;inset:0;pointer-events:none;opacity:.05;mix-blend-mode:overlay;z-index:50;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.pill{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;padding:7px 15px 7px 8px;border-radius:30px;background:rgba(240,180,41,.16);color:#8a5c07;}
+.pill .dot{width:22px;height:22px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:#3a2600;font-size:11px;animation:spin-slow 6s linear infinite;}
+@keyframes spin-slow{to{transform:rotate(360deg);}}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 26px;border-radius:13px;font-weight:600;font-size:14.5px;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;}
+.btn:hover{transform:translateY(-3px);}
+.btn-solid{background:var(--ink);color:#fff;box-shadow:0 16px 34px -12px rgba(14,17,22,.45);}
+.btn-outline{border:1.5px solid var(--ink);}
+.icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 80%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--lineL);padding-top:env(safe-area-inset-top,0px);}
+.navbar{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;max-width:1200px;margin:0 auto;}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Fraunces';font-weight:600;font-size:19px;}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:var(--ink);display:grid;place-items:center;color:var(--gold);font-family:'Fraunces';font-weight:700;font-size:17px;}
+.navlinks{display:flex;gap:36px;font-size:14.5px;font-weight:500;color:var(--muted-d);}
+.navlinks a{position:relative;}
+.navlinks a::after{content:'';position:absolute;left:0;bottom:-5px;width:0;height:1.5px;background:var(--ink);transition:width .25s;}
+.navlinks a:hover::after{width:100%;}
+@media (max-width:860px){.navlinks{display:none;}}
+
+/* HERO */
+.hero{position:relative;padding:80px 0 0;overflow:hidden;}
+.hero-mesh{position:absolute;top:-180px;right:-160px;width:640px;height:640px;filter:blur(4px);opacity:.5;z-index:0;
+  background:radial-gradient(circle at 30% 30%,var(--gold),transparent 60%),radial-gradient(circle at 70% 65%,var(--blue),transparent 60%);animation:breathe 8s ease-in-out infinite;}
+@keyframes breathe{0%,100%{transform:scale(1);}50%{transform:scale(1.1);}}
+.hero-inner{position:relative;z-index:1;max-width:760px;}
+.hero h1{font-size:clamp(42px,6.2vw,74px);font-weight:600;line-height:1.02;}
+.hero h1 i{font-style:italic;font-weight:500;color:var(--blue);}
+.hero p{max-width:460px;margin:26px 0 34px;color:var(--muted-d);font-size:17px;line-height:1.65;}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:38px;}
+.hero-proof{display:flex;align-items:center;gap:14px;}
+.avatars{display:flex;}
+.avatars span{width:34px;height:34px;border-radius:50%;border:2.5px solid var(--paper);margin-left:-10px;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;}
+.avatars span:first-child{margin-left:0;}
+.hero-proof small{color:var(--muted-d);font-size:13px;}
+.reveal{opacity:0;transform:translateY(18px);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards;}
+@keyframes rise{to{opacity:1;transform:none;}}
+
+/* PATH ILLUSTRATION */
+.path-wrap{position:relative;margin-top:54px;z-index:1;}
+.path-wrap svg{width:100%;height:auto;}
+.path-line{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s 1.1s cubic-bezier(.2,.8,.2,1) forwards;}
+@keyframes draw{to{stroke-dashoffset:0;}}
+.node{opacity:0;animation:pop .5s cubic-bezier(.3,1.6,.4,1) forwards;}
+.node1{animation-delay:1.3s}.node2{animation-delay:1.7s}.node3{animation-delay:2.1s}.node4{animation-delay:2.5s}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+.node circle{transform-box:fill-box;transform-origin:center;}
+.node-label{font-family:Inter;font-size:12px;font-weight:600;fill:var(--ink);}
+.node-sub{font-family:Inter;font-size:10.5px;fill:var(--muted-d);}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.node.bobbing{animation:pop .5s cubic-bezier(.3,1.6,.4,1) forwards, bob 3s ease-in-out infinite;}
+.node1.bobbing{animation-delay:1.3s,2.6s}.node2.bobbing{animation-delay:1.7s,3s}
+.node3.bobbing{animation-delay:2.1s,3.4s}.node4.bobbing{animation-delay:2.5s,3.8s}
+
+/* MARQUEE */
+.marquee-sec{border-top:1px solid var(--lineL);border-bottom:1px solid var(--lineL);padding:22px 0;overflow:hidden;position:relative;z-index:1;background:var(--paper);}
+.marquee-track{display:flex;gap:64px;width:max-content;animation:scroll 26s linear infinite;}
+@keyframes scroll{to{transform:translateX(-50%);}}
+.marquee-track span{font-family:'Fraunces';font-size:19px;color:var(--muted);white-space:nowrap;}
+
+/* STATS */
+.stats{background:var(--ink);color:#fff;padding:80px 0;}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;text-align:center;}
+@media (max-width:760px){.stats-grid{grid-template-columns:1fr 1fr;}}
+.stats-grid .num{font-family:'Fraunces';font-weight:600;font-size:clamp(36px,4.5vw,54px);color:var(--gold);}
+.stats-grid p{color:#9a9ca8;font-size:13.5px;margin-top:8px;}
+
+/* SECTIONS */
+.section{padding:100px 0;}
+.section.dark{background:var(--ink);color:#fff;}
+.section.dark .muted{color:#9a9ca8;}
+.head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;margin-bottom:54px;}
+@media (max-width:700px){.head{grid-template-columns:1fr;}}
+.section h2{font-size:clamp(30px,3.6vw,44px);font-weight:600;}
+.section h2 i{font-style:italic;font-weight:500;color:var(--blue);}
+.dark h2 i{color:var(--gold);}
+.muted{color:var(--muted-d);font-size:15px;max-width:340px;}
+
+/* BENTO */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;}
+.bcard{background:#fff;border:1px solid var(--lineL);border-radius:20px;padding:26px;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;}
+.bcard:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+.b1{grid-column:span 2;grid-row:span 2;}
+.b2{grid-column:span 2;grid-row:span 2;background:var(--ink);color:#fff;}
+.b3{grid-column:span 2;grid-row:span 2;}
+.b4{grid-column:span 3;}
+.b5{grid-column:span 3;}
+@media (max-width:940px){.bento{grid-template-columns:repeat(2,1fr);}.b1,.b2,.b3,.b4,.b5{grid-column:span 2;grid-row:auto;}}
+.tag{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--blue);}
+.tag .icon{width:14px;height:14px;}
+.b1-fig{margin:18px 0;height:130px;border-radius:14px;background:linear-gradient(150deg,#EFE7CE,#F0B429 65%);position:relative;}
+.b1-fig .icon{position:absolute;inset:0;margin:auto;width:48px;height:48px;stroke:#0E1116;stroke-width:1.4;}
+.b1 h3{font-size:16.5px;font-weight:600;margin-bottom:6px;}
+.b1 p{color:var(--muted-d);font-size:13.5px;line-height:1.5;}
+.b2 .num{font-family:'Fraunces';font-weight:600;font-size:44px;color:var(--gold);}
+.b2 p{color:#9a9ca8;font-size:14px;margin-top:8px;max-width:180px;}
+.b2 .spark{display:flex;align-items:end;gap:5px;height:46px;margin-top:22px;}
+.b2 .spark div{flex:1;background:#2b2f3c;border-radius:3px;transform-origin:bottom;animation:growBar .9s cubic-bezier(.2,.8,.2,1) both;}
+@keyframes growBar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.b2 .spark div.hi{background:var(--gold);}
+.b3 h3{font-size:16px;margin-bottom:10px;}
+.list-item{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--lineL);font-size:14.5px;font-weight:500;}
+.list-item:first-of-type{border-top:none;}
+.list-item .icon{width:16px;height:16px;color:var(--muted-d);transition:transform .25s;}
+.list-item:hover .icon{transform:translateX(4px);color:var(--ink);}
+.b4{display:flex;align-items:center;gap:20px;}
+.b4 .ic-wrap{width:52px;height:52px;border-radius:14px;background:var(--paper2);display:grid;place-items:center;flex-shrink:0;}
+.b4 h3{font-size:16px;margin-bottom:4px;}
+.b4 p{color:var(--muted-d);font-size:13.5px;}
+.b5{display:flex;flex-direction:column;justify-content:center;}
+.b5 .num{font-family:'Fraunces';font-weight:600;font-size:34px;}
+.b5 p{color:var(--muted-d);font-size:13.5px;margin-top:6px;}
+
+/* FEATURES */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+@media (max-width:900px){.feat-grid{grid-template-columns:1fr;}}
+.fcard{border-radius:22px;overflow:hidden;background:#1b1f29;display:flex;flex-direction:column;min-height:300px;transition:transform .35s cubic-bezier(.2,.8,.2,1);}
+.fcard:hover{transform:translateY(-6px);}
+.fcard .fvis{flex:1;display:grid;place-items:center;}
+.fvis.v1{background:radial-gradient(circle at 30% 20%,#3a3f2e,#1b1f29 70%);}
+.fvis.v2{background:radial-gradient(circle at 70% 30%,#2a2340,#1b1f29 70%);}
+.fvis.v3{background:radial-gradient(circle at 40% 70%,#3a2620,#1b1f29 70%);}
+.fvis .icon{width:60px;height:60px;stroke-width:1.3;}
+.fcard .flabel{padding:20px 22px;border-top:1px solid rgba(255,255,255,.08);}
+.fcard .flabel b{display:block;font-family:'Fraunces';font-weight:600;font-size:16.5px;margin-bottom:4px;color:#fff;}
+.fcard .flabel span{color:#8f92a0;font-size:13.5px;}
+
+/* BANNER */
+.banner{background:#fff;border:1px solid var(--lineL);border-radius:20px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;box-shadow:var(--shadow);}
+.banner-left{display:flex;align-items:center;gap:18px;}
+.banner-ic{width:52px;height:52px;border-radius:14px;background:linear-gradient(150deg,var(--gold),var(--coral));flex-shrink:0;display:grid;place-items:center;}
+.banner-ic .icon{stroke:#0E1116;}
+.banner-left b{font-family:'Fraunces';font-weight:600;font-size:17.5px;display:block;}
+.banner-left span{color:var(--muted-d);font-size:13.5px;}
+
+/* TESTIMONIAL */
+.quote-card{max-width:820px;margin:0 auto;text-align:center;}
+.quote-card svg{margin:0 auto 20px;width:38px;height:38px;color:var(--gold);}
+.quote-card p{font-family:'Fraunces';font-style:italic;font-weight:500;font-size:clamp(22px,3vw,32px);line-height:1.4;}
+.quote-attr{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:28px;}
+.quote-attr span{width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;}
+.quote-attr div{text-align:left;}
+.quote-attr b{display:block;font-size:14.5px;}
+.quote-attr small{color:var(--muted-d);font-size:13px;}
+
+/* COLLECTIONS */
+.collections{display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+@media (max-width:820px){.collections{grid-template-columns:1fr;}}
+.browser{background:#fff;border:1px solid var(--lineL);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.2,.8,.2,1);}
+.browser:hover{transform:translateY(-6px);}
+.browser-bar{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--lineL);}
+.browser-bar span{width:9px;height:9px;border-radius:50%;background:#e2ded0;}
+.browser-body{padding:28px;min-height:210px;}
+.browser-body.dark{background:var(--ink);}
+.bb-row{height:12px;border-radius:6px;background:var(--paper2);margin-bottom:10px;}
+.bb-row.w1{width:60%;}.bb-row.w2{width:40%;}
+.browser-body.dark .bb-row{background:#242833;}
+.bb-cta{display:inline-block;margin-top:14px;padding:9px 18px;border-radius:9px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;}
+.browser-body.dark .bb-cta{background:var(--gold);color:#2b1c00;}
+.collections-label{text-align:center;font-family:'Fraunces';font-weight:600;font-size:17px;padding:18px 0 4px;}
+
+/* PAGE LIBRARY */
+.pages-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+@media (max-width:820px){.pages-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:560px){.pages-grid{grid-template-columns:1fr;}}
+.pgcard{background:#fff;border:1px solid var(--lineL);border-radius:16px;padding:20px;display:flex;align-items:center;gap:14px;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;}
+.pgcard:hover{transform:translateY(-4px);box-shadow:0 22px 36px -20px rgba(14,17,22,.3);}
+.pgicon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;}
+.pgcard span{font-weight:600;font-size:14.5px;}
+.pgcard small{display:block;color:var(--muted-d);font-size:12px;margin-top:2px;font-weight:400;}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+@media (max-width:760px){.pricing-grid{grid-template-columns:1fr;}}
+.pcard{border-radius:22px;padding:36px;border:1px solid var(--lineL);background:#fff;}
+.pcard.hi{background:var(--ink);color:#fff;border-color:transparent;}
+.pcard .ptag{font-size:13px;font-weight:600;color:var(--blue);margin-bottom:10px;}
+.pcard.hi .ptag{color:var(--gold);}
+.pcard .price{font-family:'Fraunces';font-weight:600;font-size:42px;margin:6px 0 20px;}
+.pcard .price span{font-family:Inter;font-size:14px;font-weight:500;color:var(--muted-d);}
+.pfeat{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:14px;border-top:1px solid var(--lineL);}
+.pcard.hi .pfeat{border-color:rgba(255,255,255,.1);}
+.pfeat:first-of-type{border-top:none;}
+.pfeat .icon{width:16px;height:16px;color:var(--moss);flex-shrink:0;}
+.pcard.hi .pfeat .icon{color:var(--gold);}
+.pcard .btn{width:100%;justify-content:center;margin-top:24px;}
+
+/* FAQ */
+.faq{max-width:760px;margin:0 auto;}
+.faq details{border-bottom:1px solid var(--lineL);padding:20px 0;}
+.faq summary{cursor:pointer;font-family:'Fraunces';font-weight:500;font-size:17px;display:flex;justify-content:space-between;align-items:center;list-style:none;}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{content:'+';font-size:22px;color:var(--muted-d);transition:transform .25s;}
+.faq details[open] summary::after{transform:rotate(45deg);}
+.faq p{color:var(--muted-d);font-size:14.5px;line-height:1.6;margin-top:12px;max-width:600px;}
+
+footer{background:var(--ink);color:#c9cbd3;padding:70px 0 30px;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.09);}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr;}}
+.foot-grid .logo{color:#fff;}
+.foot-grid p{color:#8b8e9c;font-size:13.5px;max-width:260px;margin-top:14px;line-height:1.6;}
+.foot-col b{display:block;font-size:13px;color:#fff;margin-bottom:14px;}
+.foot-col a{display:block;color:#9a9ca8;font-size:13.5px;padding:6px 0;}
+.foot-col a:hover{color:#fff;}
+.foot-form{display:flex;gap:8px;margin-top:14px;}
+.foot-form input{flex:1;background:#1b1f29;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 12px;color:#fff;font-size:13.5px;}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;font-size:13px;color:#7a7d8c;flex-wrap:wrap;gap:10px;}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="ic-rocket" viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></symbol>
+<symbol id="ic-doc" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M14 3v5h5"/></symbol>
+<symbol id="ic-users" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="ic-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="ic-dashboard" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 4v5"/></symbol>
+<symbol id="ic-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="ic-cal" viewBox="0 0 24 24"><path d="M8 2v4M16 2v4M3 10h18"/><rect x="3" y="4" width="18" height="18" rx="2"/></symbol>
+<symbol id="ic-tag" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+<symbol id="ic-mortar" viewBox="0 0 24 24"><path d="M4 20h16M6 20V10l6-6 6 6v10"/></symbol>
+<symbol id="ic-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="ic-grid" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></symbol>
+<symbol id="ic-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></symbol>
+<symbol id="ic-search" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 1 1-4-7.2L21 6"/></symbol>
+<symbol id="ic-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="ic-quote" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M9 6C5 8 4 11 4 15v3h6v-8H6c0-2 1-3 3-4V6zm10 0c-4 2-5 5-5 9v3h6v-8h-4c0-2 1-3 3-4V6z"/></symbol>
+</defs>
+</svg>
+
+<nav>
+  <div class="navbar">
+    <div class="logo"><span class="logo-mark">N</span>Nexalearn</div>
+    <div class="navlinks"><a href="#">Home</a><a href="#">AI Apps</a><a href="#">Engineers</a><a href="#">Pricing</a></div>
+    <a class="btn btn-solid" href="#">Start free</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-mesh"></div>
+  <div class="wrap">
+    <div class="hero-inner">
+      <div class="pill reveal" style="animation-delay:.05s"><span class="dot">✦</span>Now live — GPU cloud tier</div>
+<h1 class="reveal" style="animation-delay:.15s">Deploy AI models that scale,<br><i>not just prototypes.</i></h1>
+<p class="reveal" style="animation-delay:.25s">Nexalearn pairs multi-modal AI pipelines with production-ready agents, so every blueprint ends as a real integration in your workspace.</p>
+      <div class="hero-ctas reveal" style="animation-delay:.35s">
+        <a class="btn btn-solid" href="#">Browse AI flows →</a>
+        <a class="btn btn-outline" href="#">Watch a live class</a>
+      </div>
+      <div class="hero-proof reveal" style="animation-delay:.45s">
+        <div class="avatars"><span style="background:#5B6EF5">JM</span><span style="background:#F0B429">AR</span><span style="background:#EF6A5B">TS</span></div>
+        <small>Joined by 18,400+ builders across 60 countries</small>
+      </div>
+      <div data-rf-hero-chat data-align="left" data-theme="light" data-compact="true" data-max-width="580px" data-placeholder="Describe the production AI model flow you want to build…" data-status="Attach workspace spec or UI mockup"></div>
+    </div>
+
+    <div class="path-wrap reveal" style="animation-delay:.55s">
+      <svg viewBox="0 0 1100 260" fill="none">
+        <path class="path-line" d="M20 210 C 220 210, 220 60, 380 60 S 560 220, 720 150 S 880 40, 1080 60" stroke="#0E1116" stroke-width="2" stroke-dasharray="6 8" opacity=".35"/>
+        <g class="node node1 bobbing"><circle cx="20" cy="210" r="9" fill="#F0B429"/><text x="20" y="235" text-anchor="middle" class="node-label">Foundations</text><text x="20" y="250" text-anchor="middle" class="node-sub">Week 1–3</text></g>
+        <g class="node node2 bobbing"><circle cx="380" cy="60" r="9" fill="#5B6EF5"/><text x="380" y="35" text-anchor="middle" class="node-label">Guided practice</text><text x="380" y="50" text-anchor="middle" class="node-sub">Week 4–8</text></g>
+        <g class="node node3 bobbing"><circle cx="720" cy="150" r="9" fill="#EF6A5B"/><text x="720" y="185" text-anchor="middle" class="node-label">Ship a project</text><text x="720" y="200" text-anchor="middle" class="node-sub">Week 9–11</text></g>
+        <g class="node node4 bobbing"><circle cx="1080" cy="60" r="10" fill="#0E1116"/><text x="1030" y="35" text-anchor="middle" class="node-label">Hired</text><text x="1030" y="50" text-anchor="middle" class="node-sub">Week 12</text></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="marquee-sec">
+  <div class="marquee-track">
+    <span>Northwind Labs</span><span>Fernwood & Co</span><span>Atlas Robotics</span><span>Brightline Studio</span><span>Solace Health</span><span>Kestrel Analytics</span>
+    <span>Northwind Labs</span><span>Fernwood & Co</span><span>Atlas Robotics</span><span>Brightline Studio</span><span>Solace Health</span><span>Kestrel Analytics</span>
+  </div>
+</div>
+
+<section class="stats wrap" style="max-width:1200px;margin:0 auto;border-radius:0">
+  <div class="stats-grid">
+    <div><div class="num">18.4K</div><p>Active builders this term</p></div>
+    <div><div class="num">96%</div><p>AI Product completion rate</p></div>
+    <div><div class="num">240+</div><p>Hiring partners reviewing work</p></div>
+    <div><div class="num">4.9/5</div><p>Average AI agent rating</p></div>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="bento">
+    <div class="bcard b1">
+      <span class="tag"><svg class="icon"><use href="#ic-rocket"/></svg>Featured track</span>
+      <div class="b1-fig"><svg class="icon"><use href="#ic-doc"/></svg></div>
+      <h3>Full-Stack Engineering</h3>
+      <p>12 weeks, AI agent-reviewed, ends with a shipped product and a code review from a hiring partner.</p>
+    </div>
+    <div class="bcard b2">
+      <span class="tag" style="color:var(--gold)">This term</span>
+      <div class="num">18,400</div>
+      <p>Builders actively working through a track right now</p>
+      <div class="spark">
+        <div style="height:30%;animation-delay:.1s"></div><div style="height:55%;animation-delay:.18s"></div><div style="height:40%;animation-delay:.26s"></div>
+        <div style="height:75%;animation-delay:.34s" class="hi"></div><div style="height:50%;animation-delay:.42s"></div><div style="height:65%;animation-delay:.5s"></div><div style="height:35%;animation-delay:.58s"></div>
+      </div>
+    </div>
+    <div class="bcard b3">
+      <h3>AI Product categories</h3>
+      <div class="list-item">Software engineering <svg class="icon"><use href="#ic-chevron"/></svg></div>
+      <div class="list-item">Data & analytics <svg class="icon"><use href="#ic-chevron"/></svg></div>
+      <div class="list-item">Product design <svg class="icon"><use href="#ic-chevron"/></svg></div>
+      <div class="list-item">Growth marketing <svg class="icon"><use href="#ic-chevron"/></svg></div>
+    </div>
+    <div class="bcard b4">
+      <div class="ic-wrap"><svg class="icon" style="width:24px;height:24px"><use href="#ic-users"/></svg></div>
+      <div><h3>AI Agents who still build</h3><p>Every AI agent ships production work weekly, not just teaches from slides.</p></div>
+    </div>
+    <div class="bcard b5">
+      <div class="num">240+</div>
+<p>Production teams that review every workspace launch</p>
+    </div>
+  </div>
+</section>
+
+<section class="section dark">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="pill" style="background:rgba(240,180,41,.16)"><span class="dot">✦</span>What's inside</div><h2 style="margin-top:14px">Everything a AI automation <i>path</i> needs.</h2></div>
+      <p class="muted">No filler modules — just the tools that keep you moving from workflow to shipped work.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="fcard"><div class="fvis v1"><svg class="icon" style="color:#F0B429"><use href="#ic-dashboard"/></svg></div><div class="flabel"><b>Progress dashboard</b><span>Track every module, streak, and AI agent note in one view.</span></div></div>
+      <div class="fcard"><div class="fvis v2"><svg class="icon" style="color:#8B7CFB"><use href="#ic-phone"/></svg></div><div class="flabel"><b>Mobile companion app</b><span>Keep your streak alive with 10-minute workflows on the go.</span></div></div>
+      <div class="fcard"><div class="fvis v3"><svg class="icon" style="color:#EF6A5B"><use href="#ic-cal"/></svg></div><div class="flabel"><b>Live workspace sessions</b><span>Weekly calls with AI agents and classmates, recorded for later.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" style="padding-top:0">
+  <div class="banner">
+    <div class="banner-left">
+      <div class="banner-ic"><svg class="icon" style="width:22px;height:22px"><use href="#ic-doc"/></svg></div>
+      <div><b>Get the full pipeline roadmap</b><span>Free download the moment you launch in any track.</span></div>
+    </div>
+    <a class="btn btn-solid" href="#">Get roadmap →</a>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="quote-card">
+    <svg><use href="#ic-quote"/></svg>
+    <p>I went from editing spreadsheets to shipping my first API in ten weeks. The AI agent feedback felt like working with a real team, not watching another AI product.</p>
+    <div class="quote-attr"><span>RP</span><div><b>Rani P.</b><small>Full-Stack Engineering, workspace 14</small></div></div>
+  </div>
+</section>
+
+<section class="section wrap" style="padding-top:0">
+  <div class="head">
+    <div><div class="pill"><span class="dot">✦</span>Homepages</div><h2 style="margin-top:14px">Two ways to <i>start</i> AI automation.</h2></div>
+<p class="muted">Pick the operating model that fits how your team actually ships.</p>
+  </div>
+  <div class="collections">
+    <div><div class="browser"><div class="browser-bar"><span></span><span></span><span></span></div><div class="browser-body"><div class="bb-row w1"></div><div class="bb-row w2"></div><div class="bb-row"></div><div class="bb-cta">Launch a workspace</div></div></div><div class="collections-label">Learn together</div></div>
+    <div><div class="browser"><div class="browser-bar"><span></span><span></span><span></span></div><div class="browser-body dark"><div class="bb-row w1"></div><div class="bb-row w2"></div><div class="bb-row"></div><div class="bb-cta">Start solo</div></div></div><div class="collections-label">Learn at your pace</div></div>
+  </div>
+</section>
+
+<section class="section wrap" style="padding-top:0">
+  <div class="head">
+    <div><div class="pill"><span class="dot">✦</span>Page library</div><h2 style="margin-top:14px">Every page a builder <i>needs.</i></h2></div>
+<p class="muted">From first workflow to monitored production run.</p>
+  </div>
+  <div class="pages-grid">
+    <div class="pgcard"><div class="pgicon" style="background:#FDECC8"><svg class="icon" style="width:20px;height:20px;color:#8a5c07"><use href="#ic-users"/></svg></div><div><span>About Nexalearn</span><small>Our story & team</small></div></div>
+    <div class="pgcard"><div class="pgicon" style="background:#E7E5FB"><svg class="icon" style="width:20px;height:20px;color:#4338CA"><use href="#ic-search"/></svg></div><div><span>AI Product detail</span><small>Pipeline & outcomes</small></div></div>
+    <div class="pgcard"><div class="pgicon" style="background:#FDE3DE"><svg class="icon" style="width:20px;height:20px;color:#C0392B"><use href="#ic-tag"/></svg></div><div><span>Pricing plans</span><small>Workspace & self-paced</small></div></div>
+    <div class="pgcard"><div class="pgicon" style="background:#DDF2E4"><svg class="icon" style="width:20px;height:20px;color:#12946B"><use href="#ic-mortar"/></svg></div><div><span>Engineer profile</span><small>Bio & office hours</small></div></div>
+    <div class="pgcard"><div class="pgicon" style="background:#FCE4EC"><svg class="icon" style="width:20px;height:20px;color:#C2185B"><use href="#ic-chat"/></svg></div><div><span>User stories</span><small>Outcomes & reviews</small></div></div>
+    <div class="pgcard"><div class="pgicon" style="background:#DDEBFA"><svg class="icon" style="width:20px;height:20px;color:#1B7FBF"><use href="#ic-grid"/></svg></div><div><span>Pipeline map</span><small>Week-by-week plan</small></div></div>
+    <div class="pgcard"><div class="pgicon" style="background:#FDECC8"><svg class="icon" style="width:20px;height:20px;color:#8a5c07"><use href="#ic-list"/></svg></div><div><span>Blog</span><small>Notes from AI agents</small></div></div>
+    <div class="pgcard"><div class="pgicon" style="background:#E7E5FB"><svg class="icon" style="width:20px;height:20px;color:#4338CA"><use href="#ic-doc"/></svg></div><div><span>Blog post</span><small>Long-form article</small></div></div>
+    <div class="pgcard"><div class="pgicon" style="background:#DDF2E4"><svg class="icon" style="width:20px;height:20px;color:#12946B"><use href="#ic-search"/></svg></div><div><span>Contact support</span><small>Talk to admissions</small></div></div>
+  </div>
+</section>
+
+<section class="section wrap" style="padding-top:0">
+  <div class="head">
+    <div><div class="pill"><span class="dot">✦</span>Pricing</div><h2 style="margin-top:14px">Two tracks, <i>one</i> outcome.</h2></div>
+  </div>
+  <div class="pricing-grid">
+    <div class="pcard">
+      <div class="ptag">Self-paced</div>
+      <div class="price">$39<span>/month</span></div>
+      <div class="pfeat"><svg class="icon"><use href="#ic-check"/></svg>Full AI product library</div>
+      <div class="pfeat"><svg class="icon"><use href="#ic-check"/></svg>Async AI agent feedback</div>
+<div class="pfeat"><svg class="icon"><use href="#ic-check"/></svg>Production run history</div>
+      <a class="btn btn-outline">Start solo</a>
+    </div>
+    <div class="pcard hi">
+      <div class="ptag">Workspace</div>
+      <div class="price">$149<span>/month</span></div>
+      <div class="pfeat"><svg class="icon"><use href="#ic-check"/></svg>Everything in self-paced</div>
+      <div class="pfeat"><svg class="icon"><use href="#ic-check"/></svg>Weekly live sessions</div>
+<div class="pfeat"><svg class="icon"><use href="#ic-check"/></svg>Architecture and workflow review</div>
+      <a class="btn btn-solid" style="background:var(--gold);color:#2b1c00">Launch a workspace</a>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" style="padding-top:0">
+  <div class="head"><div><div class="pill"><span class="dot">✦</span>Questions</div><h2 style="margin-top:14px">Before you <i>launch.</i></h2></div></div>
+  <div class="faq">
+    <details open><summary>Do I need coding experience to start?</summary><p>No — Foundations weeks are built for SaaS founders. Most builders write their first working program in week one.</p></details>
+    <details><summary>What happens if I fall behind a workspace?</summary><p>You keep lifetime access to recordings and can join the next workspace's live sessions at no extra cost.</p></details>
+<details><summary>Can we use Nexalearn in production?</summary><p>Yes. Teams can validate workflows, monitor runs, and connect the resulting APIs to their own products.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+<div><div class="logo"><span class="logo-mark">N</span>Nexalearn</div><p>Production AI workflows with agents that build and operate, for teams that want measurable delivery — not just a prototype.</p></div>
+<div class="foot-col"><b>Platform</b><a href="#">AI Apps</a><a href="#">Engineers</a><a href="#">Pricing</a></div>
+      <div class="foot-col"><b>Company</b><a href="#">About</a><a href="#">Careers</a><a href="#">Contact</a></div>
+      <div class="foot-col"><b>Stay updated</b><p style="margin:0 0 4px">One email a month, no noise.</p><div class="foot-form"><input type="email" placeholder="you@email.com"><a class="btn btn-solid" style="padding:10px 16px">Join</a></div></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Nexalearn. All rights reserved.</span><span>Privacy · Terms</span></div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.bento, .pages-grid, .feat-grid, .collections, .stats-grid, .pricing-grid').forEach(group=>{
+  const kids=Array.from(group.children);
+  kids.forEach((el,i)=>{el.style.opacity=0;el.style.transform='translateY(26px)';el.style.transition=`opacity .6s cubic-bezier(.2,.8,.2,1) ${i*0.09}s, transform .6s cubic-bezier(.2,.8,.2,1) ${i*0.09}s`;});
+  const io=new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting){kids.forEach(el=>{el.style.opacity=1;el.style.transform='none';});io.unobserve(x.target);}})},{threshold:.1});
+  io.observe(group);
+});
+</script>
+<script src="/template-hero-chat.js" defer></script>
+</body>
+</html>

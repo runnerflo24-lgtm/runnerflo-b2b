@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mentava Quant AI® — Market Sentiment &amp; Portfolio Copilot SaaS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F2EC;
+    --bg-soft:#EFEBE3;
+    --ink:#15130F;
+    --ink-soft:#4A473F;
+    --muted:#96917F;
+    --muted2:#A6A297;
+    --line:#E1DCD1;
+    --panel-dark:#111110;
+    --panel-dark-2:#1B1A18;
+    --panel-tan:#DBD5C8;
+    --panel-tan-2:#E6E0D3;
+    --accent:#DE4B24;
+    --card-radius:26px;
+    --big-radius:32px;
+    background:var(--bg);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#141310;
+      --bg-soft:#1B1916;
+      --ink:#F2EFE7;
+      --ink-soft:#C9C4B7;
+      --muted:#8A8578;
+      --muted2:#83806f;
+      --line:#312E28;
+      --panel-dark:#000000;
+      --panel-dark-2:#0A0A09;
+      --panel-tan:#26241E;
+      --panel-tan-2:#201E19;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#141310;
+    --bg-soft:#1B1916;
+    --ink:#F2EFE7;
+    --ink-soft:#C9C4B7;
+    --muted:#8A8578;
+    --muted2:#83806f;
+    --line:#312E28;
+    --panel-dark:#000000;
+    --panel-dark-2:#0A0A09;
+    --panel-tan:#26241E;
+    --panel-tan-2:#201E19;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img,svg{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit;}
+
+  .wrap{max-width:1240px; margin:0 auto; padding:0 24px;}
+  @media(max-width:700px){ .wrap{padding:0 18px;} }
+
+  .eyebrow{
+    display:flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px; letter-spacing:.08em;
+    color:var(--muted); font-weight:500;
+    text-transform:uppercase;
+  }
+  .eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--accent); flex:0 0 auto;}
+
+  .display{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    letter-spacing:-0.02em;
+    line-height:1.03;
+  }
+
+  .pill-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background:#F2EEE4; color:#15130F;
+    padding:13px 22px; border-radius:999px;
+    font-size:14.5px; font-weight:600;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .pill-btn .ast{color:var(--accent); font-size:16px; line-height:0;}
+  .pill-btn:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(0,0,0,.18);}
+  .pill-btn.dark{background:#141310; color:#F2EEE4;}
+  .pill-btn.gradient{
+    background:linear-gradient(100deg,#3a2a1e,#5a3a2a 20%,#2a2f45 45%,#243a3a 65%,#3a4a2a 85%,#5a3a2a);
+    color:#fff;
+  }
+  :root[data-theme="dark"] .pill-btn, @media (prefers-color-scheme:dark){ }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky; top:0; z-index:60;
+    background:var(--bg);
+    padding:20px 0;
+    border-bottom:1px solid transparent;
+  }
+  .nav-row{display:flex; align-items:center; justify-content:space-between; gap:20px;}
+  .brand{display:flex; align-items:center; gap:14px;}
+  .brand-word{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:22px; letter-spacing:-0.01em;}
+  .brand-word sup{font-size:11px; top:-0.7em;}
+  .brand-mark{
+    width:26px; height:26px; border-radius:7px;
+    background:var(--ink); color:var(--bg);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .brand-mark svg{width:15px; height:15px;}
+  .brand-tag{
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.1em;
+    color:var(--muted); text-transform:uppercase; display:none;
+  }
+  @media(min-width:640px){ .brand-tag{display:block;} }
+
+  nav.links{display:none; align-items:center; gap:34px; font-size:14.5px; font-weight:500;}
+  @media(min-width:900px){ nav.links{display:flex;} }
+  nav.links a{position:relative; display:inline-flex; align-items:center; gap:6px; opacity:.85;}
+  nav.links a:hover{opacity:1;}
+  .badge{
+    background:var(--accent); color:#fff; font-size:10px; font-weight:700;
+    width:16px; height:16px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  }
+  .burger{
+    width:38px; height:38px; border-radius:50%; border:1px solid var(--line);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  }
+  .burger span{width:14px; height:1.5px; background:var(--ink); display:block;}
+
+  /* ---------- HERO TITLE ---------- */
+  .hero-title{
+    display:flex; align-items:flex-start; justify-content:space-between;
+    padding:26px 0 22px;
+    flex-wrap:wrap; gap:10px;
+  }
+  .hero-title h1{
+    font-size:clamp(46px,9vw,96px);
+  }
+  .hero-title .hollow{
+    -webkit-text-stroke:1.4px var(--ink);
+    color:transparent;
+  }
+
+  /* ---------- HERO BANNER ---------- */
+  .hero-banner{
+    position:relative;
+    border-radius:var(--big-radius);
+    overflow:hidden;
+    background:#0c0b10;
+    min-height:560px;
+    padding:26px 26px 30px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    isolation:isolate;
+  }
+  .aurora{
+    position:absolute; inset:0; z-index:-1;
+    background:
+      radial-gradient(60% 55% at 78% 15%, #7a3a2a 0%, transparent 60%),
+      radial-gradient(50% 50% at 18% 10%, #2a3a6a 0%, transparent 60%),
+      radial-gradient(70% 60% at 50% 105%, #b34a1e 0%, transparent 55%),
+      radial-gradient(45% 45% at 85% 85%, #245c3a 0%, transparent 60%),
+      conic-gradient(from 200deg at 50% 60%, #1a1830, #3a2450, #7a3a2a, #b3592a, #1c3a4a, #1a1830);
+    filter:blur(40px) saturate(1.3);
+    opacity:.9;
+  }
+  .aurora::after{
+    content:"";
+    position:absolute; inset:0;
+    background:radial-gradient(120% 80% at 50% 100%, rgba(0,0,0,.75), transparent 60%);
+  }
+  .hero-pills{
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:14px 28px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+    padding-bottom:16px;
+  }
+  .hero-pills span{
+    font-size:13.5px; font-weight:500; color:rgba(255,255,255,.85);
+  }
+  .hero-mid{padding:34px 0 6px; max-width:640px;}
+  .hero-mid .over{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.12em;
+    color:rgba(255,255,255,.6); text-transform:uppercase; margin-bottom:14px;
+  }
+  .hero-mid h2{
+    color:#fff; font-size:clamp(30px,5.4vw,50px); line-height:1.08;
+  }
+  .hero-bottom{
+    display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
+  }
+  .marquee-line{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.18em;
+    color:rgba(255,255,255,.35); text-transform:uppercase;
+    overflow:hidden; white-space:nowrap; flex:1; min-width:120px;
+    mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);
+  }
+  .marquee-line span{display:inline-block; padding-right:40px; animation:scrollx 14s linear infinite;}
+  @keyframes scrollx{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+  .contact-card{
+    display:flex; align-items:center; gap:12px;
+    background:rgba(20,18,20,.65); backdrop-filter:blur(6px);
+    border:1px solid rgba(255,255,255,.1);
+    padding:9px 18px 9px 9px; border-radius:999px;
+  }
+  .avatar-init{
+    width:40px; height:40px; border-radius:50%;
+    background:linear-gradient(135deg,#e07a3a,#b3452a);
+    color:#fff; font-weight:700; font-size:14px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk',sans-serif; position:relative; flex:0 0 auto;
+  }
+  .avatar-init::after{
+    content:""; position:absolute; right:-1px; bottom:-1px; width:10px; height:10px;
+    background:var(--accent); border-radius:50%; border:2px solid #141214;
+  }
+  .contact-card .ct-name{color:#fff; font-size:13.5px; font-weight:600;}
+  .contact-card .ct-role{color:rgba(255,255,255,.55); font-size:11.5px;}
+
+  /* ---------- SECTION SPACING ---------- */
+  section{padding:110px 0;}
+  @media(max-width:700px){ section{padding:70px 0;} }
+  .section-head{max-width:760px; margin-bottom:30px;}
+  .reveal-heading{
+    font-size:clamp(26px,4vw,38px); line-height:1.25; color:var(--muted2);
+    transition:color .5s ease;
+  }
+  .reveal-heading .w{transition:color .5s ease;}
+  .reveal-heading.in-view{color:var(--ink);}
+
+  /* ---------- PARTNERS ---------- */
+  .partners-top{text-align:center; max-width:820px; margin:0 auto 60px;}
+  .partners-top .eyebrow{justify-content:center; margin-bottom:22px;}
+  .logo-row{
+    display:flex; gap:16px; overflow:hidden; margin-bottom:16px;
+    mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  }
+  .logo-track{display:flex; gap:16px; flex:0 0 auto; animation:scrollx 32s linear infinite;}
+  .logo-row.rev .logo-track{animation-direction:reverse;}
+  .logo-card{
+    flex:0 0 auto; width:210px; background:var(--bg-soft); border:1px solid var(--line);
+    border-radius:18px; padding:26px 20px 18px; text-align:center;
+  }
+  .logo-mark{height:34px; display:flex; align-items:center; justify-content:center; margin-bottom:16px;}
+  .logo-mark .lg1{font-family:'Space Grotesk'; font-weight:600; font-size:16px; letter-spacing:.02em; color:#5b584f;}
+  .logo-mark .lg2 svg{width:26px; height:26px; color:var(--ink);}
+  .logo-mark .lg3{font-family:Georgia,serif; font-weight:700; font-size:15px; letter-spacing:.06em;}
+  .logo-mark .lg4{font-family:'Space Grotesk'; font-style:italic; font-weight:700; font-size:16px;}
+  .logo-mark .lg5{font-family:'Space Grotesk'; font-weight:600; font-size:16px; color:#b7b3a8;}
+  .logo-cap{font-size:13.5px; font-weight:600; margin-bottom:4px;}
+  .logo-sub{font-size:12px; color:var(--muted); line-height:1.4;}
+
+  .impact-line{
+    text-align:center; font-size:clamp(20px,3vw,28px); font-weight:600;
+    font-family:'Space Grotesk'; margin:30px auto 14px; max-width:640px;
+  }
+
+  .story-banner{
+    position:relative; border-radius:24px; overflow:hidden; height:220px;
+    margin-top:50px;
+    background:linear-gradient(120deg,#c9601f,#e2842f 35%,#8a3a1a 70%,#3a1f14);
+    display:flex; align-items:flex-end; padding:20px;
+  }
+  .story-banner::before{
+    content:""; position:absolute; inset:0;
+    background-image:radial-gradient(circle,rgba(255,255,255,.35) 1px,transparent 1px);
+    background-size:14px 14px; opacity:.25;
+  }
+  .story-pill{
+    position:relative; z-index:1;
+    background:#fff; color:#15130F; font-size:13px; font-weight:600;
+    padding:8px 16px; border-radius:999px; display:inline-flex; align-items:center; gap:8px;
+  }
+  .story-pill .dot{width:6px; height:6px; border-radius:50%; background:var(--accent);}
+
+  /* ---------- WHY LEARN ---------- */
+  .why-grid{display:grid; grid-template-columns:1fr; gap:16px; margin-top:44px;}
+  @media(min-width:860px){ .why-grid{grid-template-columns:1fr 1fr;} }
+  .orbit-card{
+    background:var(--panel-dark); border-radius:var(--card-radius);
+    min-height:460px; position:relative; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .orbit-rings{position:absolute; inset:0; display:flex; align-items:center; justify-content:center;}
+  .orbit-rings .ring{position:absolute; border:1px solid rgba(255,255,255,.09); border-radius:50%;}
+  .orbit-rings .r1{width:150px; height:150px;}
+  .orbit-rings .r2{width:270px; height:270px;}
+  .orbit-rings .r3{width:390px; height:390px;}
+  .orbit-card p{
+    color:#fff; font-family:'Space Grotesk'; font-weight:600; font-size:22px; text-align:center; z-index:2; max-width:220px;
+  }
+  .orbit-avatar{
+    position:absolute; width:56px; height:56px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk'; font-weight:700; font-size:15px; color:#fff;
+    border:2px solid rgba(255,255,255,.12);
+  }
+  .oa1{top:14%; left:52%; background:linear-gradient(135deg,#5a6a9a,#2f3a5c);}
+  .oa2{top:40%; left:12%; background:linear-gradient(135deg,#c96a3a,#7a3a1e);}
+  .oa3{top:34%; left:44%; background:linear-gradient(135deg,#3a8a6a,#1e4a3a); width:44px; height:44px;}
+  .oa4{bottom:14%; left:22%; background:linear-gradient(135deg,#a35a9a,#5a2f5c); width:44px; height:44px;}
+  .oa5{bottom:10%; right:16%; background:linear-gradient(135deg,#c9a23a,#7a5a1e); width:44px; height:44px;}
+
+  .stack-col{display:flex; flex-direction:column; gap:16px;}
+  .chat-card{
+    background:var(--panel-tan); border-radius:var(--card-radius);
+    padding:26px 26px 34px; flex:1; min-height:200px;
+    display:flex; flex-direction:column;
+  }
+  .chat-card .eyebrow{justify-content:center; margin-bottom:24px;}
+  .chat-row{display:flex; align-items:flex-end; gap:10px; margin-top:auto;}
+  .chat-avatar{width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,#e0793a,#a94420); flex:0 0 auto;}
+  .bubble{background:#fff; padding:10px 16px; border-radius:14px; font-size:13.5px; font-weight:500; display:inline-block;}
+  .chat-col{display:flex; flex-direction:column; gap:8px; align-items:flex-start;}
+
+  .pricing-teaser{
+    background:var(--panel-dark); border-radius:var(--card-radius);
+    padding:28px 26px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  }
+  .pricing-teaser h3{color:#fff; font-size:22px; font-family:'Space Grotesk'; font-weight:600; line-height:1.25;}
+
+  /* ---------- SERVICES (dark) ---------- */
+  .services-panel{
+    background:var(--panel-dark); border-radius:var(--big-radius); padding:56px 32px;
+  }
+  .svc-item{
+    display:grid; grid-template-columns:34px 1fr; gap:18px;
+    padding:34px 0; border-top:1px solid rgba(255,255,255,.09);
+  }
+  .svc-item:first-child{border-top:none;}
+  .svc-num{
+    width:26px; height:26px; border-radius:50%; background:var(--accent);
+    color:#fff; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center;
+  }
+  .svc-body{display:grid; grid-template-columns:1fr; gap:20px;}
+  @media(min-width:760px){ .svc-body{grid-template-columns:1.3fr .9fr;} }
+  .svc-title{color:#fff; font-family:'Space Grotesk'; font-weight:600; font-size:24px; margin-bottom:16px;}
+  .tag-row{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;}
+  .tag{
+    background:rgba(255,255,255,.08); color:rgba(255,255,255,.75);
+    font-size:12.5px; padding:7px 14px; border-radius:999px;
+  }
+  .svc-desc{color:rgba(255,255,255,.55); font-size:13.5px; line-height:1.6; max-width:340px;}
+  .svc-media{
+    border-radius:16px; overflow:hidden; height:150px;
+    display:flex; align-items:center; justify-content:center; position:relative;
+  }
+  .svc-media svg{width:44px; height:44px; opacity:.9;}
+  .m1{background:linear-gradient(135deg,#2a3a6a,#1a2440);}
+  .m2{background:linear-gradient(135deg,#7a3a1e,#4a2210);}
+  .m3{background:linear-gradient(135deg,#245c3a,#123420);}
+  .m4{background:linear-gradient(135deg,#8a3a6a,#4a1e3a);}
+  .services-panel .pill-btn{margin-top:10px;}
+
+  .keep-scroll{text-align:center; margin-top:60px; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.18em; color:var(--muted); text-transform:uppercase;}
+  .copyright-row{
+    display:flex; align-items:center; justify-content:center; gap:16px; margin-top:26px;
+    font-family:'Space Grotesk'; font-weight:700; font-size:30px;
+  }
+  .copyright-row .cap{
+    width:70px; height:26px; border-radius:20px; background:linear-gradient(120deg,#111,#3a2a1e,#7a3a1e); display:inline-block;
+  }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .stat-quotes{display:grid; grid-template-columns:1fr; gap:16px; margin-top:44px;}
+  @media(min-width:900px){ .stat-quotes{grid-template-columns:.9fr 1fr 1fr;} }
+  .stat-list{display:flex; flex-direction:column; gap:22px; justify-content:center;}
+  .stat-item .num{font-family:'Space Grotesk'; font-weight:700; font-size:26px;}
+  .stat-item .lbl{font-size:12.5px; color:var(--muted); margin:2px 0 10px;}
+  .stat-item .bar{height:1.5px; background:var(--line); position:relative;}
+  .stat-item .bar span{position:absolute; left:0; top:0; height:100%; background:var(--ink);}
+  .quote-dark{
+    background:linear-gradient(160deg,#3a3128,#1a1512);
+    border-radius:var(--card-radius); padding:30px; display:flex; flex-direction:column; justify-content:space-between; min-height:260px;
+  }
+  .quote-dark p{color:#fff; font-size:17px; line-height:1.4; font-weight:500;}
+  .quote-name{color:#fff; font-size:13.5px; font-weight:700; margin-top:20px;}
+  .quote-role{color:rgba(255,255,255,.5); font-size:12px;}
+  .quote-light{
+    background:var(--bg-soft); border:1px solid var(--line);
+    border-radius:var(--card-radius); padding:30px; display:flex; flex-direction:column; justify-content:space-between; min-height:260px;
+  }
+  .quote-light p{font-size:15px; line-height:1.5;}
+  .quote-who{display:flex; align-items:center; gap:10px; margin-top:20px;}
+
+  .big-stats{
+    display:grid; grid-template-columns:1fr; gap:34px; margin-top:80px;
+  }
+  @media(min-width:760px){ .big-stats{grid-template-columns:repeat(3,1fr);} }
+  .big-stats .num{font-family:'Space Grotesk'; font-weight:700; font-size:clamp(46px,7vw,74px); line-height:1;}
+  .big-stats .lbl{font-size:14.5px; font-weight:600; margin-top:14px; max-width:220px;}
+  .foot-notes{margin-top:40px; border-top:1px solid var(--line); padding-top:16px; font-size:11.5px; color:var(--muted); line-height:1.8;}
+
+  /* ---------- PRICING ---------- */
+  .pricing-panel{
+    background:var(--panel-dark); border-radius:var(--big-radius);
+    padding:60px 28px 40px; text-align:center; overflow:hidden;
+  }
+  .pricing-panel h2{
+    color:#fff; font-size:clamp(52px,10vw,110px); margin-bottom:36px; letter-spacing:-0.02em;
+  }
+  .price-cards{display:grid; grid-template-columns:1fr; gap:18px; max-width:900px; margin:0 auto;}
+  @media(min-width:760px){ .price-cards{grid-template-columns:1fr 1fr;} }
+  .price-card{
+    background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08);
+    border-radius:22px; padding:30px 26px; text-align:left;
+  }
+  .price-tag{
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+    color:rgba(255,255,255,.4); text-align:right; margin-bottom:10px;
+  }
+  .price-card h3{color:#fff; font-family:'Space Grotesk'; font-weight:600; font-size:20px; margin-bottom:10px;}
+  .price-amount{color:#fff; font-family:'Space Grotesk'; font-weight:700; font-size:44px; display:flex; align-items:baseline; gap:2px;}
+  .price-amount small{font-size:14px; font-weight:500; color:rgba(255,255,255,.45); margin-left:6px;}
+  .price-amount .cur{font-size:20px; font-weight:600; color:rgba(255,255,255,.6);}
+  .price-list{margin:22px 0 26px; display:flex; flex-direction:column; gap:12px;}
+  .price-list li{display:flex; align-items:center; gap:10px; font-size:13.5px; color:rgba(255,255,255,.75);}
+  .price-list li .ck{
+    width:18px; height:18px; border-radius:50%; background:rgba(255,255,255,.12);
+    display:flex; align-items:center; justify-content:center; flex:0 0 auto;
+  }
+  .price-list li .ck svg{width:9px; height:9px;}
+  .price-list li b{color:#fff;}
+  .price-sub{text-align:center; font-size:12px; color:rgba(255,255,255,.45); border-top:1px solid rgba(255,255,255,.1); padding-top:16px; margin-bottom:16px;}
+  .price-card .pill-btn{width:100%; justify-content:center;}
+  .price-guarantee{text-align:center; font-size:11.5px; color:rgba(255,255,255,.35); margin-top:14px;}
+
+  /* ---------- FAQ ---------- */
+  .faq-grid{display:grid; grid-template-columns:1fr; gap:40px; align-items:start;}
+  @media(min-width:860px){ .faq-grid{grid-template-columns:1fr 1fr;} }
+  .faq-visual{
+    border-radius:24px; overflow:hidden; height:380px; position:relative;
+    background:linear-gradient(160deg,#e7ddc9,#cfc3a8);
+  }
+  .faq-visual svg{position:absolute; inset:0; margin:auto; width:60%; height:60%;}
+  .faq-item{border-top:1px solid var(--line); padding:20px 0;}
+  .faq-item:last-child{border-bottom:1px solid var(--line);}
+  .faq-q{display:flex; align-items:center; justify-content:space-between; gap:16px; font-weight:600; font-size:15.5px;}
+  .faq-q .plus{
+    width:26px; height:26px; border-radius:50%; border:1px solid var(--line); flex:0 0 auto;
+    display:flex; align-items:center; justify-content:center; position:relative; transition:transform .3s ease;
+  }
+  .faq-q .plus::before,.faq-q .plus::after{content:""; position:absolute; background:var(--ink);}
+  .faq-q .plus::before{width:9px; height:1.4px;}
+  .faq-q .plus::after{width:1.4px; height:9px; transition:opacity .25s ease;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .35s ease;}
+  .faq-a p{font-size:13.5px; color:var(--muted); line-height:1.6; padding-top:14px; max-width:480px;}
+  .faq-item{cursor:pointer;}
+
+  /* ---------- BLOG ---------- */
+  .blog-head{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:34px;}
+  .blog-grid{display:grid; grid-template-columns:1fr; gap:20px;}
+  @media(min-width:760px){ .blog-grid{grid-template-columns:repeat(3,1fr);} }
+  .blog-card .thumb{
+    border-radius:18px; height:200px; margin-bottom:16px; position:relative; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .blog-card .thumb svg{width:40px; height:40px; opacity:.85;}
+  .b1{background:linear-gradient(150deg,#2e4a45,#16302c);}
+  .b2{background:linear-gradient(150deg,#8a2a18,#4a1208);}
+  .b3{background:linear-gradient(150deg,#33463a,#141f18);}
+  .blog-date{font-size:12px; color:var(--muted); margin-bottom:6px;}
+  .blog-title{font-weight:600; font-size:16px; line-height:1.35;}
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta{
+    background:var(--panel-dark); border-radius:var(--big-radius);
+    padding:100px 24px; text-align:center; position:relative; overflow:hidden;
+  }
+  .final-cta::before{
+    content:""; position:absolute; inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);
+    background-size:22px 22px;
+    -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 0%, transparent 70%);
+            mask-image:radial-gradient(circle at 50% 50%, #000 0%, transparent 70%);
+  }
+  .final-cta .top-marq{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.18em; color:rgba(255,255,255,.25);
+    text-transform:uppercase; margin-bottom:50px; overflow:hidden; white-space:nowrap;
+  }
+  .final-cta .top-marq span{display:inline-block; animation:scrollx 16s linear infinite; padding-right:40px;}
+  .final-cta h2{color:#fff; font-size:clamp(32px,6vw,58px); line-height:1.15; position:relative; z-index:1;}
+  .final-cta .pill-btn{margin-top:34px; position:relative; z-index:1;}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:70px 0 0;}
+  .foot-top{display:grid; grid-template-columns:1fr; gap:50px;}
+  @media(min-width:800px){ .foot-top{grid-template-columns:1.3fr 1fr;} }
+  .foot-cols{display:grid; grid-template-columns:repeat(2,1fr); gap:24px; max-width:420px;}
+  @media(min-width:520px){ .foot-cols{grid-template-columns:repeat(4,1fr);} }
+  .foot-cols h4{font-size:14px; font-weight:700; margin-bottom:14px;}
+  .foot-cols li{font-size:13.5px; color:var(--ink-soft); padding:5px 0;}
+  .foot-right{display:flex; flex-direction:column; gap:16px;}
+  .social-icons{display:flex; gap:14px; justify-content:flex-start;}
+  @media(min-width:800px){ .social-icons{justify-content:flex-end;} }
+  .social-icons a{width:34px; height:34px; border-radius:50%; border:1px solid var(--line); display:flex; align-items:center; justify-content:center;}
+  .social-icons svg{width:15px; height:15px;}
+  .newsletter-label{font-size:13.5px; font-weight:600;}
+  .newsletter-form{display:flex; gap:10px;}
+  .newsletter-form input{
+    flex:1; background:var(--bg-soft); border:1px solid var(--line); border-radius:999px;
+    padding:12px 18px; font-size:13.5px; font-family:inherit; color:var(--ink);
+  }
+  .newsletter-form button{
+    background:var(--ink); color:var(--bg); padding:12px 20px; border-radius:999px; font-size:13.5px; font-weight:600; white-space:nowrap;
+  }
+  .foot-bottom{
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    padding:34px 0; margin-top:40px; border-top:1px solid var(--line);
+    font-size:12.5px; color:var(--muted);
+  }
+  .foot-bottom .l, .foot-bottom .r{display:flex; gap:14px; flex-wrap:wrap;}
+  .foot-logo{
+    font-family:'Space Grotesk'; font-weight:700; font-size:clamp(60px,14vw,180px);
+    line-height:.9; padding:10px 0 20px; letter-spacing:-0.02em;
+    overflow:hidden;
+  }
+  .foot-logo sup{font-size:.28em; top:-0.5em;}
+
+  .in-view-fade{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease;}
+  .in-view-fade.on{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav-row">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 2 8l10 5 10-5-10-5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" stroke="currentColor" stroke-width="1.6"/></svg>
+      </div>
+      <span class="brand-word">Invest<sup>®</sup></span>
+      <span class="brand-tag">Wealth AI Copilot</span>
+    </div>
+    <nav class="links">
+      <a href="#partners">Home</a>
+      <a href="#why">Platform</a>
+      <a href="#services">Modules <span class="badge">12</span></a>
+      <a href="#blog">Blog</a>
+      <a href="#cta">Contact</a>
+    </nav>
+    <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero-title">
+    <h1 class="display">Invest<sup style="font-size:.35em;">®</sup></h1>
+    <h1 class="display hollow">AI Copilot</h1>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero-banner">
+    <div class="aurora"></div>
+    <div class="hero-pills">
+      <span>Stock Trading</span>
+      <span>Crypto &amp; Web3</span>
+      <span>Value Investing</span>
+      <span>Risk Management</span>
+    </div>
+    <div class="hero-mid">
+      <div class="over">Quant Engine &amp; Portfolio Intelligence</div>
+      <h2 class="display">Real-time market sentiment, risk simulation &amp; AI portfolio copilot.</h2>
+      <div data-rf-hero-chat data-align="left" data-theme="dark" data-compact="true" data-max-width="620px" data-placeholder="Ask Quant AI to model a portfolio, backtest a factor, or simulate risk…" data-status="Attach market dataset or ticker snapshot"></div>
+    </div>
+    <div class="hero-bottom">
+      <div class="marquee-line"><span>— SCROLL TO REVEAL — SCROLL TO REVEAL — SCROLL TO REVEAL — SCROLL TO REVEAL </span></div>
+      <div class="contact-card">
+        <div class="avatar-init">S</div>
+        <div>
+          <div class="ct-name">Talk to Sarah</div>
+          <div class="ct-role">Solutions Architect</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="partners">
+  <div class="wrap">
+    <div class="partners-top">
+      <div class="eyebrow"><span class="dot"></span>PARTNERS</div>
+      <p class="reveal-heading" id="rv1">We empower fintech teams and quant desks to ship real-time AI portfolio intelligence.</p>
+    </div>
+
+    <div class="logo-row">
+      <div class="logo-track" id="lt1">
+        <!-- duplicated in JS -->
+      </div>
+    </div>
+    <div class="logo-row rev">
+      <div class="logo-track" id="lt2"></div>
+    </div>
+    <div class="logo-row">
+      <div class="logo-track" id="lt3"></div>
+    </div>
+
+    <p class="impact-line">fintech teams and quant desks to automate portfolio intelligence.</p>
+
+    <div class="story-banner">
+      <div class="story-pill"><span class="dot"></span>Customer story · Alpha Forecasting Desk</div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="section-head" style="max-width:820px;">
+      <div class="eyebrow" style="margin-bottom:20px;"><span class="dot"></span>WHY BUILD WITH US</div>
+      <p class="reveal-heading" id="rv2">We turn complex market telemetry into crisp AI risk signals — built for speed and accuracy.</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="orbit-card">
+        <div class="orbit-rings"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div></div>
+        <div class="orbit-avatar oa1">JD</div>
+        <div class="orbit-avatar oa2">AK</div>
+        <div class="orbit-avatar oa3">RS</div>
+        <div class="orbit-avatar oa4">LM</div>
+        <div class="orbit-avatar oa5">TK</div>
+        <p>Quants who've<br>shipped at scale</p>
+      </div>
+
+      <div class="stack-col">
+        <div class="chat-card">
+          <div class="eyebrow" style="justify-content:center;">LIVE COPILOT SUPPORT</div>
+          <div class="chat-row">
+            <div class="chat-avatar"></div>
+            <div class="chat-col">
+              <div class="bubble">Hi!</div>
+              <div class="bubble">Backtest variance dropped 24% on the new pipeline</div>
+            </div>
+          </div>
+        </div>
+        <div class="pricing-teaser">
+          <h3>Flexible payment<br>plans</h3>
+          <a class="pill-btn dark" href="#pricing">View pricing <span class="ast">✦</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="services-panel">
+      <div class="svc-item">
+        <div class="svc-num">1</div>
+        <div>
+          <h3 class="svc-title">Sentiment Engine</h3>
+          <div class="svc-body">
+            <div>
+              <div class="tag-row">
+                <span class="tag">HTML &amp; CSS</span><span class="tag">JavaScript</span><span class="tag">React</span>
+                <span class="tag">Backend</span><span class="tag">Full-stack</span>
+              </div>
+              <p class="svc-desc">Parse earnings transcripts, macro filings, and social momentum in real time via custom AI pipelines.</p>
+            </div>
+            <div class="svc-media m1"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 6l-4 12"/></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-item">
+        <div class="svc-num">2</div>
+        <div>
+          <h3 class="svc-title">Risk Simulator</h3>
+          <div class="svc-body">
+            <div>
+              <div class="tag-row">
+                <span class="tag">Figma</span><span class="tag">Prototyping</span><span class="tag">Design systems</span>
+                <span class="tag">Research</span><span class="tag">Portfolio</span>
+              </div>
+              <p class="svc-desc">Run Monte Carlo drawdowns and factor stress tests automatically before executing any rebalance.</p>
+            </div>
+            <div class="svc-media m2"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="M4 15l4-4 4 4 5-6"/></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-item">
+        <div class="svc-num">3</div>
+        <div>
+          <h3 class="svc-title">Alpha Forecasting</h3>
+          <div class="svc-body">
+            <div>
+              <div class="tag-row">
+                <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Machine learning</span>
+                <span class="tag">Statistics</span><span class="tag">Visualization</span>
+              </div>
+              <p class="svc-desc">Connect historical tick datasets to LLM reasoning nodes and backtest custom trading signals.</p>
+            </div>
+            <div class="svc-media m3"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M4 20V10M11 20V4M18 20v-7"/></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-item">
+        <div class="svc-num">4</div>
+        <div>
+          <h3 class="svc-title">Client Reporting AI</h3>
+          <div class="svc-body">
+            <div>
+              <div class="tag-row">
+                <span class="tag">SEO</span><span class="tag">Content</span><span class="tag">Campaigns</span>
+                <span class="tag">Analytics</span><span class="tag">Branding</span>
+              </div>
+              <p class="svc-desc">Auto-generate white-label weekly portfolio briefs for every wealth management client.</p>
+            </div>
+            <div class="svc-media m4"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M3 11h4l3-7 4 16 3-9h4"/></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <a class="pill-btn" href="#cta">Talk to engineering <span class="ast">✦</span></a>
+    </div>
+
+    <div class="keep-scroll">Keep scrolling</div>
+    <div class="copyright-row">
+      <span>© 2026</span><span class="cap"></span><span>Watch overview</span>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" style="margin-bottom:20px;"><span class="dot"></span>CUSTOMER STORIES</div>
+      <p class="reveal-heading" id="rv3">What fintech teams are saying</p>
+    </div>
+
+    <div class="stat-quotes">
+      <div class="stat-list">
+        <div class="stat-item">
+          <div class="num">92%</div>
+          <div class="lbl">of our engineering teams renew annually</div>
+          <div class="bar"><span style="width:92%"></span></div>
+        </div>
+        <div class="stat-item">
+          <div class="num">87%</div>
+          <div class="lbl">reported faster risk-model deployment</div>
+          <div class="bar"><span style="width:87%"></span></div>
+        </div>
+        <div class="stat-item">
+          <div class="num">74%</div>
+          <div class="lbl">cut manual earnings-prep hours in half</div>
+          <div class="bar"><span style="width:74%"></span></div>
+        </div>
+      </div>
+
+      <div class="quote-dark">
+        <p>Integrating Mentava Quant AI cut our research prep time by 75% across every analyst desk.</p>
+        <div><div class="quote-name">Jordan Blake</div><div class="quote-role">Head of Quant, Alpha Forecasting</div></div>
+      </div>
+
+      <div class="quote-light">
+        <p>"Zero fluff, crisp latency, and accurate risk summaries. Our advisory clients love the live copilot."</p>
+        <div class="quote-who">
+          <div class="avatar-init" style="width:34px;height:34px;font-size:12px;">AC</div>
+          <div><div class="quote-name" style="color:var(--ink);">Amara Chen</div><div class="quote-role" style="color:var(--muted);">VP of Product</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="big-stats">
+      <div><div class="num">$11B</div><div class="lbl">Assets analyzed via our quant API¹</div></div>
+      <div><div class="num">64K</div><div class="lbl">Daily Monte Carlo simulations run</div></div>
+      <div><div class="num">112</div><div class="lbl">Fintech &amp; brokerage integrations²</div></div>
+    </div>
+    <div class="foot-notes">
+      1 — Cumulative portfolio volume processed across production workspaces.<br>
+      2 — Verified institutional data feeds and live execution webhooks.
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="pricing-panel">
+      <h2 class="display">Pricing</h2>
+      <div class="price-cards">
+        <div class="price-card">
+          <div class="price-tag">Starter API</div>
+          <h3>Standard</h3>
+          <div class="price-amount"><span class="cur">$</span>49<small>/month</small></div>
+          <ul class="price-list">
+            <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span><b>Real-time</b>&nbsp;sentiment feeds</li>
+            <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span>Continuous model updates</li>
+            <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span>Webhook &amp; REST access</li>
+            <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span>SOC-2 audit exports</li>
+            <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span>Email support</li>
+          </ul>
+          <div class="price-sub">Self-serve cloud access</div>
+          <a class="pill-btn gradient" href="#">Learn more</a>
+        </div>
+        <div class="price-card">
+          <div class="price-tag">Popular</div>
+          <h3>Pro</h3>
+          <div class="price-amount"><span class="cur">$</span>199<small>/month</small></div>
+          <ul class="price-list">
+            <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span><b>Dedicated</b>&nbsp;GPU inference pool</li>
+            <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span>Custom factor backtesting</li>
+            <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span>White-label client portals</li>
+            <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span>Multi-tenant metering</li>
+            <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></span>Priority support</li>
+          </ul>
+          <div class="price-sub">Managed enterprise cluster</div>
+          <a class="pill-btn gradient" href="#">Learn more</a>
+        </div>
+      </div>
+      <div class="price-guarantee">7-day money-back guarantee</div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="faq-grid">
+      <div>
+        <div class="eyebrow" style="margin-bottom:20px;"><span class="dot"></span>FAQ</div>
+        <h2 class="display" style="font-size:clamp(30px,5vw,44px); margin-bottom:30px;">Answered questions.</h2>
+
+        <div class="faq-item">
+          <div class="faq-q">How are AI signal pipelines structured?<span class="plus"></span></div>
+          <div class="faq-a"><p>Each workspace includes real-time AI signal feeds, custom prompt chains, and exportable REST endpoints.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Does it support multi-tenant client portals?<span class="plus"></span></div>
+          <div class="faq-a"><p>Yes — every workspace supports custom branding, team SSO, and isolated tenant API keys.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Can I stream data directly to our execution desk?<span class="plus"></span></div>
+          <div class="faq-a"><p>Instantly. Export generated dashboards or connect live webhooks to your brokerage stack.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">What GPU capacity is included in Pro?<span class="plus"></span></div>
+          <div class="faq-a"><p>Pro plans include dedicated Modal GPU pools, historical tick backtesting, and priority SLA.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">What's your trial and cancellation policy?<span class="plus"></span></div>
+          <div class="faq-a"><p>Start with a 14-day production trial and cancel or scale quota anytime with zero lock-in.</p></div>
+        </div>
+      </div>
+
+      <div class="faq-visual">
+        <svg viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="70" stroke="#15130F" stroke-width="1.2" opacity=".25"/>
+          <path d="M60 70v55c14 8 26 8 40 0V70c-14-8-26-8-40 0Z" stroke="#15130F" stroke-width="2"/>
+          <path d="M140 70v55c-14 8-26 8-40 0V70c14-8 26-8 40 0Z" stroke="#15130F" stroke-width="2"/>
+          <path d="M100 70v55" stroke="#15130F" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="blog">
+  <div class="wrap">
+    <div class="blog-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:20px;"><span class="dot"></span>BLOG</div>
+        <h2 class="display" style="font-size:clamp(28px,4.5vw,40px);">Latest articles</h2>
+      </div>
+      <a class="pill-btn dark" href="#">View all <span class="ast">✦</span></a>
+    </div>
+
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="thumb b1"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 4v5"/></svg></div>
+        <div class="blog-date">Aug 12, 2026</div>
+        <div class="blog-title">Deploying sub-second sentiment models on live order flow</div>
+      </div>
+      <div class="blog-card">
+        <div class="thumb b2"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
+        <div class="blog-date">Aug 20, 2026</div>
+        <div class="blog-title">Why Monte Carlo regime stress-testing beats static VaR</div>
+      </div>
+      <div class="blog-card">
+        <div class="thumb b3"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M4 19l6-14 6 14M7 14h6"/><path d="M17 8l3-3 1 1-3 3"/></svg></div>
+        <div class="blog-date">Aug 27, 2026</div>
+        <div class="blog-title">Automating white-label quarterly portfolio briefs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cta">
+  <div class="wrap">
+    <div class="final-cta">
+      <div class="top-marq"><span>— MOVE YOUR MOUSE — MOVE YOUR MOUSE — MOVE YOUR MOUSE — MOVE YOUR MOUSE </span></div>
+      <h2 class="display">Start deploying<br>with Mentava®</h2>
+      <a class="pill-btn" href="#">Get started <span class="ast">✦</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-cols">
+        <div>
+          <h4>Pages</h4>
+          <ul>
+            <li>Home</li><li>Platform</li><li>Modules</li><li>Contact</li>
+          </ul>
+        </div>
+        <div>
+          <h4>&nbsp;</h4>
+          <ul><li>Sentiment Engine</li><li>Risk Simulator</li><li>Alpha Forecasting</li></ul>
+        </div>
+        <div>
+          <h4>Blog</h4>
+          <ul><li>Article 1</li><li>Article 2</li><li>Article 3</li></ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul><li>Sales</li><li>Partnerships</li><li>Support</li></ul>
+        </div>
+      </div>
+      <div class="foot-right">
+        <div class="social-icons">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4l16 16M20 4 4 20"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7M7 7v.01M11 17v-4.5c0-1.4 1-2.5 2.5-2.5S16 11.1 16 12.5V17"/></svg></a>
+        </div>
+        <div class="newsletter-label">Join the newsletter</div>
+        <form class="newsletter-form" id="newsForm">
+          <input type="email" placeholder="Email*" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <div class="l">
+        <span>© 2026 Mentava</span><span>|</span><span>All rights reserved</span>
+      </div>
+      <div class="r">
+        <span>Privacy</span><span>Terms</span><span>Sitemap</span>
+      </div>
+    </div>
+
+    <div class="foot-logo">Mentava<sup>®</sup></div>
+  </div>
+</footer>
+
+<script>
+  // partner logo variants
+  const logos = [
+    {t:'lg1', text:'Nordholm'},
+    {t:'lg2', icon:true},
+    {t:'lg3', text:'VERTEX LABS'},
+    {t:'lg4', text:'Cascade →'},
+    {t:'lg5', text:'Ionix'}
+  ];
+  function logoHTML(item){
+    if(item.icon){
+      return `<span class="lg2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8l10-5 10 5-10 5-10-5Z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg></span>`;
+    }
+    return `<span class="${item.t}">${item.text}</span>`;
+  }
+  function buildTrack(id){
+    const el = document.getElementById(id);
+    let html = '';
+    for(let r=0;r<2;r++){
+      logos.forEach((l,i)=>{
+        html += `<div class="logo-card"><div class="logo-mark">${logoHTML(l)}</div><div class="logo-cap">Partner ${i+1}</div><div class="logo-sub">Market data &amp; cloud partner</div></div>`;
+      });
+    }
+    el.innerHTML = html;
+  }
+  ['lt1','lt2','lt3'].forEach(buildTrack);
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in-view'); });
+  },{threshold:.5});
+  document.querySelectorAll('.reveal-heading').forEach(el=>io.observe(el));
+
+  // faq accordion
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    const a = item.querySelector('.faq-a');
+    item.addEventListener('click',()=>{
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o=>{
+        o.classList.remove('open');
+        o.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // newsletter
+  document.getElementById('newsForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    const btn = this.querySelector('button');
+    btn.textContent = 'Subscribed';
+    setTimeout(()=>{ btn.textContent = 'Subscribe'; this.reset(); },2200);
+  });
+</script>
+<script src="/templates/runnerflo-wysiwyg.js?v=layout-10-v1"></script>
+<script src="/template-hero-chat.js" defer></script>
+</body>
+</html>

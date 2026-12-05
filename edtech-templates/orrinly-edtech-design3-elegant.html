@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orrinly — AI Software, Thoughtfully Built.</title>
+<meta name="description" content="Orrinly — AI Software, Thoughtfully Built.">
+<style>
+:root{
+  --paper:#f2ecdf;--paper2:#e9e1d2;--ink:#1c211d;--muted:#73766e;--line:#d4ccbb;
+  --card:#e7dfd0;--deep:#20302a;--green:#5b705e;--cream:#fbf7ef;
+  --serif:"Iowan Old Style","Baskerville","Times New Roman",serif;
+  --sans:Inter,Arial,sans-serif;--max:1180px;--gap:16px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.45;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.045;background-image:radial-gradient(rgba(0,0,0,.7) .55px,transparent .55px);background-size:4px 4px}
+a{color:inherit;text-decoration:none}img,svg{display:block;max-width:100%}
+::selection{background:var(--deep);color:var(--paper)}
+.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+
+header{
+  height:64px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  border-bottom:1px solid var(--line);font-size:10px;letter-spacing:.06em;
+  text-transform:uppercase;position:relative;z-index:10
+}
+.brand{font-weight:700;letter-spacing:.14em}.center-nav{display:flex;gap:18px;color:#575d55}.right-nav{justify-self:end;display:flex;align-items:center;gap:10px}
+.top-pill{padding:8px 11px;background:var(--deep);color:#fff;border-radius:7px;font-size:9px}
+
+.hero{text-align:center;padding:78px 20px 64px}
+.hero h1{
+  font-family:var(--serif);font-weight:400;letter-spacing:-.055em;
+  font-size:clamp(52px,7vw,86px);line-height:.94;margin:0 auto 20px;max-width:760px
+}
+.hero h1 em{font-style:italic}
+.hero p{max-width:490px;margin:0 auto;color:#5d625a;font-size:13px}
+.hero-actions{display:flex;justify-content:center;gap:8px;margin-top:22px}
+.hero-btn{padding:10px 14px;border-radius:8px;border:1px solid var(--line);font-size:9px;text-transform:uppercase;letter-spacing:.1em}
+.hero-btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.mosaic{
+  display:grid;grid-template-columns:1.1fr 1fr 1fr;grid-template-rows:190px 190px;
+  gap:12px;background:var(--paper2);padding:12px;border:1px solid var(--line);border-radius:8px;
+}
+.tile{border-radius:5px;overflow:hidden;position:relative;background:#c7cbbd;border:1px solid rgba(0,0,0,.06)}
+.tile.tall{grid-row:1 / span 2}.tile.wide{grid-column:2 / span 2}
+.tile svg{width:100%;height:100%;object-fit:cover}
+.tile .tile-label{position:absolute;left:10px;bottom:9px;color:#fff;font-family:var(--serif);font-size:19px;line-height:.9;text-shadow:0 1px 10px #0008}
+.tile .tile-kicker{position:absolute;left:10px;top:9px;color:#fff;font-size:8px;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 10px #0008}
+
+.section{padding:112px 0 0}
+.section-head{margin-bottom:26px}
+.section-head h2{font-family:var(--serif);font-size:clamp(38px,5vw,58px);font-weight:400;letter-spacing:-.05em;line-height:.95;margin:0;max-width:520px}
+.section-head h2 em{font-style:italic;color:#6d746b}
+.section-head p{font-size:11px;color:#686e66;max-width:500px;margin:13px 0 0}
+.cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.work-card{background:var(--card);border:1px solid #d6cdbd;border-radius:7px;padding:12px}
+.mock{height:170px;background:var(--cream);border:1px solid #d8d0c2;border-radius:5px;overflow:hidden;position:relative}
+.mock svg{width:100%;height:100%}
+.work-card h3{font-family:var(--serif);font-size:18px;font-weight:400;line-height:1;margin:14px 0 7px}
+.work-card p{font-size:10px;color:#6d726b;margin:0}
+.work-card small{display:block;margin-top:12px;font-size:8px;letter-spacing:.09em;text-transform:uppercase;color:#7d827a}
+
+.file-row{
+  margin-top:18px;border:1px solid var(--line);background:var(--paper2);border-radius:8px;
+  padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px
+}
+.file-meta{display:flex;align-items:center;gap:10px;font-size:10px;color:#586057}
+.file-dot{width:24px;height:24px;border-radius:7px;background:#fff;display:grid;place-items:center;font-weight:700;color:#d74f34}
+.file-btns{display:flex;gap:7px}.mini-btn{padding:8px 10px;border:1px solid var(--line);border-radius:7px;font-size:8px;text-transform:uppercase;letter-spacing:.08em}
+
+.divider{height:1px;background:var(--line);margin-top:90px}
+
+.preset-section{padding-top:78px}
+.category{margin-top:40px}.category:first-child{margin-top:0}
+.category h3{font-family:var(--serif);font-size:25px;font-weight:400;letter-spacing:-.03em;margin:0 0 17px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gallery-item{background:var(--paper2);border:1px solid #d6cdbd;border-radius:7px;padding:10px}
+.gallery-item .mock{height:185px}
+.caption{text-align:center;font-family:var(--serif);font-size:12px;margin-top:9px}
+
+.utility{grid-template-columns:repeat(3,1fr)}
+.utility .gallery-item .mock{height:160px}
+.utility .gallery-item:first-child{display:flex;align-items:flex-end;justify-content:center}
+.utility .gallery-item:first-child .mock{width:42px}
+
+.quote-band{
+  margin-top:110px;background:var(--deep);color:#fff;padding:70px 20px;border-radius:10px;text-align:center
+}
+.quote-band p{font-family:var(--serif);font-size:clamp(31px,4vw,50px);line-height:.98;max-width:760px;margin:0 auto;letter-spacing:-.04em}
+.quote-band span{color:#cbd5c7}
+
+.contact{padding:96px 0 0}
+.contact-card{background:var(--cream);border:1px solid #d8d0c3;border-radius:9px;padding:38px;display:grid;grid-template-columns:.85fr 1.15fr;gap:32px}
+.contact-card h2{font-family:var(--serif);font-size:clamp(44px,6vw,70px);font-weight:400;line-height:.88;letter-spacing:-.06em;margin:0}
+.contact-card p{font-size:11px;color:#646962;max-width:310px;margin-top:18px}
+.form{display:grid;gap:8px}
+.input{border:0;border-bottom:1px solid #d5cdc0;background:transparent;padding:12px 0;font:inherit;font-size:11px;color:var(--ink);outline:0}
+.input:focus{border-color:var(--ink)}
+.textarea{min-height:74px;resize:vertical}
+.submit{margin-top:5px;background:var(--ink);color:#fff;border:0;padding:13px 16px;border-radius:8px;font-size:9px;text-transform:uppercase;letter-spacing:.11em;cursor:pointer}
+
+.footer{padding:30px 0 42px;display:flex;justify-content:space-between;gap:20px;font-size:8px;text-transform:uppercase;letter-spacing:.09em;color:#7b7d76}
+.footer-nav{display:flex;gap:15px}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .75s cubic-bezier(.22,.61,.36,1),transform .75s cubic-bezier(.22,.61,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.delay-1{transition-delay:.08s}.delay-2{transition-delay:.16s}
+.work-card,.gallery-item,.file-row,.hero-btn,.top-pill{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.work-card:hover,.gallery-item:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(32,36,30,.09);border-color:#bfb6a4}
+.hero-btn:hover,.top-pill:hover{transform:translateY(-2px)}
+.magnetic{will-change:transform}
+.cursor-dot,.cursor-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:50;transform:translate(-50%,-50%);display:none}
+.cursor-dot{width:5px;height:5px;background:var(--deep);border-radius:50%}.cursor-ring{width:28px;height:28px;border:1px solid rgba(32,48,42,.5);border-radius:50%;transition:.2s}
+.cursor-ring.active{width:46px;height:46px}
+
+@media(max-width:820px){
+  header{grid-template-columns:1fr auto}.center-nav{display:none}
+  .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:180px 180px 180px}
+  .tile.tall{grid-row:auto}.tile.wide{grid-column:auto}
+  .cards-3,.gallery,.utility{grid-template-columns:1fr 1fr}
+  .contact-card{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .wrap{width:min(100% - 24px,var(--max))}
+  .hero{padding-top:56px}.hero h1{font-size:56px}
+  .mosaic{grid-template-columns:1fr;grid-template-rows:repeat(5,150px)}
+  .cards-3,.gallery,.utility{grid-template-columns:1fr}
+  .work-card .mock{height:190px}.utility .gallery-item .mock{height:150px;width:100%}
+  .file-row{align-items:flex-start;flex-direction:column}
+  .file-btns{width:100%}.mini-btn{flex:1;text-align:center}
+  .contact-card{padding:24px}
+}
+@media(pointer:fine) and (prefers-reduced-motion:no-preference){
+  body.cursor-ready .cursor-dot,body.cursor-ready .cursor-ring{display:block}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+/* ===== Elegant editorial motion upgrade ===== */
+:root{
+  --champ:#c8ab74;
+  --champ-soft:rgba(200,171,116,.22);
+  --glass:rgba(255,250,240,.58);
+  --shadow:0 28px 80px rgba(31,36,30,.13);
+}
+body{isolation:isolate}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:20;
+  background:
+    radial-gradient(35vw 35vw at var(--mx,50%) var(--my,15%),rgba(255,255,255,.20),transparent 65%),
+    linear-gradient(115deg,transparent 0%,rgba(255,255,255,.06) 48%,transparent 54%);
+  mix-blend-mode:soft-light;opacity:.6;
+}
+#luxury-bg{
+  position:fixed;inset:0;pointer-events:none;z-index:-2;overflow:hidden;
+  background:
+    radial-gradient(32rem 24rem at 10% 12%,rgba(111,132,106,.12),transparent 70%),
+    radial-gradient(30rem 28rem at 88% 18%,rgba(200,171,116,.10),transparent 72%);
+}
+#luxury-bg i{position:absolute;border-radius:50%;filter:blur(18px);opacity:.35}
+#luxury-bg i:nth-child(1){width:22rem;height:22rem;background:#c8ab74;left:-8rem;top:36%;animation:floatA 14s ease-in-out infinite}
+#luxury-bg i:nth-child(2){width:26rem;height:26rem;background:#7d8e7c;right:-10rem;top:8%;animation:floatB 17s ease-in-out infinite}
+#luxury-bg i:nth-child(3){width:18rem;height:18rem;background:#d9c7a1;right:12%;bottom:7%;animation:floatC 12s ease-in-out infinite}
+@keyframes floatA{50%{transform:translate(70px,-40px) scale(1.12)}} 
+@keyframes floatB{50%{transform:translate(-60px,50px) scale(.92)}} 
+@keyframes floatC{50%{transform:translate(40px,-30px) scale(1.08)}}
+
+.luxury-bar{
+  position:fixed;left:0;top:0;width:100%;height:2px;background:transparent;z-index:100;
+}
+.luxury-bar span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--deep),var(--champ),var(--deep));box-shadow:0 0 12px rgba(200,171,116,.42)}
+
+body::before{opacity:.065}
+header{
+  position:sticky;top:10px;width:min(var(--max),calc(100% - 26px));margin:0 auto;
+  height:58px;border:1px solid rgba(193,184,165,.75);border-radius:16px;
+  background:rgba(244,238,226,.72);backdrop-filter:blur(18px) saturate(110%);
+  box-shadow:0 12px 40px rgba(30,34,28,.05);
+  z-index:70;padding:0 14px;
+  transition:transform .35s ease,box-shadow .35s ease,background .35s ease
+}
+header.is-scrolled{background:rgba(248,243,233,.9);box-shadow:0 16px 42px rgba(28,31,27,.10);transform:translateY(-2px)}
+.brand{font-family:var(--serif);font-size:14px;letter-spacing:.12em}
+.header-nav{gap:20px}
+.top-pill{position:relative;overflow:hidden}
+.top-pill::after,.hero-btn::after,.mini-btn::after,.submit::after{
+  content:"";position:absolute;left:-45%;top:-120%;width:28%;height:320%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
+  transform:rotate(18deg);transition:transform .9s ease;
+}
+.top-pill:hover::after,.hero-btn:hover::after,.mini-btn:hover::after,.submit:hover::after{transform:translateX(430%) rotate(18deg)}
+
+.hero{position:relative;padding-top:104px}
+.hero::before{
+  content:"";position:absolute;inset:-10% -12% auto;height:90%;
+  background:
+    radial-gradient(24% 28% at 78% 18%,rgba(86,108,91,.16),transparent 75%),
+    radial-gradient(25% 25% at 15% 24%,rgba(200,171,116,.16),transparent 72%);
+  z-index:-1;animation:heroBreathe 10s ease-in-out infinite;
+}
+@keyframes heroBreathe{50%{transform:translateY(-16px) scale(1.02);opacity:.82}}
+.hero h1{
+  font-size:clamp(62px,8vw,102px);
+  text-shadow:0 1px 0 rgba(255,255,255,.4);
+}
+.hero p{font-size:13px}
+.hero-actions{position:relative}
+.hero-actions::after{
+  content:"";position:absolute;width:86px;height:1px;bottom:-24px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,var(--champ),transparent);opacity:.7;
+}
+.hero-btn{position:relative;overflow:hidden;box-shadow:0 10px 26px rgba(28,33,29,.06)}
+.hero-btn.primary{box-shadow:0 12px 28px rgba(28,33,29,.16)}
+
+.mosaic{
+  position:relative;
+  box-shadow:0 20px 55px rgba(39,43,36,.07);
+}
+.mosaic::after{
+  content:"";position:absolute;inset:0;border-radius:8px;pointer-events:none;
+  background:linear-gradient(112deg,transparent 22%,rgba(255,255,255,.2) 47%,transparent 62%);
+  background-size:220% 100%;animation:panelSheen 9s linear infinite;
+}
+@keyframes panelSheen{0%{background-position:160% 0}100%{background-position:-40% 0}}
+.tile{transition:transform .55s var(--ease),box-shadow .55s ease}
+.tile:hover{transform:translateY(-5px) rotateX(1deg);box-shadow:0 18px 42px rgba(34,38,33,.13);z-index:2}
+.tile svg{transition:transform .9s var(--ease)}
+.tile:hover svg{transform:scale(1.035)}
+
+.section{position:relative}
+.section::before{
+  content:"";position:absolute;left:50%;top:40px;width:1px;height:70px;
+  background:linear-gradient(var(--champ),transparent);opacity:.25
+}
+.section-head h2{font-size:clamp(42px,5.5vw,66px)}
+.section-head h2::after{
+  content:"";display:block;width:78px;height:1px;margin-top:18px;
+  background:linear-gradient(90deg,var(--deep),var(--champ),transparent);
+  transform-origin:left;transform:scaleX(0);transition:transform 1s var(--ease)
+}
+.reveal.in .section-head h2::after{transform:scaleX(1)}
+
+.work-card,.gallery-item,.file-row{
+  position:relative;overflow:hidden;
+  box-shadow:0 10px 28px rgba(37,41,35,.035)
+}
+.work-card::before,.gallery-item::before,.file-row::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 24%,rgba(255,255,255,.36) 49%,transparent 62%);
+  background-size:230% 100%;transform:translateX(-100%);
+  transition:transform 1s var(--ease)
+}
+.work-card:hover::before,.gallery-item:hover::before,.file-row:hover::before{transform:translateX(100%)}
+.work-card h3{font-size:20px}
+.mock{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 12px 24px rgba(31,34,29,.08)}
+
+.file-row{
+  background:rgba(233,225,210,.72);
+  backdrop-filter:blur(14px);
+}
+.file-dot{box-shadow:0 5px 18px rgba(31,35,30,.1)}
+
+.preset-section .category{
+  position:relative;
+}
+.preset-section .category::before{
+  content:"";position:absolute;left:0;top:-18px;width:46px;height:1px;background:var(--champ);
+  opacity:.6;
+}
+.category h3{font-size:29px}
+.gallery-item .caption{transition:letter-spacing .35s ease}
+.gallery-item:hover .caption{letter-spacing:.05em}
+
+.quote-band{
+  position:relative;overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.quote-band::before,.quote-band::after{
+  content:"";position:absolute;border-radius:50%;pointer-events:none
+}
+.quote-band::before{width:420px;height:420px;left:-160px;top:-240px;background:radial-gradient(circle,rgba(200,171,116,.26),transparent 68%)}
+.quote-band::after{width:360px;height:360px;right:-120px;bottom:-220px;background:radial-gradient(circle,rgba(130,155,132,.22),transparent 70%)}
+.quote-band p{position:relative;z-index:1}
+
+.contact-card{
+  position:relative;overflow:hidden;
+  box-shadow:var(--shadow)
+}
+.contact-card::before{
+  content:"";position:absolute;left:-120px;top:-120px;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle,rgba(200,171,116,.16),transparent 68%);pointer-events:none
+}
+.contact-card::after{
+  content:"";position:absolute;right:-100px;bottom:-160px;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(91,112,94,.16),transparent 68%);pointer-events:none
+}
+.contact-card>*{position:relative;z-index:1}
+.input{transition:border-color .25s ease,transform .25s ease}
+.input:focus{border-color:var(--deep);transform:translateY(-1px)}
+.submit{position:relative;overflow:hidden;box-shadow:0 12px 28px rgba(26,30,27,.12)}
+
+.reveal{
+  opacity:0;transform:translateY(26px) scale(.985);
+  transition:opacity .9s var(--ease),transform .9s var(--ease)
+}
+.reveal.in{opacity:1;transform:none}
+.reveal.in .work-card,.reveal.in .gallery-item{animation:cardLift .75s var(--ease) both}
+@keyframes cardLift{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.cursor-dot,.cursor-ring{display:block}
+body.cursor-ready .cursor-dot,body.cursor-ready .cursor-ring{display:block}
+.cursor-dot{width:5px;height:5px;background:var(--deep);border-radius:50%;opacity:.95}
+.cursor-ring{
+  width:32px;height:32px;border:1px solid rgba(32,48,42,.45);border-radius:50%;
+  transition:width .25s,height .25s,background .25s,border-color .25s
+}
+.cursor-ring.active{width:54px;height:54px;background:rgba(255,255,255,.12);border-color:rgba(200,171,116,.75)}
+
+@keyframes slowRotate{to{transform:rotate(360deg)}}
+
+</style>
+</head>
+<body>
+<div class="cursor-dot" id="cursorDot"></div><div class="cursor-ring" id="cursorRing"></div>
+
+<div class="wrap">
+<header>
+  <a href="#top" class="brand">Orrinly.</a>
+  <nav class="center-nav"><a href="#tools">Tools</a><a href="#library">Library</a><a href="#stories">Stories</a><a href="#start">Get in touch</a></nav>
+  <div class="right-nav"><a class="top-pill magnetic" href="#start">Launch AI app</a></div>
+</header>
+
+<main id="top">
+<section class="hero reveal">
+  <h1>AI Building is more than<br>just a <em>workflow.</em></h1>
+  <p>Designed for people who want useful progress, Orrinly turns scattered curiosity into thoughtful pathways, practical sessions, and AI automation you can carry into real work.</p>
+  <div class="hero-actions">
+    <a class="hero-btn primary magnetic" href="#tools">Explore the library</a>
+    <a class="hero-btn magnetic" href="#start">View the approach</a>
+  </div>
+  <div data-rf-hero-chat data-align="center" data-theme="light" data-compact="true" data-max-width="620px" data-placeholder="Describe the AI automation workflow or studio app to create…" data-status="Attach design brief or UI mockup"></div>
+</section>
+
+<section class="mosaic reveal">
+  <div class="tile tall">
+    <span class="tile-kicker">A focused SaaS AI platform</span>
+<span class="tile-label">Ship with direction.</span>
+    <svg viewBox="0 0 600 820" preserveAspectRatio="none">
+      <defs><linearGradient id="m1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#66725e"/><stop offset=".52" stop-color="#2c3d33"/><stop offset="1" stop-color="#13211b"/></linearGradient></defs>
+      <rect width="600" height="820" fill="url(#m1)"/>
+      <path d="M0 530C145 360 280 410 420 530S560 680 600 690V820H0Z" fill="#1f2e28" opacity=".72"/>
+      <path d="M40 640C170 570 280 580 410 700" fill="none" stroke="#e5e1d7" stroke-width="4" opacity=".65"/>
+      <circle cx="500" cy="140" r="95" fill="#dcd0b8" opacity=".16"/>
+      <rect x="25" y="24" width="155" height="16" rx="8" fill="#fff" opacity=".78"/>
+    </svg>
+  </div>
+  <div class="tile wide">
+    <span class="tile-kicker">PATH / PRODUCT THINKING</span>
+    <span class="tile-label">From question to decision.</span>
+    <svg viewBox="0 0 900 420" preserveAspectRatio="none">
+      <defs><linearGradient id="m2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#465844"/><stop offset=".6" stop-color="#7e8b73"/><stop offset="1" stop-color="#213028"/></linearGradient></defs>
+      <rect width="900" height="420" fill="url(#m2)"/>
+      <path d="M0 320 Q200 160 390 280T900 210V420H0Z" fill="#26382e" opacity=".58"/>
+      <path d="M210 350 Q450 190 640 300 T900 260" fill="none" stroke="#f0eadc" stroke-width="5" opacity=".55"/>
+      <text x="40" y="100" fill="#fff" font-size="28" opacity=".82" font-family="Georgia">Build judgment, not just knowledge.</text>
+    </svg>
+  </div>
+  <div class="tile">
+    <span class="tile-kicker">SESSION / 12 MIN</span>
+    <svg viewBox="0 0 500 420" preserveAspectRatio="none">
+      <rect width="500" height="420" fill="#0f1815"/>
+      <circle cx="250" cy="170" r="110" fill="#a9b5a1" opacity=".12"/>
+      <rect x="55" y="110" width="390" height="20" rx="10" fill="#e9e3d8" opacity=".78"/>
+      <rect x="55" y="155" width="280" height="12" rx="6" fill="#e9e3d8" opacity=".32"/>
+      <rect x="55" y="220" width="180" height="92" rx="9" fill="#2a4035"/>
+      <rect x="250" y="220" width="195" height="92" rx="9" fill="#c77f5c" opacity=".8"/>
+    </svg>
+  </div>
+  <div class="tile">
+    <span class="tile-kicker">PROGRESS</span>
+    <svg viewBox="0 0 500 420" preserveAspectRatio="none">
+      <defs><linearGradient id="m4" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0d1613"/><stop offset="1" stop-color="#465349"/></linearGradient></defs>
+      <rect width="500" height="420" fill="url(#m4)"/>
+      <path d="M50 310 Q160 260 240 285T400 205 Q445 178 470 160" fill="none" stroke="#efe8db" stroke-width="7"/>
+      <circle cx="50" cy="310" r="8" fill="#efe8db"/><circle cx="240" cy="285" r="8" fill="#efe8db"/><circle cx="470" cy="160" r="8" fill="#efe8db"/>
+    </svg>
+  </div>
+  <div class="tile">
+<span class="tile-kicker">OPERATOR NOTE</span>
+    <svg viewBox="0 0 500 420" preserveAspectRatio="none">
+      <rect width="500" height="420" fill="#e5ddd0"/>
+      <rect x="38" y="50" width="424" height="318" rx="10" fill="#f8f4eb"/>
+      <rect x="68" y="85" width="230" height="16" rx="8" fill="#343d35"/>
+      <rect x="68" y="126" width="335" height="11" rx="5.5" fill="#8a9087"/>
+      <rect x="68" y="153" width="300" height="11" rx="5.5" fill="#b5b6af"/>
+      <rect x="68" y="208" width="110" height="78" rx="8" fill="#657563"/>
+      <rect x="194" y="208" width="110" height="78" rx="8" fill="#2c3d33"/>
+      <rect x="320" y="208" width="110" height="78" rx="8" fill="#c67c5c"/>
+    </svg>
+  </div>
+</section>
+
+<section class="section" id="tools">
+<div class="section-head reveal"><h2>Tools to sharpen<br><em>how you ship.</em></h2><p>Each part of Orrinly is designed to reduce friction between an AI idea and the moment it reaches production.</p></div>
+  <div class="cards-3">
+    <article class="work-card reveal"><div class="mock"><svg viewBox="0 0 600 340"><rect width="600" height="340" fill="#52624f"/><rect x="26" y="24" width="210" height="28" rx="7" fill="#f3efe7" opacity=".8"/><rect x="26" y="86" width="250" height="13" rx="6" fill="#eef0ea" opacity=".52"/><rect x="26" y="116" width="190" height="11" rx="5" fill="#eef0ea" opacity=".3"/><circle cx="490" cy="90" r="70" fill="#d8c2a5" opacity=".24"/><path d="M350 286h180" stroke="#f4eee3" stroke-width="8" opacity=".5"/></svg></div><h3>Pathway Compass</h3><p>Choose a meaningful goal and get a curated sequence of modules instead of an endless AI product catalog.</p><small>Planning · Direction</small></article>
+    <article class="work-card reveal delay-1"><div class="mock"><svg viewBox="0 0 600 340"><rect width="600" height="340" fill="#e8e1d5"/><rect x="34" y="30" width="530" height="48" rx="9" fill="#faf7f0"/><rect x="60" y="102" width="232" height="170" rx="10" fill="#34473c"/><rect x="316" y="102" width="248" height="72" rx="10" fill="#c88361"/><rect x="316" y="190" width="248" height="82" rx="10" fill="#afb9aa"/><circle cx="96" cy="141" r="18" fill="#e5c5aa" opacity=".8"/><rect x="131" y="130" width="88" height="10" rx="5" fill="#fff" opacity=".7"/></svg></div><h3>Practice Studio</h3><p>Apply ideas immediately with prompts, scenarios, and small deliverables that feel connected to real work.</p><small>Practice · Application</small></article>
+    <article class="work-card reveal delay-2"><div class="mock"><svg viewBox="0 0 600 340"><rect width="600" height="340" fill="#f7f2e8"/><rect x="34" y="36" width="150" height="18" rx="9" fill="#2f3a31"/><rect x="34" y="82" width="532" height="184" rx="16" fill="#eef0ea"/><path d="M70 220c80-80 130-32 200-84s130 30 220-72" fill="none" stroke="#536655" stroke-width="9"/><circle cx="70" cy="220" r="8" fill="#536655"/><circle cx="490" cy="64" r="8" fill="#536655"/><rect x="34" y="290" width="200" height="11" rx="5" fill="#b9b9af"/><rect x="252" y="290" width="120" height="11" rx="5" fill="#d0cec2"/></svg></div><h3>Progress Lens</h3><p>See which concepts are sticking, where you slow down, and what deserves your next focused session.</p><small>Reflection · Progress</small></article>
+  </div>
+  <div class="file-row reveal"><div class="file-meta"><div class="file-dot">O</div><div><strong>AI Building plan</strong><br>Reorder your week without losing the bigger picture.</div></div><div class="file-btns"><a href="#library" class="mini-btn">Open library</a><a href="#start" class="mini-btn">Customize</a></div></div>
+</section>
+
+<div class="wrap divider"></div>
+
+<section class="section preset-section" id="library">
+  <div class="section-head reveal"><h2>AI pipelines<br><em>for real routines.</em></h2><p>Starter routes for people balancing ambitious goals with full calendars.</p></div>
+
+  <div class="category reveal"><h3>Product pathways</h3><div class="gallery">
+    <div class="gallery-item"><div class="mock"><svg viewBox="0 0 600 380"><rect width="600" height="380" fill="#344536"/><rect x="24" y="22" width="170" height="22" rx="6" fill="#fff" opacity=".85"/><rect x="24" y="72" width="250" height="14" rx="7" fill="#fff" opacity=".28"/><rect x="24" y="100" width="220" height="12" rx="6" fill="#fff" opacity=".18"/><circle cx="480" cy="150" r="105" fill="#b68b70" opacity=".22"/><path d="M25 330h540" stroke="#f1eadf" stroke-width="5" opacity=".5"/></svg></div><div class="caption">Product #01</div></div>
+    <div class="gallery-item"><div class="mock"><svg viewBox="0 0 600 380"><rect width="600" height="380" fill="#f4eee2"/><rect x="30" y="30" width="540" height="90" rx="10" fill="#d6d4c7"/><rect x="30" y="145" width="250" height="180" rx="10" fill="#304338"/><rect x="300" y="145" width="270" height="78" rx="10" fill="#c88361"/><rect x="300" y="240" width="270" height="85" rx="10" fill="#ced4ca"/></svg></div><div class="caption">Product #02</div></div>
+    <div class="gallery-item"><div class="mock"><svg viewBox="0 0 600 380"><rect width="600" height="380" fill="#f1ece2"/><rect x="34" y="40" width="210" height="18" rx="9" fill="#2b3d31"/><rect x="34" y="98" width="532" height="160" rx="14" fill="#d6ddd3"/><rect x="68" y="128" width="120" height="88" rx="10" fill="#fff"/><rect x="212" y="128" width="300" height="12" rx="6" fill="#69736b"/><rect x="212" y="155" width="250" height="12" rx="6" fill="#a7ada4"/><rect x="34" y="284" width="220" height="18" rx="9" fill="#c78361"/></svg></div><div class="caption">Product #03</div></div>
+  </div></div>
+
+  <div class="category reveal"><h3>About modules</h3><div class="gallery">
+    <div class="gallery-item"><div class="mock"><svg viewBox="0 0 600 380"><rect width="600" height="380" fill="#203229"/><text x="34" y="104" fill="#f1ebdf" font-size="38" font-family="Georgia">Why learn?</text><rect x="34" y="142" width="410" height="12" rx="6" fill="#f1ebdf" opacity=".32"/><rect x="34" y="170" width="350" height="12" rx="6" fill="#f1ebdf" opacity=".19"/><path d="M420 260c80-80 112-15 150-80" stroke="#d0d8cc" stroke-width="8" fill="none" opacity=".4"/></svg></div><div class="caption">Context #01</div></div>
+    <div class="gallery-item"><div class="mock"><svg viewBox="0 0 600 380"><rect width="600" height="380" fill="#d2d5ca"/><rect x="40" y="34" width="250" height="18" rx="9" fill="#fff"/><rect x="40" y="84" width="520" height="120" rx="12" fill="#f3efe6"/><rect x="40" y="224" width="245" height="70" rx="10" fill="#c88361"/><rect x="315" y="224" width="245" height="70" rx="10" fill="#314337"/></svg></div><div class="caption">Context #02</div></div>
+    <div class="gallery-item"><div class="mock"><svg viewBox="0 0 600 380"><rect width="600" height="380" fill="#f6f0e5"/><rect x="30" y="35" width="190" height="22" rx="7" fill="#243329"/><rect x="30" y="89" width="540" height="200" rx="12" fill="#dfe2d7"/><rect x="62" y="124" width="160" height="125" rx="12" fill="#758072"/><rect x="246" y="124" width="270" height="12" rx="6" fill="#667168"/><rect x="246" y="150" width="220" height="12" rx="6" fill="#afb4ac"/></svg></div><div class="caption">Context #03</div></div>
+  </div></div>
+
+  <div class="category reveal"><h3>Contact & reflection</h3><div class="gallery">
+    <div class="gallery-item"><div class="mock"><svg viewBox="0 0 600 380"><rect width="600" height="380" fill="#f6f0e4"/><rect x="30" y="35" width="250" height="18" rx="9" fill="#29382e"/><rect x="30" y="90" width="530" height="12" rx="6" fill="#b8b8af"/><rect x="30" y="132" width="250" height="165" rx="10" fill="#e1ddd3"/><rect x="310" y="132" width="250" height="68" rx="10" fill="#fff"/><rect x="310" y="220" width="250" height="77" rx="10" fill="#d4d8cf"/></svg></div><div class="caption">Contact #01</div></div>
+    <div class="gallery-item"><div class="mock"><svg viewBox="0 0 600 380"><rect width="600" height="380" fill="#ebebdf"/><rect x="36" y="36" width="205" height="20" rx="6" fill="#27372c"/><rect x="36" y="88" width="525" height="55" rx="9" fill="#fff"/><rect x="36" y="158" width="245" height="145" rx="10" fill="#c88361"/><rect x="304" y="158" width="257" height="145" rx="10" fill="#596a5a"/></svg></div><div class="caption">Contact #02</div></div>
+    <div class="gallery-item"><div class="mock"><svg viewBox="0 0 600 380"><rect width="600" height="380" fill="#f2ecdf"/><rect x="34" y="33" width="160" height="18" rx="9" fill="#29372f"/><rect x="34" y="84" width="526" height="70" rx="10" fill="#e4e0d6"/><rect x="34" y="180" width="526" height="90" rx="10" fill="#fff"/><circle cx="476" cy="225" r="32" fill="#70806e" opacity=".7"/></svg></div><div class="caption">Contact #03</div></div>
+  </div></div>
+
+  <div class="category reveal"><h3>Utility pages</h3><div class="gallery utility">
+    <div class="gallery-item"><div class="mock"><svg viewBox="0 0 600 380"><rect width="600" height="380" fill="#efe9dd"/></svg></div><div class="caption">Privacy</div></div>
+    <div class="gallery-item"><div class="mock"><svg viewBox="0 0 600 380"><rect width="600" height="380" fill="#f8f3e9"/><text x="210" y="170" fill="#2b392f" font-size="34" font-family="Georgia">404</text><rect x="165" y="214" width="270" height="10" rx="5" fill="#b3b3ab"/></svg></div><div class="caption">404</div></div>
+    <div class="gallery-item"><div class="mock"><svg viewBox="0 0 600 380"><rect width="600" height="380" fill="#e0e5db"/><circle cx="470" cy="85" r="35" fill="#fff"/><rect x="34" y="120" width="260" height="18" rx="9" fill="#354338"/><rect x="34" y="160" width="230" height="12" rx="6" fill="#8d968d"/></svg></div><div class="caption">Password</div></div>
+    <div class="gallery-item"><div class="mock"><svg viewBox="0 0 600 380"><rect width="600" height="380" fill="#f4eee3"/><rect x="36" y="45" width="510" height="12" rx="6" fill="#8a8c84"/><rect x="36" y="90" width="510" height="12" rx="6" fill="#c4c4bb"/><rect x="36" y="135" width="510" height="12" rx="6" fill="#c4c4bb"/><rect x="36" y="180" width="260" height="78" rx="10" fill="#314337"/></svg></div><div class="caption">Licenses</div></div>
+    <div class="gallery-item"><div class="mock"><svg viewBox="0 0 600 380"><rect width="600" height="380" fill="#22332b"/><rect x="40" y="56" width="180" height="18" rx="9" fill="#f4eee3"/><rect x="40" y="112" width="520" height="10" rx="5" fill="#bfc7bf" opacity=".6"/><path d="M40 285h520" stroke="#bcc6be" stroke-width="8" opacity=".4"/></svg></div><div class="caption">Changelog</div></div>
+    <div class="gallery-item"><div class="mock"><svg viewBox="0 0 600 380"><rect width="600" height="380" fill="#f0ebdf"/><rect x="36" y="44" width="250" height="20" rx="7" fill="#344137"/><rect x="36" y="104" width="220" height="12" rx="6" fill="#8d9289"/><rect x="36" y="132" width="170" height="12" rx="6" fill="#babbb2"/><rect x="36" y="195" width="320" height="84" rx="11" fill="#d5dbd0"/></svg></div><div class="caption">Style guide</div></div>
+  </div></div>
+</section>
+
+<section class="quote-band reveal" id="stories"><p>“Good AI automation design gives people <span>less to remember</span> and more they can actually do.”</p></section>
+
+<section class="contact" id="start">
+  <div class="contact-card reveal">
+    <div><div class="section-tag">Let's build your next routine</div><h2>Make room<br>for progress.</h2><p>Tell us what you want to become better at. Orrinly will help you find a practical starting point.</p></div>
+    <form class="form" onsubmit="event.preventDefault(); alert('Demo form ready to connect to your backend.');">
+      <input class="input" placeholder="Name" aria-label="Name">
+      <input class="input" type="email" placeholder="Email" aria-label="Email">
+<input class="input" placeholder="Workflow goal" aria-label="Workflow goal">
+<textarea class="input textarea" placeholder="Tell us what you want to automate..." aria-label="Message"></textarea>
+      <button class="submit magnetic" type="submit">Send enquiry ↗</button>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div>© <span id="year"></span> Orrinly — AI automation, thoughtfully built.</div>
+  <div class="footer-nav"><a href="#top">Top</a><a href="#tools">Tools</a><a href="#library">Library</a><a href="#start">Contact</a></div>
+</footer>
+</main>
+</div>
+
+<script>
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const coarse=matchMedia('(pointer:coarse)').matches;
+document.getElementById('year').textContent=new Date().getFullYear();
+
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+if(!coarse&&!reduce){
+  document.body.classList.add('cursor-ready');
+  const dot=document.getElementById('cursorDot'), ring=document.getElementById('cursorRing');
+  let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y;
+  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;dot.style.left=x+'px';dot.style.top=y+'px'});
+  const loop=()=>{rx+=(x-rx)*.16;ry+=(y-ry)*.16;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop)};loop();
+  document.querySelectorAll('a,.work-card,.gallery-item,.file-row,.submit').forEach(el=>{
+    el.addEventListener('mouseenter',()=>ring.classList.add('active'));
+    el.addEventListener('mouseleave',()=>ring.classList.remove('active'));
+  });
+}
+document.querySelectorAll('.magnetic').forEach(el=>{
+  if(coarse||reduce)return;
+  el.addEventListener('pointermove',e=>{
+    const r=el.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/r.width,y=(e.clientY-r.top-r.height/2)/r.height;
+    el.style.transform=`translate(${x*5}px,${y*5}px)`;
+  });
+  el.addEventListener('pointerleave',()=>el.style.transform='');
+});
+</script>
+<script>
+
+/* Elegant motion controller */
+(() => {
+  const body=document.body;
+  const bg=document.createElement('div');
+  bg.id='luxury-bg';
+  bg.innerHTML='<i></i><i></i><i></i>';
+  body.prepend(bg);
+
+  const bar=document.createElement('div');
+  bar.className='luxury-bar';
+  bar.innerHTML='<span></span>';
+  body.prepend(bar);
+
+  const header=document.querySelector('header');
+  const barFill=bar.firstElementChild;
+
+  const update=()=>{
+    const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+    barFill.style.width=Math.min(100,scrollY/max*100)+'%';
+    header?.classList.toggle('is-scrolled',scrollY>20);
+  };
+  addEventListener('scroll',update,{passive:true}); update();
+
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const coarse=matchMedia('(pointer: coarse)').matches;
+
+  if(!coarse&&!reduce){
+    const dot=document.getElementById('cursorDot'), ring=document.getElementById('cursorRing');
+    body.classList.add('cursor-ready');
+    let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+    addEventListener('pointermove',e=>{
+      mx=e.clientX; my=e.clientY;
+      dot.style.left=mx+'px';dot.style.top=my+'px';
+      document.documentElement.style.setProperty('--mx',mx+'px');
+      document.documentElement.style.setProperty('--my',my+'px');
+    },{passive:true});
+    const loop=()=>{
+      rx+=(mx-rx)*.15;ry+=(my-ry)*.15;
+      ring.style.left=rx+'px';ring.style.top=ry+'px';
+      requestAnimationFrame(loop)
+    };loop();
+
+    document.querySelectorAll('a,.work-card,.gallery-item,.file-row,.tile,.submit').forEach(el=>{
+      el.addEventListener('mouseenter',()=>ring.classList.add('active'));
+      el.addEventListener('mouseleave',()=>ring.classList.remove('active'));
+    });
+
+    document.querySelectorAll('.work-card,.gallery-item,.tile').forEach(card=>{
+      card.addEventListener('pointermove',e=>{
+        const r=card.getBoundingClientRect();
+        const x=(e.clientX-r.left-r.width/2)/r.width;
+        const y=(e.clientY-r.top-r.height/2)/r.height;
+        card.style.transform=`perspective(1000px) rotateX(${y*-1.2}deg) rotateY(${x*1.2}deg) translateY(-5px)`;
+      });
+      card.addEventListener('pointerleave',()=>card.style.transform='');
+    });
+  }
+
+  if(!reduce){
+    const hero=document.querySelector('.hero');
+    const mosaic=document.querySelector('.mosaic');
+    addEventListener('scroll',()=>{
+      const y=scrollY;
+      if(hero) hero.style.transform=`translate3d(0,${Math.min(y*.035,24)}px,0)`;
+      if(mosaic) mosaic.style.transform=`translate3d(0,${Math.max(-y*.012,-18)}px,0)`;
+    },{passive:true});
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const t=document.querySelector(a.getAttribute('href'));
+      if(!t)return;e.preventDefault();t.scrollIntoView({behavior:reduce?'auto':'smooth'});
+    })
+  });
+})();
+
+</script>
+<script src="/template-hero-chat.js" defer></script>
+</body>
+</html>

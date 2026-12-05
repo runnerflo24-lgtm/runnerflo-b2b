@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Noventa Studio — AI Products, Designed & Built</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EDE8FF;--ink:#17133D;--acc:#C8F03A;--hot:#FF5C39;--mid:#6B5CFF;--card:#fff;--muted:#6d668f;--dark:#17133D;--darkink:#EDE8FF;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#100D2B;--ink:#EDE8FF;--card:#1c1846;--muted:#a9a2d6;--dark:#050414;--darkink:#EDE8FF}}
+:root[data-theme="dark"]{--bg:#100D2B;--ink:#EDE8FF;--card:#1c1846;--muted:#a9a2d6;--dark:#050414;--darkink:#EDE8FF}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden;line-height:1.4}
+a{color:inherit;text-decoration:none}
+.tag{font-size:11px;letter-spacing:.04em;color:var(--muted)}
+.pad{padding:0 24px}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) 24px 14px;font-size:12px;font-weight:500;mix-blend-mode:difference;color:#fff}
+nav div{display:flex;gap:22px}
+.logo{font-weight:900;font-size:16px}
+/* hero */
+.hero{min-height:100vh;padding:110px 24px 30px;display:flex;flex-direction:column;justify-content:space-between;position:relative;background:radial-gradient(circle at 50% 60%,#d9ceff,transparent 60%)}
+.hero h1{font-weight:900;font-size:clamp(56px,15.5vw,250px);line-height:.85;letter-spacing:-.05em;text-align:center;display:flex;justify-content:center;flex-wrap:wrap;gap:0 .25em;overflow:hidden}
+.hero h1 span{display:inline-block;transform:translateY(105%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{transform:none}}
+.hero .orb{position:absolute;left:50%;top:42%;width:min(36vw,360px);aspect-ratio:1;z-index:-1;pointer-events:none;transform:translate(calc(-50% + var(--mx,0px)),calc(-50% + var(--my,0px)));transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.orb i{display:block;width:100%;height:100%;background:conic-gradient(from 0deg,#C8F03A,#6B5CFF,#FF5C39,#C8F03A);animation:drift 8s ease-in-out infinite alternate,morph 6s ease-in-out infinite,hue 14s linear infinite}
+@keyframes drift{0%{transform:translate(-22vw,-30px) rotate(0) scale(.85)}50%{transform:translate(0,50px) rotate(180deg) scale(1.25)}100%{transform:translate(22vw,-20px) rotate(360deg) scale(.9)}}
+@keyframes morph{0%,100%{border-radius:50% 50% 50% 50%}25%{border-radius:62% 38% 55% 45%/45% 60% 40% 55%}50%{border-radius:40% 60% 38% 62%/60% 40% 60% 40%}75%{border-radius:55% 45% 62% 38%/40% 55% 45% 60%}}
+@keyframes hue{from{filter:hue-rotate(0) blur(2px)}to{filter:hue-rotate(360deg) blur(2px)}}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);font-size:11px;font-weight:500;margin:26px 0}
+.cats span:nth-child(2){text-align:center}.cats span:nth-child(3){text-align:center}.cats span:last-child{text-align:right}
+.hero p{max-width:440px;margin:0 auto;text-align:center;font-size:11px;text-transform:uppercase;letter-spacing:.02em}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:99px;padding:9px 18px;font-size:11px;font-weight:700;text-transform:uppercase;background:var(--acc);color:#17133D;border-color:#17133D;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-3px);background:#fff}
+.hero .row{display:flex;justify-content:space-between;align-items:end;font-size:11px;margin-top:22px}
+/* about */
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;padding:110px 24px 70px}
+.about .lead{font-size:clamp(20px,2.3vw,32px);line-height:1.2;font-weight:500;letter-spacing:-.02em;max-width:640px}
+.about .lead+.btn{margin-top:28px}
+.portraits{position:relative;height:400px}
+.portraits .p{position:absolute;overflow:hidden}
+.p1{right:0;top:0;width:58%;height:100%;border-radius:8px}
+.p2{left:4%;top:16%;width:46%;height:56%;border-radius:120px 120px 8px 8px;box-shadow:0 0 0 8px var(--bg)}
+svg.art{width:100%;height:100%;display:block}
+/* marquee */
+.mq{overflow:hidden;white-space:nowrap;padding:40px 0}
+.mq div{display:inline-block;font-weight:900;font-size:clamp(90px,17vw,270px);letter-spacing:-.05em;line-height:.9;animation:mq 22s linear infinite}
+.mq.rev div{animation-direction:reverse}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* services */
+.sv-head{display:flex;justify-content:space-between;padding:70px 24px 40px}
+.sv-head h2{font-size:clamp(20px,2.4vw,32px);font-weight:500;letter-spacing:-.02em;text-align:center;max-width:520px;margin:0 auto}
+.sv{display:flex;gap:18px;padding:0 24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.sv article{flex:0 0 min(560px,86%);scroll-snap-align:start;background:var(--card);border-radius:10px;padding:14px;display:grid;grid-template-columns:.9fr 1.1fr;gap:16px;min-height:300px}
+.sv .im{border-radius:6px;overflow:hidden}
+.sv h3{font-size:34px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.sv p{font-size:12px;color:var(--muted);margin-top:auto}
+.sv .c{display:flex;flex-direction:column;gap:10px}
+.band{height:min(70vh,560px);margin:80px 0;background:var(--dark);position:relative;overflow:hidden;display:grid;grid-template-columns:1.2fr 1fr;align-items:end}
+.band .art{position:absolute;inset:0}
+.band p{position:relative;color:var(--darkink);font-size:13px;max-width:380px;padding:0 24px 40px;grid-column:2}
+/* work */
+.work{padding:60px 24px 20px}
+.work h2{font-weight:900;font-size:clamp(44px,8vw,120px);letter-spacing:-.05em;line-height:.9;text-align:center;margin-bottom:56px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{position:relative;aspect-ratio:1.28;border-radius:10px;overflow:hidden;color:#fff;cursor:pointer}
+.card .art{position:absolute;inset:0;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover .art{transform:scale(1.07)}
+.card b{position:absolute;top:16px;left:16px;font-size:18px;font-weight:500}
+.card i{position:absolute;top:14px;right:14px;width:26px;height:26px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-style:normal;font-size:12px}
+.card .t{position:absolute;left:14px;bottom:14px;display:flex;gap:6px}
+.card .t span{background:rgba(23,19,61,.55);backdrop-filter:blur(6px);padding:5px 11px;border-radius:99px;font-size:10px}
+.center{text-align:center;padding:60px 24px;font-size:11px;max-width:420px;margin:0 auto}
+.center .btn{margin-top:14px}
+/* benefits */
+.ben{background:var(--dark);color:var(--darkink);padding:60px 24px 100px;position:relative}
+.ben h2{font-size:clamp(34px,5.4vw,80px);font-weight:900;letter-spacing:-.04em;line-height:.9;max-width:560px}
+.ben .bg{position:absolute;right:0;top:170px;font-weight:900;font-size:clamp(50px,9vw,130px);letter-spacing:-.05em;line-height:.85;text-align:right;color:var(--mid);overflow:hidden;max-width:100%}
+.stack{max-width:400px;margin:60px auto 0;position:relative}
+.sc{position:sticky;top:90px;background:#F7F4FF;color:#17133D;border-radius:8px;padding:20px;height:380px;margin-bottom:90px;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.sc h3{font-size:38px;font-weight:900;letter-spacing:-.03em;line-height:.95}
+.sc p{font-size:12px;color:#5a5480;margin-top:14px}
+.sc .im{margin-top:auto;align-self:flex-end;width:34%;aspect-ratio:1.1;border-radius:4px;overflow:hidden}
+.sc small{align-self:flex-end;font-size:10px}
+/* blog */
+.blog{padding:100px 24px 30px}
+.blog h2{font-size:clamp(20px,2.4vw,32px);font-weight:500;letter-spacing:-.02em;text-align:center;max-width:520px;margin:0 auto 50px}
+.bg3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.bg3 .im{aspect-ratio:1.5;border-radius:8px;overflow:hidden;margin-bottom:12px}
+.bg3 h4{font-size:13px;font-weight:500;max-width:240px}
+/* playground */
+.play{position:relative;height:680px;margin-top:60px;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none}
+.play.gr{cursor:grabbing}
+.play h2{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:900;font-size:10.6vw;line-height:.85;letter-spacing:-.05em;white-space:nowrap;z-index:3;pointer-events:none;color:var(--ink);-webkit-text-stroke:14px var(--bg);paint-order:stroke fill}
+.play h2 br{display:none}
+.play .hint{position:absolute;top:0;left:24px;z-index:4;font-size:10px;font-weight:700}
+.play .cap{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:11px;color:var(--muted);z-index:4;padding:0 24px}
+.wheel{position:absolute;left:50%;top:50%;width:0;height:0;z-index:1}
+.ring{position:absolute;border:1.5px dashed var(--muted);border-radius:50%;transform:translate(-50%,-50%);opacity:.6}
+.dc{position:absolute;left:0;top:0;border-radius:10px;overflow:hidden;border:5px solid #fff;box-shadow:0 10px 24px rgba(23,19,61,.25);will-change:transform}
+.dc span{position:absolute;left:8px;bottom:8px;background:#17133D;color:#fff;font-size:10px;font-weight:700;padding:4px 10px;border-radius:99px;z-index:2}
+@media (max-width:760px){.play{height:620px}.play h2{font-size:21vw;white-space:normal;-webkit-text-stroke:10px var(--bg)}.play h2 br{display:inline}}
+/* footer */
+footer{padding:50px 24px 0}
+.fr{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;font-size:11px;font-weight:500;gap:14px}
+.fr a:hover{color:var(--hot)}
+.big{overflow:hidden;white-space:nowrap;margin-top:60px;position:relative}
+.big div{display:inline-block;font-weight:900;font-size:clamp(90px,17vw,270px);letter-spacing:-.05em;line-height:.85;animation:mq 30s linear infinite}
+.badge{position:absolute;left:50%;top:50%;width:110px;height:110px;margin:-55px;border-radius:50%;background:var(--acc);display:grid;place-items:center;z-index:4}
+.badge svg{position:absolute;inset:0;animation:rot 12s linear infinite;fill:#17133D;font-size:11px;font-weight:700}
+@keyframes rot{to{transform:rotate(360deg)}}
+.badge b{color:#17133D;font-size:22px}
+.legal{display:flex;justify-content:space-between;font-size:10px;padding:16px 0 22px;border-top:1px solid var(--muted);flex-wrap:wrap;gap:8px}
+.rv{opacity:0;transform:translateY(30px);transition:1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (max-width:760px){nav div a:not(:last-child){display:none}.about{grid-template-columns:1fr}.grid,.bg3{grid-template-columns:1fr}.sv article{grid-template-columns:1fr}.band{grid-template-columns:1fr}.band p{grid-column:1}.fr{grid-template-columns:1fr 1fr}.cats{grid-template-columns:1fr 1fr;gap:8px}.cats span{text-align:left!important}.ben .bg{display:none}.sv-head{flex-direction:column;gap:12px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 span{transform:none}.rv{opacity:1;transform:none}}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+</style>
+</head>
+<body>
+<nav><span class="logo">Noventa.</span><div><a href="#about">About</a><a href="#services">Services</a><a href="#work">Work</a><a href="#journal">Journal</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero">
+  <div class="orb"><i></i></div>
+  <h1><span style="animation-delay:.1s">NOVENTA</span><span style="animation-delay:.25s">STUDIO</span></h1>
+  <div>
+    <div class="cats"><span>Concept</span><span>Interface</span><span>Motion</span><span>Launch</span></div>
+    <p>We are a product studio shaping SaaS AI products, intelligent workflows and generative platforms that teams actually ship.</p>
+    <div style="text-align:center;margin-top:16px"><a class="btn" href="#work">See our projects ↓</a></div>
+    <div data-rf-hero-chat data-align="center" data-theme="light" data-compact="true" data-max-width="620px" data-placeholder="Describe the generative AI SaaS product or workflow to shape…" data-status="Attach product brief or UI reference"></div>
+    <div class="row"><span>Portfolio / 2019–26</span><span>Keep scrolling ↓</span></div>
+  </div>
+</header>
+
+<section id="about" class="about">
+  <div class="rv"><span class="tag">(About)</span>
+    <p class="lead" style="margin-top:18px">Noventa is a design and engineering team for production AI SaaS. We turn complex model pipelines into clear product flows, and we obsess over the small moments where a user decides to stay or churn.</p>
+    <a class="btn" href="#contact">Meet the team ↗</a></div>
+  <div class="portraits rv">
+    <div class="p p1" data-art="0,#FF5C39,#6B5CFF,#C8F03A"></div>
+    <div class="p p2" data-art="1,#C8F03A,#17133D,#FF5C39"></div>
+  </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div>HOW WE THINK — HOW WE THINK — HOW WE THINK — HOW WE THINK — </div></div>
+
+<section id="services">
+  <div class="sv-head"><span class="tag">(Services)</span><h2>Clear architecture, honest craft, and a real feel for how teams ship AI.</h2><span class="tag">/02</span></div>
+  <div class="sv">
+    <article><div class="im" data-art="2,#6B5CFF,#17133D,#C8F03A"></div><div class="c"><span class="tag">/001</span><h3>WORKFLOW<br>DESIGN</h3><p>We map prompts, evaluations and latency budgets into a DAG sequence that builds user trust, one fast response at a time.</p></div></article>
+    <article><div class="im" data-art="3,#FF5C39,#17133D,#EDE8FF"></div><div class="c"><span class="tag">/002</span><h3>APP<br>BUILD</h3><p>Fast web and mobile apps with edge-cached outputs, progress sync and playful touches that never slow anyone down.</p></div></article>
+    <article><div class="im" data-art="4,#C8F03A,#6B5CFF,#17133D"></div><div class="c"><span class="tag">/003</span><h3>BRAND<br>SYSTEM</h3><p>Names, color, type and motion rules so every screen, webhook email and report feels like one voice.</p></div></article>
+  </div>
+</section>
+
+<section class="band"><div class="art" data-art="1,#17133D,#6B5CFF,#C8F03A"></div><div class="art" data-art="3,transparent,#FF5C39,#C8F03A" style="opacity:.45"></div><p>Behind every tidy screen is a stubborn question: what does this person need to understand next? We keep asking it until the answer is obvious, then we ship it.</p></section>
+
+<section id="work" class="work">
+  <span class="tag">(Portfolio)</span><h2 class="rv" style="margin-top:-8px">FEATURED WORK<br>2019 — 2026</h2>
+  <div class="grid">
+    <div class="card"><div class="art" data-art="0,#FF5C39,#6B5CFF,#C8F03A"></div><b>Harbor Voice Dubbing</b><i>↗</i><div class="t"><span>Brand</span><span>Voice AI</span></div></div>
+    <div class="card"><div class="art" data-art="1,#C8F03A,#17133D,#6B5CFF"></div><b>Pocket Vision API</b><i>↗</i><div class="t"><span>AI Product</span><span>Motion</span></div></div>
+    <div class="card"><div class="art" data-art="2,#17133D,#FF5C39,#EDE8FF"></div><b>Ledger &amp; Loom</b><i>↗</i><div class="t"><span>Brand</span><span>Web</span></div></div>
+    <div class="card"><div class="art" data-art="4,#6B5CFF,#C8F03A,#17133D"></div><b>North Star Copilot</b><i>↗</i><div class="t"><span>App</span><span>AI Product</span></div></div>
+  </div>
+  <div class="center"><p>Four recent launches, each shaped around a single question: how do we help someone come back tomorrow?</p><a class="btn" href="#">All projects ↗</a></div>
+</section>
+
+<section class="ben">
+  <span class="tag" style="color:#a9a2d6">(Why us)</span>
+  <h2 style="margin-top:12px">MORE THAN<br>SCREENS</h2>
+  <div class="bg" aria-hidden="true">WE SHIP<br>RESULTS</div>
+  <div class="stack">
+    <div class="sc"><small>/A</small><h3>SHARP<br>THINKING</h3><p>We test the idea on real builders before a single pixel is polished, so the design solves the right problem.</p><div class="im" data-art="0,#6B5CFF,#FF5C39,#C8F03A"></div></div>
+    <div class="sc"><small>/B</small><h3>OPEN<br>WORKROOM</h3><p>You see drafts weekly, join the critiques and steer the direction. Nothing arrives as a surprise.</p><div class="im" data-art="3,#C8F03A,#17133D,#6B5CFF"></div></div>
+    <div class="sc"><small>/C</small><h3>DATES<br>THAT HOLD</h3><p>Fixed milestones, fixed scope, honest updates. If something slips, you hear about it that day.</p><div class="im" data-art="2,#FF5C39,#17133D,#EDE8FF"></div></div>
+  </div>
+</section>
+
+<section id="journal" class="blog">
+  <span class="tag">(Journal)</span>
+  <h2 style="margin-top:14px">Notes, experiments and behind-the-scenes stories from our studio.</h2>
+  <div class="bg3">
+    <div><div class="im" data-art="1,#6B5CFF,#EDE8FF,#FF5C39"></div><h4>Why our workflow screens never scroll sideways</h4><span class="tag">June 3, 2026</span></div>
+    <div><div class="im" data-art="4,#FF5C39,#17133D,#C8F03A"></div><h4>Designing streaks that reward rest, not panic</h4><span class="tag">June 3, 2026</span></div>
+    <div><div class="im" data-art="0,#C8F03A,#6B5CFF,#17133D"></div><h4>Inside our new prototyping kit for AI product makers</h4><span class="tag">June 3, 2026</span></div>
+  </div>
+  <div class="center"><p>Tools, patterns and workflows we picked up while building for curious people.</p><a class="btn" href="#">Read the journal ↗</a></div>
+</section>
+
+<section class="play" id="play">
+  <span class="hint">DRAG SIDEWAYS TO SPIN ↻</span>
+  <div class="wheel" id="wheel"><div class="ring" id="ring"></div></div>
+  <h2 aria-label="Curiosity Lab">CURIOSITY<br> LAB</h2>
+  <div class="cap">Tiny experiments we build between client projects.</div>
+</section>
+
+<footer id="contact">
+  <div class="fr"><div><b>Got an idea?</b><br><a class="btn" href="mailto:hello@noventa.studio" style="margin-top:8px">Say hello</a></div><div><a href="#">Instagram</a><br><a href="#">Dribbble</a></div><div><a href="#">Behance</a><br><a href="#">LinkedIn</a></div><div style="text-align:right"><a href="#">Back to top ↑</a></div></div>
+  <div class="big"><div class="badge"><svg viewBox="0 0 110 110"><defs><path id="c" d="M55,55 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"/></defs><text><textPath href="#c">START A PROJECT • START A PROJECT •</textPath></text></svg><b>↗</b></div><div>NOVENTA STUDIO&nbsp;&nbsp;NOVENTA STUDIO&nbsp;&nbsp;NOVENTA STUDIO&nbsp;&nbsp;NOVENTA STUDIO&nbsp;&nbsp;</div></div>
+  <div class="legal"><span>Made by the Noventa team</span><span>Licenses</span><span>© 2026 Noventa Studio</span></div>
+</footer>
+
+<script>
+// Original generative artwork (no external images)
+function art(t,a,b,c){
+  var s='<svg class="art" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g'+Math.random().toString(36).slice(2,6)+'"/></defs><rect width="400" height="400" fill="'+a+'"/>';
+  if(t==0) s+='<circle cx="270" cy="130" r="80" fill="'+c+'"/><path d="M0 400V250Q100 150 200 250T400 220V400Z" fill="'+b+'"/><path d="M0 400V320Q120 260 240 330T400 300V400Z" fill="#17133D" opacity=".55"/>';
+  else if(t==1) s+='<path d="M60 400V200a140 140 0 0 1 280 0V400Z" fill="'+b+'"/><path d="M120 400V210a80 80 0 0 1 160 0V400Z" fill="'+c+'"/><circle cx="200" cy="200" r="30" fill="'+a+'"/>';
+  else if(t==2) s+='<rect x="40" y="200" width="150" height="150" fill="'+b+'"/><rect x="190" y="90" width="150" height="150" fill="'+c+'"/><rect x="120" y="140" width="100" height="100" fill="'+a+'" stroke="'+c+'" stroke-width="6"/>';
+  else if(t==3) for(var i=0;i<7;i++) s+='<circle cx="200" cy="230" r="'+(190-i*26)+'" fill="'+(i%2?b:c)+'" opacity="'+(i%2?1:.9)+'"/>';
+  else for(var i=0;i<9;i++) s+='<path d="M-10 '+(i*48)+'Q100 '+(i*48-50)+' 200 '+(i*48)+'T410 '+(i*48)+'" stroke="'+(i%2?b:c)+'" stroke-width="16" fill="none"/>';
+  return s+'</svg>';
+}
+document.querySelectorAll('[data-art]').forEach(function(e){var d=e.dataset.art.split(',');e.innerHTML=art(+d[0],d[1],d[2],d[3])});
+// scroll reveal
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+// duplicate marquee text so the loop is seamless
+document.querySelectorAll('.mq div,.big>div:last-child').forEach(function(e){e.innerHTML+=e.innerHTML});
+// orb follows the cursor gently
+var hero=document.querySelector('.hero');
+hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();hero.querySelector('.orb').style.setProperty('--mx',((e.clientX-r.left)/r.width-.5)*140+'px');hero.querySelector('.orb').style.setProperty('--my',((e.clientY-r.top)/r.height-.5)*100+'px')});
+// spinning wheel of cards behind the title
+var pl=document.getElementById('play'),wh=document.getElementById('wheel'),ring=document.getElementById('ring');
+var arts=['0,#FF5C39,#6B5CFF,#C8F03A','4,#17133D,#FF5C39,#EDE8FF','3,#6B5CFF,#17133D,#C8F03A','2,#C8F03A,#6B5CFF,#17133D','1,#C8F03A,#17133D,#FF5C39'],
+labels=['Vision','Voice','Routing','FaaS','JSON','GPU','Edge','Latency','Deploy','Scale'],
+N=labels.length,items=[],R=250,sc=1,ang=0,vel=0,drag=false,lastX=0,
+still=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+labels.forEach(function(l,n){var d=document.createElement('div');d.className='dc';var a=arts[n%5].split(',');
+  d.innerHTML=art(+a[0],a[1],a[2],a[3])+'<span>'+l+'</span>';wh.appendChild(d);items.push(d)});
+function size(){var w=pl.clientWidth;sc=Math.min(1,w*.34/250);R=250*sc;
+  items.forEach(function(d){d.style.width=130*sc+'px';d.style.height=165*sc+'px'});
+  ring.style.width=ring.style.height=R*2+'px'}
+function render(){items.forEach(function(d,n){var a=ang+n*360/N;
+  d.style.transform='translate(-50%,-50%) rotate('+a+'deg) translateY('+(-R)+'px)'})}
+function loop(){if(!drag){if(!still)ang+=.12;ang+=vel;vel*=.95;if(Math.abs(vel)<.01)vel=0}render();requestAnimationFrame(loop)}
+pl.addEventListener('pointerdown',function(e){drag=true;lastX=e.clientX;vel=0;pl.classList.add('gr');pl.setPointerCapture(e.pointerId)});
+pl.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-lastX;lastX=e.clientX;ang+=dx*.35;vel=dx*.35});
+function up(){drag=false;pl.classList.remove('gr')}
+pl.addEventListener('pointerup',up);pl.addEventListener('pointercancel',up);
+window.addEventListener('resize',size);size();loop();
+</script>
+<script src="/template-hero-chat.js" defer></script>
+</body>
+</html>

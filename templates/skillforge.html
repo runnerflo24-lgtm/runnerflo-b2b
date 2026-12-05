@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillForge Voice AI — Multilingual Speech Synthesis &amp; Dubbing SaaS</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0a0a0c',
+                            card: '#121216',
+                            red: '#e53935',
+                            accent: '#ff4d4d',
+                            gray: '#8e8e93',
+                            lightBg: '#f8f9fa',
+                            border: '#22222a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0a0a0c;
+            color: #111827;
+            overflow-x: hidden;
+        }
+        .hero-bg {
+            background: linear-gradient(180deg, rgba(10,10,12,0.65) 0%, rgba(10,10,12,0.95) 100%), 
+                        url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=2000') center/cover no-repeat;
+        }
+        .text-glow {
+            text-shadow: 0 0 30px rgba(255, 77, 77, 0.3);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- NAVIGATION BAR -->
+    <header class="fixed top-0 left-0 right-0 z-50 px-4 py-4 max-w-7xl mx-auto">
+        <nav class="bg-[#121216]/90 backdrop-blur-md border border-[#22222a] rounded-full px-6 py-3.5 flex items-center justify-between shadow-2xl transition-all duration-300">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-brand-red to-orange-500 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-brand-red/30">
+                    S
+                </div>
+                <span class="text-white font-extrabold text-xl tracking-tight">Skill<span class="text-brand-accent">Forge</span></span>
+            </a>
+
+            <!-- Nav Links -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                <a href="#pathways" class="hover:text-white transition-colors">Languages</a>
+                <a href="#programs" class="hover:text-white transition-colors">Dubbing &amp; ASR</a>
+                <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+                <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+                <a href="#insights" class="hover:text-white transition-colors">Benchmarks</a>
+            </div>
+
+            <!-- Action CTA -->
+            <div class="flex items-center gap-3">
+                <a href="#pricing" class="bg-brand-red hover:bg-red-600 text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-lg shadow-brand-red/20 transition-all transform hover:scale-[1.02] active:scale-95 flex items-center gap-2">
+                    <span>Launch Voice AI</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-bg min-h-screen pt-24 pb-14 px-4 md:px-8 flex flex-col justify-between relative overflow-hidden text-white">
+        <!-- Floating Ambient Blur -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-red/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto w-full pt-4 md:pt-8 z-10">
+            <!-- Hero Pill Badge -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs text-gray-300 mb-5 backdrop-blur-md">
+                <span class="w-2 h-2 rounded-full bg-brand-accent animate-pulse"></span>
+                <span>OmniVoice Cloning &amp; Qwen3-ASR Live</span>
+            </div>
+
+            <!-- Main Heading -->
+            <h1 class="text-4xl sm:text-6xl md:text-7xl lg:text-7xl font-bold tracking-tight max-w-5xl leading-[1.06] mb-5">
+                Clone Voices &amp; Dub Video <br class="hidden sm:inline"/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-gray-400">Across 30+ Languages</span>
+            </h1>
+
+            <p class="text-base sm:text-lg md:text-xl text-gray-400 max-w-2xl font-normal leading-relaxed mb-6">
+                Production voice synthesis &amp; conversational AI agents in English, Japanese, Indonesian, German, and Mandarin — powered by Runnerflo Modal GPU inference.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4">
+                <a href="#programs" class="bg-white text-black font-semibold px-8 py-4 rounded-full hover:bg-gray-200 transition-all shadow-xl flex items-center gap-2 text-sm sm:text-base">
+                    <span>Explore Voice API</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+                <a href="#pathways" class="border border-white/20 hover:bg-white/10 text-white font-medium px-8 py-4 rounded-full backdrop-blur-sm transition-all text-sm sm:text-base">
+                    Test Live Audio
+                </a>
+            </div>
+            <div data-rf-hero-chat data-align="left" data-theme="dark" data-max-width="680px" data-placeholder="Describe the AI voice agent, dubbing pipeline, or ASR app to build…" data-status="Attach an audio script or UI mockup"></div>
+        </div>
+
+        <!-- Logo Cloud Footer inside Hero -->
+        <div class="max-w-7xl mx-auto w-full z-10 pt-20 border-t border-white/10 mt-16">
+            <div class="flex flex-wrap items-center justify-between gap-6 text-gray-400 text-sm font-medium">
+                <span class="text-xs uppercase tracking-widest text-gray-500 font-semibold">Powered by AI teams at</span>
+                <div class="flex flex-wrap items-center gap-8 md:gap-14 opacity-70 grayscale hover:grayscale-0 transition-all">
+                    <span class="font-bold text-lg tracking-tight text-white flex items-center gap-1"><i data-lucide="triangle" class="w-4 h-4 fill-current"></i> Vercel</span>
+                    <span class="font-bold text-lg tracking-tighter text-white flex items-center gap-1"><i data-lucide="layers" class="w-4 h-4"></i> Linear</span>
+                    <span class="font-bold text-lg text-white flex items-center gap-1"><i data-lucide="figma" class="w-4 h-4"></i> Figma</span>
+                    <span class="font-bold text-lg text-white flex items-center gap-1"><i data-lucide="hexagons" class="w-4 h-4"></i> Stripe</span>
+                    <span class="font-bold text-lg text-white flex items-center gap-1"><i data-lucide="cpu" class="w-4 h-4"></i> OpenAI</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT / VALUE PROPOSITION SECTION (Light theme transition) -->
+    <section id="pathways" class="bg-brand-lightBg py-24 px-4 md:px-8 text-black">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
+                <div>
+                    <span class="text-xs uppercase tracking-widest text-gray-500 font-semibold mb-3 block">Our Philosophy</span>
+                    <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 max-w-2xl leading-tight">
+                        We build ultra-low-latency voice pipelines for global AI teams.
+                    </h2>
+                </div>
+                <a href="#pricing" class="inline-flex items-center gap-2 font-semibold text-sm text-slate-900 hover:text-brand-red transition-colors group">
+                    <span>Explore our voice architecture</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                </a>
+            </div>
+
+            <!-- Image Gallery Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-20">
+                <div class="relative h-72 rounded-2xl overflow-hidden shadow-md group">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=800" alt="Zero-Shot Cloning" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-5">
+                        <span class="text-white font-medium text-sm">Zero-Shot Voice Cloning</span>
+                    </div>
+                </div>
+                <div class="relative h-72 rounded-2xl overflow-hidden shadow-md group">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=800" alt="Multilingual Dubbing" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-5">
+                        <span class="text-white font-medium text-sm">Real-Time Video Dubbing</span>
+                    </div>
+                </div>
+                <div class="relative h-72 rounded-2xl overflow-hidden shadow-md group">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800" alt="WebRTC Voice Agents" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-5">
+                        <span class="text-white font-medium text-sm">Streaming WebRTC Agents</span>
+                    </div>
+                </div>
+                <div class="relative h-72 rounded-2xl overflow-hidden shadow-md group">
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=800" alt="Global Localization" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-5">
+                        <span class="text-white font-medium text-sm">Global Localization API</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Metrics Bar -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-gray-200 pt-12">
+                <div class="flex flex-col">
+                    <span class="text-xs uppercase tracking-widest text-gray-500 font-semibold mb-2">Sample Duration</span>
+                    <span class="text-5xl font-extrabold text-slate-900 tracking-tight">5s</span>
+                    <p class="text-gray-500 text-xs mt-2 max-w-xs">Zero-shot voice cloning in 5 seconds across 30+ global &amp; regional languages.</p>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xs uppercase tracking-widest text-gray-500 font-semibold mb-2">Audio Rendered</span>
+                    <span class="text-5xl font-extrabold text-slate-900 tracking-tight">12M+</span>
+                    <p class="text-gray-500 text-xs mt-2 max-w-xs">Over 12M minutes of neural speech synthesized across 45 countries monthly.</p>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xs uppercase tracking-widest text-gray-500 font-semibold mb-2">Edge Uptime SLA</span>
+                    <span class="text-5xl font-extrabold text-slate-900 tracking-tight">99.9%</span>
+                    <p class="text-gray-500 text-xs mt-2 max-w-xs">Sub-350ms streaming TTS &amp; Whisper-class ASR with automatic GPU failover.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DARK FEATURE HIGHLIGHT BANNER -->
+    <section class="bg-brand-dark py-24 px-4 md:px-8 border-y border-brand-border text-white">
+        <div class="max-w-7xl mx-auto">
+            <span class="text-xs uppercase tracking-widest text-brand-gray font-semibold mb-4 block">Core Audio Engine</span>
+            
+            <div class="space-y-6">
+                <!-- Highlight Item 1 -->
+                <div class="group border-b border-brand-border pb-8 cursor-pointer">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-gray-400 group-hover:text-white transition-colors duration-300">
+                            OmniVoice Zero-Shot Cloning &amp; TTS
+                        </h3>
+                        <div class="w-12 h-12 rounded-full border border-gray-700 group-hover:border-white flex items-center justify-center transition-all group-hover:bg-white group-hover:text-black">
+                            <i data-lucide="arrow-up-right" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Highlight Item 2 -->
+                <div class="group border-b border-brand-border pb-8 cursor-pointer">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-gray-400 group-hover:text-white transition-colors duration-300">
+                            Qwen3-ASR Real-Time Transcription
+                        </h3>
+                        <div class="w-12 h-12 rounded-full border border-gray-700 group-hover:border-white flex items-center justify-center transition-all group-hover:bg-white group-hover:text-black">
+                            <i data-lucide="arrow-up-right" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Highlight Item 3 -->
+                <div class="group border-b border-brand-border pb-8 cursor-pointer">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-gray-400 group-hover:text-white transition-colors duration-300">
+                            Multi-Speaker Dubbing &amp; Lip-Sync
+                        </h3>
+                        <div class="w-12 h-12 rounded-full border border-gray-700 group-hover:border-white flex items-center justify-center transition-all group-hover:bg-white group-hover:text-black">
+                            <i data-lucide="arrow-up-right" class="w-6 h-6"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED PROGRAMS & CREATIVE WORKS -->
+    <section id="programs" class="bg-brand-lightBg py-24 px-4 md:px-8 text-black">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs uppercase tracking-widest text-gray-500 font-semibold mb-2 block">Voice Stacks</span>
+                <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 mb-4">
+                    Featured voice pipelines &amp; dubbing flows
+                </h2>
+                <p class="text-gray-600 text-sm sm:text-base">
+                    Deploy turnkey conversational agents, stem splitters, and multilingual dubbing endpoints in one DAG.
+                </p>
+            </div>
+
+            <!-- Program Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <!-- Program Card 1 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 group transition-all duration-300 hover:shadow-2xl">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&q=80&w=1000" alt="Conversational Voice Agent" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-black/70 backdrop-blur-md text-white text-xs px-3 py-1.5 rounded-full">
+                            &lt; 350ms Latency
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-brand-red">Voice &amp; Agents</span>
+                            <span class="text-xs text-gray-400">v2.4 Modal GPU</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-2 group-hover:text-brand-red transition-colors">
+                            Real-Time Conversational Voice Agent
+                        </h3>
+                        <p class="text-gray-600 text-sm mb-6 line-clamp-2">
+                            Stream bidirectional audio over WebSockets with neural barge-in detection, custom speaker embeddings, and JSON tool calls.
+                        </p>
+                        <div class="flex items-center justify-between border-t border-gray-100 pt-4">
+                            <span class="text-xs font-medium text-gray-500">Powered by OmniVoice &amp; Qwen3-ASR</span>
+                            <a href="#pricing" class="text-slate-900 font-semibold text-sm flex items-center gap-1 hover:text-brand-red">
+                                <span>Details</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Program Card 2 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-gray-100 group transition-all duration-300 hover:shadow-2xl">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=1000" alt="Video Dubbing Studio" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-black/70 backdrop-blur-md text-white text-xs px-3 py-1.5 rounded-full">
+                            30+ Languages
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-brand-red">Dubbing &amp; Media</span>
+                            <span class="text-xs text-gray-400">Stem + Sync</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-2 group-hover:text-brand-red transition-colors">
+                            Automated Video Localization &amp; Dubbing
+                        </h3>
+                        <p class="text-gray-600 text-sm mb-6 line-clamp-2">
+                            Separate vocals from ambient tracks, translate dialogue preserving prosody, and render lip-synced video in one API call.
+                        </p>
+                        <div class="flex items-center justify-between border-t border-gray-100 pt-4">
+                            <span class="text-xs font-medium text-gray-500">Stem-Separator + LatentSync</span>
+                            <a href="#pricing" class="text-slate-900 font-semibold text-sm flex items-center gap-1 hover:text-brand-red">
+                                <span>Details</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <a href="#pricing" class="inline-flex items-center gap-2 bg-slate-900 text-white font-semibold px-8 py-3.5 rounded-full hover:bg-slate-800 transition-all text-sm">
+                    <span>View All Voice APIs</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section id="pricing" class="bg-gray-100 py-24 px-4 md:px-8 text-black">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs uppercase tracking-widest text-gray-500 font-semibold mb-2 block">Pricing</span>
+                <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 mb-4">
+                    Transparent API Pricing
+                </h2>
+                <p class="text-gray-600 text-sm sm:text-base">
+                    Scale from prototype voice cloning to millions of streaming minutes per month.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Tier 1: Essential -->
+                <div class="bg-white rounded-3xl p-8 border border-gray-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm font-semibold uppercase text-gray-500">Essential</span>
+                        </div>
+                        <div class="mb-6">
+                            <span class="text-4xl font-extrabold text-slate-900">$149</span>
+                            <span class="text-gray-500 text-sm">/ month</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-6">Self-serve API access for indie SaaS apps launching voice agents and dubbing flows.</p>
+
+                        <ul class="space-y-3 text-sm text-gray-700 mb-8 border-t border-gray-100 pt-6">
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>
+                                <span>500k synthesis characters / month</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>
+                                <span>10 custom zero-shot voice profiles</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>
+                                <span>REST &amp; WebSocket streaming SDK</span>
+                            </li>
+                            <li class="flex items-center gap-3 text-gray-400">
+                                <i data-lucide="x" class="w-4 h-4"></i>
+                                <span>Dedicated Modal GPU concurrency</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button class="w-full py-3.5 px-6 rounded-full bg-gray-100 hover:bg-gray-200 text-slate-900 font-semibold text-sm transition-colors">
+                        Start Free Trial
+                    </button>
+                </div>
+
+                <!-- Tier 2: Pro Cluster (Highlighted) -->
+                <div class="bg-white rounded-3xl p-8 border-2 border-brand-red shadow-xl relative flex flex-col justify-between">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-brand-red text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider">
+                        Most Popular
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm font-semibold uppercase text-brand-red">Pro Cluster</span>
+                        </div>
+                        <div class="mb-6">
+                            <span class="text-4xl font-extrabold text-slate-900">$499</span>
+                            <span class="text-gray-500 text-sm">/ month</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-6">Real-time WebSocket voice streaming, custom voice clones, and multi-speaker stems.</p>
+
+                        <ul class="space-y-3 text-sm text-gray-700 mb-8 border-t border-gray-100 pt-6">
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>
+                                <span>Everything in Essential</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>
+                                <span>Unlimited custom voice profiles</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>
+                                <span>Automatic Modal → RunPod failover</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>
+                                <span>Stem separation &amp; dubbing sync</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button class="w-full py-3.5 px-6 rounded-full bg-brand-red hover:bg-red-600 text-white font-semibold text-sm shadow-lg shadow-brand-red/20 transition-all">
+                        Deploy Pro Cluster
+                    </button>
+                </div>
+
+                <!-- Tier 3: Enterprise -->
+                <div class="bg-white rounded-3xl p-8 border border-gray-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm font-semibold uppercase text-gray-500">Enterprise</span>
+                        </div>
+                        <div class="mb-6">
+                            <span class="text-4xl font-extrabold text-slate-900">Custom</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-6">Dedicated GPU clusters and custom voice brand licensing for media &amp; game studios.</p>
+
+                        <ul class="space-y-3 text-sm text-gray-700 mb-8 border-t border-gray-100 pt-6">
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>
+                                <span>Custom fine-tuned voice checkpoints</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>
+                                <span>Dedicated solutions architect SLA</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>
+                                <span>Usage metering &amp; tenant isolation</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>
+                                <span>Private VPC / on-premise GPU deployment</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button class="w-full py-3.5 px-6 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition-colors">
+                        Book Team Demo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ ACCORDION SECTION -->
+    <section id="faq" class="bg-brand-lightBg py-24 px-4 md:px-8 text-black border-t border-gray-200">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <!-- Left Info -->
+            <div class="lg:col-span-5">
+                <span class="text-xs uppercase tracking-widest text-gray-500 font-semibold mb-3 block">Got Questions?</span>
+                <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-tight mb-6">
+                    Still have questions? We've got answers.
+                </h2>
+                <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-8">
+                    Can't find what you're looking for? Reach out directly to our engineering team for custom SLA and voice licensing guidance.
+                </p>
+                <a href="#" class="inline-flex items-center gap-2 font-semibold text-sm text-brand-red hover:underline">
+                    <span>Contact Engineering Team</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <!-- Right Accordion List -->
+            <div class="lg:col-span-7 space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="border border-gray-200 rounded-2xl bg-white overflow-hidden transition-all">
+                    <button onclick="toggleFaq(this)" class="w-full p-6 text-left font-semibold text-slate-900 flex justify-between items-center text-sm sm:text-base focus:outline-none">
+                        <span>How fast is zero-shot voice cloning &amp; streaming TTS?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out px-6 text-sm text-gray-600">
+                        <p class="pb-6">
+                            Upload a 5-second clean reference clip to clone timbre immediately, with sub-350ms time-to-first-byte audio over WebSockets powered by warm Modal GPUs.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="border border-gray-200 rounded-2xl bg-white overflow-hidden transition-all">
+                    <button onclick="toggleFaq(this)" class="w-full p-6 text-left font-semibold text-slate-900 flex justify-between items-center text-sm sm:text-base focus:outline-none">
+                        <span>How do you isolate tenant voices and API billing?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out px-6 text-sm text-gray-600">
+                        <p class="pb-6">
+                            Every SaaS customer receives scoped bearer tokens stored in Cloudflare D1 with encrypted R2 storage buckets, consent audit logs, and per-tenant quota limits.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="border border-gray-200 rounded-2xl bg-white overflow-hidden transition-all">
+                    <button onclick="toggleFaq(this)" class="w-full p-6 text-left font-semibold text-slate-900 flex justify-between items-center text-sm sm:text-base focus:outline-none">
+                        <span>Which languages and dubbing pipelines are supported?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out px-6 text-sm text-gray-600">
+                        <p class="pb-6">
+                            We support 30+ languages across English, Japanese, Indonesian, Mandarin, Spanish, French, and German with optional stem separation and LatentSync video dubbing.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="border border-gray-200 rounded-2xl bg-white overflow-hidden transition-all">
+                    <button onclick="toggleFaq(this)" class="w-full p-6 text-left font-semibold text-slate-900 flex justify-between items-center text-sm sm:text-base focus:outline-none">
+                        <span>What is your trial and cancellation policy?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out px-6 text-sm text-gray-600">
+                        <p class="pb-6">
+                            We offer a 14-day production guarantee on paid Pro Clusters and instant API scaling with zero long-term lock-in.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS CAROUSEL SECTION -->
+    <section class="bg-brand-dark py-24 px-4 md:px-8 text-white border-t border-brand-border">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+                <div>
+                    <span class="text-xs uppercase tracking-widest text-brand-gray font-semibold mb-2 block">Customer Voices</span>
+                    <h2 class="text-3xl sm:text-5xl font-bold tracking-tight">
+                        Production Voice Deployments
+                    </h2>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="prevBtn" class="w-10 h-10 rounded-full border border-gray-700 flex items-center justify-center hover:bg-white hover:text-black transition-all">
+                        <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                    </button>
+                    <button id="nextBtn" class="w-10 h-10 rounded-full border border-gray-700 flex items-center justify-center hover:bg-white hover:text-black transition-all">
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Testimonial Cards Slider -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Testimonial 1 -->
+                <div class="bg-brand-card p-8 rounded-3xl border border-brand-border flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-400 mb-6">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-8">
+                            "SkillForge Voice cut our conversational latency below 320ms. Our support callers genuinely can't tell they are speaking with a synthetic voice agent."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 border-t border-white/5 pt-6">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200" alt="Marcus Chen" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-bold text-sm text-white">Marcus Chen</h4>
+                            <span class="text-xs text-gray-500">VP of Audio Product @ Vercel</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-brand-card p-8 rounded-3xl border border-brand-border flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-400 mb-6">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-8">
+                            "Automatic stem separation and Japanese/Indonesian dubbing let our media customers localize thousands of video hours overnight with one REST call."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 border-t border-white/5 pt-6">
+                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=200" alt="Sarah Jenkins" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-bold text-sm text-white">Sarah Jenkins</h4>
+                            <span class="text-xs text-gray-500">Staff Engineer @ Stripe</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-brand-card p-8 rounded-3xl border border-brand-border flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 text-amber-400 mb-6">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-8">
+                            "Zero-cold-start Modal workers plus RunPod fallback delivered 99.98% uptime across our Black Friday voice traffic spikes."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 border-t border-white/5 pt-6">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200" alt="David Kalu" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-bold text-sm text-white">David Kalu</h4>
+                            <span class="text-xs text-gray-500">AI Architect @ OpenAI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOG & ARTICLES GRID -->
+    <section id="insights" class="bg-brand-lightBg py-24 px-4 md:px-8 text-black">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+                <div>
+                    <span class="text-xs uppercase tracking-widest text-gray-500 font-semibold mb-2 block">Our Journal</span>
+                    <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">
+                        Latest Insights &amp; Perspectives
+                    </h2>
+                </div>
+                <a href="#" class="inline-flex items-center gap-2 font-semibold text-sm text-slate-900 hover:text-brand-red">
+                    <span>View all articles</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Article 1 -->
+                <div class="group cursor-pointer">
+                    <div class="h-60 rounded-2xl overflow-hidden mb-5">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=800" alt="Article 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="flex items-center gap-3 text-xs text-gray-500 mb-2">
+                        <span class="font-semibold text-brand-red uppercase">Design Strategy</span>
+                        <span>•</span>
+                        <span>5 min read</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 group-hover:text-brand-red transition-colors mb-2 leading-snug">
+                        The Future of Multi-Platform Design Tokens in 2026
+                    </h3>
+                    <p class="text-gray-600 text-xs sm:text-sm line-clamp-2">
+                        How emerging cross-platform design tooling is revolutionizing consistency across iOS, Web, and Spatial Computing.
+                    </p>
+                </div>
+
+                <!-- Article 2 -->
+                <div class="group cursor-pointer">
+                    <div class="h-60 rounded-2xl overflow-hidden mb-5">
+                        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=80&w=800" alt="Article 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="flex items-center gap-3 text-xs text-gray-500 mb-2">
+                        <span class="font-semibold text-brand-red uppercase">Engineering</span>
+                        <span>•</span>
+                        <span>8 min read</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 group-hover:text-brand-red transition-colors mb-2 leading-snug">
+                        Building Resilient Data Pipelines for LLM Infrastructure
+                    </h3>
+                    <p class="text-gray-600 text-xs sm:text-sm line-clamp-2">
+                        Key architectural patterns required to scale real-time retrieval-augmented generation systems in production.
+                    </p>
+                </div>
+
+                <!-- Article 3 -->
+                <div class="group cursor-pointer">
+                    <div class="h-60 rounded-2xl overflow-hidden mb-5">
+                        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=800" alt="Article 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="flex items-center gap-3 text-xs text-gray-500 mb-2">
+                        <span class="font-semibold text-brand-red uppercase">Voice AI</span>
+                        <span>•</span>
+                        <span>4 min read</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 group-hover:text-brand-red transition-colors mb-2 leading-snug">
+                        Zero-Cold-Start Voice Agents Over Edge WebSockets
+                    </h3>
+                    <p class="text-gray-600 text-xs sm:text-sm line-clamp-2">
+                        How warm GPU pooling and Qwen3-ASR streaming cut end-to-end conversational audio latency under 350ms.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-dark text-white pt-20 pb-12 px-4 md:px-8 border-t border-brand-border">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
+                <!-- Brand Column -->
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-brand-red to-orange-500 flex items-center justify-center text-white font-bold text-lg">
+                            S
+                        </div>
+                        <span class="text-white font-extrabold text-xl tracking-tight">Skill<span class="text-brand-accent">Forge</span></span>
+                    </div>
+                    <p class="text-gray-400 text-xs sm:text-sm max-w-sm leading-relaxed">
+                        Empowering SaaS teams and studios with real-time neural voice synthesis, cloning, and multilingual video dubbing APIs.
+                    </p>
+                </div>
+
+                <!-- Navigation Links -->
+                <div>
+                    <h4 class="font-semibold text-sm text-white mb-4">Voice APIs</h4>
+                    <ul class="space-y-2.5 text-xs text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Zero-Shot Voice Cloning</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Qwen3-ASR Transcription</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Stem Separation</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Lip-Sync Dubbing</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-sm text-white mb-4">Company</h4>
+                    <ul class="space-y-2.5 text-xs text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">About SkillForge</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Enterprise SLA</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Press Kit</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-sm text-white mb-4">Newsletter</h4>
+                    <p class="text-xs text-gray-400 mb-3">Subscribe for weekly Voice AI benchmarks &amp; model release notes.</p>
+                    <form onsubmit="event.preventDefault();" class="flex gap-2">
+                        <input type="email" placeholder="Enter your email" class="bg-brand-card border border-brand-border rounded-full px-4 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-brand-red w-full">
+                        <button type="submit" class="bg-brand-red hover:bg-red-600 text-white text-xs px-4 py-2 rounded-full font-medium transition-colors">
+                            Join
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright -->
+            <div class="border-t border-brand-border pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>&copy; 2026 SkillForge Inc. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                    <a href="#" class="hover:text-white transition-colors">Security</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // FAQ Accordion Toggle Function
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('[data-lucide="chevron-down"]');
+            
+            // Close other items
+            document.querySelectorAll('.faq-content').forEach(el => {
+                if (el !== content) {
+                    el.style.maxHeight = null;
+                    const siblingIcon = el.previousElementSibling.querySelector('[data-lucide="chevron-down"]');
+                    if (siblingIcon) siblingIcon.style.transform = 'rotate(0deg)';
+                }
+            });
+
+            // Toggle current item
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                if (icon) icon.style.transform = 'rotate(0deg)';
+            } else {
+                content.style.maxHeight = content.scrollHeight + 'px';
+                if (icon) icon.style.transform = 'rotate(180deg)';
+            }
+        }
+    </script>
+    <script src="/templates/runnerflo-wysiwyg.js?v=layout-10-v1"></script>
+<script src="/template-hero-chat.js" defer></script>
+</body>
+</html>

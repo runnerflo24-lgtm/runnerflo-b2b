@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Owen Marsh — AI Product Experience Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3efe6; --panel:#fffdf9; --ink:#171310; --sub:#7a7266;
+  --accent:#d5622f; --accent2:#0f5c47; --gold:#e7b34d; --line:#e2dbcb; --dark:#0f0d0a;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#0f0d0a; --panel:#1a1712; --ink:#f3efe6; --sub:#9c9384; --line:#2c2820; }
+}
+:root[data-theme="dark"]{ --bg:#0f0d0a; --panel:#1a1712; --ink:#f3efe6; --sub:#9c9384; --line:#2c2820; }
+html{scroll-padding-top:env(safe-area-inset-top,0px); scroll-behavior:smooth;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;font-size:14px;overflow-x:hidden;cursor:default;}
+h1,h2{font-family:'Fraunces',serif;font-weight:400;margin:0;}
+a{color:inherit;text-decoration:none;}
+.wrap{max-width:1220px;margin:0 auto;padding:0 24px;position:relative;}
+::selection{background:var(--accent);color:#fff;}
+
+.noise{position:fixed;inset:0;pointer-events:none;opacity:.05;z-index:999;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(213,98,47,.16),transparent 70%);transform:translate(-50%,-50%);
+  transition:opacity .4s ease;filter:blur(10px);}
+
+.dot{width:6px;height:6px;border-radius:50%;background:var(--ink);margin:34px auto;animation:pulse 3s ease-in-out infinite;position:relative;z-index:1;}
+.ring{width:14px;height:14px;border:1.5px solid #fff;border-radius:50%;animation:ringpulse 2.4s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes ringpulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.3);opacity:.5}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+@keyframes orbit{from{transform:rotate(0deg) translateX(150px) rotate(0deg)}to{transform:rotate(360deg) translateX(150px) rotate(-360deg)}}
+@keyframes gradientshift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);}
+.reveal.in{opacity:1;transform:translateY(0);}
+.word{display:inline-block;opacity:0;transform:translateY(100%) rotate(3deg);transition:opacity .6s ease,transform .6s cubic-bezier(.16,1,.3,1);}
+.word.in{opacity:1;transform:translateY(0) rotate(0deg);}
+
+nav{display:flex;align-items:center;justify-content:space-between;padding:24px 0;flex-wrap:wrap;gap:12px;position:relative;z-index:2;}
+.brand{font-size:15px;font-weight:600;}
+.brand span{display:block;font-weight:400;color:var(--sub);font-size:12px;font-family:'Fraunces',serif;font-style:italic;}
+.navlinks{position:relative;display:flex;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:30px;padding:4px;}
+.navlinks a{position:relative;z-index:2;padding:8px 16px;border-radius:24px;font-size:13px;color:var(--sub);transition:color .35s ease;}
+.navlinks a.on{color:var(--bg);}
+.navpill{position:absolute;top:4px;left:4px;height:calc(100% - 8px);border-radius:24px;background:var(--ink);
+  transition:transform .45s cubic-bezier(.16,1,.3,1),width .45s cubic-bezier(.16,1,.3,1);z-index:1;}
+.social{text-align:right;font-size:11px;color:var(--sub);}
+.social b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px;}
+.social a{margin-left:8px;transition:opacity .3s ease,transform .3s ease;display:inline-block;}
+.social a:hover{opacity:.5;transform:translateY(-2px);}
+
+.marquee{position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-top:16px;z-index:1;}
+.marquee-track{display:flex;white-space:nowrap;animation:marquee 22s linear infinite;width:max-content;}
+.marquee-track span{padding:0 22px;font-size:12px;letter-spacing:.12em;color:var(--sub);text-transform:uppercase;font-weight:500;}
+.marquee-track span:nth-child(odd){color:var(--accent);}
+
+.hero{display:grid;grid-template-columns:1fr 1.6fr;gap:40px;padding:44px 0 10px;position:relative;z-index:1;}
+.hero-note{font-size:12px;color:var(--sub);line-height:1.7;max-width:230px;}
+.counter{font-family:'Fraunces',serif;font-size:32px;color:var(--accent);}
+.hero-updated{margin-top:36px;font-size:11px;color:var(--sub);}
+.hero-updated b{color:var(--ink);margin-left:8px;font-weight:500;}
+.hero h1{font-size:48px;line-height:1.14;letter-spacing:-.5px;overflow:hidden;}
+
+.blob-wrap{position:relative;margin:24px 0;border-radius:10px;overflow:hidden;height:340px;
+  background:linear-gradient(120deg,var(--accent2),#1c7a5e 45%,var(--accent) 85%);background-size:200% 200%;
+  animation:gradientshift 10s ease infinite;}
+.blob-wrap svg{position:absolute;inset:0;width:100%;height:100%;}
+.orbiter{position:absolute;top:50%;left:50%;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.8;
+  animation:orbit 12s linear infinite;}
+.orbiter:nth-child(2){animation-duration:18s;animation-direction:reverse;width:6px;height:6px;opacity:.5;}
+.blob-tag{position:absolute;bottom:18px;left:18px;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);
+  color:#fff;font-size:11px;padding:6px 14px;border-radius:20px;letter-spacing:.05em;}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;perspective:900px;}
+.card{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:1/0.72;display:flex;align-items:flex-end;
+  transition:transform .15s ease-out,box-shadow .3s ease;transform-style:preserve-3d;}
+.card:hover{box-shadow:0 20px 40px -10px rgba(0,0,0,.35);}
+.card svg{position:absolute;inset:0;width:100%;height:100%;}
+.card .mark{position:absolute;top:14px;right:14px;}
+.card-label{position:relative;z-index:2;padding:16px;font-size:13px;color:#fff;font-weight:500;
+  transform:translateY(120%);transition:transform .4s cubic-bezier(.16,1,.3,1);}
+.card:hover .card-label{transform:translateY(0);}
+.card-fade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent 55%);}
+
+.btn{display:inline-block;padding:13px 24px;border-radius:30px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:500;position:relative;transition:transform .1s ease;}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent);}
+.center{text-align:center;margin:36px 0;}
+
+.split{display:grid;grid-template-columns:0.7fr 1.3fr;gap:60px;padding:64px 0;align-items:start;position:relative;z-index:1;}
+.clients-label{font-size:11px;color:var(--sub);margin-bottom:14px;text-transform:uppercase;letter-spacing:.08em;}
+.clients li{list-style:none;padding:10px 0;border-top:1px solid var(--line);font-size:13px;display:flex;justify-content:space-between;transition:padding-left .3s ease,color .3s ease;}
+.clients li:hover{padding-left:8px;color:var(--accent);}
+.clients li:hover .arrow{opacity:1;transform:translateX(0);}
+.clients li:last-child{border-bottom:1px solid var(--line);}
+.arrow{opacity:0;transform:translateX(-6px);transition:all .3s ease;}
+.bio h2{font-size:28px;line-height:1.5;font-weight:400;}
+.pill{display:inline-block;border:1px solid var(--accent);border-radius:20px;padding:2px 16px;font-size:24px;
+  font-family:'Fraunces',serif;font-style:italic;background:linear-gradient(90deg,rgba(213,98,47,.12),transparent);}
+.bio p{font-size:13px;color:var(--sub);line-height:1.8;margin-top:20px;max-width:520px;}
+.bio-foot{display:flex;justify-content:flex-end;margin-top:-40px;}
+
+.photo{position:relative;height:440px;border-radius:10px;overflow:hidden;margin:20px 0;z-index:1;
+  background:linear-gradient(160deg,#e9e1cd,#d9cfb4);}
+.photo svg{width:100%;height:100%;}
+.particle{position:absolute;border-radius:50%;background:var(--accent);opacity:.6;animation:float 6s ease-in-out infinite;}
+
+.awards{display:grid;grid-template-columns:0.6fr 1.4fr;gap:40px;padding:56px 0;position:relative;z-index:1;}
+.awards h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;}
+table{width:100%;border-collapse:collapse;}
+.awards table tr{position:relative;transition:background .3s ease;}
+.awards table tr::before{content:'';position:absolute;left:-16px;top:0;bottom:0;width:3px;background:var(--accent);
+  transform:scaleY(0);transition:transform .3s ease;}
+.awards table tr:hover::before{transform:scaleY(1);}
+.awards table td{padding:18px 0;border-top:1px solid var(--line);font-size:13px;}
+.awards table tr:last-child td{border-bottom:1px solid var(--line);}
+.awards td.y{text-align:right;color:var(--sub);font-family:'Fraunces',serif;}
+.awards table tr:hover{background:rgba(213,98,47,.05);}
+
+footer{background:var(--dark);color:#f3efe6;border-radius:26px;margin:20px 0 24px;padding:0;
+  position:relative;overflow:hidden;z-index:1;}
+.foot-blob{position:absolute;width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(213,98,47,.22),transparent 70%);top:-260px;right:-200px;filter:blur(20px);}
+.foot-ring{position:absolute;width:340px;height:340px;border:1px dashed #3a352b;border-radius:50%;
+  left:-120px;bottom:-140px;animation:spin 40s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.avail{display:flex;align-items:center;gap:10px;padding:34px 40px 0;position:relative;font-size:12px;color:#a89f8f;letter-spacing:.04em;}
+.avail-dot{width:7px;height:7px;border-radius:50%;background:#6fbf8b;box-shadow:0 0 0 0 rgba(111,191,139,.6);animation:availping 2s ease-out infinite;}
+@keyframes availping{0%{box-shadow:0 0 0 0 rgba(111,191,139,.5)}70%{box-shadow:0 0 0 10px rgba(111,191,139,0)}100%{box-shadow:0 0 0 0 rgba(111,191,139,0)}}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;padding:26px 40px 40px;position:relative;}
+.foot-cta h2{font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:52px;line-height:1.1;
+  background:linear-gradient(90deg,#f3efe6,var(--gold),var(--accent),#f3efe6);background-size:300% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:gradientshift 7s ease infinite;}
+.foot-cta .underline{display:block;width:64px;height:2px;background:var(--accent);margin:20px 0;transition:width .4s ease;}
+.foot-cta:hover .underline{width:140px;}
+.foot-cta p{color:#8f8878;font-size:13px;max-width:340px;line-height:1.7;margin:0 0 24px;}
+.start-btn{display:inline-flex;align-items:center;gap:10px;background:transparent;border:1px solid #3a352b;
+  border-radius:30px;padding:12px 8px 12px 22px;color:#f3efe6;font-size:13px;transition:border-color .3s ease;}
+.start-btn:hover{border-color:var(--accent);}
+.start-btn .go{width:32px;height:32px;border-radius:50%;background:var(--accent);display:flex;align-items:center;
+  justify-content:center;color:#0f0d0a;transition:transform .25s ease;}
+.start-btn:hover .go{transform:rotate(45deg);}
+.foot-side{display:flex;flex-direction:column;justify-content:space-between;border-left:1px solid #29251d;padding-left:30px;}
+.foot-loc b{display:block;font-size:15px;font-weight:500;margin-bottom:4px;}
+.foot-loc span{font-size:12px;color:#8f8878;}
+.foot-social-list{display:flex;flex-direction:column;margin-top:20px;}
+.foot-social-list a{display:flex;justify-content:space-between;align-items:center;padding:11px 0;
+  border-top:1px solid #29251d;font-size:13px;color:#d9d2c4;transition:color .3s ease,padding-left .3s ease;}
+.foot-social-list a:last-child{border-bottom:1px solid #29251d;}
+.foot-social-list a:hover{color:var(--accent);padding-left:6px;}
+.foot-social-list a .arrow{opacity:0;transform:translateX(-6px);transition:all .3s ease;}
+.foot-social-list a:hover .arrow{opacity:1;transform:translateX(0);}
+.foot-legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:11px;color:#6f695d;
+  border-top:1px solid #29251d;padding:20px 40px;position:relative;}
+
+@media(max-width:820px){
+  .hero,.split,.awards,.foot-grid{grid-template-columns:1fr;}
+  .grid2{grid-template-columns:1fr;}
+  .hero h1{font-size:32px;}
+  .foot-cta h2{font-size:34px;}
+  .foot-side{border-left:none;border-top:1px solid #29251d;padding-left:0;padding-top:24px;margin-top:10px;}
+  .bio-foot{justify-content:flex-start;margin-top:16px;}
+  .glow{display:none;}
+}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="glow" id="glow"></div>
+<div class="wrap">
+
+<nav class="reveal">
+  <div class="brand">Owen Marsh<span>Austin, USA</span></div>
+  <div class="navlinks" id="navlinks">
+    <span class="navpill" id="navpill"></span>
+    <a class="on" data-nav>Home</a><a data-nav>Programs</a><a data-nav>About</a><a data-nav>Contact</a>
+  </div>
+  <div class="social"><b>Elsewhere:</b><a>LI</a><a>IG</a><a>YT</a><a>GH</a></div>
+</nav>
+
+<div class="marquee reveal"><div class="marquee-track" id="mtrack"></div></div>
+
+<section class="hero reveal">
+  <div>
+    <p class="hero-note">Recognized with <span class="counter" data-target="9">0</span> mentions from AI engineering communities including the LXD Awards, The AI Building Guild, and CLO Symposium.</p>
+    <div class="hero-updated">Last updated <b>03 - 14 - 2026</b></div>
+  </div>
+  <div>
+    <h1 id="heroTitle">AI Product Experience Architect and AI Pipeline Strategist currently based in Austin</h1>
+    <div data-rf-hero-chat data-align="left" data-theme="light" data-compact="true" data-max-width="640px" data-placeholder="Describe the AI product experience or workflow to prototype…" data-status="Attach storyboard or UI mockup"></div>
+  </div>
+</section>
+
+<div class="dot"></div>
+
+<div class="blob-wrap reveal">
+  <svg viewBox="0 0 800 330" preserveAspectRatio="xMidYMid slice">
+    <defs><radialGradient id="g1" cx="45%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#ffe0b8"/><stop offset="50%" stop-color="#d5622f"/><stop offset="100%" stop-color="#0f5c47"/>
+    </radialGradient></defs>
+    <path fill="url(#g1)">
+      <animate attributeName="d" dur="8s" repeatCount="indefinite"
+        values="M260,60 C360,10 470,30 520,100 C580,180 560,260 470,290 C370,325 260,300 220,230 C180,160 170,105 260,60 Z;
+                M235,85 C345,15 505,45 545,120 C595,195 535,275 445,300 C355,330 245,285 205,215 C165,145 150,120 235,85 Z;
+                M270,50 C380,5 480,40 515,110 C560,195 545,265 460,295 C365,330 255,310 210,235 C175,165 165,100 270,50 Z;
+                M260,60 C360,10 470,30 520,100 C580,180 560,260 470,290 C370,325 260,300 220,230 C180,160 170,105 260,60 Z"/>
+    </path>
+  </svg>
+  <div class="orbiter"></div>
+  <div class="orbiter"></div>
+  <div class="blob-tag">Featured — Adaptive Pathways</div>
+</div>
+
+<div class="grid2">
+  <div class="card reveal" style="--i:0;background:linear-gradient(135deg,#e0663b,#1f5c4f,#0e2f28)">
+<div class="card-fade"></div><div class="card-label">Adaptive AI Workflows</div>
+  </div>
+  <div class="card reveal" style="--i:1;background:#141210">
+    <svg viewBox="0 0 200 140"><line x1="10" y1="130" x2="190" y2="20" stroke="#c65d34" stroke-width="1"/></svg>
+    <div class="mark"><div class="ring"></div></div>
+    <div class="card-fade"></div><div class="card-label">Micro-credential Studio</div>
+  </div>
+  <div class="card reveal" style="--i:2;background:linear-gradient(120deg,#2c7d6b,#a9c9a1,#e7dcc4)">
+    <div class="card-fade"></div><div class="card-label">Onboarding Playbook</div>
+  </div>
+  <div class="card reveal" style="--i:3;background:radial-gradient(circle at 60% 40%,#e0663b,#3a1710 70%)">
+    <div class="mark"><div class="ring"></div></div>
+    <div class="card-fade"></div><div class="card-label">Peer Review Toolkit</div>
+  </div>
+</div>
+
+<div class="center"><a class="btn ghost">All Projects</a></div>
+
+<div class="dot"></div>
+
+<section class="split reveal">
+  <div>
+    <div class="clients-label">Programs built for</div>
+    <ul class="clients">
+      <li>Northbridge AI Studio <span class="arrow">→</span></li>
+      <li>Vale AI Building Co. <span class="arrow">→</span></li>
+      <li>Solstice Labs <span class="arrow">→</span></li>
+      <li>Ridge &amp; Workspace <span class="arrow">→</span></li>
+      <li>Emberton Group <span class="arrow">→</span></li>
+    </ul>
+  </div>
+  <div class="bio">
+    <h2>Trained in AI Building Sciences at <span class="pill">Holloway Center</span>. Have been designing AI apps for over <span class="counter" style="font-size:26px" data-target="11">0</span>+ years.</h2>
+    <p>My interest in AI automation design started in a workspace, not a design studio, and I've carried that lens into every product since. I've partnered with universities, startups, and workplace AI automation teams to build AI apps, workspaces, and onboarding paths that people actually finish.</p>
+    <div class="bio-foot"><a class="btn ghost">Read More</a></div>
+  </div>
+</section>
+
+<div class="photo reveal">
+  <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f1e9d6"/><stop offset="100%" stop-color="#d9cfb4"/>
+    </linearGradient></defs>
+    <rect width="1200" height="420" fill="url(#sky)"/>
+    <rect x="430" y="150" width="340" height="210" rx="8" fill="#211f1a"/>
+    <rect x="452" y="172" width="296" height="166" rx="4" fill="#d5622f"/>
+    <circle cx="150" cy="330" r="72" fill="#0f5c47"/>
+    <rect x="120" y="330" width="60" height="90" fill="#463a2b"/>
+    <circle cx="1030" cy="295" r="92" fill="#1c7a5e"/>
+    <rect x="1000" y="295" width="60" height="125" fill="#463a2b"/>
+    <circle cx="900" cy="378" r="30" fill="#e7b34d"/>
+  </svg>
+  <div class="particle" style="width:8px;height:8px;top:20%;left:12%;"></div>
+  <div class="particle" style="width:5px;height:5px;top:60%;left:80%;animation-delay:1.5s;"></div>
+  <div class="particle" style="width:6px;height:6px;top:35%;left:65%;animation-delay:3s;"></div>
+</div>
+
+<section class="awards reveal">
+  <h3>Awards &amp; Recognitions</h3>
+  <table>
+    <tr style="--i:0"><td>The AI Building Guild Fellow x3</td><td class="y">2025</td></tr>
+    <tr style="--i:1"><td>CLO Symposium Spotlight x2</td><td class="y">2024</td></tr>
+<tr style="--i:2"><td>Nominee, AI Product Design Awards</td><td class="y">2023</td></tr>
+    <tr style="--i:3"><td>SaaS AI Breakthrough Finalist</td><td class="y">2023</td></tr>
+    <tr style="--i:4"><td>Adaptive AI Building Workspace Lead</td><td class="y">2022</td></tr>
+    <tr style="--i:5"><td>AI Building Guild SOTD — Personal Portfolio</td><td class="y">2021</td></tr>
+  </table>
+</section>
+
+<footer class="reveal">
+  <div class="foot-blob"></div>
+  <div class="foot-ring"></div>
+  <div class="avail"><span class="avail-dot"></span> Open to two new workspace projects this quarter</div>
+  <div class="foot-grid">
+    <div class="foot-cta">
+      <h2>Have an idea<br>worth teaching?</h2>
+      <span class="underline"></span>
+      <p>From a rough concept to a finished AI product path — happy to think it through with you, no pitch deck required.</p>
+      <a class="start-btn" id="magbtn">Start a conversation <span class="go">↗</span></a>
+    </div>
+    <div class="foot-side">
+      <div class="foot-loc">
+        <b>Owen Marsh</b>
+        <span>Austin, USA — 30.2672° N, 97.7431° W</span>
+      </div>
+      <div class="foot-social-list">
+        <a>LinkedIn <span class="arrow">↗</span></a>
+        <a>GitHub <span class="arrow">↗</span></a>
+        <a>Newsletter <span class="arrow">↗</span></a>
+        <a>YouTube <span class="arrow">↗</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-legal">
+    <span>© 2024–2026 Owen Marsh. All rights reserved.</span>
+    <span>Terms of Use &nbsp;·&nbsp; License</span>
+  </div>
+</footer>
+
+</div>
+<script>
+try{
+  // cursor glow
+  var glow=document.getElementById('glow');
+  window.addEventListener('mousemove',function(e){
+    glow.style.left=e.clientX+'px'; glow.style.top=e.clientY+'px';
+  });
+
+  // nav magnetic pill
+  var nav=document.getElementById('navlinks'), pill=document.getElementById('navpill'),
+      links=nav.querySelectorAll('a');
+  function movePill(el){
+    pill.style.width=el.offsetWidth+'px';
+    pill.style.transform='translateX('+el.offsetLeft+'px)';
+  }
+  var active=nav.querySelector('a.on');
+  movePill(active);
+  links.forEach(function(l){
+    l.addEventListener('mouseenter',function(){ movePill(l); });
+  });
+  nav.addEventListener('mouseleave',function(){ movePill(active); });
+
+  // marquee content
+var words=['ADAPTIVE WORKFLOWS','TENANT DESIGN','ONBOARDING SYSTEMS','AI ORCHESTRATION','RUN RELIABILITY'];
+  var track=document.getElementById('mtrack');
+  for(var r=0;r<2;r++){ words.forEach(function(w){ var s=document.createElement('span'); s.textContent=w+' •'; track.appendChild(s); }); }
+
+  // split hero heading into words
+  var ht=document.getElementById('heroTitle');
+  ht.innerHTML=ht.textContent.split(' ').map(function(w,i){
+    return '<span class="word" style="transition-delay:'+(i*45)+'ms">'+w+'&nbsp;</span>';
+  }).join('');
+
+  // counters
+  function animateCounter(el){
+    var target=parseInt(el.getAttribute('data-target'),10), cur=0;
+    var step=Math.max(1,Math.round(target/30));
+    var t=setInterval(function(){
+      cur+=step; if(cur>=target){ cur=target; clearInterval(t); }
+      el.textContent=cur;
+    },40);
+  }
+
+  // reveal + word + counter observer
+  var els=document.querySelectorAll('.reveal');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        e.target.querySelectorAll('.word').forEach(function(w){ w.classList.add('in'); });
+        e.target.querySelectorAll('.counter').forEach(function(c){ animateCounter(c); });
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.15});
+  els.forEach(function(el){ io.observe(el); });
+
+  // card tilt
+  document.querySelectorAll('.card').forEach(function(card){
+    card.addEventListener('mousemove',function(e){
+      var r=card.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-0.5, y=(e.clientY-r.top)/r.height-0.5;
+      card.style.transform='rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) scale(1.02)';
+    });
+    card.addEventListener('mouseleave',function(){ card.style.transform='rotateY(0) rotateX(0) scale(1)'; });
+  });
+
+  // magnetic button
+  var mb=document.getElementById('magbtn');
+  mb.addEventListener('mousemove',function(e){
+    var r=mb.getBoundingClientRect();
+    var x=e.clientX-(r.left+r.width/2), y=e.clientY-(r.top+r.height/2);
+    mb.style.transform='translate('+(x*0.25)+'px,'+(y*0.35)+'px)';
+  });
+  mb.addEventListener('mouseleave',function(){ mb.style.transform='translate(0,0)'; });
+}catch(e){
+  document.querySelectorAll('.reveal,.word').forEach(function(el){el.classList.add('in');});
+}
+</script>
+<script src="/template-hero-chat.js" defer></script>
+</body>
+</html>

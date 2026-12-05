@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Vantrel — AI Products, Made With Restraint</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap">
+<style>
+:root{--bg:#070b16;--bg2:#0d1324;--ink:#f1ece2;--mut:#8d93a6;--gold:#c8a96a;--line:#ffffff1c;--e:cubic-bezier(.16,1,.3,1);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#0b1020}}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:300 15px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+#load{position:fixed;inset:0;z-index:100;background:var(--bg2);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;transition:transform 1.1s var(--e) .2s}
+#load.go{transform:translateY(-101%)}#load h2{font-size:clamp(48px,10vw,110px)}#load span{color:var(--gold);font-size:13px;letter-spacing:.3em}
+#bar{position:fixed;top:0;left:0;height:2px;background:var(--gold);width:0;z-index:60}
+#cur,#ring{position:fixed;left:0;top:0;z-index:70;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%)}
+#cur{width:6px;height:6px;background:var(--gold)}#ring{width:38px;height:38px;border:1px solid var(--gold);transition:width .3s var(--e),height .3s var(--e),background .3s}
+#ring.h{width:72px;height:72px;background:#c8a96a26}
+@media(hover:none){#cur,#ring{display:none}}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,56px);mix-blend-mode:difference}
+.logo{font:600 28px "Cormorant Garamond",serif}.links{display:flex;gap:34px;font-size:12px;letter-spacing:.14em}
+.links a{position:relative}.links a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--e)}.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:12px 26px;border-radius:99px;font-size:12px;letter-spacing:.14em;position:relative;overflow:hidden;transition:color .5s var(--e)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--gold);transform:translateY(101%);transition:transform .5s var(--e);z-index:-1;border-radius:99px}.btn:hover{color:#0b1020}.btn:hover::before{transform:none}
+.wrap{padding:0 clamp(20px,4vw,56px)}
+.hero{min-height:100vh;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:84px clamp(20px,4vw,56px) 28px;overflow:hidden}
+#orb{position:absolute;right:-6%;top:4%;width:min(78vw,860px);height:min(78vw,860px);opacity:.95}
+.hero .meta{margin-bottom:auto;padding-bottom:18px;font-size:12px;color:var(--mut);letter-spacing:.08em;line-height:1.85;position:relative;z-index:2}
+.hero h1{font-size:clamp(44px,min(9.5vw,12.5vh),140px);line-height:.95;position:relative;z-index:2}
+.hero h1 i{color:var(--gold)}
+.ln{display:block;overflow:hidden;padding:.05em 0 .2em;margin-bottom:-.12em}.ch{display:inline-block;transform:translateY(110%) rotate(6deg);transition:transform 1.2s var(--e)}
+.ready .ch{transform:none}
+.hero .foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:20px;gap:24px;flex-wrap:wrap;position:relative;z-index:2}
+.hero .foot p{max-width:340px;color:var(--mut)}
+.scroll{display:flex;gap:12px;align-items:center;font-size:11px;letter-spacing:.2em;color:var(--mut)}.scroll i{width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:dr 2s infinite}
+@keyframes dr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.mqbig{overflow:hidden;border-block:1px solid var(--line);padding:26px 0}.mqbig .track{display:flex;gap:60px;width:max-content;animation:m 38s linear infinite;font:italic 400 clamp(36px,6vw,84px) "Cormorant Garamond",serif;color:transparent;-webkit-text-stroke:1px #c8a96a99;white-space:nowrap}
+.mqbig span:nth-child(even){color:var(--ink);-webkit-text-stroke:0}
+@keyframes m{to{transform:translateX(-50%)}}
+.statement{padding:clamp(90px,16vw,220px) clamp(20px,10vw,180px);font:400 clamp(28px,4.6vw,66px)/1.18 "Cormorant Garamond",serif;text-align:center}
+.w{display:inline-block;opacity:.16;transition:opacity .6s}.w.on{opacity:1}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
+h2{font-size:clamp(46px,8vw,120px);line-height:.95}.head p{max-width:360px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:70px 28px;padding-bottom:140px}
+.p{grid-column:span 6;display:block}.p.a{grid-column:span 7}.p.b{grid-column:span 5;margin-top:120px}.p.c{grid-column:span 5}.p.d{grid-column:span 7;margin-top:-60px}
+.im{overflow:hidden;border-radius:4px;aspect-ratio:4/3;clip-path:inset(0 0 100% 0);transition:clip-path 1.4s var(--e)}.p.on .im{clip-path:inset(0)}
+.im svg{width:100%;height:118%;display:block;transition:transform 1.2s var(--e);will-change:transform}
+.p:hover .im svg{scale:1.07}
+.t{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;font:500 30px "Cormorant Garamond",serif}.t em{font:300 12px Inter;color:var(--mut);letter-spacing:.14em;font-style:normal}
+.p small{color:var(--mut);font-size:13px}
+.row{display:grid;grid-template-columns:70px 1.5fr 1fr 1.2fr;gap:24px;padding:44px 0;border-top:1px solid var(--line);position:relative;align-items:center;transition:padding .6s var(--e)}
+.row::after{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .9s var(--e)}.row:hover::after{transform:scaleX(1)}.row:hover{padding-left:24px}
+.row span{color:var(--gold);font:italic 26px "Cormorant Garamond",serif}.row h3{font-size:clamp(34px,5vw,72px);line-height:1}
+.row ul{list-style:none;color:var(--mut);font-size:13px;line-height:2}.row p{color:var(--mut);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.stat{padding:44px 24px 44px 0;border-right:1px solid var(--line)}.stat+.stat{padding-left:28px}.stat:last-child{border:0}
+.stat b{display:block;font:500 clamp(54px,7vw,104px)/1 "Cormorant Garamond",serif;color:var(--gold)}.stat span{color:var(--mut);font-size:13px}
+.mq{overflow:hidden;margin:0 calc(-1*clamp(20px,4vw,56px))}.mq .track{display:flex;gap:22px;width:max-content;animation:m 55s linear infinite}.mq:hover .track{animation-play-state:paused}
+.q{width:400px;border:1px solid var(--line);border-radius:6px;padding:34px;display:flex;flex-direction:column;justify-content:space-between;gap:36px;background:linear-gradient(160deg,#ffffff0a,transparent);transition:border-color .5s,transform .6s var(--e)}
+.q:hover{border-color:var(--gold);transform:translateY(-8px)}.q p{font:400 23px/1.3 "Cormorant Garamond",serif}
+.who{display:flex;gap:12px;align-items:center;font-size:12px}.who i{width:38px;height:38px;border-radius:50%;background:conic-gradient(from 90deg,var(--gold),#22335f,var(--gold))}.who span{display:block;color:var(--mut)}
+.art2{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.ar .im{aspect-ratio:3/2;clip-path:none}.ar h3{font-size:30px;line-height:1.1;margin:18px 0 6px}.ar small{color:var(--mut);font-size:12px;letter-spacing:.12em}
+.ar{transition:transform .6s var(--e)}.ar:hover{transform:translateY(-10px)}
+footer{padding:150px clamp(20px,4vw,56px) 40px;text-align:center;position:relative;overflow:hidden}
+footer h2{font-size:clamp(54px,11vw,180px);margin-bottom:46px}footer h2 i{color:var(--gold)}
+.f{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:120px;font-size:12px;color:var(--mut);border-top:1px solid var(--line);padding-top:24px;letter-spacing:.08em}
+.rv{opacity:0;transform:translateY(60px);filter:blur(10px);transition:all 1.2s var(--e)}.rv.on{opacity:1;transform:none;filter:none}
+section{padding-bottom:140px}
+@media(max-width:860px){.links{display:none}.p,.p.a,.p.b,.p.c,.p.d{grid-column:span 12;margin-top:0}.row{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.art2{grid-template-columns:1fr}.q{width:290px}#orb{right:-30%;top:8%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ch,.rv{transform:none;opacity:1;filter:none}.im{clip-path:none}.w{opacity:1}}
+</style></head><body>
+<div id="load"><h2 class="serif">Vantrel</h2><span id="pc">000</span></div><div id="bar"></div><div id="cur"></div><div id="ring"></div>
+<nav><a class="logo" href="#top">Vantrel</a><div class="links"><a href="#top">HOME</a><a href="#about">ABOUT</a><a href="#work">WORK</a><a href="#services">SERVICES</a><a href="#notes">NOTES</a></div><a class="btn mag" href="#contact">Contact</a></nav>
+<header class="hero" id="top"><canvas id="orb"></canvas>
+<div class="meta">Bluesky · Mastodon · Behance<br>+ Product strategy<br>+ Interface design<br>+ Engineering</div>
+<h1 id="h1"><span class="ln">AI Building,</span><span class="ln"><i>crafted</i> with</span><span class="ln">restraint.</span></h1>
+<div class="foot"><p>An independent studio designing and building thoughtful AI products for how teams truly operate.</p><div class="scroll"><i></i>SCROLL</div></div>
+<div data-rf-hero-chat data-align="left" data-theme="dark" data-compact="true" data-max-width="620px" data-placeholder="Describe the calm, high-precision AI product experience to build…" data-status="Attach design brief or UI mockup" style="position:relative;z-index:2;margin-top:24px"></div>
+</header>
+<div class="mqbig"><div class="track" id="mb"></div></div>
+<section id="about"><p class="statement" id="st">We are a small atelier of designers and engineers making calm, precise software for curious minds. Eight years, forty launches, and not a single wasted pixel.</p></section>
+<section id="work" class="wrap"><div class="head rv"><h2>Selected<br>work</h2><p>A handful of recent collaborations, chosen for craft over volume.</p></div><div class="grid" id="grid"></div></section>
+<section id="services" class="wrap"><div class="head rv"><h2>Our<br>practice</h2><p>Three disciplines, one senior team, every engagement scoped around a single outcome.</p></div>
+<a class="row rv"><span>i.</span><h3>Product Design</h3><ul><li>Research sprints</li><li>Prototyping</li><li>Design systems</li></ul><p>We shape ambiguous ideas into tested, beautiful interfaces before engineering begins.</p></a>
+<a class="row rv"><span>ii.</span><h3>Engineering</h3><ul><li>Web platforms</li><li>Data pipelines</li><li>Integrations</li></ul><p>Fast, accessible builds that remain a pleasure to maintain long after handover.</p></a>
+<a class="row rv"><span>iii.</span><h3>Advisory</h3><ul><li>Positioning</li><li>Lifecycle messaging</li><li>Experiments</li></ul><p>Considered guidance so the right people discover, try and stay with your product.</p></a></section>
+<section class="wrap"><div class="head rv"><h2>Why partners<br>stay</h2><p>Senior hands on every project, decisions in days rather than quarters.</p></div>
+<div class="stats"><div class="stat rv"><b data-n="38">0</b><span>products shipped</span></div><div class="stat rv"><b data-n="12" data-s=" wk">0</b><span>typical first release</span></div><div class="stat rv"><b data-n="91" data-s="%">0</b><span>partners who return</span></div><div class="stat rv"><b data-n="9">0</b><span>industry awards</span></div></div></section>
+<section class="wrap"><div class="head rv"><h2>In their<br>words</h2><p>Notes from teams we have built alongside.</p></div><div class="mq"><div class="track" id="track"></div></div></section>
+<section id="notes" class="wrap"><div class="head rv"><h2>Field<br>notes</h2><p>Short essays on craft, systems and shipping.</p></div><div class="art2" id="arts"></div></section>
+<footer id="contact"><h2 class="rv">Let us build<br>something <i>lasting.</i></h2><a class="btn mag rv" href="mailto:hello@vantrel.studio">hello@vantrel.studio</a><div class="f"><span>© 2026 VANTREL</span><span>BLUESKY · MASTODON · BEHANCE</span></div></footer>
+<script>
+const $=s=>document.querySelector(s);
+// generative art
+const pals=[["#0c1a3a","#c8a96a","#3b5bdb"],["#14100b","#e2c48a","#8a5a2b"],["#062a2a","#7fd6c2","#c8a96a"],["#1a0c2e","#b79cff","#c8a96a"],["#0b1f14","#9ad08a","#e2c48a"],["#2a0f14","#e58a7a","#c8a96a"]];
+const art=i=>{const[a,b,c]=pals[i%6];let r="";for(let k=0;k<14;k++)r+=`<circle cx="${200+Math.cos(k*.45+i)*60}" cy="${150+Math.sin(k*.45+i)*30}" r="${18+k*7}" fill="none" stroke="${k%3?b:c}" stroke-opacity="${.75-k*.04}" stroke-width=".9"/>`;
+return`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="g${i}" cx="60%" cy="35%"><stop offset="0" stop-color="${c}" stop-opacity=".55"/><stop offset="1" stop-color="${a}"/></radialGradient></defs><rect width="400" height="300" fill="url(#g${i})"/>${r}<circle cx="${140+i*24}" cy="90" r="20" fill="${b}"/></svg>`};
+const P=[["Fieldnote","Mobile app","2026","a"],["Halcyon Loop","Brand system","2026","b"],["Ostara","Analytics dashboard","2025","c"],["Brightwell","Marketing site","2025","d"]];
+grid.innerHTML=P.map((p,i)=>`<a class="p ${p[3]}"><div class="im">${art(i)}</div><div class="t"><span>${p[0]}</span><em>${p[2]}</em></div><small>${p[1]}</small></a>`).join("");
+mb.innerHTML=[...Array(2)].map(()=>["Design","Engineering","Strategy","Craft","Research"].map(x=>`<span>${x}</span>`).join("")).join("").repeat(2);
+const Q=[["They shipped in eleven weeks what we had scoped for a year, and the handover was immaculate.","Rana Okafor","Head of Product, Loomwell"],["Rare to find a team that pushes back thoughtfully and still lands every date.","Mateo Silva","Founder, Petrel"],["Completion rates climbed within a month. Calm, clear and quietly effective.","Ingrid Holm","COO, Northbeam"],["Honest estimates, tireless craft and interfaces we are proud to put our name on.","Daniel Reyes","CTO, Aster Works"]];
+track.innerHTML=[...Q,...Q].map(q=>`<div class="q"><p>“${q[0]}”</p><div class="who"><i></i><div><b>${q[1]}</b><span>${q[2]}</span></div></div></div>`).join("");
+arts.innerHTML=[["Why onboarding fails in week two","6 MIN READ"],["Designing for the tired brain","4 MIN READ"],["On shipping every Friday","5 MIN READ"]].map((a,i)=>`<a class="ar rv"><div class="im" style="clip-path:none">${art(i+3)}</div><h3>${a[0]}</h3><small>${a[1]}</small></a>`).join("");
+// split hero letters
+document.querySelectorAll("#h1 .ln").forEach((l,li)=>{let n=0;const w=(el)=>{[...el.childNodes].forEach(nd=>{if(nd.nodeType==3){const f=document.createDocumentFragment();[...nd.textContent].forEach(c=>{const s=document.createElement("span");s.className="ch";s.textContent=c==" "?"\u00a0":c;s.style.transitionDelay=(li*.15+n++*.035)+"s";f.append(s)});nd.replaceWith(f)}else w(nd)})};w(l)});
+// statement words
+st.innerHTML=st.textContent.split(" ").map(w=>`<span class="w">${w}</span>`).join(" ");
+// loader
+let n=0;const iv=setInterval(()=>{n=Math.min(100,n+Math.ceil(Math.random()*9));pc.textContent=String(n).padStart(3,"0");if(n>=100){clearInterval(iv);setTimeout(()=>{load.classList.add("go");document.body.classList.add("ready")},250)}},40);
+// reveal
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("on");if(x.target.dataset.n)cnt(x.target);io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll(".rv,.p").forEach(el=>io.observe(el));
+document.querySelectorAll("[data-n]").forEach(el=>io.observe(el));
+function cnt(el){const t=+el.dataset.n,s=el.dataset.s||"";let s0=performance.now();(function f(now){const p=Math.min(1,(now-s0)/1800),e=1-Math.pow(1-p,4);el.textContent=Math.round(t*e)+s;if(p<1)requestAnimationFrame(f)})(s0)}
+// scroll: progress, statement words, parallax
+const ws=[...document.querySelectorAll(".w")];
+function sc(){const h=document.documentElement,y=scrollY;bar.style.width=y/(h.scrollHeight-innerHeight)*100+"%";
+const r=st.getBoundingClientRect(),pr=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.3)));ws.forEach((w,i)=>w.classList.toggle("on",i/ws.length<pr));
+document.querySelectorAll(".p .im svg").forEach(s=>{const b=s.parentElement.getBoundingClientRect();s.style.transform=`translateY(${-(b.top+b.height/2-innerHeight/2)*.06-8}%)`})}
+addEventListener("scroll",sc,{passive:true});sc();
+// cursor + magnetic
+let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+"px";cur.style.top=my+"px"});
+(function l(){rx+=(mx-rx)*.15;ry+=(my-ry)*.15;ring.style.left=rx+"px";ring.style.top=ry+"px";requestAnimationFrame(l)})();
+document.querySelectorAll("a").forEach(a=>{a.addEventListener("mouseenter",()=>ring.classList.add("h"));a.addEventListener("mouseleave",()=>ring.classList.remove("h"))});
+document.querySelectorAll(".mag").forEach(b=>{b.addEventListener("mousemove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.3}px,${(e.clientY-r.top-r.height/2)*.4}px)`});b.addEventListener("mouseleave",()=>b.style.transform="")});
+// orb
+const cv=orb,cx=cv.getContext("2d");let W,H,t=0,tx=0,ty=0;
+function rs(){const d=devicePixelRatio||1;W=cv.width=cv.clientWidth*d;H=cv.height=cv.clientHeight*d}rs();addEventListener("resize",rs);
+addEventListener("mousemove",e=>{tx=(e.clientX/innerWidth-.5)*1.2;ty=(e.clientY/innerHeight-.5)*1.2});
+let ox=0,oy=0;
+function orbit(R,N,col,al,rot){for(let k=0;k<N;k++){const a=k*Math.PI/N+rot;cx.beginPath();for(let j=0;j<=64;j++){const th=j/64*Math.PI*2;let x=Math.cos(th)*Math.cos(a),y=Math.sin(th),z=Math.cos(th)*Math.sin(a);const c=Math.cos(.5+oy),s=Math.sin(.5+oy);const y2=y*c-z*s,z2=y*s+z*c;const px=W/2+x*R*(1+z2*.04),py=H/2+y2*R;j?cx.lineTo(px,py):cx.moveTo(px,py)}cx.strokeStyle=col;cx.globalAlpha=al;cx.lineWidth=1;cx.stroke()}}
+(function d(){t+=.004;ox+=(tx-ox)*.04;oy+=(ty-oy)*.04;cx.clearRect(0,0,W,H);orbit(W*.42,30,"#c8a96a",.5,t+ox);orbit(W*.26,20,"#6d8bff",.45,-t*1.4+ox);cx.globalAlpha=1;const g=cx.createRadialGradient(W/2,H/2,0,W/2,H/2,W*.16);g.addColorStop(0,"#c8a96a55");g.addColorStop(1,"transparent");cx.fillStyle=g;cx.fillRect(0,0,W,H);requestAnimationFrame(d)})();
+</script><script src="/template-hero-chat.js" defer></script></body></html>

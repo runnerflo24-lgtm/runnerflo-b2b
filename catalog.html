@@ -582,6 +582,7 @@ button { cursor: pointer; }
 .lv3-chip.on { background: var(--brand); color: #fff; }
 
 /* PRODUCT FEED SECTION */
+#feedSection { scroll-margin-top: 132px; }
 .feed-head {
   display: flex;
   align-items: center;
@@ -589,9 +590,54 @@ button { cursor: pointer; }
   gap: 12px;
   flex-wrap: wrap;
 }
-.feed-title-grp { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.feed-title-grp { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .feed-title { font-size: 18px; font-weight: 800; color: var(--ink); letter-spacing: -.015em; }
-.pmeta { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.pmeta { font-size: 12.5px; font-weight: 600; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+.pmeta-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--brand); animation: pulseDot 1s ease-in-out infinite; display: inline-block; }
+@keyframes pulseDot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(.75); } }
+.btn-reset-filter {
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  display: none;
+  align-items: center;
+  gap: 5px;
+}
+.btn-reset-filter.show { display: inline-flex; }
+.btn-reset-filter:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
+
+/* SKELETON LOADING CARDS */
+.skel-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.skel-box {
+  width: 100%;
+  aspect-ratio: 1;
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: skelShimmer 1.25s infinite linear;
+}
+.skel-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.skel-line {
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: skelShimmer 1.25s infinite linear;
+}
+.skel-line.sm { width: 48%; height: 10px; }
+.skel-line.lg { width: 86%; height: 14px; }
+.skel-line.btn { width: 100%; height: 34px; border-radius: 9px; margin-top: 6px; }
+@keyframes skelShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
 /* DENSE E-COMMERCE GRID */
 .grid {
@@ -1160,9 +1206,10 @@ button { cursor: pointer; }
     </div>
     <nav class="steps-pill" aria-label="Tahapan Pembuatan Toko">
       <div class="step-item on">1. Pilih Barang</div>
-      <a class="step-item" href="ui-select.html">2. Pilih UI/UX Toko</a>
-      <a class="step-item" href="ai-select.html">3. Pilih Asisten AI</a>
-      <a class="step-item" href="invite.html">4. Aktivasi Toko</a>
+      <a class="step-item" href="ui-select.html">2. UI/UX Toko</a>
+      <a class="step-item" href="ai-select.html">3. Asisten AI</a>
+      <a class="step-item" href="flow-engine.html">4. UI/UX Landing &amp; Chat AI</a>
+      <a class="step-item" href="invite.html">5. Aktivasi Toko</a>
     </nav>
   </div>
 </div>
@@ -1217,7 +1264,7 @@ button { cursor: pointer; }
   <!-- MARKETPLACE BENTO SHOWCASE (DESKTOP 3-COL / MOBILE COMPACT) -->
   <section class="bento" aria-label="Sorotan Etalase Ekspor">
     <div class="bento-col">
-      <button type="button" class="bento-card bento-mint bento-split" onclick="selectByKeyword('bag')">
+      <button type="button" class="bento-card bento-mint bento-split" onclick="selectByKeyword('bag', 'Tas, Dompet & Fashion')">
         <div class="bento-copy">
           <span class="bc-tag">Permintaan Tinggi</span>
           <div class="bc-title">Tas, Dompet &amp; Fashion</div>
@@ -1227,7 +1274,7 @@ button { cursor: pointer; }
           <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=220&q=80" alt="Tas & Fashion">
         </div>
       </button>
-      <button type="button" class="bento-card bento-amber bento-split" onclick="selectByNameMatch(/electronics|phone/i)">
+      <button type="button" class="bento-card bento-amber bento-split" onclick="selectByNameMatch(/electronics|phone/i, 'smart watch', 'Elektronik & Smart Watch')">
         <div class="bento-copy">
           <span class="bc-tag">Favorit Ekspor</span>
           <div class="bc-title">Elektronik &amp; Smart Watch</div>
@@ -1250,13 +1297,13 @@ button { cursor: pointer; }
           Jelajahi 578 Kategori &rarr;
         </button>
         <button type="button" class="hero-btn-ghost" onclick="selectCategoryKey('fashion_tas')">
-          Fashion &amp; Tas Populer
+          Fashion &amp; Tas Populer &darr;
         </button>
       </div>
     </div>
 
     <div class="bento-col">
-      <button type="button" class="bento-card bento-sky bento-split" onclick="selectByNameMatch(/home|garden|furniture/i)">
+      <button type="button" class="bento-card bento-sky bento-split" onclick="selectByNameMatch(/home|garden|furniture/i, 'home decor', 'Rumah Tangga & Dekorasi')">
         <div class="bento-copy">
           <span class="bc-tag">Kategori Rumah</span>
           <div class="bc-title">Rumah Tangga &amp; Dekorasi</div>
@@ -1309,12 +1356,15 @@ button { cursor: pointer; }
   </section>
 
   <!-- PRODUCT FEED -->
-  <section aria-label="Daftar Barang Katalog">
+  <section aria-label="Daftar Barang Katalog" id="feedSection">
     <div class="feed-head" style="margin-bottom:12px">
       <div class="feed-title-grp">
         <h2 class="feed-title" id="catTitle">Semua Barang Ekspor</h2>
         <span class="pmeta" id="pmeta">Memuat produk...</span>
       </div>
+      <button type="button" class="btn-reset-filter" id="btnResetFilter" onclick="selectCategoryKey('all')">
+        &#8635; Reset ke Semua Barang
+      </button>
     </div>
 
     <div class="grid" id="grid">
@@ -1351,7 +1401,7 @@ button { cursor: pointer; }
       </div>
     </div>
     <button type="button" class="btn-save" id="btnSave" onclick="openModal()" disabled>
-      NEXT: SIMPAN &amp; PILIH AI &rarr;
+      NEXT: SIMPAN &amp; PILIH UI/UX TOKO &rarr;
     </button>
   </div>
 </footer>
@@ -1421,6 +1471,7 @@ button { cursor: pointer; }
   let megaFocusedIdx = -1; // -1 = Tampilkan Semua / Populer, >=0 = index di cjCategories
 
   let activeQuery = '';
+  let fallbackQuery = '';
   let activeLv2 = '';
   let activeLv3 = '';
   let currentPage = 1;
@@ -1429,6 +1480,43 @@ button { cursor: pointer; }
   let hasMore = true;
   let fetchToken = 0;
   let bgTimer = null;
+  let categoriesPromise = null;
+
+  function scrollToFeed() {
+    const target = document.getElementById('feedSection');
+    if (!target) return;
+    const hdr = document.querySelector('.header-sticky');
+    const offset = (hdr ? hdr.getBoundingClientRect().height : 112) + 14;
+    const top = window.scrollY + target.getBoundingClientRect().top - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  }
+
+  function renderSkeletonGrid() {
+    const grid = document.getElementById('grid');
+    if (!grid) return;
+    let html = '';
+    for (let i = 0; i < 8; i++) {
+      html += `
+        <div class="skel-card" aria-hidden="true">
+          <div class="skel-box"></div>
+          <div class="skel-body">
+            <div class="skel-line sm"></div>
+            <div class="skel-line lg"></div>
+            <div class="skel-line"></div>
+            <div class="skel-line btn"></div>
+          </div>
+        </div>
+      `;
+    }
+    grid.innerHTML = html;
+  }
+
+  function updateResetButton() {
+    const btn = document.getElementById('btnResetFilter');
+    if (!btn) return;
+    const isFiltered = Boolean(activeQuery || activeLv2 || activeLv3 || (activeCatKey && activeCatKey !== 'all'));
+    btn.classList.toggle('show', isFiltered);
+  }
 
   // Store code
   let rawTenant = localStorage.getItem('runnerflo_tenant_id');
@@ -1682,21 +1770,41 @@ button { cursor: pointer; }
     );
   };
 
-  window.selectCategoryKey = function(key) {
+  window.selectCategoryKey = async function(key, opts) {
+    const noScroll = opts && opts.noScroll;
     activeCatKey = key;
     activeLv2GroupId = '';
     activeLv3ChildId = '';
     activeLv1Idx = -1;
+    activeQuery = '';
+    fallbackQuery = '';
+    const searchEl = document.getElementById('searchInput');
+    if (searchEl) {
+      searchEl.value = '';
+      toggleSearchClear();
+    }
+
+    if (key !== 'all' && !cjCategories.length && categoriesPromise) {
+      document.getElementById('catTitle').textContent = key === 'fashion_tas' ? 'Fashion, Sepatu & Tas' : 'Memuat Kategori...';
+      updateResetButton();
+      renderSkeletonGrid();
+      if (!noScroll) scrollToFeed();
+      try { await categoriesPromise; } catch (e) {}
+    }
 
     if (key === 'all') {
       activeLv2 = '';
       activeLv3 = '';
-      document.getElementById('catTitle').textContent = activeQuery ? ('Hasil Pencarian: "' + activeQuery + '"') : 'Semua Barang Ekspor';
+      document.getElementById('catTitle').textContent = 'Semua Barang Ekspor';
     } else if (key === 'fashion_tas') {
+      fallbackQuery = 'bag';
       const fashionGroup = cjCategories.filter(c => /cloth|bag|shoe|apparel|fashion/i.test(c.name));
       fashionGroup.sort((a, b) => (/bag|shoe/i.test(b.name) ? 1 : 0) - (/bag|shoe/i.test(a.name) ? 1 : 0));
       activeLv2 = interleaveIds(fashionGroup.map(c => c.lv2Ids || []), 20).join(',');
       activeLv3 = interleaveIds(fashionGroup.map(c => c.lv3Ids || []), 30).join(',');
+      if (!activeLv2 && !activeLv3) {
+        activeQuery = 'bag';
+      }
       document.getElementById('catTitle').textContent = 'Fashion, Sepatu & Tas';
     } else if (key.startsWith('lv1_')) {
       const idx = parseInt(key.replace('lv1_', ''), 10);
@@ -1705,10 +1813,18 @@ button { cursor: pointer; }
         activeLv1Idx = idx;
         activeLv2 = (c.lv2Ids || []).slice(0, 20).join(',');
         activeLv3 = (c.lv3Ids || []).slice(0, 30).join(',');
+        fallbackQuery = (c.name || '').split(/[&,]/)[0].trim();
         document.getElementById('catTitle').textContent = getMetaForLv1(c.name).label;
+      } else {
+        activeCatKey = 'all';
+        activeLv2 = '';
+        activeLv3 = '';
+        document.getElementById('catTitle').textContent = 'Semua Barang Ekspor';
       }
     }
+    updateResetButton();
     renderCategoryUI();
+    if (!noScroll) scrollToFeed();
     resetAndLoad();
   };
 
@@ -1716,6 +1832,13 @@ button { cursor: pointer; }
     if (catIdx >= 0 && cjCategories[catIdx]) {
       activeLv1Idx = catIdx;
       activeCatKey = 'lv1_' + catIdx;
+    }
+    activeQuery = '';
+    fallbackQuery = '';
+    const searchEl = document.getElementById('searchInput');
+    if (searchEl) {
+      searchEl.value = '';
+      toggleSearchClear();
     }
     activeLv2GroupId = lv2Id;
     activeLv3ChildId = '';
@@ -1726,9 +1849,12 @@ button { cursor: pointer; }
     }
     activeLv2 = lv2Id;
     activeLv3 = targetSg && targetSg.children ? targetSg.children.map(c => c.id).slice(0, 30).join(',') : '';
+    fallbackQuery = targetSg ? targetSg.name.split(/[&,]/)[0].trim() : '';
     document.getElementById('catTitle').textContent = targetSg ? targetSg.name : 'Sub-Kategori Terpilih';
 
+    updateResetButton();
     renderCategoryUI();
+    scrollToFeed();
     resetAndLoad();
   };
 
@@ -1737,26 +1863,48 @@ button { cursor: pointer; }
       activeLv1Idx = catIdx;
       activeCatKey = 'lv1_' + catIdx;
     }
+    activeQuery = '';
+    fallbackQuery = (lv3Name || '').split(/[&,]/)[0].trim();
+    const searchEl = document.getElementById('searchInput');
+    if (searchEl) {
+      searchEl.value = '';
+      toggleSearchClear();
+    }
     activeLv2GroupId = parentLv2Id || activeLv2GroupId;
     activeLv3ChildId = lv3Id;
     activeLv2 = '';
     activeLv3 = lv3Id;
     document.getElementById('catTitle').textContent = lv3Name || 'Kategori Terpilih';
     closeMegaMenu();
+    updateResetButton();
     renderCategoryUI();
+    scrollToFeed();
     resetAndLoad();
   };
 
-  window.selectByNameMatch = function(regex) {
+  window.selectByNameMatch = async function(regex, fallbackKw, label) {
+    if (label) document.getElementById('catTitle').textContent = label;
+    renderSkeletonGrid();
+    if (!cjCategories.length && categoriesPromise) {
+      try { await categoriesPromise; } catch (e) {}
+    }
     const idx = cjCategories.findIndex(c => regex.test(c.name));
-    if (idx >= 0) selectCategoryKey('lv1_' + idx);
-    else selectCategoryKey('all');
+    if (idx >= 0) {
+      selectCategoryKey('lv1_' + idx);
+    } else if (fallbackKw) {
+      selectByKeyword(fallbackKw, label);
+    } else {
+      selectCategoryKey('all');
+    }
   };
 
-  window.selectByKeyword = function(kw) {
-    document.getElementById('searchInput').value = kw;
-    toggleSearchClear();
-    doSearch();
+  window.selectByKeyword = function(kw, label) {
+    const searchEl = document.getElementById('searchInput');
+    if (searchEl) {
+      searchEl.value = kw;
+      toggleSearchClear();
+    }
+    doSearch(null, label);
   };
 
   // ===== MEGA MENU MODAL LOGIC =====
@@ -1895,7 +2043,11 @@ button { cursor: pointer; }
     currentPage = 1;
     totalRemote = 0;
     hasMore = true;
-    document.getElementById('grid').innerHTML = '<div class="state-box">Menghubungkan ke gudang &amp; menarik daftar barang...</div>';
+    const pmeta = document.getElementById('pmeta');
+    if (pmeta) {
+      pmeta.innerHTML = '<span class="pmeta-dot"></span> Menarik barang dari gudang global...';
+    }
+    renderSkeletonGrid();
     document.getElementById('loadMoreWrap').style.display = 'none';
     fetchPage(1, fetchToken, true);
   }
@@ -1915,10 +2067,19 @@ button { cursor: pointer; }
       if (activeLv3) params.set('lv3', activeLv3);
       if (activeLv3 && activeLv3.split(',').length === 1) params.set('categoryId', activeLv3);
 
-      const d = await fetchJsonRetry('/api/cj?' + params.toString(), 2);
+      let d = await fetchJsonRetry('/api/cj?' + params.toString(), 2);
       if (tokenId !== fetchToken) return;
 
-      const incoming = (d && d.ok && Array.isArray(d.products)) ? d.products : [];
+      let incoming = (d && d.ok && Array.isArray(d.products)) ? d.products : [];
+
+      // If strict category ID lookup returned 0 on page 1 and we have a safe keyword fallback, retry cleanly
+      if (page === 1 && incoming.length === 0 && !activeQuery && fallbackQuery) {
+        const fbParams = new URLSearchParams({ page: '1', size: '80', q: fallbackQuery });
+        d = await fetchJsonRetry('/api/cj?' + fbParams.toString(), 1);
+        if (tokenId !== fetchToken) return;
+        incoming = (d && d.ok && Array.isArray(d.products)) ? d.products : [];
+      }
+
       const isMultiSub = d && d.endpoint !== 'listV2' && ((activeLv3 && activeLv3.split(',').length > 1) || Boolean(activeLv2));
       if (d && d.total) {
         totalRemote = isMultiSub ? (totalRemote + Number(d.total)) : Math.max(totalRemote, Number(d.total));
@@ -2192,15 +2353,23 @@ button { cursor: pointer; }
   window.clearSearch = function() {
     document.getElementById('searchInput').value = '';
     toggleSearchClear();
-    activeQuery = '';
-    document.getElementById('catTitle').textContent = 'Semua Barang Ekspor';
-    resetAndLoad();
+    selectCategoryKey('all');
   };
 
-  window.doSearch = function(e) {
+  window.doSearch = function(e, customLabel) {
     if (e) e.preventDefault();
     activeQuery = document.getElementById('searchInput').value.trim();
-    document.getElementById('catTitle').textContent = activeQuery ? ('Hasil Pencarian: "' + activeQuery + '"') : 'Semua Barang Ekspor';
+    fallbackQuery = '';
+    activeCatKey = 'all';
+    activeLv1Idx = -1;
+    activeLv2GroupId = '';
+    activeLv3ChildId = '';
+    activeLv2 = '';
+    activeLv3 = '';
+    document.getElementById('catTitle').textContent = customLabel || (activeQuery ? ('Hasil Pencarian: "' + activeQuery + '"') : 'Semua Barang Ekspor');
+    renderCategoryUI();
+    updateResetButton();
+    scrollToFeed();
     resetAndLoad();
   };
 
@@ -2286,7 +2455,9 @@ button { cursor: pointer; }
   // Boot (sequence categories then page 1 so initial requests never collide on CJ rate limit)
   renderCategoryIconsGrid();
   updateBudget();
-  loadCategories().finally(function(){
+  updateResetButton();
+  categoriesPromise = loadCategories();
+  categoriesPromise.finally(function(){
     resetAndLoad();
   });
 })();

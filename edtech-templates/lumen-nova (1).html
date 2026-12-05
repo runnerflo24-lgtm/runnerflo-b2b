@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Lumen Nova — AI Food & Nutrition Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Courier+Prime:wght@400;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3ECD9;
+    --paper-2:#ECE3CC;
+    --rule:rgba(35,34,31,0.14);
+    --ink:#26241F;
+    --ink-soft:rgba(38,36,31,0.64);
+    --red:#AA3327;
+    --red-deep:#872619;
+    --chalk-bg:#1E3A2F;
+    --chalk-text:#EFE6C4;
+    --tape:#DCCFA4;
+  }
+  :root:not([data-theme="light"]){
+    @media (prefers-color-scheme: dark){
+      --paper:#F3ECD9; --paper-2:#ECE3CC; --rule:rgba(35,34,31,0.14); --ink:#26241F;
+      --ink-soft:rgba(38,36,31,0.64); --red:#AA3327; --red-deep:#872619;
+      --chalk-bg:#1E3A2F; --chalk-text:#EFE6C4; --tape:#DCCFA4;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#F3ECD9; --paper-2:#ECE3CC; --rule:rgba(35,34,31,0.14); --ink:#26241F;
+    --ink-soft:rgba(38,36,31,0.64); --red:#AA3327; --red-deep:#872619;
+    --chalk-bg:#1E3A2F; --chalk-text:#EFE6C4; --tape:#DCCFA4;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth; scroll-padding-top:60px;}
+  body{
+    background:var(--paper);
+    background-image:repeating-linear-gradient(var(--paper) 0 34px, var(--rule) 34px 35px);
+    color:var(--ink);
+    font-family:'Source Serif 4',Georgia,serif;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+    overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  h1,h2,h3{ font-family:'Zilla Slab',serif; font-weight:600; letter-spacing:-0.005em; }
+  .mono{ font-family:'Courier Prime',monospace; }
+  .wrap{ max-width:1160px; margin:0 auto; padding:0 30px; }
+
+  /* ---------- PROGRESS BAR ---------- */
+  #progress{
+    position:fixed; top:0; left:0; height:4px; width:0%;
+    background:var(--red); z-index:100; transition:width .08s linear;
+  }
+
+  /* ---------- HEADER ---------- */
+  header.topbar{
+    position:sticky; top:0; z-index:20; margin-top:4px;
+    background:var(--paper); border-bottom:2px solid var(--ink);
+  }
+  .topbar-inner{
+    max-width:1160px; margin:0 auto; padding:16px 30px;
+    display:flex; align-items:center; justify-content:space-between; gap:24px;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; }
+  .seal{
+    width:34px; height:34px; border-radius:50%; border:2px solid var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Zilla Slab',serif; font-weight:700; font-size:13px;
+  }
+  .brand .name{ font-family:'Zilla Slab',serif; font-weight:700; font-size:18px; }
+  nav.mainnav{ display:flex; gap:28px; }
+  nav.mainnav a{ font-size:14px; font-weight:600; border-bottom:2px solid transparent; padding-bottom:2px; }
+  nav.mainnav a:hover{ border-bottom-color:var(--red); }
+  .nav-actions .stamp-btn{ padding:9px 18px; font-size:12.5px; }
+
+  /* ---------- BUTTONS ---------- */
+  .stamp-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Zilla Slab',serif; font-weight:700; font-size:14.5px;
+    color:var(--red); border:2px solid var(--red);
+    border-radius:255px 15px 225px 15px/15px 225px 15px 255px;
+    padding:12px 22px; transform:rotate(-2deg);
+    background:transparent;
+  }
+  .stamp-btn:hover{ background:rgba(170,51,39,0.08); }
+  .stamp-btn.solid{ background:var(--red); color:var(--paper); }
+  .stamp-btn.solid:hover{ background:var(--red-deep); }
+  .link-tab{
+    font-weight:700; font-size:14.5px; border-bottom:2px solid var(--ink);
+    padding-bottom:2px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding:74px 0 60px 0; }
+  .hero-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center; }
+  .hero .kicker{ font-family:'Courier Prime',monospace; font-size:12.5px; color:var(--ink-soft); margin-bottom:16px; }
+  .hero h1{ font-size:clamp(32px,4.2vw,52px); line-height:1.12; margin-bottom:22px; }
+  .hero p.lead{ font-size:17px; line-height:1.65; color:var(--ink-soft); max-width:460px; margin-bottom:30px; }
+  .hero-actions{ display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+
+  .report-card{
+    background:#FBF7EC; border:1px solid var(--rule); box-shadow:6px 6px 0 var(--ink);
+    padding:26px 26px 22px 26px; position:relative; transform:rotate(1.4deg);
+  }
+  .report-card .rc-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    border-bottom:2px solid var(--ink); padding-bottom:10px; margin-bottom:14px;
+  }
+  .report-card .rc-head h3{ font-size:16px; }
+  .report-card .rc-head span{ font-family:'Courier Prime',monospace; font-size:11px; color:var(--ink-soft); }
+  .rc-row{ display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--rule); font-size:14px; }
+  .rc-row .grade{ font-family:'Zilla Slab',serif; font-weight:700; }
+  .rc-total{
+    margin-top:16px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .rc-total .lbl{ font-size:13px; color:var(--ink-soft); }
+  .rc-circle{ position:relative; display:inline-block; }
+  .rc-circle .val{ font-family:'Zilla Slab',serif; font-size:30px; font-weight:700; color:var(--red); position:relative; z-index:1; }
+  .rc-circle svg{ position:absolute; top:-14px; left:-18px; width:88px; height:64px; z-index:0; }
+  .stamp-mark{
+    position:absolute; top:14px; right:-14px; transform:rotate(-14deg);
+    border:3px solid var(--red); color:var(--red); border-radius:8px;
+    font-family:'Zilla Slab',serif; font-weight:700; font-size:13px;
+    padding:5px 10px; opacity:0.85; letter-spacing:0.03em;
+  }
+
+  /* ---------- SEALS STRIP ---------- */
+  .seals-strip{ padding:34px 0; border-top:2px dashed var(--rule); border-bottom:2px dashed var(--rule); }
+  .seals-strip .wrap{ display:flex; align-items:center; gap:30px; flex-wrap:wrap; }
+  .seals-strip .lbl{ font-family:'Courier Prime',monospace; font-size:12px; color:var(--ink-soft); white-space:nowrap; }
+  .seals{ display:flex; gap:22px; flex-wrap:wrap; }
+  .seal-stamp{
+    width:64px; height:64px; border-radius:50%; border:2px solid var(--ink-soft);
+    display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center;
+    opacity:0.55; font-family:'Zilla Slab',serif;
+  }
+  .seal-stamp span{ font-size:9px; font-weight:700; line-height:1.15; }
+  .seal-stamp:nth-child(2){ transform:rotate(-8deg); }
+  .seal-stamp:nth-child(3){ transform:rotate(6deg); }
+  .seal-stamp:nth-child(4){ transform:rotate(-4deg); }
+
+  /* ---------- TRANSCRIPT / STATS ---------- */
+  .transcript{ padding:64px 0; }
+  .transcript-head{ margin-bottom:30px; }
+  .transcript-head h2{ font-size:clamp(24px,2.8vw,32px); margin-bottom:10px; }
+  .transcript-head p{ color:var(--ink-soft); font-size:14.5px; max-width:520px; }
+  .t-table{ border-top:2px solid var(--ink); }
+  .t-row{
+    display:grid; grid-template-columns:1fr auto; gap:20px; padding:16px 0;
+    border-bottom:1px solid var(--rule); align-items:baseline;
+  }
+  .t-row .label{ font-size:15px; font-weight:600; }
+  .t-row .value{ font-family:'Zilla Slab',serif; font-size:26px; font-weight:700; color:var(--red); }
+
+  /* ---------- CATALOG (programs) ---------- */
+  .catalog{ padding:64px 0 80px 0; }
+  .section-head{ max-width:600px; margin-bottom:44px; }
+  .section-head h2{ font-size:clamp(24px,2.8vw,32px); margin-bottom:10px; }
+  .section-head p{ color:var(--ink-soft); font-size:14.5px; }
+  .catalog-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:36px 28px; }
+  .index-card{
+    background:#FBF7EC; border:1px solid var(--rule); padding:20px 18px 18px 18px;
+    position:relative; box-shadow:3px 4px 0 rgba(38,36,31,0.15);
+  }
+  .index-card:nth-child(1){ transform:rotate(-1.1deg); }
+  .index-card:nth-child(2){ transform:rotate(0.8deg); }
+  .index-card:nth-child(3){ transform:rotate(-0.5deg); }
+  .index-card:nth-child(4){ transform:rotate(1deg); }
+  .index-card:nth-child(5){ transform:rotate(-0.9deg); }
+  .index-card:nth-child(6){ transform:rotate(0.5deg); }
+  .index-card .tape{
+    position:absolute; top:-9px; left:26px; width:52px; height:18px;
+    background:var(--tape); opacity:0.8; transform:rotate(-3deg);
+  }
+  .index-card .call-no{ font-family:'Courier Prime',monospace; font-size:11px; color:var(--ink-soft); margin-bottom:10px; }
+  .index-card h3{ font-size:18px; margin-bottom:8px; border-bottom:1px solid var(--rule); padding-bottom:10px; }
+  .index-card p{ font-size:13.5px; line-height:1.55; color:var(--ink-soft); margin-bottom:14px; }
+  .index-card .thumb{ height:70px; margin-bottom:12px; }
+  .index-card .thumb svg{ width:100%; height:100%; }
+  .index-card .file-link{ font-size:13px; font-weight:700; color:var(--red-deep); }
+
+  /* ---------- SCHEDULE (process) ---------- */
+  .schedule{ padding:64px 0; }
+  .sched-table{ border-top:2px solid var(--ink); border-bottom:2px solid var(--ink); }
+  .sched-row{
+    display:grid; grid-template-columns:110px 1fr 2fr; gap:20px;
+    padding:20px 0; border-bottom:1px solid var(--rule); align-items:start;
+  }
+  .sched-row:last-child{ border-bottom:none; }
+  .sched-row .wk{ font-family:'Courier Prime',monospace; font-size:13px; color:var(--ink-soft); padding-top:3px; }
+  .sched-row h3{ font-size:16.5px; }
+  .sched-row p{ font-size:13.5px; color:var(--ink-soft); line-height:1.55; }
+
+  /* ---------- TUITION (pricing) ---------- */
+  .tuition{ padding:64px 0; }
+  .tuition-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+  .form-card{
+    background:#FBF7EC; border:1px solid var(--rule); padding:28px 24px;
+    position:relative;
+  }
+  .form-card.rec{ border:2px solid var(--ink); }
+  .form-card .rec-seal{
+    position:absolute; top:-16px; right:18px; width:52px; height:52px; border-radius:50%;
+    background:var(--red); color:var(--paper); display:flex; align-items:center; justify-content:center;
+    font-family:'Zilla Slab',serif; font-weight:700; font-size:10px; text-align:center; line-height:1.15;
+    transform:rotate(8deg);
+  }
+  .form-card h3{ font-size:17px; margin-bottom:6px; }
+  .form-card .desc{ font-size:13px; color:var(--ink-soft); line-height:1.5; margin-bottom:18px; }
+  .form-card .price{ font-family:'Zilla Slab',serif; font-size:32px; font-weight:700; }
+  .form-card .price span{ font-family:'Source Serif 4'; font-size:13px; color:var(--ink-soft); }
+  .form-card .price-note{ font-size:11.5px; color:var(--ink-soft); margin-bottom:20px; }
+  .form-card ul{ margin-bottom:24px; }
+  .form-card ul li{ display:flex; gap:10px; font-size:13.5px; padding:7px 0; border-top:1px dashed var(--rule); }
+  .form-card ul li:first-child{ border-top:none; }
+  .form-card ul li .box{ width:14px; height:14px; border:1.5px solid var(--ink); flex-shrink:0; margin-top:2px; }
+
+  /* ---------- COMMENTS (testimonials) ---------- */
+  .comments{ padding:64px 0; }
+  .comments-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; }
+  .comment-slip{
+    background:#FBF7EC; border:1px solid var(--rule); padding:22px 20px;
+    border-left:4px solid var(--red);
+  }
+  .comment-slip p.snippet{ font-size:14px; line-height:1.55; color:var(--ink); margin-bottom:16px; }
+  .comment-slip .margin-note{
+    font-family:'Caveat',cursive; color:var(--red); font-size:20px; line-height:1.3; margin-bottom:14px;
+    transform:rotate(-1deg);
+  }
+  .comment-slip .who{ font-family:'Courier Prime',monospace; font-size:11.5px; color:var(--ink-soft); }
+
+  /* ---------- OFFICE HOURS (faq) ---------- */
+  .office-hours{ padding:64px 0 80px 0; }
+  .oh-layout{ display:grid; grid-template-columns:0.65fr 1.35fr; gap:50px; }
+  .oh-list details{ border-bottom:1px solid var(--rule); padding:18px 0; }
+  .oh-list details:first-child{ border-top:1px solid var(--rule); }
+  .oh-list summary{
+    cursor:pointer; list-style:none; display:flex; justify-content:space-between;
+    align-items:center; font-size:15.5px; font-weight:600; gap:20px; font-family:'Zilla Slab',serif;
+  }
+  .oh-list summary::-webkit-details-marker{ display:none; }
+  .oh-list summary .plus{ font-family:'Courier Prime',monospace; font-size:16px; color:var(--red); flex-shrink:0; }
+  .oh-list details[open] summary .plus::before{ content:"−"; }
+  .oh-list .plus::before{ content:"+"; }
+  .oh-list .a{ margin-top:12px; font-size:14px; line-height:1.6; color:var(--ink-soft); max-width:560px; }
+
+  /* ---------- CHALKBOARD CTA ---------- */
+  .chalkboard{ background:var(--chalk-bg); color:var(--chalk-text); padding:80px 0; }
+  .chalkboard .wrap{ text-align:center; }
+  .chalkboard h2{
+    font-family:'Caveat',cursive; font-weight:600; font-size:clamp(32px,5vw,58px);
+    line-height:1.2; margin-bottom:28px; color:var(--chalk-text);
+  }
+  .chalkboard .stamp-btn{ border-color:var(--chalk-text); color:var(--chalk-text); }
+  .chalkboard .stamp-btn:hover{ background:rgba(239,230,196,0.12); }
+
+  /* ---------- FOOTER ---------- */
+  footer.site-footer{ padding:50px 0 26px 0; }
+  .footer-grid{ display:grid; grid-template-columns:1.4fr repeat(3,1fr); gap:30px; margin-bottom:34px; }
+  .footer-grid .brand{ margin-bottom:12px; }
+  .footer-grid p.desc{ font-size:13px; line-height:1.6; max-width:230px; color:var(--ink-soft); }
+  .footer-col h4{ font-family:'Courier Prime',monospace; font-size:11.5px; color:var(--ink-soft); margin-bottom:14px; }
+  .footer-col li{ margin-bottom:9px; }
+  .footer-col a{ font-size:13.5px; font-weight:600; }
+  .footer-col a:hover{ border-bottom:1px solid var(--ink); }
+  .footer-bottom{
+    border-top:2px solid var(--ink); padding-top:18px; display:flex; justify-content:space-between;
+    font-family:'Courier Prime',monospace; font-size:11.5px; flex-wrap:wrap; gap:10px; color:var(--ink-soft);
+  }
+
+  @media (max-width:900px){
+    nav.mainnav{ display:none; }
+    .hero-grid{ grid-template-columns:1fr; }
+    .report-card{ margin-top:20px; }
+    .catalog-grid{ grid-template-columns:1fr 1fr; }
+    .tuition-grid{ grid-template-columns:1fr; }
+    .comments-grid{ grid-template-columns:1fr; }
+    .oh-layout{ grid-template-columns:1fr; }
+    .sched-row{ grid-template-columns:1fr; gap:6px; }
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+    .seals-strip .wrap{ flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="seal">LN</span>
+      <span class="name">Lumen Nova</span>
+    </div>
+    <nav class="mainnav">
+      <a href="#catalog">Modules</a>
+      <a href="#schedule">Pipeline</a>
+      <a href="#tuition">Pricing</a>
+      <a href="#office-hours">FAQ</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="#tuition" class="stamp-btn solid">Deploy API</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker mono">// AI food &amp; nutrition SaaS</div>
+      <h1>AI vision &amp; nutrition intelligence your users log daily.</h1>
+      <p class="lead">Instant meal recognition, hidden-oil &amp; portion estimation, and personalized macro coaching endpoints — built to turn health tracking into a daily habit.</p>
+      <div class="hero-actions">
+        <a href="#tuition" class="stamp-btn">View pricing</a>
+        <a href="#catalog" class="link-tab">Browse AI modules</a>
+      </div>
+      <div data-rf-hero-chat data-align="left" data-theme="light" data-compact="true" data-max-width="560px" data-placeholder="Describe a nutrition vision scan or macro coaching API to build…" data-status="Attach meal photo or UI mockup"></div>
+    </div>
+    <div class="report-card">
+      <div class="rc-head">
+        <h3>Scan Telemetry</h3>
+        <span>LIVE API v2</span>
+      </div>
+      <div class="rc-row"><span>Qwen3-VL Dish Parse</span><span class="grade">98%</span></div>
+      <div class="rc-row"><span>Hidden Oil Estimate</span><span class="grade">±14 kcal</span></div>
+      <div class="rc-row"><span>Glycemic Load Score</span><span class="grade">Low</span></div>
+      <div class="rc-row"><span>Macro Webhook Sync</span><span class="grade">180ms</span></div>
+      <div class="rc-total">
+        <span class="lbl">Daily retention rate</span>
+        <span class="rc-circle">
+          <svg viewBox="0 0 88 64" fill="none"><path d="M12 40C10 22 28 8 46 10c20 2 32 18 28 34" stroke="#AA3327" stroke-width="3" stroke-linecap="round"/></svg>
+          <span class="val">91%</span>
+        </span>
+      </div>
+      <div class="stamp-mark">VERIFIED</div>
+    </div>
+  </div>
+</section>
+
+<section class="seals-strip">
+  <div class="wrap">
+    <span class="lbl mono">trusted by wellness teams at —</span>
+    <div class="seals">
+      <div class="seal-stamp"><span>NORTHWIND<br>HEALTH</span></div>
+      <div class="seal-stamp"><span>CASCADE<br>NUTRITION</span></div>
+      <div class="seal-stamp"><span>HARBORLINE<br>CLINICS</span></div>
+      <div class="seal-stamp"><span>ORBIT<br>WELLNESS</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="transcript">
+  <div class="wrap">
+    <div class="transcript-head">
+      <h2>Production metrics, on the record</h2>
+      <p>Telemetry across 38 vision-nutrition SaaS workspaces powered by Lumen Nova and Runnerflo GPU inference.</p>
+    </div>
+    <div class="t-table">
+      <div class="t-row"><span class="label">SaaS AI workspaces shipped</span><span class="value">38</span></div>
+      <div class="t-row"><span class="label">Daily meal photos analyzed</span><span class="value">2.1M</span></div>
+      <div class="t-row"><span class="label">Macro estimation accuracy rate</span><span class="value">91%</span></div>
+      <div class="t-row"><span class="label">HealthKit &amp; billing integrations supported</span><span class="value">14</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="catalog" id="catalog">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>From the module index</h2>
+      <p>Six turnkey vision and nutrition AI endpoints from our catalog — ready to wire into any wellness app.</p>
+    </div>
+    <div class="catalog-grid">
+
+      <div class="index-card">
+        <div class="tape"></div>
+        <div class="call-no mono">API–014 · Vision</div>
+        <div class="thumb">
+          <svg viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg">
+            <rect x="64" y="8" width="72" height="54" rx="4" fill="#1C4F72"/>
+            <rect x="70" y="14" width="60" height="38" rx="2" fill="#0B2233"/>
+            <circle cx="100" cy="33" r="10" fill="none" stroke="#F3ECD9" stroke-width="2"/>
+            <path d="M96 28l8 5-8 5z" fill="#F3ECD9"/>
+          </svg>
+        </div>
+        <h3>Meal Scan Vision</h3>
+        <p>Multi-dish plate segmentation with automatic weight, carb, fat, and protein breakdown in 2 seconds.</p>
+        <a href="#" class="file-link">Inspect endpoint →</a>
+      </div>
+
+      <div class="index-card">
+        <div class="tape"></div>
+        <div class="call-no mono">API–027 · Coaching</div>
+        <div class="thumb">
+          <svg viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg">
+            <path d="M100 12l-54 20 54 20 54-20z" fill="#8A6A46"/>
+            <path d="M100 26l-38 6 38 6 38-6z" fill="#5C4128"/>
+            <circle cx="100" cy="32" r="4" fill="#C88C4C"/>
+            <rect x="46" y="48" width="34" height="14" rx="2" fill="#F3ECD9" transform="rotate(-6 63 55)"/>
+          </svg>
+        </div>
+        <h3>Habit Loop Engine</h3>
+        <p>Automated morning summaries and macro-streak nudges that lift 30-day consumer retention.</p>
+        <a href="#" class="file-link">Inspect endpoint →</a>
+      </div>
+
+      <div class="index-card">
+        <div class="tape"></div>
+        <div class="call-no mono">API–003 · Enterprise</div>
+        <div class="thumb">
+          <svg viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg">
+            <path d="M100 12c-18 2-32 10-38 18v34c10-8 24-13 38-14z" fill="#F3EFE9"/>
+            <path d="M100 12c18 2 32 10 38 18v34c-10-8-24-13-38-14z" fill="#DCD2C6"/>
+            <circle cx="100" cy="10" r="9" fill="none" stroke="#AA3327" stroke-width="2.4"/>
+            <path d="M96 10l3 3 6-7" stroke="#AA3327" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Multi-Tenant Console</h3>
+        <p>Full tenant isolation and per-clinic metering deployed across wellness partner networks.</p>
+        <a href="#" class="file-link">Inspect endpoint →</a>
+      </div>
+
+      <div class="index-card">
+        <div class="tape"></div>
+        <div class="call-no mono">API–041 · Consumer</div>
+        <div class="thumb">
+          <svg viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg">
+            <g transform="rotate(-6 100 40)"><rect x="50" y="42" width="100" height="12" rx="3" fill="#4A331D"/></g>
+            <g transform="rotate(3 100 30)"><rect x="54" y="30" width="92" height="12" rx="3" fill="#6E4A28"/></g>
+            <g transform="rotate(-2 100 18)"><rect x="58" y="16" width="84" height="13" rx="3" fill="#8A6A46"/></g>
+          </svg>
+        </div>
+        <h3>Macro Memory</h3>
+        <p>Voice-logged pantry recall and smart barcode fallback for zero-friction daily tracking.</p>
+        <a href="#" class="file-link">Inspect endpoint →</a>
+      </div>
+
+      <div class="index-card">
+        <div class="tape"></div>
+        <div class="call-no mono">API–052 · Voice</div>
+        <div class="thumb">
+          <svg viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg">
+            <path d="M60 40a40 30 0 0180 0v14a40 30 0 01-80 0z" fill="#3F6B3C"/>
+            <circle cx="76" cy="42" r="7" fill="#F3ECD9"/>
+            <circle cx="124" cy="42" r="7" fill="#F3ECD9"/>
+            <path d="M70 18a30 34 0 0160 0" fill="none" stroke="#F3ECD9" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Nutrition Voice Copilot</h3>
+        <p>Real-time conversational check-ins powered by OmniVoice and live blood-sugar trend webhooks.</p>
+        <a href="#" class="file-link">Inspect endpoint →</a>
+      </div>
+
+      <div class="index-card">
+        <div class="tape"></div>
+        <div class="call-no mono">API–066 · Corporate</div>
+        <div class="thumb">
+          <svg viewBox="0 0 200 70" xmlns="http://www.w3.org/2000/svg">
+            <rect x="62" y="8" width="76" height="56" rx="3" fill="#F3EFE9"/>
+            <rect x="70" y="16" width="40" height="6" rx="2" fill="#6D63C7"/>
+            <rect x="70" y="28" width="58" height="4" rx="2" fill="#6D63C7" opacity="0.5"/>
+            <rect x="70" y="38" width="50" height="4" rx="2" fill="#6D63C7" opacity="0.5"/>
+            <circle cx="112" cy="52" r="9" fill="#6D63C7"/>
+          </svg>
+        </div>
+        <h3>Clinical Audit Export</h3>
+        <p>HIPAA-ready PDF summaries and dietitian escalation queues for telehealth organizations.</p>
+        <a href="#" class="file-link">Inspect endpoint →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="schedule" id="schedule">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>The rollout schedule</h2>
+      <p>How SaaS teams go from prototype to live AI endpoints.</p>
+    </div>
+    <div class="sched-table">
+      <div class="sched-row">
+        <div class="wk mono">DAY 1</div>
+        <h3>Map the pipeline</h3>
+        <p>Select your vision, voice, and macro schemas inside the visual DAG canvas.</p>
+      </div>
+      <div class="sched-row">
+        <div class="wk mono">DAYS 2–3</div>
+        <h3>Tune accuracy</h3>
+        <p>Benchmark Qwen3-VL prompts on regional cuisines and custom portion datasets.</p>
+      </div>
+      <div class="sched-row">
+        <div class="wk mono">DAYS 4–7</div>
+        <h3>Integrate &amp; meter</h3>
+        <p>Connect tenant API keys, Cloudflare D1 quotas, and Stripe subscription webhooks.</p>
+      </div>
+      <div class="sched-row">
+        <div class="wk mono">WEEK 2+</div>
+        <h3>Scale on GPU failover</h3>
+        <p>Run 24/7 with automatic Modal → RunPod routing and live cost telemetry.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tuition" id="tuition">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Plans &amp; API Licensing</h2>
+      <p>Start with one vision endpoint, or roll out a full multi-tenant nutrition suite.</p>
+    </div>
+    <div class="tuition-grid">
+      <div class="form-card">
+        <h3>Starter API</h3>
+        <p class="desc">For your first AI nutrition endpoint or pilot app shipping in days, not months.</p>
+        <div class="price">$199<span>/mo</span></div>
+        <div class="price-note">up to 50k scans</div>
+        <ul>
+          <li><span class="box"></span>Meal vision + macro JSON API</li>
+          <li><span class="box"></span>Webhook callbacks &amp; R2 media storage</li>
+          <li><span class="box"></span>Mobile SDK &amp; embeddable UI</li>
+          <li><span class="box"></span>Email engineering support</li>
+        </ul>
+        <a href="#" class="stamp-btn">Get Started</a>
+      </div>
+      <div class="form-card rec">
+        <div class="rec-seal">MOST<br>PICKED</div>
+        <h3>Growth Cloud</h3>
+        <p class="desc">For wellness apps running multiple vision, voice, and coaching models together.</p>
+        <div class="price">$699<span>/mo</span></div>
+        <div class="price-note">up to 500k scans</div>
+        <ul>
+          <li><span class="box"></span>All 21 AI model nodes unlocked</li>
+          <li><span class="box"></span>Stripe &amp; HealthKit webhooks</li>
+          <li><span class="box"></span>Isolated tenant keys &amp; metering</li>
+          <li><span class="box"></span>Priority Modal GPU routing</li>
+        </ul>
+        <a href="#" class="stamp-btn solid">Get Started</a>
+      </div>
+      <div class="form-card">
+        <h3>Enterprise</h3>
+        <p class="desc">Dedicated GPU infrastructure and custom fine-tuned nutrition vision models.</p>
+        <div class="price">Custom</div>
+        <div class="price-note">scoped to your SLA</div>
+        <ul>
+          <li><span class="box"></span>Dedicated Modal &amp; RunPod clusters</li>
+          <li><span class="box"></span>SSO &amp; compliance controls</li>
+          <li><span class="box"></span>Real-time latency dashboard</li>
+          <li><span class="box"></span>Dedicated solutions architect</li>
+        </ul>
+        <a href="#" class="stamp-btn">Talk to us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="comments">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Notes from customers</h2>
+      <p>What product and engineering leads wrote back after shipping with Lumen Nova.</p>
+    </div>
+    <div class="comments-grid">
+      <div class="comment-slip">
+        <p class="snippet">Our 30-day logging retention jumped from 40% to 88% once photo scans replaced manual food search.</p>
+        <div class="margin-note">2x retention lift</div>
+        <div class="who">MAYA R. — VP PRODUCT, CASCADE NUTRITION</div>
+      </div>
+      <div class="comment-slip">
+        <p class="snippet">They understood our macro taxonomy before we wrote a single line of glue code. Latency stayed under 400ms.</p>
+        <div class="margin-note">Zero-cold-start GPU</div>
+        <div class="who">DANIEL T. — FOUNDER, ORBIT WELLNESS</div>
+      </div>
+      <div class="comment-slip">
+        <p class="snippet">Rollout across twelve clinic brands took two days instead of the two months we had budgeted.</p>
+        <div class="margin-note">Ahead of schedule!</div>
+        <div class="who">SANA K. — CTO, HARBORLINE CLINICS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="office-hours" id="office-hours">
+  <div class="wrap oh-layout">
+    <div class="section-head" style="margin-bottom:0;">
+      <h2>Engineering FAQ</h2>
+      <p>Common architecture questions, answered plainly.</p>
+    </div>
+    <div class="oh-list">
+      <details open>
+        <summary>How fast does meal recognition run?<span class="plus"></span></summary>
+        <div class="a">Single-plate food recognition returns structured macro JSON in under 400ms on warm Modal workers, with RunPod failover.</div>
+      </details>
+      <details>
+        <summary>Can we integrate with our existing backend &amp; billing?<span class="plus"></span></summary>
+        <div class="a">Yes. Every workflow exports a clean REST endpoint compatible with Clerk, Stripe, Supabase, and Cloudflare Workers.</div>
+      </details>
+      <details>
+        <summary>Can we customize portion prompts and cuisines?<span class="plus"></span></summary>
+        <div class="a">Yes — edit system prompts, nutritional lookup tables, and hidden-oil heuristics directly inside the visual DAG studio.</div>
+      </details>
+      <details>
+        <summary>What happens as scan volume spikes?<span class="plus"></span></summary>
+        <div class="a">Traffic automatically autoscales across Modal and RunPod GPUs with zero manual capacity planning required.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="chalkboard">
+  <div class="wrap">
+    <h2>Ready to ship —<br>let's deploy your vision API.</h2>
+    <a href="#tuition" class="stamp-btn">Deploy API</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand"><span class="seal">LN</span><span class="name">Lumen Nova</span></div>
+        <p class="desc">AI food &amp; nutrition intelligence SaaS powering instant meal vision and daily macro coaching.</p>
+      </div>
+      <div class="footer-col">
+        <h4>SECTIONS</h4>
+        <ul>
+          <li><a href="#catalog">Modules</a></li>
+          <li><a href="#schedule">Schedule</a></li>
+          <li><a href="#tuition">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>STUDIO</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>ELSEWHERE</h4>
+        <ul>
+          <li><a href="#">X</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">Dribbble</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 LUMEN NOVA. ALL RIGHTS RESERVED.</span>
+      <span>25 CEDAR LANE, AUSTIN, TX</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const bar = document.getElementById('progress');
+  function updateProgress(){
+    const h = document.documentElement;
+    const scrolled = h.scrollTop;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.width = max > 0 ? (scrolled / max * 100) + '%' : '0%';
+  }
+  document.addEventListener('scroll', updateProgress, {passive:true});
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+</script>
+
+<script src="/template-hero-chat.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Halcyon Path — Visual DAG & AI Gateway Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EFEAE0; --ink:#1B1B18; --sub:#5C584E;
+  --accent:#5B4FE8; --accent-ink:#F3F1FF;
+  --amber:#F2A93B;
+  --teal:#3F6C63; --teal-ink:#EFF7F4;
+  --pink:#F1C7C0; --blue:#CBD3F2;
+  --card:#FFFFFF;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#161510;--ink:#EFEAE0;--sub:#B4AFA2;--card:#211F19;}
+}
+:root[data-theme="dark"]{--bg:#161510;--ink:#EFEAE0;--sub:#B4AFA2;--card:#211F19;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;overflow-x:hidden;}
+h1,h2,h3{font-family:'Fraunces',serif;margin:0;line-height:1.05;font-weight:600;}
+p{color:var(--sub);line-height:1.6;margin:0;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px;position:relative;}
+a{color:inherit;text-decoration:none;}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.in{opacity:1;transform:none;}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}}
+
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:flex;justify-content:space-between;align-items:center;padding:20px 28px;background:var(--bg);}
+.logo{font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem;display:flex;align-items:center;gap:8px;}
+.logo .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);animation:pulse 2.4s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.6);opacity:.5;}}
+.menu-btn{background:var(--ink);color:var(--bg);border:none;padding:10px 20px;border-radius:30px;font-size:.85rem;cursor:pointer;transition:transform .25s ease;}
+.menu-btn:hover{transform:scale(1.06);}
+
+.ticker{overflow:hidden;border-top:1px solid rgba(0,0,0,.08);border-bottom:1px solid rgba(0,0,0,.08);padding:10px 0;background:var(--card);}
+.ticker-track{display:flex;width:max-content;gap:40px;animation:scroll-left 22s linear infinite;font-size:.8rem;letter-spacing:.02em;color:var(--sub);}
+.ticker-track span{white-space:nowrap;}
+@keyframes scroll-left{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none;}}
+
+.hero{padding:70px 0 40px;text-align:center;position:relative;}
+.blob{position:absolute;border-radius:50%;filter:blur(30px);opacity:.5;z-index:0;animation:float 7s ease-in-out infinite;}
+.blob1{width:220px;height:220px;background:var(--accent);top:-40px;left:-60px;}
+.blob2{width:180px;height:180px;background:var(--amber);top:20px;right:-50px;animation-delay:1.5s;}
+@keyframes float{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-22px) scale(1.05);}}
+.hero>*:not(.blob){position:relative;z-index:1;}
+.hero h1{font-size:clamp(2.2rem,6vw,3.6rem);letter-spacing:-.02em;}
+.hero p.lead{max-width:520px;margin:22px auto 0;font-size:1.02rem;}
+.hero-media{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:44px;position:relative;}
+.stat-card{border-radius:22px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;min-height:220px;color:var(--accent-ink);transition:transform .35s ease;}
+.stat-card:hover{transform:translateY(-8px);}
+.stat-card b{font-family:'Fraunces',serif;font-size:1.8rem;display:block;}
+.stat1{background:linear-gradient(135deg,var(--accent),#8A83FF);}
+.stat2{background:radial-gradient(circle at 30% 30%,var(--amber),#C97A1F);}
+.stat3{background:linear-gradient(160deg,var(--teal),#294B44);}
+.badge-spin{position:absolute;right:-10px;bottom:-24px;width:78px;height:78px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;animation:spin 9s linear infinite;font-size:.55rem;letter-spacing:.05em;text-transform:uppercase;color:#241a02;}
+@keyframes spin{to{transform:rotate(360deg);}}
+@media(prefers-reduced-motion:reduce){.badge-spin,.blob{animation:none;}}
+
+.big-line{padding:90px 0;text-align:center;}
+.big-line h2{font-size:clamp(1.6rem,4.6vw,2.7rem);}
+.fill-text{background-image:linear-gradient(90deg,var(--ink) 0%,var(--ink) var(--fill,0%),var(--sub) var(--fill,0%));-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.9;}
+.big-line .accent{color:var(--accent);font-style:italic;font-weight:500;}
+
+.direction{display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-items:center;padding:40px 0 100px;}
+.direction .art{aspect-ratio:4/5;border-radius:26px;background:conic-gradient(from 120deg,var(--pink),var(--blue),var(--amber),var(--pink));animation:hue 14s linear infinite;}
+@keyframes hue{to{filter:hue-rotate(30deg);}}
+.direction h3{font-size:clamp(1.8rem,4vw,2.6rem);}
+.direction p{margin-top:16px;max-width:420px;}
+
+.section-title{text-align:center;padding:20px 0 50px;}
+.section-title h2{font-size:clamp(2rem,6vw,3.2rem);}
+
+.gallery{display:flex;flex-direction:column;gap:16px;padding-bottom:60px;}
+.gallery .row{display:grid;gap:16px;}
+.row-2{grid-template-columns:1fr 1fr;}
+.g-card{border-radius:22px;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;color:#fff;transition:transform .4s ease,box-shadow .4s ease;}
+.g-card:hover{transform:scale(1.015) rotate(-.3deg);box-shadow:0 18px 40px rgba(0,0,0,.25);}
+.g-card span{font-size:.75rem;opacity:.75;}
+.g-card b{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:600;}
+.g1{background:linear-gradient(150deg,#6C63FF,#241C6B);min-height:360px;}
+.g2{background:linear-gradient(150deg,#3F6C63,#12241F);}
+.g3{background:linear-gradient(150deg,#E8A33D,#7A4B0B);}
+.g4{background:linear-gradient(150deg,#D9756A,#5E1F19);min-height:260px;}
+
+.arch-wrap{display:flex;justify-content:center;padding:30px 0 100px;position:relative;}
+.arch{width:340px;height:340px;border-radius:50%;background:conic-gradient(var(--accent) 0turn,var(--amber) .2turn,var(--teal) .4turn,var(--pink) .6turn,var(--blue) .8turn,var(--accent) 1turn);clip-path:polygon(0 45%,100% 45%,100% 100%,0 100%);animation:spin 26s linear infinite;}
+.arch-center{position:absolute;top:14%;width:70px;height:70px;border-radius:50%;background:var(--card);box-shadow:0 8px 24px rgba(0,0,0,.15);animation:float 5s ease-in-out infinite;}
+
+.offers{display:flex;flex-direction:column;gap:18px;padding-bottom:80px;}
+.offer{border-radius:24px;padding:34px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start;transition:transform .3s ease;}
+.offer:hover{transform:translateX(6px);}
+.offer h3{font-size:clamp(1.5rem,4vw,2.1rem);}
+.offer .num{font-family:'Fraunces',serif;font-size:1.6rem;}
+.offer p{margin-top:10px;max-width:340px;}
+.offer .swatch{grid-column:1/-1;height:90px;border-radius:16px;margin-top:14px;background-size:200% 100%;animation:sheen 6s linear infinite;}
+@keyframes sheen{0%{background-position:0% 0;}100%{background-position:200% 0;}}
+.offer-btn{margin-top:18px;display:inline-block;font-size:.8rem;padding:9px 18px;border-radius:20px;background:rgba(0,0,0,.08);}
+.o1{background:var(--teal);color:var(--teal-ink);}
+.o1 .swatch{background:repeating-linear-gradient(45deg,#294B44,#294B44 12px,#3F6C63 12px,#3F6C63 24px);}
+.o2{background:var(--pink);color:#3B1712;}
+.o2 .swatch{background:radial-gradient(circle,#D9756A,#F1C7C0);}
+.o3{background:var(--blue);color:#141A3B;}
+.o3 .swatch{background:linear-gradient(90deg,#6C63FF,#CBD3F2,#6C63FF);}
+.o4{background:var(--card);color:var(--ink);border:1px solid rgba(0,0,0,.08);}
+.o4 .swatch{background:linear-gradient(90deg,#F2A93B,#EFEAE0,#F2A93B);}
+
+.testi-wrap{display:flex;justify-content:center;gap:0;padding:20px 0 100px;flex-wrap:wrap;}
+.testi{background:var(--card);border-radius:20px;padding:26px;width:260px;box-shadow:0 12px 30px rgba(0,0,0,.08);margin:0 -10px;font-size:.85rem;animation:bob2 5s ease-in-out infinite;}
+.testi:nth-child(2){z-index:2;animation:bob 5s ease-in-out infinite;animation-delay:.6s;}
+.testi:nth-child(3){animation-delay:1.2s;}
+@keyframes bob{0%,100%{transform:translateY(-14px);}50%{transform:translateY(-4px);}}
+@keyframes bob2{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.testi b{display:block;margin-top:14px;font-family:'Fraunces',serif;font-style:italic;}
+
+footer{background:var(--ink);color:var(--bg);border-radius:32px 32px 0 0;padding:80px 28px 40px;text-align:center;}
+footer h2{color:var(--bg);font-size:clamp(2rem,6vw,3.4rem);}
+.cta-btn{display:inline-block;margin-top:28px;background:var(--amber);color:#241a02;padding:14px 30px;border-radius:30px;font-weight:600;font-size:.9rem;transition:transform .25s ease;}
+.cta-btn:hover{transform:scale(1.06);}
+.foot-links{display:flex;justify-content:center;gap:24px;margin-top:60px;font-size:.75rem;opacity:.6;flex-wrap:wrap;}
+
+@media(max-width:720px){
+  .hero-media{grid-template-columns:1fr;}
+  .direction{grid-template-columns:1fr;}
+  .row-2{grid-template-columns:1fr;}
+  .offer{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span class="dot"></span>Halcyon Path</div>
+  <button class="menu-btn">Menu</button>
+</nav>
+
+<div class="ticker"><div class="ticker-track" id="tickerTrack">
+  <span>Voice Synthesis</span><span>Vision Extraction</span><span>Video Generation</span><span>DAG Orchestration</span><span>V8 FaaS Sandbox</span>
+  <span>Voice Synthesis</span><span>Vision Extraction</span><span>Video Generation</span><span>DAG Orchestration</span><span>V8 FaaS Sandbox</span>
+</div></div>
+
+<header class="hero wrap">
+  <div class="blob blob1"></div><div class="blob blob2"></div>
+  <h1>We map the route.<br>We scale the <span style="font-style:italic;color:var(--accent);">infrastructure.</span></h1>
+  <p class="lead">Halcyon Path is a Visual DAG Workflow Studio focused on AI pipelines, GPU orchestration, and production SaaS endpoints — helping engineering teams ship with a plan, not just a pile of model calls.</p>
+  <div data-rf-hero-chat data-align="center" data-theme="light" data-compact="true" data-max-width="640px" data-placeholder="Describe the AI DAG pipeline or GPU endpoint you want to deploy…" data-status="Attach pipeline spec or UI mockup"></div>
+  <div class="hero-media">
+    <div class="stat-card stat1"><b class="count" data-target="3200000">0</b>API calls served per week</div>
+    <div class="stat-card stat2"><b class="count" data-target="99" data-suffix="%">0</b>gateway uptime SLA</div>
+    <div class="stat-card stat3"><b class="count" data-target="21">0</b>AI models in production</div>
+    <div class="badge-spin">est · 2026</div>
+  </div>
+</header>
+
+<section class="big-line wrap reveal">
+  <h2><span class="fill-text" id="fillText">We carefully pair real GPU dispatch with structured</span> <span class="accent">failover</span> to move SaaS teams from prototype to production.</h2>
+</section>
+
+<section class="direction wrap reveal">
+  <div class="art"></div>
+  <div>
+    <h3>Dispatch.<br>It is <span style="font-style:italic;color:var(--accent);">infrastructure.</span></h3>
+    <p>At Halcyon Path, an AI product is more than a hosted model. It's a structured loop of contract validation, parallel dispatch, and automatic failover that turns a single API call into a resilient production system.</p>
+  </div>
+</section>
+
+<div class="section-title wrap reveal"><h2>AI pipelines</h2></div>
+
+<section class="gallery wrap reveal">
+  <div class="g-card g1"><span>flagship pipeline</span><b>OmniVoice & MusicGen Suite</b></div>
+  <div class="row row-2">
+    <div class="g-card g2"><span>vision pipeline</span><b>BiRefNet Vision Extraction</b></div>
+    <div class="g-card g3"><span>self-serve</span><b>WAN T2V Video Bundle</b></div>
+  </div>
+  <div class="g-card g4"><span>new for 2026</span><b>Hunyuan3D & FaaS Sandbox</b></div>
+</section>
+
+<div class="arch-wrap reveal"><div class="arch"></div><div class="arch-center"></div></div>
+
+<div class="section-title wrap reveal"><h2>What teams<br>ship with us</h2></div>
+
+<section class="offers wrap reveal">
+  <div class="offer o1">
+    <div><h3>GPU Dispatch Engine</h3><p>Automatic 3-tier failover: Modal primary → RunPod → GCP Cloud Run, no manual rerouting needed.</p></div>
+    <div class="num">01</div>
+    <a class="offer-btn" href="#">View details</a>
+    <div class="swatch"></div>
+  </div>
+  <div class="offer o2">
+    <div><h3>Visual DAG Studio</h3><p>Every pipeline is designed so today's node output feeds directly into tomorrow's downstream model.</p></div>
+    <div class="num">02</div>
+    <a class="offer-btn" href="#">View details</a>
+    <div class="swatch"></div>
+  </div>
+  <div class="offer o3">
+    <div><h3>Live API Endpoints</h3><p>Deploy each model as a live REST endpoint the same sprint you configure it in the DAG editor.</p></div>
+    <div class="num">03</div>
+    <a class="offer-btn" href="#">View details</a>
+    <div class="swatch"></div>
+  </div>
+  <div class="offer o4">
+    <div><h3>Multi-Tenant Key Metering</h3><p>Per-tenant API keys with usage caps, Cloudflare D1 storage, and zero credential sharing across SaaS clients.</p></div>
+    <div class="num">04</div>
+    <a class="offer-btn" href="#">View details</a>
+    <div class="swatch"></div>
+  </div>
+</section>
+
+<section class="testi-wrap wrap reveal">
+  <div class="testi">"We deployed our first voice pipeline in one sprint. Failover was automatic — zero intervention."<b>— Raka, ML Platform Lead</b></div>
+  <div class="testi">"Halcyon Path felt less like a vendor and more like an engineering co-pilot."<b>— Dinda, CTO at VoiceApp</b></div>
+  <div class="testi">"The DAG editor is the reason it stuck. Everything else we tried was just raw API calls."<b>— Sari, Backend Engineer</b></div>
+</section>
+
+<footer>
+  <h2>Start a pipeline that<br>ships where it's going.</h2>
+  <a class="cta-btn" href="#">Get started</a>
+  <div class="foot-links"><span>Licensing</span><span>API Docs</span><span>Changelog</span></div>
+</footer>
+
+<script>
+try{
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  const counters=document.querySelectorAll('.count');
+  const cio=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const el=e.target, target=+el.dataset.target, suffix=el.dataset.suffix||'';
+        let start=null, dur=1400;
+        function step(ts){
+          if(!start) start=ts;
+          const p=Math.min((ts-start)/dur,1);
+          el.textContent=Math.floor(p*target).toLocaleString()+suffix;
+          if(p<1) requestAnimationFrame(step); else el.textContent=target.toLocaleString()+suffix;
+        }
+        requestAnimationFrame(step);
+        cio.unobserve(el);
+      }
+    });
+  },{threshold:.5});
+  counters.forEach(c=>cio.observe(c));
+
+  const fillEl=document.getElementById('fillText');
+  window.addEventListener('scroll',()=>{
+    const r=fillEl.getBoundingClientRect();
+    const vh=window.innerHeight;
+    const p=Math.min(Math.max((vh*0.8-r.top)/(vh*0.6),0),1);
+    fillEl.style.setProperty('--fill',(p*100)+'%');
+  });
+}catch(e){}
+</script>
+
+<script src="/template-hero-chat.js" defer></script>
+</body>
+</html>

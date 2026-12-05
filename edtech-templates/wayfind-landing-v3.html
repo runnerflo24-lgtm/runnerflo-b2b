@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wayfind — AI Tools Built Around Real Workflows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14121c; --paper:#fbf8f3; --panel:#ffffff; --line:#e6e1d6; --muted:#6a6473;
+    --violet:#6C4CF1; --coral:#FF6B5B; --gold:#F2A63B; --teal:#17A398; --sky:#3E8EDE; --pink:#EF5DA8;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ --paper:#100e17; --panel:#1a1826; --ink:#f3f1f7; --line:#33303f; --muted:#a49dae; }
+  }
+  :root[data-theme="dark"]{ --paper:#100e17; --panel:#1a1826; --ink:#f3f1f7; --line:#33303f; --muted:#a49dae; }
+  *{box-sizing:border-box;}
+  html{scroll-padding-top:env(safe-area-inset-top,0px);}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;overflow-x:hidden;
+    padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);}
+  h1,h2,h3,.serif{font-family:'Fraunces',serif;font-weight:700;margin:0;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px;}
+  a{color:inherit;text-decoration:none;}
+
+  .pillnav{position:sticky;top:14px;z-index:20;max-width:760px;margin:14px auto 0;display:flex;align-items:center;
+    justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:40px;
+    padding:8px 8px 8px 20px;box-shadow:0 8px 24px rgba(0,0,0,.08);}
+  .logo{font-family:'Fraunces',serif;font-size:18px;font-weight:700;}
+  .navlinks{display:flex;gap:20px;font-size:13px;color:var(--muted);}
+  .navlinks a:hover{color:var(--violet);}
+  .btn{background:var(--ink);color:var(--paper);padding:9px 18px;border-radius:30px;font-size:13px;display:inline-block;transition:transform .2s ease;}
+  .btn:hover{transform:scale(1.05);}
+  @media(max-width:700px){.navlinks{display:none;}}
+
+  .hero{padding:70px 0 20px;text-align:center;position:relative;}
+  .hero h1{font-size:clamp(34px,6vw,58px);line-height:1.06;letter-spacing:-.01em;max-width:900px;margin:0 auto;}
+  .cycle-wrap{display:inline-block;position:relative;height:1.1em;overflow:hidden;vertical-align:bottom;width:6.6ch;text-align:left;}
+  .cycle{position:absolute;left:0;top:0;background:linear-gradient(90deg,var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero p{color:var(--muted);font-size:16px;max-width:44ch;margin:22px auto 26px;}
+  .hero-ctas{display:flex;gap:12px;justify-content:center;}
+  .btn-outline{border:1px solid var(--line);padding:9px 18px;border-radius:30px;font-size:13px;transition:border-color .2s ease;}
+  .btn-outline:hover{border-color:var(--ink);}
+  .float{position:absolute;font-size:12px;padding:6px 12px;border-radius:20px;background:var(--panel);border:1px solid var(--line);
+    animation:bob 5s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+  .f1{top:30px;left:6%;animation-delay:.2s;}
+  .f2{top:110px;right:8%;animation-delay:1.1s;color:var(--teal);}
+  .f3{bottom:10px;left:14%;animation-delay:2s;color:var(--coral);}
+  @media(max-width:700px){.float{display:none;}}
+
+  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:14px 0;margin-top:40px;}
+  .marquee-track{display:flex;width:max-content;gap:40px;animation:scroll 22s linear infinite;font-family:'Fraunces',serif;font-size:15px;color:var(--muted);}
+  .marquee-track span{white-space:nowrap;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  .section{padding:60px 0;border-bottom:1px solid var(--line);}
+  .section h2{font-size:28px;margin-bottom:8px;}
+  .section .kicker{color:var(--muted);font-size:15px;max-width:52ch;margin-bottom:34px;}
+
+  .bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:16px;}
+  .bento .tile{border-radius:16px;padding:18px;color:#fff;position:relative;overflow:hidden;transition:transform .3s ease;}
+  .bento .tile:hover{transform:translateY(-4px);}
+  .bento .tile h3{font-size:18px;color:#fff;}
+  .bento .tile p{font-size:13px;opacity:.85;margin-top:6px;max-width:26ch;}
+  .b1{grid-column:span 2;grid-row:span 2;background:linear-gradient(155deg,var(--violet),#2b1c78);}
+  .b2{grid-column:span 2;background:linear-gradient(155deg,var(--coral),#a13228);}
+  .b3{grid-column:span 1;background:linear-gradient(155deg,var(--teal),#0c4f47);}
+  .b4{grid-column:span 1;background:linear-gradient(155deg,var(--gold),#8a5c17);}
+  @media(max-width:760px){.bento{grid-template-columns:1fr 1fr;}.b1{grid-column:span 2;grid-row:span 1;}}
+
+  .gallery-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px;}
+  .arrows button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:16px;margin-left:8px;}
+  .arrows button:hover{background:var(--ink);color:var(--paper);}
+  .gallery{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:none;}
+  .gallery::-webkit-scrollbar{display:none;}
+  .gtile{flex:0 0 250px;scroll-snap-align:start;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);
+    transition:transform .3s ease, box-shadow .3s ease;}
+  .gtile:hover{transform:translateY(-6px);box-shadow:0 16px 30px rgba(0,0,0,.14);}
+  .gtile .top{height:150px;position:relative;}
+  .gtile .meta{padding:12px 14px;}
+  .gtile .meta .t{font-size:14px;font-weight:600;}
+  .gtile .meta .s{font-size:12px;color:var(--muted);}
+  .g1 .top{background:linear-gradient(155deg,var(--sky),#1c4d80);}
+  .g2 .top{background:var(--paper);}
+  .g3 .top{background:var(--ink);}
+  .g4 .top{background:linear-gradient(155deg,var(--pink),#8f2f63);}
+  .g5 .top{background:linear-gradient(155deg,var(--gold),#8a5c17);}
+
+  .acc-item{border-bottom:1px solid var(--line);padding:18px 0;}
+  .acc-item summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:'Fraunces',serif;font-size:19px;}
+  .acc-item summary::-webkit-details-marker{display:none;}
+  .acc-item summary .plus{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:transform .25s ease;flex:none;}
+  .acc-item[open] summary .plus{transform:rotate(45deg);background:var(--ink);color:var(--paper);}
+  .acc-item .acc-body{color:var(--muted);font-size:14px;max-width:60ch;padding-top:10px;}
+
+  .split-list{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  @media(max-width:700px){.split-list{grid-template-columns:1fr;}}
+  .flat-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--line);font-size:14px;}
+  .flat-row .s{color:var(--muted);}
+  .flat-row:hover{color:var(--violet);}
+
+  .cta{background:var(--ink);color:var(--paper);border-radius:20px;padding:80px 40px;text-align:center;margin:60px 0;}
+  .cta .mask{overflow:hidden;display:block;}
+  .cta .mask span{display:block;transform:translateY(100%);transition:transform .8s cubic-bezier(.2,.9,.2,1);}
+  .cta.in .mask span{transform:translateY(0);}
+  .cta h2{font-size:clamp(26px,4vw,40px);color:#fff;}
+  .cta p{color:var(--muted);margin:16px 0 26px;}
+
+  footer{padding:50px 0 0;}
+  .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;padding-bottom:30px;}
+  .fgrid h4{font-size:13px;color:var(--muted);margin-bottom:12px;font-weight:500;}
+  .fgrid a,.fgrid p{display:block;font-size:14px;margin-bottom:10px;color:var(--muted);}
+  .fgrid a:hover{color:var(--violet);}
+  .brand-marquee{overflow:hidden;border-top:1px solid var(--line);}
+  .brand-track{display:flex;width:max-content;animation:scroll 16s linear infinite;}
+  .brand-track span{font-family:'Fraunces',serif;font-weight:900;font-size:min(16vw,130px);padding:0 30px;
+    -webkit-text-stroke:1.5px var(--ink);color:transparent;}
+  .fine{padding:16px 28px;display:flex;justify-content:space-between;font-size:12px;color:var(--muted);}
+  @media(max-width:760px){.fgrid{grid-template-columns:1fr;}}
+
+  @media (prefers-reduced-motion: reduce){
+    .marquee-track,.brand-track,.float{animation:none;}
+    .cta .mask span{transition:none;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="pillnav wrap" style="max-width:760px">
+  <div class="logo">Wayfind</div>
+  <div class="navlinks"><a href="#">AI Apps</a><a href="#">AI Agents</a><a href="#">Pricing</a></div>
+  <a href="#" class="btn">Launch a workspace</a>
+</div>
+
+<div class="wrap">
+
+  <section class="hero">
+    <span class="float f1">✎ real feedback</span>
+    <span class="float f2">◆ weekly deadlines</span>
+    <span class="float f3">✺ agent-driven</span>
+<h1>Turn one evening a week into a stronger <span class="cycle-wrap"><span class="cycle" id="cycleWord">workflow</span></span>.</h1>
+    <p>Short workflows, a AI agent who reads your work, and a deadline every week — so the skill actually sticks instead of sitting in a saved tab.</p>
+    <div class="hero-ctas"><a href="#" class="btn">See live AI templates</a><a href="#" class="btn-outline">Watch a sample workflow</a></div>
+    <div data-rf-hero-chat data-align="center" data-theme="light" data-compact="true" data-max-width="620px" data-placeholder="Describe the AI workflow or automated team process to build…" data-status="Attach workflow sketch or UI mockup"></div>
+  </section>
+
+  <div class="marquee"><div class="marquee-track">
+    <span>DATA ANALYSIS</span><span>UX DESIGN</span><span>PRODUCT MANAGEMENT</span><span>COPYWRITING</span><span>SPANISH FOR WORK</span>
+    <span>DATA ANALYSIS</span><span>UX DESIGN</span><span>PRODUCT MANAGEMENT</span><span>COPYWRITING</span><span>SPANISH FOR WORK</span>
+  </div></div>
+
+  <section class="section">
+    <h2>How a Wayfind AI product actually runs</h2>
+<p class="kicker">Not a library of demos to abandon. A system that keeps your workflows moving, run after run.</p>
+    <div class="bento">
+<div class="tile b1"><h3>Ten-minute workflows</h3><p>Short enough for a lunch break, focused enough that you leave with one useful automation.</p></div>
+<div class="tile b2"><h3>Feedback in 48 hours</h3><p>An AI agent inspects your run and tells you what to fix with a usable trace.</p></div>
+<div class="tile b3"><h3>Weekly operator hours</h3><p>Join live whenever an implementation decision needs a second set of eyes.</p></div>
+<div class="tile b4"><h3>Progress you can see</h3><p>Run history, deployed blueprints, and adoption signals tracked on one dashboard.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="gallery-head">
+<div><h2>What's ready to deploy</h2><p class="kicker" style="margin-bottom:0">Drag sideways to explore blueprints ready for your workspace.</p></div>
+      <div class="arrows"><button id="prevBtn">←</button><button id="nextBtn">→</button></div>
+    </div>
+    <div class="gallery" id="gal">
+<div class="gtile g1"><div class="top"></div><div class="meta"><div class="t">Data Analysis API, Workspace 14</div><div class="s">Ready to deploy now</div></div></div>
+<div class="gtile g2"><div class="top"></div><div class="meta"><div class="t">UX workflow, self-serve</div><div class="s">Deploy on your own schedule</div></div></div>
+<div class="gtile g3"><div class="top"><div class="serif" style="color:#fff;padding:60px 0 0 16px;font-size:20px">Wayfind</div></div><div class="meta"><div class="t">Your dashboard</div><div class="s">Inspect every workflow run</div></div></div>
+<div class="gtile g4"><div class="top"></div><div class="meta"><div class="t">Meet your AI agent</div><div class="s">Operator support, on demand</div></div></div>
+      <div class="gtile g5"><div class="top"></div><div class="meta"><div class="t">Compare AI automation plans</div><div class="s">Monthly vs full workspace</div></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Questions before you launch</h2>
+<p class="kicker">The things teams usually ask before their first production workflow.</p>
+    <div class="split-list">
+      <div>
+<details class="acc-item" open><summary>Workspace support<span class="plus">+</span></summary><div class="acc-body">A real person answers within a day, and a running list covers the questions teams ask before launch.</div></details>
+<details class="acc-item"><summary>Payment &amp; refunds<span class="plus">+</span></summary><div class="acc-body">Compare monthly and full-workspace pricing, with a clear refund window if the platform is not the right fit.</div></details>
+<details class="acc-item"><summary>Meet the AI agents<span class="plus">+</span></summary><div class="acc-body">Every AI agent's capabilities, the workflows it runs, and how to request architecture support.</div></details>
+      </div>
+      <div>
+        <div class="flat-row"><span>Forgot your password</span><span class="s">Reset access in under a minute</span></div>
+        <div class="flat-row"><span>Create a user account</span><span class="s">Set up your profile and start</span></div>
+<div class="flat-row"><span>Privacy &amp; run controls</span><span class="s">What we track, and why</span></div>
+        <div class="flat-row"><span>Broken link</span><span class="s">Back to your dashboard</span></div>
+<div class="flat-row"><span>Next release</span><span class="s">Join the early-access list</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta" id="ctaBlock">
+<h2><span class="mask"><span>Your next production workflow is closer than one saved tab.</span></span></h2>
+    <p>Pick a AI product above and finish your first workflow before the day is out.</p>
+    <a href="#" class="btn" style="background:var(--paper);color:var(--ink)">Start your first workflow</a>
+  </div>
+
+  <footer>
+    <div class="fgrid">
+<div><div class="logo">Wayfind</div><p style="margin-top:10px;max-width:32ch">Production AI apps, real AI agents, and a dashboard that actually shows what your workflows are doing.</p></div>
+<div><h4>Platform</h4><a href="#">AI Apps</a><a href="#">AI Agents</a><a href="#">Success stories</a></div>
+      <div><h4>Company</h4><a href="#">About</a><a href="#">Contact</a><a href="#">Support</a></div>
+    </div>
+    <div class="brand-marquee"><div class="brand-track"><span>WAYFIND</span><span>WAYFIND</span><span>WAYFIND</span></div></div>
+<div class="fine"><span>© 2026 Wayfind AI Building.</span><span>Built for teams scaling AI automation.</span></div>
+  </footer>
+
+</div>
+
+<script>
+var words=["workflow","API","automation","product","platform"], wi=0;
+  var el=document.getElementById('cycleWord');
+  setInterval(function(){
+    el.style.transform='translateY(-8px)'; el.style.opacity=0;
+    setTimeout(function(){
+      wi=(wi+1)%words.length; el.textContent=words[wi];
+      el.style.transition='none'; el.style.transform='translateY(8px)';
+      requestAnimationFrame(function(){
+        el.style.transition='transform .4s ease, opacity .4s ease';
+        el.style.transform='translateY(0)'; el.style.opacity=1;
+      });
+    },250);
+  },2200);
+
+  var gal=document.getElementById('gal');
+  document.getElementById('nextBtn').onclick=function(){gal.scrollBy({left:270,behavior:'smooth'});};
+  document.getElementById('prevBtn').onclick=function(){gal.scrollBy({left:-270,behavior:'smooth'});};
+
+  var cta=document.getElementById('ctaBlock');
+  new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); } });
+  },{threshold:.4}).observe(cta);
+</script>
+<script src="/template-hero-chat.js" defer></script>
+</body>
+</html>

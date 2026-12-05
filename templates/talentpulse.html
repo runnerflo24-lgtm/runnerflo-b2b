@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TalentPulse AI — Autonomous Candidate Screening &amp; Interview SaaS</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond (Serif Headlines) & Plus Jakarta Sans (Sans Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandBg: '#f2f0e9',
+            brandCardBg: '#e8e5db',
+            brandDark: '#18201a',
+            brandDarkCard: '#222c24',
+            brandYellow: '#dfff38',
+            brandYellowHover: '#cbef23',
+            brandAccent: '#e3dfd3',
+            brandTextMuted: '#636c65'
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #f2f0e9;
+      color: #18201a;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    
+    .font-serif-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Custom Hide Scrollbar for Horizontally Scrollable Containers */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .smooth-transition {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brandYellow selection:text-brandDark">
+
+  <!-- 1. NAVIGATION BAR -->
+  <header class="sticky top-0 z-50 bg-[#f2f0e9]/90 backdrop-blur-md border-b border-black/5 px-4 sm:px-8 py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2 group">
+        <div class="w-8 h-8 rounded-full bg-brandDark text-brandYellow flex items-center justify-center font-bold text-lg group-hover:scale-105 transition-transform">
+          T
+        </div>
+        <span class="font-bold text-xl tracking-tight text-brandDark">Talent AI</span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-brandDark/80">
+        <a href="#tracks" class="hover:text-black transition-colors">AI Screening</a>
+        <a href="#tracks" class="hover:text-black transition-colors">Voice Interviews</a>
+        <a href="#enterprise" class="hover:text-black transition-colors">Pipeline Insights</a>
+        <a href="#pricing" class="hover:text-black transition-colors">Pricing</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-3">
+        <a href="#login" class="hidden sm:inline-block text-sm font-semibold px-4 py-2 hover:opacity-80 transition-opacity">
+          Sign In
+        </a>
+        <a href="#register" class="bg-brandYellow text-brandDark font-semibold text-sm px-5 py-2.5 rounded-full hover:bg-brandYellowHover shadow-sm transition-all hover:scale-[1.02]">
+          Start Free Trial
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION -->
+  <section class="pt-16 pb-12 sm:pt-24 sm:pb-16 px-4 text-center">
+    <div class="max-w-4xl mx-auto space-y-6">
+      
+      <!-- Title Badge -->
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/5 text-xs sm:text-sm font-medium text-brandDark">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        Autonomous AI Candidate Screening &amp; Interview Engine
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="font-serif-heading text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-brandDark leading-[1.08]">
+        Hire 10x Faster with AI Candidate Intelligence.
+      </h1>
+
+      <!-- Description -->
+      <p class="text-base sm:text-lg text-brandTextMuted max-w-2xl mx-auto font-normal">
+        Automated technical screening, async AI voice interviews, structured candidate rubrics, and real-time shortlist ranking for high-velocity teams.
+      </p>
+
+      <!-- Controls & Filter Pills (Matching Template UI) -->
+      <div class="pt-4 flex items-center justify-center gap-2">
+        <button id="carousel-prev" class="w-9 h-9 rounded-full bg-black/5 hover:bg-black/10 flex items-center justify-center text-brandDark transition-colors">
+          <i class="fa-solid fa-chevron-left text-xs"></i>
+        </button>
+        <span class="px-3 py-1 rounded-md bg-brandYellow text-xs font-bold uppercase tracking-wider text-brandDark">Live AI Rubric</span>
+        <button id="carousel-next" class="w-9 h-9 rounded-full bg-black/5 hover:bg-black/10 flex items-center justify-center text-brandDark transition-colors">
+          <i class="fa-solid fa-chevron-right text-xs"></i>
+        </button>
+      </div>
+
+      <div data-rf-hero-chat data-align="center" data-theme="light" data-max-width="680px" data-placeholder="Describe the AI candidate screening workflow or hiring rubric to launch…" data-status="Attach a job spec or rubric mockup"></div>
+
+    </div>
+
+    <!-- Hero Image Gallery Carousel -->
+    <div class="mt-12 max-w-7xl mx-auto overflow-hidden">
+      <div id="hero-carousel" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth px-4 py-2">
+        
+        <!-- Candidate Card 1 -->
+        <div class="min-w-[220px] sm:min-w-[260px] h-[340px] rounded-2xl overflow-hidden relative group shrink-0 shadow-sm">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Candidate Profile" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-4 text-white text-left">
+            <span class="text-xs font-medium text-brandYellow">Score 96/100 · Verified</span>
+            <h4 class="font-semibold text-sm">Elena Rostova</h4>
+            <p class="text-xs text-gray-300">Machine Learning Eng @ TechCorp</p>
+          </div>
+        </div>
+
+        <!-- Candidate Card 2 -->
+        <div class="min-w-[220px] sm:min-w-[260px] h-[340px] rounded-2xl overflow-hidden relative group shrink-0 shadow-sm">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Candidate Profile" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-4 text-white text-left">
+            <span class="text-xs font-medium text-brandYellow">Score 94/100 · Shortlisted</span>
+            <h4 class="font-semibold text-sm">Marcus Vance</h4>
+            <p class="text-xs text-gray-300">Software Architect</p>
+          </div>
+        </div>
+
+        <!-- Candidate Card 3 (Featured Center Style) -->
+        <div class="min-w-[220px] sm:min-w-[280px] h-[340px] rounded-2xl overflow-hidden relative group shrink-0 shadow-md ring-2 ring-brandDark">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="Hiring Lead Profile" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex flex-col justify-end p-5 text-white text-left">
+            <div class="bg-brandYellow text-brandDark text-[10px] font-bold px-2 py-0.5 rounded w-max mb-1 uppercase tracking-wider">Top 1% Match</div>
+            <h4 class="font-semibold text-base">Sarah Jenkins</h4>
+            <p class="text-xs text-gray-200">VP of Data Science & Analytics</p>
+          </div>
+        </div>
+
+        <!-- Candidate Card 4 -->
+        <div class="min-w-[220px] sm:min-w-[260px] h-[340px] rounded-2xl overflow-hidden relative group shrink-0 shadow-sm">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80" alt="Candidate Profile" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-4 text-white text-left">
+            <span class="text-xs font-medium text-brandYellow">Score 92/100 · Portfolio Audit</span>
+            <h4 class="font-semibold text-sm">David Chen</h4>
+            <p class="text-xs text-gray-300">Lead UX Strategist</p>
+          </div>
+        </div>
+
+        <!-- Candidate Card 5 -->
+        <div class="min-w-[220px] sm:min-w-[260px] h-[340px] rounded-2xl overflow-hidden relative group shrink-0 shadow-sm">
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80" alt="Candidate Profile" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-4 text-white text-left">
+            <span class="text-xs font-medium text-brandYellow">Score 95/100 · Live Check</span>
+            <h4 class="font-semibold text-sm">Aisha Patel</h4>
+            <p class="text-xs text-gray-300">DevOps Specialist</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. DARK CONTAINER SECTION 1 -->
+  <section class="max-w-7xl mx-auto px-4 py-8">
+    <div class="bg-brandDark text-white rounded-3xl p-6 sm:p-12 md:p-16">
+      
+      <!-- Headline inside Dark Section -->
+      <div class="max-w-3xl mb-12">
+        <h2 class="font-serif-heading text-3xl sm:text-5xl font-medium tracking-tight leading-tight">
+          Automate technical triage with calibrated AI scorecards and async voice screens.
+        </h2>
+      </div>
+
+      <!-- 2 Large Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        
+        <!-- Large Card 1 -->
+        <div class="bg-brandDarkCard rounded-2xl overflow-hidden border border-white/10 group flex flex-col justify-between">
+          <div class="p-6 sm:p-8">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="text-xs font-semibold uppercase tracking-wider text-brandYellow bg-brandYellow/10 px-3 py-1 rounded-full">Voice &amp; Code Eval</span>
+            </div>
+            <h3 class="text-2xl font-semibold mb-2">24/7 AI Voice Interviews &amp; Code Audits</h3>
+            <p class="text-gray-400 text-sm">Screen hundreds of candidates simultaneously with role-calibrated voice &amp; technical evaluations.</p>
+          </div>
+          <div class="h-64 sm:h-80 relative overflow-hidden mt-4">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Autonomous Interview Pipeline" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+          </div>
+        </div>
+
+        <!-- Large Card 2 -->
+        <div class="bg-brandDarkCard rounded-2xl overflow-hidden border border-white/10 group flex flex-col justify-between">
+          <div class="p-6 sm:p-8">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="text-xs font-semibold uppercase tracking-wider text-brandYellow bg-brandYellow/10 px-3 py-1 rounded-full">Recruiting ROI</span>
+            </div>
+            <h3 class="text-2xl font-semibold mb-2">82% Faster Time-to-Shortlist</h3>
+            <p class="text-gray-400 text-sm">Rank applicants cleanly on verified skill rubrics with zero manual spreadsheet triage.</p>
+          </div>
+          <div class="h-64 sm:h-80 relative overflow-hidden mt-4">
+            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80" alt="Shortlist Analytics" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Action link at bottom of dark container -->
+      <div class="mt-10 text-center">
+        <a href="#tracks" class="inline-flex items-center gap-2 text-sm font-semibold text-brandYellow hover:underline">
+          Explore our screening architecture <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. CLEAN LIGHT SECTION WITH FLOATING CARD -->
+  <section class="py-16 sm:py-24 px-4 max-w-5xl mx-auto text-center">
+    <span class="text-xs font-bold uppercase tracking-widest text-brandTextMuted block mb-3">Calibrated AI Rubrics</span>
+    <h2 class="font-serif-heading text-3xl sm:text-5xl font-medium text-brandDark mb-12 max-w-2xl mx-auto">
+      Trusted by engineering &amp; talent leaders who demand signal over resume noise.
+    </h2>
+
+    <!-- Floating White Card UI Component -->
+    <div class="bg-white p-8 sm:p-10 rounded-3xl shadow-xl border border-black/5 max-w-xl mx-auto text-left relative transform hover:-translate-y-1 transition-transform">
+      <div class="flex items-center gap-4 mb-6">
+        <div class="w-14 h-14 rounded-full overflow-hidden shrink-0">
+          <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=300&q=80" alt="Hiring Executive Profile" class="w-full h-full object-cover">
+        </div>
+        <div>
+          <h4 class="font-bold text-base text-brandDark">Dr. Aris Thorne</h4>
+          <p class="text-xs text-brandTextMuted">VP of AI Engineering · Former Staff @ Meta</p>
+          <div class="flex items-center gap-1 text-amber-400 text-xs mt-1">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <span class="text-gray-600 font-semibold text-xs ml-1">4.98 (1,400+ interviews audited)</span>
+          </div>
+        </div>
+      </div>
+      <blockquote class="text-gray-700 italic text-sm sm:text-base leading-relaxed">
+        "We replaced shallow trivia screens with TalentPulse voice-and-code interviews. Every shortlisted candidate arrives with a verified architecture transcript and rubric breakdown."
+      </blockquote>
+      <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+        <span>Pipeline: Staff ML &amp; Distributed Systems</span>
+        <span class="font-semibold text-brandDark">Latency: &lt; 2 min / screen</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. DARK SECTION 2 (SPLIT / FEATURE SECTION) -->
+  <section class="max-w-7xl mx-auto px-4 py-8">
+    <div class="bg-brandDark text-white rounded-3xl p-6 sm:p-12 md:p-16">
+      
+      <!-- Split Top Row -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center mb-16">
+        
+        <!-- Left Column - Image Badge -->
+        <div class="md:col-span-5 relative">
+          <div class="rounded-2xl overflow-hidden h-72 sm:h-96 relative">
+            <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=800&q=80" alt="Candidate Assessment" class="w-full h-full object-cover">
+            <div class="absolute bottom-4 left-4 bg-brandDark/90 backdrop-blur-md p-3 rounded-xl border border-white/10 text-xs">
+              <span class="text-brandYellow font-bold block">Verified Match · 97%</span>
+              <span class="text-gray-300">Hired at Stripe Engineering</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column - Headline -->
+        <div class="md:col-span-7">
+          <span class="text-xs font-bold uppercase tracking-widest text-brandYellow block mb-3">Built for Recruiting Scale</span>
+          <h2 class="font-serif-heading text-3xl sm:text-5xl font-medium tracking-tight leading-tight">
+            Autonomous technical screening designed around your production codebase.
+          </h2>
+          <p class="mt-4 text-gray-400 text-base max-w-xl">
+            Forget keyword resume filters. Our engine evaluates system design reasoning, async audio responses, and real debugging traces in minutes.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- 3 Columns Feature List below -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-8 border-t border-white/10">
+        
+        <!-- Feature 1 -->
+        <div class="space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-brandDarkCard border border-white/10 flex items-center justify-center text-brandYellow text-lg font-bold">
+            01
+          </div>
+          <h3 class="text-xl font-semibold">AI Voice Screening</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Conduct multilingual async or live voice interviews with natural follow-up probing tailored to each candidate's background.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-brandDarkCard border border-white/10 flex items-center justify-center text-brandYellow text-lg font-bold">
+            02
+          </div>
+          <h3 class="text-xl font-semibold">Live Skill Scoring</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Score real debugging exercises and system design walkthroughs with explainable rubric citations instead of opaque pass/fail flags.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-brandDarkCard border border-white/10 flex items-center justify-center text-brandYellow text-lg font-bold">
+            03
+          </div>
+          <h3 class="text-xl font-semibold">ATS Sync &amp; Webhooks</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Push structured scorecards, transcript clips, and shortlist rankings directly to Greenhouse, Lever, or custom webhooks.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Pill Button CTA -->
+      <div class="mt-12 text-center">
+        <a href="#tracks" class="inline-block bg-brandYellow text-brandDark font-semibold text-sm px-8 py-3.5 rounded-full hover:bg-brandYellowHover transition-all hover:scale-105">
+          Explore Pipelines
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 6. GRID / PIPELINE CATALOG SECTION -->
+  <section id="tracks" class="py-16 sm:py-24 px-4 max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-brandTextMuted block mb-2">Role Libraries</span>
+        <h2 class="font-serif-heading text-3xl sm:text-5xl font-medium text-brandDark">
+          Featured Screening Pipelines
+        </h2>
+      </div>
+      <a href="#" class="mt-4 md:mt-0 text-sm font-semibold text-brandDark hover:underline inline-flex items-center gap-2">
+        View all 18 templates <i class="fa-solid fa-arrow-right text-xs"></i>
+      </a>
+    </div>
+
+    <!-- 3 Column Pipeline Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      
+      <!-- Card 1 -->
+      <div class="bg-brandCardBg rounded-2xl overflow-hidden hover:shadow-lg transition-all group flex flex-col justify-between">
+        <div class="h-56 relative overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80" alt="Software Engineering" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <span class="absolute top-4 left-4 bg-brandDark text-brandYellow text-xs font-semibold px-3 py-1 rounded-full">Engineering</span>
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="text-xs text-brandTextMuted mb-2 flex items-center justify-between">
+              <span>25 Min • Async Voice + Code</span>
+              <span>Junior to Staff</span>
+            </div>
+            <h3 class="text-xl font-bold text-brandDark mb-2">Engineering &amp; Cloud Role Screening</h3>
+            <p class="text-sm text-brandTextMuted leading-relaxed mb-6">Automatically evaluate TypeScript, system design, Docker, and cloud architecture fluency.</p>
+          </div>
+          <div class="pt-4 border-t border-black/5 flex items-center justify-between">
+            <span class="font-semibold text-brandDark">From $199/mo · Unlimited seats</span>
+            <a href="#" class="text-xs font-bold uppercase tracking-wider text-brandDark hover:underline">Inspect &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bg-brandCardBg rounded-2xl overflow-hidden hover:shadow-lg transition-all group flex flex-col justify-between">
+        <div class="h-56 relative overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Data Science" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <span class="absolute top-4 left-4 bg-brandDark text-brandYellow text-xs font-semibold px-3 py-1 rounded-full">AI & Data</span>
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="text-xs text-brandTextMuted mb-2 flex items-center justify-between">
+              <span>30 Min • Architecture Oral</span>
+              <span>Mid to Principal</span>
+            </div>
+            <h3 class="text-xl font-bold text-brandDark mb-2">Applied AI &amp; LLM Systems</h3>
+            <p class="text-sm text-brandTextMuted leading-relaxed mb-6">Score candidates on RAG design, evaluation rigor, and production GPU orchestration.</p>
+          </div>
+          <div class="pt-4 border-t border-black/5 flex items-center justify-between">
+            <span class="font-semibold text-brandDark">From $299/mo · Custom rubrics</span>
+            <a href="#" class="text-xs font-bold uppercase tracking-wider text-brandDark hover:underline">Inspect &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bg-brandCardBg rounded-2xl overflow-hidden hover:shadow-lg transition-all group flex flex-col justify-between">
+        <div class="h-56 relative overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&w=800&q=80" alt="Product Design" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          <span class="absolute top-4 left-4 bg-brandDark text-brandYellow text-xs font-semibold px-3 py-1 rounded-full">Design</span>
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="text-xs text-brandTextMuted mb-2 flex items-center justify-between">
+              <span>20 Min • Vision + Portfolio</span>
+              <span>All Seniorities</span>
+            </div>
+            <h3 class="text-xl font-bold text-brandDark mb-2">UX/UI &amp; Product Design Audit</h3>
+            <p class="text-sm text-brandTextMuted leading-relaxed mb-6">Evaluate Figma craft, information hierarchy, token consistency, and product trade-offs automatically.</p>
+          </div>
+          <div class="pt-4 border-t border-black/5 flex items-center justify-between">
+            <span class="font-semibold text-brandDark">From $149/mo · ATS synced</span>
+            <a href="#" class="text-xs font-bold uppercase tracking-wider text-brandDark hover:underline">Inspect &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 7. TESTIMONIAL / STORY SECTION WITH CARDS -->
+  <section class="py-16 bg-brandAccent/40 border-y border-black/5 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs font-bold uppercase tracking-widest text-brandTextMuted block mb-2">Customer Stories</span>
+        <h2 class="font-serif-heading text-3xl sm:text-5xl font-medium text-brandDark">
+          Real teams. Real hiring velocity.
+        </h2>
+      </div>
+
+      <!-- Vertical Stack of Story Cards -->
+      <div class="space-y-8 max-w-4xl mx-auto">
+        
+        <!-- Story Card 1 -->
+        <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-black/5 flex flex-col md:flex-row items-center gap-6 sm:gap-8">
+          <div class="w-full md:w-5/12 h-64 rounded-2xl overflow-hidden shrink-0">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80" alt="Customer Story" class="w-full h-full object-cover">
+          </div>
+          <div class="space-y-4">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">4x Faster Screening</span>
+            </div>
+            <h3 class="text-2xl font-semibold text-brandDark">"Cut engineer phone-screen hours by 78% at Shopify."</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              "Structured AI interviews let every applicant showcase how they debug and reason through data pipelines before our engineering panel ever meets them."
+            </p>
+            <div class="pt-2">
+              <h5 class="font-bold text-brandDark text-sm">Maya Lin</h5>
+              <p class="text-xs text-brandTextMuted">Director of Technical Recruiting</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Story Card 2 -->
+        <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-black/5 flex flex-col md:flex-row items-center gap-6 sm:gap-8">
+          <div class="w-full md:w-5/12 h-64 rounded-2xl overflow-hidden shrink-0 order-first md:order-last">
+            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80" alt="Customer Story" class="w-full h-full object-cover">
+          </div>
+          <div class="space-y-4">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider bg-blue-100 text-blue-800 px-3 py-1 rounded-full">94% Offer Acceptance</span>
+            </div>
+            <h3 class="text-2xl font-semibold text-brandDark">"Screened 1,200 applicants in 48 hours for our cloud launch."</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              "Calibrated AI scorecards mapped every response directly to our Staff Architect rubric, eliminating interviewer bias and calendar bottlenecks."
+            </p>
+            <div class="pt-2">
+              <h5 class="font-bold text-brandDark text-sm">Julian Vance</h5>
+              <p class="text-xs text-brandTextMuted">VP of Platform Engineering</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. SLIDER / REVIEW CAROUSEL SECTION -->
+  <section class="py-16 sm:py-24 px-4 max-w-5xl mx-auto text-center">
+    <div class="bg-brandDark text-white p-8 sm:p-12 rounded-3xl relative overflow-hidden">
+      <div class="max-w-2xl mx-auto space-y-6">
+        <i class="fa-solid fa-quote-left text-4xl text-brandYellow/40"></i>
+        <p class="text-xl sm:text-2xl font-serif-heading font-light italic leading-relaxed text-gray-200">
+          "TalentPulse is standardizing how high-growth engineering teams qualify candidates. Their AI voice and code rubrics feed our final round with zero resume noise."
+        </p>
+        <div>
+          <h4 class="font-bold text-base text-brandYellow">Samantha Reed</h4>
+          <p class="text-xs text-gray-400">Head of Engineering Hiring @ Vercel Partner Network</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. BOTTOM GRID & CTA BANNER -->
+  <section id="enterprise" class="max-w-7xl mx-auto px-4 py-8 space-y-8">
+    
+    <!-- 2 Image Cards Side-by-Side -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      
+      <!-- Card 1 -->
+      <div class="bg-white p-8 rounded-3xl border border-black/5 flex flex-col justify-between group hover:shadow-md transition-shadow">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brandTextMuted block mb-2">For Startups</span>
+          <h3 class="text-2xl font-bold text-brandDark mb-3">Self-Serve Screening Links</h3>
+          <p class="text-gray-600 text-sm mb-6 leading-relaxed">Spin up custom voice and coding interview links in seconds with automated shortlist digests.</p>
+        </div>
+        <div class="h-48 rounded-xl overflow-hidden mb-6">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=80" alt="Startup Recruiting" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        </div>
+        <a href="#" class="font-semibold text-sm text-brandDark hover:underline inline-flex items-center gap-1">
+          Launch starter workspace <i class="fa-solid fa-chevron-right text-xs"></i>
+        </a>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bg-white p-8 rounded-3xl border border-black/5 flex flex-col justify-between group hover:shadow-md transition-shadow">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brandTextMuted block mb-2">For Enterprise</span>
+          <h3 class="text-2xl font-bold text-brandDark mb-3">Multi-Tenant ATS Infrastructure</h3>
+          <p class="text-gray-600 text-sm mb-6 leading-relaxed">Deploy isolated tenant screening pipelines with custom RBAC, D1 audit logs, and dedicated GPU concurrency.</p>
+        </div>
+        <div class="h-48 rounded-xl overflow-hidden mb-6">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=700&q=80" alt="Enterprise Recruiting" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        </div>
+        <a href="#" class="font-semibold text-sm text-brandDark hover:underline inline-flex items-center gap-1">
+          Contact enterprise sales <i class="fa-solid fa-chevron-right text-xs"></i>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Dark Bottom CTA Card -->
+    <div class="bg-brandDark text-white rounded-3xl p-8 sm:p-14 text-center space-y-6 relative overflow-hidden">
+      <div class="max-w-2xl mx-auto space-y-4">
+        <h2 class="font-serif-heading text-3xl sm:text-5xl font-medium tracking-tight">
+          Upgrade your technical hiring pipeline today.
+        </h2>
+        <p class="text-gray-400 text-sm sm:text-base">
+          Join 250+ high-velocity hiring teams automating candidate screening on TalentPulse AI.
+        </p>
+        <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#register" class="w-full sm:w-auto bg-brandYellow text-brandDark font-semibold text-sm px-8 py-3.5 rounded-full hover:bg-brandYellowHover transition-all hover:scale-105">
+            Get Started Free
+          </a>
+          <a href="#demo" class="w-full sm:w-auto bg-white/10 text-white font-semibold text-sm px-8 py-3.5 rounded-full hover:bg-white/20 transition-all">
+            Schedule a Demo
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- 10. FOOTER -->
+  <footer class="bg-brandBg border-t border-black/10 mt-16 py-12 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-5 gap-8 mb-12">
+      
+      <!-- Brand Info -->
+      <div class="md:col-span-2 space-y-4">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-full bg-brandDark text-brandYellow flex items-center justify-center font-bold text-sm">
+            T
+          </div>
+          <span class="font-bold text-lg tracking-tight text-brandDark">TalentPulse</span>
+        </div>
+        <p class="text-xs text-brandTextMuted max-w-sm leading-relaxed">
+          The autonomous AI recruiting engine. Replace manual resume screening with real-time voice interviews and verified technical scorecards.
+        </p>
+      </div>
+
+      <!-- Column 1 -->
+      <div>
+        <h5 class="text-xs font-bold uppercase tracking-wider text-brandDark mb-4">Pipelines</h5>
+        <ul class="space-y-2 text-xs text-brandTextMuted">
+          <li><a href="#" class="hover:text-black transition-colors">AI & Machine Learning</a></li>
+          <li><a href="#" class="hover:text-black transition-colors">Full-Stack Cloud</a></li>
+          <li><a href="#" class="hover:text-black transition-colors">Product Design (UX/UI)</a></li>
+          <li><a href="#" class="hover:text-black transition-colors">Data Engineering</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 2 -->
+      <div>
+        <h5 class="text-xs font-bold uppercase tracking-wider text-brandDark mb-4">Company</h5>
+        <ul class="space-y-2 text-xs text-brandTextMuted">
+          <li><a href="#" class="hover:text-black transition-colors">About Us</a></li>
+          <li><a href="#" class="hover:text-black transition-colors">Security &amp; SOC-2</a></li>
+          <li><a href="#" class="hover:text-black transition-colors">Careers</a></li>
+          <li><a href="#" class="hover:text-black transition-colors">Press & News</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3 -->
+      <div>
+        <h5 class="text-xs font-bold uppercase tracking-wider text-brandDark mb-4">Resources</h5>
+        <ul class="space-y-2 text-xs text-brandTextMuted">
+          <li><a href="#" class="hover:text-black transition-colors">Blog & Guides</a></li>
+          <li><a href="#" class="hover:text-black transition-colors">Salary Benchmarks</a></li>
+          <li><a href="#" class="hover:text-black transition-colors">Hiring Partners</a></li>
+          <li><a href="#" class="hover:text-black transition-colors">Contact Support</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom Copyright -->
+    <div class="max-w-7xl mx-auto pt-6 border-t border-black/5 flex flex-col sm:flex-row items-center justify-between text-xs text-brandTextMuted gap-4">
+      <p>&copy; 2026 TalentPulse Inc. All rights reserved.</p>
+      <div class="flex items-center gap-6">
+        <a href="#" class="hover:text-black">Privacy Policy</a>
+        <a href="#" class="hover:text-black">Terms of Service</a>
+        <a href="#" class="hover:text-black">Security</a>
+      </div>
+      <div class="flex items-center gap-4 text-brandDark">
+        <a href="#" class="hover:opacity-70"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#" class="hover:opacity-70"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="#" class="hover:opacity-70"><i class="fa-brands fa-github"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CAROUSEL CONTROLS SCRIPT -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const carousel = document.getElementById('hero-carousel');
+      const prevBtn = document.getElementById('carousel-prev');
+      const nextBtn = document.getElementById('carousel-next');
+
+      if (carousel && prevBtn && nextBtn) {
+        prevBtn.addEventListener('click', () => {
+          carousel.scrollBy({ left: -300, behavior: 'smooth' });
+        });
+
+        nextBtn.addEventListener('click', () => {
+          carousel.scrollBy({ left: 300, behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+  <script src="/templates/runnerflo-wysiwyg.js?v=layout-10-v1"></script>
+<script src="/template-hero-chat.js" defer></script>
+</body>
+</html>

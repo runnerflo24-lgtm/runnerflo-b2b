@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Halvora — AI Automation You Deploy Today</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#eceef7;--surface:#ffffff;--ink:#0f1533;--muted:#5a6085;--line:#d5d9ec;
+  --cobalt:#2b3bff;--cobalt-ink:#ffffff;--coral:#ff6a4d;--mint:#bff0d8;--sun:#ffd86b;
+  --inv-bg:#0f1533;--inv-ink:#eceef7;--inv-muted:#a4abd6;
+  --display:'Bricolage Grotesque','Trebuchet MS',sans-serif;
+  --body:'Instrument Sans','Helvetica Neue',Arial,sans-serif;
+  --pad:clamp(20px,5vw,72px);
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b1024;--surface:#141a3a;--ink:#eceef7;--muted:#9ea6d4;--line:#262e5c;
+  --inv-bg:#2b3bff;--inv-ink:#fff;--inv-muted:#d9dcff}}
+:root[data-theme="dark"]{
+  --bg:#0b1024;--surface:#141a3a;--ink:#eceef7;--muted:#9ea6d4;--line:#262e5c;
+  --inv-bg:#2b3bff;--inv-ink:#fff;--inv-muted:#d9dcff}
+html{box-sizing:border-box;scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+svg{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.03em;line-height:1.02}
+h2{font-size:clamp(34px,5vw,60px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;padding:14px 24px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;transition:transform .15s,background .15s,color .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.blue{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--bg)}
+.btn.white{background:#fff;color:#0f1533;border-color:#fff}
+
+/* HEADER — floating pill */
+header.top{position:sticky;top:calc(10px + env(safe-area-inset-top,0px));z-index:20;margin:0 auto;max-width:1240px;padding:0 var(--pad)}
+.bar{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 22px;box-shadow:0 6px 30px rgba(15,21,51,.07)}
+.brand{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.04em;display:flex;align-items:center;gap:8px}
+.brand i{width:14px;height:14px;background:var(--coral);border-radius:50% 50% 50% 0;display:inline-block;transform:rotate(-45deg)}
+.links{display:flex;gap:28px;font-weight:500;font-size:15px}
+.links a{color:var(--muted)}.links a:hover{color:var(--ink)}
+@media(max-width:780px){.links{display:none}}
+
+/* HERO — split, asymmetric */
+.hero{padding:clamp(40px,7vw,96px) 0 clamp(40px,6vw,80px)}
+.hero .wrap{display:grid;gap:48px;align-items:center}
+@media(min-width:940px){.hero .wrap{grid-template-columns:1.05fr .95fr}}
+.hero h1{font-size:clamp(46px,8vw,104px)}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--sun) 62% 92%,transparent 92%);color:#0f1533;padding:0 .08em}
+:root[data-theme="dark"] .hero h1 em{color:#0f1533}
+.hero p.lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:480px;margin:24px 0 32px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.proof{display:flex;align-items:center;gap:14px;margin-top:34px;font-size:14px;color:var(--muted)}
+.dots{display:flex}.dots span{width:32px;height:32px;border-radius:50%;border:3px solid var(--bg);margin-right:-10px}
+.stage{position:relative;aspect-ratio:1/1.05;max-width:560px;width:100%;justify-self:center}
+.stage .blob{position:absolute;inset:6% 4% 4% 10%;background:var(--cobalt);border-radius:46% 54% 42% 58% / 52% 42% 58% 48%}
+.lesson{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px 18px;box-shadow:0 18px 40px rgba(15,21,51,.18);font-size:14px}
+.lesson b{font-family:var(--display);font-size:17px;display:block;letter-spacing:-.02em}
+.lesson small{color:var(--muted)}
+.l1{left:0;top:12%;width:58%;transform:rotate(-4deg)}
+.l2{right:0;top:40%;width:56%;transform:rotate(3deg)}
+.l3{left:8%;bottom:6%;width:60%;transform:rotate(-2deg)}
+.bar-prog{height:8px;background:var(--line);border-radius:6px;margin-top:10px;overflow:hidden}
+.bar-prog span{display:block;height:100%;background:var(--coral);border-radius:6px}
+.chip{display:inline-block;background:var(--mint);color:#0f1533;font-weight:600;font-size:12px;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.hero-in{animation:pop .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+
+/* MARQUEE */
+.strip{background:var(--inv-bg);color:var(--inv-ink);overflow:hidden;padding:16px 0}
+.strip div{display:flex;gap:48px;width:max-content;animation:slide 30s linear infinite;font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.02em}
+.strip span::after{content:"✦";margin-left:48px;color:var(--coral)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* PATHS — tabs */
+.paths{padding:clamp(60px,9vw,120px) 0}
+.paths-head{display:grid;gap:16px;margin-bottom:36px}
+@media(min-width:900px){.paths-head{grid-template-columns:1fr 1fr;align-items:end}}
+.paths-head p{color:var(--muted);max-width:460px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tab{font:600 15px var(--body);padding:10px 20px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.panel{display:none;grid-template-columns:1fr;gap:20px;background:var(--surface);border:1px solid var(--line);border-radius:32px;padding:clamp(20px,4vw,44px)}
+.panel.on{display:grid;animation:pop .5s both}
+@media(min-width:900px){.panel.on{grid-template-columns:1.1fr .9fr;align-items:center}}
+.panel h3{font-size:clamp(28px,3.6vw,44px);margin-bottom:12px}
+.panel p{color:var(--muted);max-width:480px}
+.panel ul{list-style:none;margin:22px 0;display:grid;gap:10px}
+.panel li{display:flex;gap:10px;align-items:center;font-weight:500}
+.panel li::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.5 2.5L13 6.5' stroke='%230f1533' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;flex:none}
+.art{border-radius:24px;overflow:hidden;aspect-ratio:4/3}
+.art svg{width:100%;height:100%}
+
+/* PROCESS — real sequence */
+.process{background:var(--surface);border-block:1px solid var(--line);padding:clamp(60px,9vw,110px) 0}
+.process h2{max-width:640px;margin-bottom:48px}
+.steps{display:grid;gap:0;counter-reset:s}
+@media(min-width:900px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{padding:26px 22px 26px 0;border-top:3px solid var(--ink);position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-19px;left:0;width:35px;height:35px;border-radius:50%;background:var(--coral);color:#0f1533;font:800 16px var(--display);display:grid;place-items:center}
+.step h3{font-size:22px;margin:14px 0 8px}
+.step p{color:var(--muted);font-size:15px}
+@media(max-width:899px){.step{border-top:none;border-left:3px solid var(--ink);padding:0 0 30px 26px;margin-left:17px}.step::before{top:0;left:-19px}.step h3{margin-top:0}}
+
+/* RESULTS — big numbers row on blue */
+.results{background:var(--cobalt);color:#fff;padding:clamp(60px,8vw,100px) 0;border-radius:40px;margin:clamp(20px,4vw,48px) clamp(10px,2vw,28px)}
+.results .wrap{display:grid;gap:36px}
+@media(min-width:900px){.results .wrap{grid-template-columns:.9fr 1.6fr;align-items:center}}
+.results h2{max-width:420px}
+.nums{display:grid;gap:22px}
+@media(min-width:620px){.nums{grid-template-columns:repeat(3,1fr)}}
+.num{border-left:2px solid rgba(255,255,255,.35);padding-left:18px}
+.num b{font-family:var(--display);font-size:clamp(46px,6vw,76px);letter-spacing:-.04em;line-height:1;display:block}
+.num span{font-size:14px;color:#dfe2ff}
+
+/* VOICES — single big quote with switcher */
+.voices{padding:clamp(60px,9vw,120px) 0}
+.voices .wrap{display:grid;gap:36px}
+@media(min-width:900px){.voices .wrap{grid-template-columns:.7fr 1.3fr;gap:70px}}
+.who-list{display:grid;gap:10px;align-content:start}
+.who{display:flex;align-items:center;gap:14px;text-align:left;width:100%;background:transparent;border:2px solid var(--line);border-radius:20px;padding:12px 16px;cursor:pointer;font-family:var(--body);color:var(--ink)}
+.who[aria-selected="true"]{background:var(--surface);border-color:var(--ink)}
+.who .av{width:42px;height:42px;border-radius:50%;flex:none}
+.who b{display:block;font-size:15px}.who small{color:var(--muted);font-size:13px}
+.quote{background:var(--sun);color:#0f1533;border-radius:32px;padding:clamp(26px,4vw,52px);position:relative;min-height:280px;display:flex;flex-direction:column;justify-content:space-between}
+.quote blockquote{font-family:var(--display);font-weight:700;font-size:clamp(24px,3.2vw,38px);letter-spacing:-.025em;line-height:1.15}
+.quote footer{margin-top:24px;font-weight:600;font-size:15px}
+
+/* PRICING — three plans */
+.plans{padding:0 0 clamp(60px,9vw,120px)}
+.plans h2{text-align:center;margin-bottom:12px}
+.plans .sub{text-align:center;color:var(--muted);margin-bottom:44px}
+.pgrid{display:grid;gap:18px}
+@media(min-width:900px){.pgrid{grid-template-columns:repeat(3,1fr);align-items:stretch}}
+.plan{background:var(--surface);border:2px solid var(--line);border-radius:30px;padding:30px;display:flex;flex-direction:column}
+.plan.hot{background:var(--inv-bg);color:var(--inv-ink);border-color:var(--inv-bg);transform:translateY(-14px)}
+@media(max-width:899px){.plan.hot{transform:none}}
+.plan h3{font-size:24px}
+.plan .p{font:800 54px var(--display);letter-spacing:-.04em;margin:14px 0 4px}
+.plan .p small{font:500 15px var(--body);letter-spacing:0;color:var(--muted)}
+.plan.hot .p small,.plan.hot li{color:var(--inv-muted)}
+.plan ul{list-style:none;margin:20px 0 28px;display:grid;gap:10px;flex:1;font-size:15px}
+.plan li::before{content:"+ ";font-weight:800;color:var(--coral)}
+.badge{align-self:flex-start;background:var(--coral);color:#0f1533;font-weight:700;font-size:12px;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+
+/* FAQ — sticky left */
+.faq{padding:clamp(60px,9vw,110px) 0;background:var(--surface);border-top:1px solid var(--line)}
+.faq .wrap{display:grid;gap:36px}
+@media(min-width:900px){.faq .wrap{grid-template-columns:.8fr 1.2fr;gap:70px}.faq .side{position:sticky;top:110px;align-self:start}}
+.faq .side p{color:var(--muted);margin:14px 0 24px;max-width:380px}
+details{border-bottom:2px solid var(--line);padding:22px 0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;transition:transform .25s;color:var(--cobalt)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:12px;max-width:560px}
+
+/* CTA + FOOTER */
+.final{padding:clamp(60px,9vw,110px) 0 40px}
+.final .box{background:var(--inv-bg);color:var(--inv-ink);border-radius:40px;padding:clamp(34px,6vw,84px);display:grid;gap:26px;overflow:hidden;position:relative}
+.final h2{font-size:clamp(38px,6.4vw,84px);max-width:760px}
+.final p{color:var(--inv-muted);max-width:460px}
+.final .ring{position:absolute;right:-90px;bottom:-90px;width:320px;height:320px;border-radius:50%;border:44px solid var(--coral);opacity:.9}
+footer.site{padding:20px 0 50px}
+.fgrid{display:grid;gap:30px;padding-top:34px;border-top:1px solid var(--line)}
+@media(min-width:760px){.fgrid{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+.fgrid h4{font-family:var(--display);font-size:16px;margin-bottom:12px}
+.fgrid a{display:block;color:var(--muted);font-size:15px;padding:3px 0}.fgrid a:hover{color:var(--ink)}
+.fgrid p{color:var(--muted);font-size:14px;max-width:280px;margin-top:10px}
+.legal{margin-top:34px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#top"><i></i>Halvora</a>
+    <nav class="links" aria-label="Main"><a href="#paths">Pipelines</a><a href="#process">Architecture</a><a href="#voices">Customers</a><a href="#plans">Pricing</a><a href="#faq">FAQ</a></nav>
+    <a class="btn blue" href="#final">Book a demo</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1 class="hero-in">Wire it today. <em>Deploy it</em> on Monday.</h1>
+      <p class="lead hero-in" style="animation-delay:.1s">Halvora ships turnkey AI automation pipelines for ops and SaaS teams who want reliable REST endpoints, not fragile prompt scripts.</p>
+      <div class="cta hero-in" style="animation-delay:.2s">
+        <a class="btn blue" href="#paths">Explore pipelines</a>
+        <a class="btn line" href="#process">See how it works</a>
+      </div>
+      <div class="proof hero-in" style="animation-delay:.3s">
+        <span class="dots" aria-hidden="true"><span style="background:#ff6a4d"></span><span style="background:#2b3bff"></span><span style="background:#ffd86b"></span><span style="background:#bff0d8"></span></span>
+        <span>Trusted by 9,400 SaaS teams across 38 countries</span>
+      </div>
+      <div data-rf-hero-chat data-align="left" data-theme="light" data-compact="true" data-max-width="580px" data-placeholder="Describe the AI automation endpoint you want to deploy…" data-status="Attach webhook schema or UI reference"></div>
+    </div>
+    <div class="stage hero-in" style="animation-delay:.15s" aria-hidden="true">
+      <div class="blob"></div>
+      <div class="lesson l1"><span class="chip">Node 4 of 9</span><b>Extract invoice line items to JSON</b><small>Qwen3-VL parser · 310 ms</small><div class="bar-prog"><span style="width:44%"></span></div></div>
+      <div class="lesson l2"><span class="chip" style="background:var(--sun)">Modal GPU</span><b>Warm container pool active</b><small>Zero cold start · 99.9% SLA</small></div>
+      <div class="lesson l3"><span class="chip" style="background:#ffc9bd">Validator</span><b>Schema checked before webhook dispatch</b><small>Audit logged to Cloudflare D1</small><div class="bar-prog"><span style="width:78%"></span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true"><div>
+  <span>Document parsing</span><span>Support triage</span><span>Voice webhooks</span><span>Data extraction</span><span>Visual inspection</span><span>DAG orchestration</span>
+  <span>Document parsing</span><span>Support triage</span><span>Voice webhooks</span><span>Data extraction</span><span>Visual inspection</span><span>DAG orchestration</span>
+</div></div>
+
+<!-- PATHS -->
+<section class="paths" id="paths">
+  <div class="wrap">
+    <div class="paths-head">
+      <h2>Four pipelines. Built for live production traffic.</h2>
+      <p>Pick the workflow that removes your biggest manual bottleneck. Every pipeline exports a typed REST endpoint automatically.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Pipelines">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">Data</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2">Ops</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3">Vision</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p4" id="t4">Voice</button>
+    </div>
+
+    <div class="panel on" role="tabpanel" id="p1" aria-labelledby="t1">
+      <div><h3>Turn messy payloads into clean JSON</h3><p>Extract, normalize, and route structured records from PDFs, emails, and support tickets automatically.</p>
+        <ul><li>Deterministic JSON schema contracts</li><li>Cloudflare D1 logging &amp; audit replay</li><li>Direct webhook push to Postgres or Stripe</li></ul>
+        <a class="btn" href="#plans">See plans</a></div>
+      <div class="art"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-label="Bar chart illustration"><rect width="400" height="300" fill="#bff0d8"/><rect x="60" y="150" width="46" height="110" rx="10" fill="#0f1533"/><rect x="128" y="100" width="46" height="160" rx="10" fill="#2b3bff"/><rect x="196" y="130" width="46" height="130" rx="10" fill="#0f1533"/><rect x="264" y="60" width="46" height="200" rx="10" fill="#ff6a4d"/><circle cx="340" cy="60" r="26" fill="#ffd86b"/></svg></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2">
+      <div><h3>Automate support triage &amp; approvals</h3><p>Classify incoming requests, draft verified replies, and escalate edge cases to Slack or PagerDuty.</p>
+        <ul><li>Multi-tenant tenant-key isolation</li><li>Confidence thresholds before auto-send</li><li>Live human-in-the-loop override</li></ul>
+        <a class="btn" href="#plans">See plans</a></div>
+      <div class="art"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-label="Roadmap illustration"><rect width="400" height="300" fill="#ffd86b"/><path d="M40 230 C120 230 120 150 200 150 S290 70 360 70" stroke="#0f1533" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="1 18"/><circle cx="40" cy="230" r="18" fill="#0f1533"/><circle cx="200" cy="150" r="18" fill="#2b3bff"/><circle cx="360" cy="70" r="22" fill="#ff6a4d"/></svg></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3">
+      <div><h3>Ship visual QC and background removal</h3><p>Batch process e-commerce catalogs, detect food macros, or upscale product photography on demand.</p>
+        <ul><li>BiRefNet alpha cutouts &amp; SUPIR 4K</li><li>Cloudflare R2 CDN delivery built in</li><li>Modal-to-RunPod automatic failover</li></ul>
+        <a class="btn" href="#plans">See plans</a></div>
+      <div class="art"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-label="Shapes illustration"><rect width="400" height="300" fill="#ffc9bd"/><circle cx="130" cy="150" r="80" fill="#2b3bff"/><rect x="180" y="90" width="150" height="150" rx="24" fill="#0f1533" transform="rotate(12 255 165)"/><polygon points="250,60 300,140 200,140" fill="#ffd86b"/></svg></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4">
+      <div><h3>Launch sub-second voice &amp; ASR agents</h3><p>Transcribe multilingual calls with Qwen3-ASR and synthesize low-latency speech over WebRTC.</p>
+        <ul><li>30+ languages supported out of the box</li><li>Real-time barge-in and transcript webhooks</li><li>Stem separation for noisy environments</li></ul>
+        <a class="btn" href="#plans">See plans</a></div>
+      <div class="art"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-label="Speech bubbles illustration"><rect width="400" height="300" fill="#c9cdff"/><rect x="50" y="60" width="180" height="90" rx="30" fill="#0f1533"/><polygon points="90,150 90,190 130,150" fill="#0f1533"/><rect x="170" y="150" width="180" height="90" rx="30" fill="#ff6a4d"/><polygon points="310,240 310,270 280,240" fill="#ff6a4d"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="wrap">
+    <h2>How a Halvora automation goes live</h2>
+    <div class="steps">
+      <div class="step"><h3>Audit</h3><p>Identify the manual bottlenecks, latency targets, and webhook contracts in your current product flow.</p></div>
+      <div class="step"><h3>Wire</h3><p>Compose vision, voice, and FaaS nodes cleanly on one visual DAG canvas with zero glue servers.</p></div>
+      <div class="step"><h3>Harden</h3><p>Validate JSON schemas and configure automatic Modal → RunPod failover before customer traffic hits.</p></div>
+      <div class="step"><h3>Scale</h3><p>Issue isolated tenant keys and track per-workspace GPU usage from your live ops dashboard.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results" aria-labelledby="rh">
+  <div class="wrap">
+    <h2 id="rh">What happens once your endpoints ship</h2>
+    <div class="nums">
+      <div class="num"><b>92%</b><span>requests resolved without manual triage</span></div>
+      <div class="num"><b>3.4×</b><span>faster API delivery vs bespoke microservices</span></div>
+      <div class="num"><b>14 min</b><span>from template clone to live endpoint</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- VOICES -->
+<section class="voices" id="voices">
+  <div class="wrap">
+    <div class="who-list" role="tablist" aria-label="Customer stories">
+      <button class="who" role="tab" aria-selected="true" data-i="0"><span class="av" style="background:linear-gradient(135deg,#2b3bff,#0f1533)"></span><span><b>Rafael Moreno</b><small>Operations lead</small></span></button>
+      <button class="who" role="tab" aria-selected="false" data-i="1"><span class="av" style="background:linear-gradient(135deg,#ff6a4d,#ffd86b)"></span><span><b>Hana Petrova</b><small>RevOps engineer</small></span></button>
+      <button class="who" role="tab" aria-selected="false" data-i="2"><span class="av" style="background:linear-gradient(135deg,#bff0d8,#2b3bff)"></span><span><b>Tunde Bakare</b><small>VP of Engineering</small></span></button>
+    </div>
+    <div class="quote" id="quote" aria-live="polite">
+      <blockquote id="qtext">We burned months maintaining brittle Python workers. Halvora gave us visual DAG failover and live webhooks in one afternoon.</blockquote>
+      <footer id="qwho">Rafael Moreno, Operations lead</footer>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="plans" id="plans">
+  <div class="wrap">
+    <h2>Simple pricing, zero surprise bills</h2>
+    <p class="sub">Every plan includes edge routing, R2 asset hosting, and D1 usage logs.</p>
+    <div class="pgrid">
+      <div class="plan"><h3>Starter</h3><div class="p">$129<small> / month</small></div><ul><li>Up to 3 active DAG pipelines</li><li>100k Modal GPU credits / mo</li><li>Webhook &amp; REST API keys</li></ul><a class="btn line" href="#final">Start starter</a></div>
+      <div class="plan hot"><span class="badge">Most chosen</span><h3>Team</h3><div class="p">$499<small> / month</small></div><ul><li>Unlimited workflows &amp; models</li><li>Isolated multi-tenant API keys</li><li>Modal → RunPod failover SLA</li><li>Usage telemetry exports</li></ul><a class="btn white" href="#final">Deploy Team</a></div>
+      <div class="plan"><h3>Enterprise</h3><div class="p">Custom<small> / year</small></div><ul><li>Dedicated warm GPU pools</li><li>Custom SOC-2 &amp; SSO enforcement</li><li>Dedicated solutions engineer</li></ul><a class="btn line" href="#final">Request a quote</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="side"><h2>Things engineers ask first</h2><p>Have architecture questions? Write to us and a solutions engineer replies within one business day.</p><a class="btn" href="#final">Ask our engineers</a></div>
+    <div>
+      <details open><summary>Who is Halvora built for?</summary><p>SaaS product and operations teams that want production AI workflows without maintaining GPU inference clusters.</p></details>
+      <details><summary>How does GPU cold start protection work?</summary><p>Traffic routes across warm Modal workers first with automatic RunPod and Cloud Run fallback if any region spikes.</p></details>
+      <details><summary>Can we customize schemas and FaaS transforms?</summary><p>Yes. Every DAG node lets you enforce strict JSON contracts and run sandboxed JavaScript transforms on the edge.</p></details>
+      <details><summary>What if an upstream model returns invalid JSON?</summary><p>Built-in data contract guards retry or fall back automatically before dispatching webhooks to your app.</p></details>
+      <details><summary>How do we launch a pilot?</summary><p>Book a 20-minute architecture call and deploy your first live endpoint the same day.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final" id="final">
+  <div class="wrap">
+    <div class="box">
+      <h2>Ready to ship reliable AI endpoints this week?</h2>
+      <p>Tell us your latency and volume goals. We will wire the shortest path to production.</p>
+      <div><a class="btn white" href="mailto:hello@halvora.example">Book a 20-minute demo</a></div>
+      <span class="ring" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="brand" href="#top"><i></i>Halvora</a><p>Turnkey AI automation pipelines built for production SaaS reliability.</p></div>
+      <div><h4>Explore</h4><a href="#paths">Pipelines</a><a href="#process">Architecture</a><a href="#plans">Pricing</a></div>
+      <div><h4>Company</h4><a href="#voices">Customers</a><a href="#faq">FAQ</a><a href="#final">Contact</a></div>
+      <div><h4>Connect</h4><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">X</a></div>
+    </div>
+    <div class="legal"><span>© 2026 Halvora AI. All rights reserved.</span><span>Built for Cloudflare Edge &amp; Modal</span></div>
+  </div>
+</footer>
+
+<script>
+// Tabs
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected','false')});
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on')});
+    t.setAttribute('aria-selected','true');
+    document.getElementById(t.getAttribute('aria-controls')).classList.add('on');
+  });
+});
+// Stories
+var stories=[
+  ["We burned months maintaining brittle Python workers. Halvora gave us visual DAG failover and live webhooks in one afternoon.","Rafael Moreno, Operations lead"],
+  ["Three days in, we replaced four custom microservices with one Halvora pipeline. Our latency dropped 42%.","Hana Petrova, RevOps engineer"],
+  ["Multi-tenant D1 billing and schema validation shipped out of the box. Saved us two quarters of backend work.","Tunde Bakare, VP of Engineering"]
+];
+document.querySelectorAll('.who').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.who').forEach(function(x){x.setAttribute('aria-selected','false')});
+    b.setAttribute('aria-selected','true');
+    var s=stories[+b.dataset.i];
+    document.getElementById('qtext').textContent=s[0];
+    document.getElementById('qwho').textContent=s[1];
+  });
+});
+</script>
+<script src="/template-hero-chat.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Flow Engine: Pilih UI/UX Landing Page &amp; Chat AI | Runnerflo Partner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --blue:#0053e2;
+  --blue-dark:#003ea8;
+  --blue-soft:#eff6ff;
+  --ink:#0f172a;
+  --text:#334155;
+  --muted:#64748b;
+  --t-bg:#f8fafc;
+  --t-bg-soft:#f1f5f9;
+  --t-surface:#ffffff;
+  --t-surface-2:#f8fafc;
+  --t-surface-hover:#f1f5f9;
+  --t-border:#e2e8f0;
+  --t-border-soft:#f1f5f9;
+  --t-text:#111827;
+  --t-text-dim:#4b5563;
+  --t-text-faint:#9ca3af;
+  --t-accent:#2e7dfb;
+  --t-accent-hover:#4c8dfc;
+  --t-accent-soft:rgba(46,125,251,.10);
+  --t-radius-lg:18px;
+  --t-radius-md:12px;
+  --sans:'Archivo',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--t-bg);color:var(--t-text);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:92px}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+
+/* Top Blue Strip (matching catalog.html & ui-select.html) */
+.top-strip{background:var(--blue-dark);color:#fff;font-size:12px}
+.top-strip-in{max-width:1440px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.strip-info{display:flex;align-items:center;gap:10px;font-weight:500}
+.strip-badge{background:#fff;color:var(--blue-dark);font-family:var(--mono);font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:4px;letter-spacing:.04em}
+.steps-pill{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.step-item{padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:600;background:rgba(255,255,255,.14);color:#dbeafe;transition:.15s}
+.step-item:hover{background:rgba(255,255,255,.24);color:#fff}
+.step-item.done{background:rgba(22,163,74,.25);color:#dcfce7;border:1px solid rgba(134,239,172,.45)}
+.step-item.on{background:#fff;color:var(--blue-dark);font-weight:700}
+
+/* Sticky Subheader */
+.hdr{background:#fff;border-bottom:1px solid var(--t-border);position:sticky;top:0;z-index:40}
+.hdr-in{max-width:1440px;margin:0 auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand-row{display:flex;align-items:center;gap:12px}
+.brand-mark{width:38px;height:38px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.brand-title{font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.brand-sub{font-size:12px;color:var(--muted)}
+.summary-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sum-pill{
+  display:inline-flex;align-items:center;gap:6px;background:var(--blue-soft);border:1px solid #bfdbfe;color:var(--blue-dark);
+  padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;
+}
+.btn-back{
+  border:1px solid var(--t-border);background:#fff;color:var(--text);padding:7px 13px;border-radius:9px;font-size:12px;font-weight:600;transition:.15s;
+}
+.btn-back:hover{border-color:var(--ink);color:var(--ink)}
+
+/* Main Container matching /flow-engine templates.css */
+.tmpl-content{max-width:1440px;margin:0 auto;padding:28px 24px 54px}
+.tmpl-crumbs{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);margin-bottom:14px;flex-wrap:wrap}
+.tmpl-crumbs a:hover{color:var(--ink)}
+.tmpl-crumbs .current{color:var(--ink);font-weight:600}
+.tmpl-crumbs .sep{opacity:.5}
+
+.tmpl-page-title{font-size:clamp(24px,2.8vw,32px);font-weight:800;letter-spacing:-.02em;margin:0 0 8px;color:var(--ink)}
+.tmpl-page-desc{font-size:14.5px;line-height:1.6;color:var(--t-text-dim);max-width:780px;margin:0 0 22px}
+
+/* Flow Step Banner */
+.flow-stage-bar{
+  background:#fff;border:1px solid var(--t-border);border-radius:14px;padding:12px 16px;margin-bottom:20px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  box-shadow:0 2px 10px rgba(15,23,42,.03);
+}
+.flow-pair-badges{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.flow-pair-chip{
+  display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;
+  border:1px solid var(--t-border);background:var(--t-surface-2);color:var(--ink);
+}
+.flow-pair-chip.active{border-color:var(--blue);background:var(--blue-soft);color:var(--blue-dark)}
+
+/* Pill Row */
+.tmpl-pill-row{display:flex;align-items:center;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px;scrollbar-width:none}
+.tmpl-pill-row::-webkit-scrollbar{display:none}
+.tmpl-pill{
+  flex-shrink:0;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;
+  background:var(--t-surface);border:1px solid var(--t-border);color:var(--t-text-dim);transition:.12s;
+}
+.tmpl-pill:hover{color:var(--t-text);border-color:#cbd5e1}
+.tmpl-pill.active{background:#0f172a;color:#fff;border-color:#0f172a}
+
+/* Filter Row */
+.tmpl-filter-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.tmpl-filter-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tmpl-dd{position:relative}
+.tmpl-dd-btn{
+  display:inline-flex;align-items:center;gap:7px;background:var(--t-surface);border:1px solid var(--t-border);
+  color:var(--t-text-dim);font-size:13px;font-weight:600;padding:8px 13px;border-radius:9px;transition:.15s;
+}
+.tmpl-dd-btn:hover{color:var(--t-text);border-color:#cbd5e1}
+.tmpl-dd-badge{background:var(--t-accent);color:#fff;font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 6px}
+.tmpl-dd-panel{
+  display:none;position:absolute;top:calc(100% + 8px);left:0;z-index:35;min-width:210px;background:#fff;
+  border:1px solid var(--t-border);border-radius:12px;padding:10px;box-shadow:0 16px 40px rgba(15,23,42,.12);
+}
+.tmpl-dd.open .tmpl-dd-panel{display:block}
+.tmpl-sort-dd .tmpl-dd-panel{left:auto;right:0}
+.tmpl-dd-option{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:7px;font-size:13px;color:var(--t-text-dim);cursor:pointer}
+.tmpl-dd-option:hover{background:var(--t-surface-hover);color:var(--t-text)}
+.tmpl-dd-option input{accent-color:var(--t-accent)}
+.tmpl-result-count{font-size:13.5px;color:var(--muted);font-weight:600}
+
+/* Buttons */
+.tmpl-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:999px;border:1px solid transparent;
+  font-weight:700;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,transform .1s;
+}
+.tmpl-btn:active{transform:scale(.97)}
+.tmpl-btn-primary{background:var(--blue);color:#fff;padding:10px 18px;font-size:13px}
+.tmpl-btn-primary:hover{background:var(--blue-dark)}
+.tmpl-btn-secondary{background:#fff;color:var(--ink);border-color:var(--t-border);padding:10px 18px;font-size:13px}
+.tmpl-btn-secondary:hover{background:var(--t-surface-hover)}
+.tmpl-btn-sm{padding:8px 13px;font-size:12.5px}
+
+/* Grid & Cards */
+.tmpl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+@media (max-width:1240px){.tmpl-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){.tmpl-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.tmpl-grid{grid-template-columns:1fr}}
+
+.tmpl-card{cursor:pointer}
+.tmpl-card-thumb{
+  position:relative;aspect-ratio:3/4;border-radius:var(--t-radius-lg);overflow:hidden;border:1px solid var(--t-border);
+  display:flex;align-items:flex-end;box-shadow:0 2px 10px rgba(15,23,42,.05);transition:transform .18s,box-shadow .18s;
+}
+.tmpl-card:hover .tmpl-card-thumb{transform:translateY(-3px);box-shadow:0 14px 30px rgba(15,23,42,.14)}
+.tmpl-card.live-ring .tmpl-card-thumb{outline:2px solid #10b981;outline-offset:2px}
+.tmpl-card.picked .tmpl-card-thumb{outline:3px solid var(--blue);outline-offset:2px}
+.tmpl-static-preview{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:inherit;background:#fff}
+
+.tmpl-hover-cta{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.92);z-index:3;opacity:0;visibility:hidden;
+  transition:opacity .15s,transform .15s,visibility .15s;display:flex;flex-direction:column;gap:8px;width:82%;
+  background:rgba(15,23,42,.52);backdrop-filter:blur(4px);padding:12px;border-radius:14px;
+}
+.tmpl-card:hover .tmpl-hover-cta{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+
+.tmpl-card-meta{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:11px}
+.tmpl-card-name{font-size:14px;font-weight:700;color:var(--t-text)}
+.tmpl-card-price{font-size:12px;font-weight:700;color:var(--blue);flex-shrink:0}
+.tmpl-card-seller{font-size:12px;color:var(--muted);margin-top:2px}
+.tmpl-card-tag-row{display:flex;align-items:center;gap:6px;margin-top:5px;flex-wrap:wrap}
+.tmpl-card-badge.live{font-size:11.5px;font-weight:700;color:#059669}
+.tmpl-card-note{font-size:11.5px;color:var(--muted)}
+.tmpl-card-purchases{font-size:11.5px;color:var(--blue-dark);font-weight:600;margin-top:3px}
+
+/* Floating Search CTA */
+.tmpl-floating-cta{
+  position:fixed;right:24px;bottom:84px;z-index:55;box-shadow:0 12px 30px rgba(0,83,226,.35);padding:11px 18px;font-size:13px;
+}
+
+/* Sticky Bottom Confirmation Dock */
+.flow-dock{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--t-border);
+  box-shadow:0 -8px 28px rgba(15,23,42,.08);padding:10px 24px;
+}
+.flow-dock-in{max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.flow-dock-info{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text)}
+.flow-dock-info b{color:var(--ink)}
+.flow-dock-btn{
+  background:var(--blue);color:#fff;border:none;border-radius:10px;padding:11px 22px;font-size:13.5px;font-weight:800;
+  display:inline-flex;align-items:center;gap:8px;box-shadow:0 6px 18px rgba(0,83,226,.3);transition:.15s;
+}
+.flow-dock-btn:hover{background:var(--blue-dark);transform:translateY(-1px)}
+
+/* Modal */
+.tmpl-modal-backdrop{
+  position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(4px);z-index:160;
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.tmpl-modal-backdrop.open{display:flex}
+.tmpl-modal{
+  background:#fff;border:1px solid var(--t-border);border-radius:18px;max-width:560px;width:100%;max-height:88vh;
+  overflow-y:auto;position:relative;box-shadow:0 20px 50px rgba(15,23,42,.22);
+}
+.tmpl-modal-close{
+  position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid var(--t-border);
+  color:var(--ink);font-size:18px;display:grid;place-items:center;z-index:10;
+}
+.tmpl-modal-thumb{aspect-ratio:16/10;position:relative;overflow:hidden;border-bottom:1px solid var(--t-border)}
+.tmpl-modal-body{padding:22px}
+.tmpl-modal-body h3{font-size:20px;font-weight:800;margin-bottom:4px;color:var(--ink)}
+.tmpl-modal-seller{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.tmpl-modal-desc{font-size:13.5px;color:var(--text);line-height:1.6;margin-bottom:18px}
+.tmpl-modal-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+.tmpl-search-field{
+  display:flex;align-items:center;gap:10px;background:var(--t-surface-2);border:1px solid var(--t-border);
+  border-radius:10px;padding:11px 14px;margin:14px 22px 10px;
+}
+.tmpl-search-field input{background:none;border:none;outline:none;color:var(--ink);font-size:14px;width:100%}
+
+/* Toast */
+.tmpl-toast{
+  position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(16px);z-index:200;
+  background:#0f172a;color:#fff;font-size:13px;font-weight:600;padding:10px 18px;border-radius:10px;
+  box-shadow:0 14px 34px rgba(15,23,42,.22);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+}
+.tmpl-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:640px){
+  .top-strip-in,.hdr-in,.tmpl-content{padding-left:14px;padding-right:14px}
+  .flow-dock{padding:10px 14px}
+  .flow-dock-btn{width:100%;justify-content:center}
+  .tmpl-floating-cta{right:14px;bottom:108px}
+}
+</style>
+</head>
+<body>
+
+<div class="top-strip">
+  <div class="top-strip-in">
+    <div class="strip-info">
+      <span class="strip-badge">TAHAP 4 DARI 5</span>
+      <span>Flow Engine UI/UX · Pilih Template Landing Page &amp; UI Chat AI</span>
+    </div>
+    <nav class="steps-pill" aria-label="Tahapan Pembuatan Toko">
+      <a class="step-item done" href="catalog.html">&#10003; 1. Pilih Barang</a>
+      <a class="step-item done" href="ui-select.html">&#10003; 2. UI/UX Toko</a>
+      <a class="step-item done" href="ai-select.html">&#10003; 3. Asisten AI</a>
+      <div class="step-item on">4. Landing &amp; Chat AI</div>
+      <a class="step-item" href="invite.html">5. Aktivasi Toko</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="brand-row">
+      <div class="brand-mark">R</div>
+      <div>
+        <div class="brand-title">Runnerflo Flow Engine (2-Template Selector)</div>
+        <div class="brand-sub">Pilih 1 Landing Page (48 Template) &rarr; Pilih 1 UI Chat AI (5 Desain) &rarr; Lanjut Aktivasi</div>
+      </div>
+    </div>
+    <div class="summary-bar">
+      <span class="sum-pill" id="summaryPill">Memuat konfigurasi toko...</span>
+      <a href="ai-select.html" class="btn-back">&larr; Ubah Asisten AI</a>
+    </div>
+  </div>
+</header>
+
+<main class="tmpl-content">
+  <div class="tmpl-crumbs">
+    <a href="catalog.html">Warehouse</a>
+    <span class="sep">/</span>
+    <a href="ui-select.html">UI/UX Toko</a>
+    <span class="sep">/</span>
+    <a href="ai-select.html">Asisten AI</a>
+    <span class="sep">/</span>
+    <span class="current">Flow Engine (5 &times; 48)</span>
+  </div>
+
+  <h1 class="tmpl-page-title" id="pageTitle">Step 1: Pilih Landing Page Template (48)</h1>
+  <p class="tmpl-page-desc" id="pageDesc">Preview landing page di tab baru atau klik kartu untuk melihat detail, lalu klik <b>&ldquo;Pilih (OK)&rdquo;</b> untuk memasangkannya dengan 1 dari 5 SaaS AI Chat UI sebelum masuk ke halaman aktivasi.</p>
+
+  <div class="flow-stage-bar">
+    <div class="flow-pair-badges">
+      <span class="flow-pair-chip active" id="chipLanding">Template 1 (Landing Page): ...</span>
+      <span>+</span>
+      <span class="flow-pair-chip" id="chipAgent">Template 2 (UI Chat AI): ...</span>
+    </div>
+    <button type="button" class="tmpl-btn tmpl-btn-primary tmpl-btn-sm" id="btnTopStepAction">
+      Lanjut Pilih UI Chat AI &rarr;
+    </button>
+  </div>
+
+  <div class="tmpl-pill-row" id="pillRow"></div>
+
+  <div class="tmpl-filter-row" id="filterRow"></div>
+
+  <div class="tmpl-grid" id="tmplGrid"></div>
+</main>
+
+<button type="button" class="tmpl-btn tmpl-btn-primary tmpl-floating-cta" id="btnOpenSearch">
+  &#128269; Cari Template
+</button>
+
+<footer class="flow-dock">
+  <div class="flow-dock-in">
+    <div class="flow-dock-info">
+      <span>Terpasang: <b id="dockSummary">-</b></span>
+    </div>
+    <button type="button" class="flow-dock-btn" id="btnDockAction">
+      Lanjut Pilih UI Chat AI &rarr;
+    </button>
+  </div>
+</footer>
+
+<!-- Preview Modal -->
+<div class="tmpl-modal-backdrop" id="previewModal">
+  <div class="tmpl-modal" id="previewModalBox">
+    <button type="button" class="tmpl-modal-close" id="previewCloseBtn" aria-label="Tutup">&times;</button>
+    <div class="tmpl-modal-thumb" id="modalThumb"></div>
+    <div class="tmpl-modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Search Modal -->
+<div class="tmpl-modal-backdrop" id="searchModal">
+  <div class="tmpl-modal" style="max-width:460px">
+    <button type="button" class="tmpl-modal-close" id="searchCloseBtn" aria-label="Tutup">&times;</button>
+    <div style="padding:22px 22px 4px">
+      <h3 style="font-size:19px;font-weight:800;margin-bottom:4px">Find your template</h3>
+      <p style="font-size:12.5px;color:var(--muted)">Cari Landing Page berdasarkan nama atau gaya desain</p>
+    </div>
+    <div class="tmpl-search-field">
+      <span>&#128269;</span>
+      <input type="text" id="searchInputModal" placeholder="Coba &ldquo;vantiro&rdquo;, &ldquo;calorie&rdquo;, &ldquo;arcvale&rdquo;&hellip;">
+    </div>
+    <div style="display:flex;gap:10px;padding:10px 22px 22px">
+      <button type="button" class="tmpl-btn tmpl-btn-primary" style="flex:1" id="btnApplySearch">Search templates</button>
+      <button type="button" class="tmpl-btn tmpl-btn-secondary" id="btnClearSearch">Clear</button>
+    </div>
+  </div>
+</div>
+
+<div class="tmpl-toast" id="toastEl"></div>
+
+<script>
+(function () {
+  function esc(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  const edtechSources = [
+    ['anchorline_v2.html', 'Anchorline — AI Workflow Design Studio', 'Anchorline', '#d98a3d', '#35706b', '#f1ede3', '#14182b', false],
+    ['apogee-landing.html', 'Apogee — Autonomous AI Agents', 'Apogee', '#b98bfa', '#4ea8de', '#f6f3f8', '#150f28', false],
+    ['arclight-landing.html', 'Arclight — AI Built for Production Teams', 'Arclight', '#e3a33e', '#2e6f63', '#f6f2e9', '#12172a', false],
+    ['arcvale.html', 'Arcvale — AI Code & Agent Studio', 'Arcvale', '#ffb020', '#5b3df5', '#0a1122', '#eef2fb', true],
+    ['avenloq-learning.html', 'Avenloq — AI Motion & Video Engine', 'Avenloq', '#d8ff4f', '#ff6543', '#efefec', '#0a0a0a', false],
+    ['fathom-row-v2.html', 'Fathom Row — Ship AI Products Faster', 'Fathom Row', '#3340ff', '#ff7a2f', '#eceffa', '#0d1233', false],
+    ['halcyon-path.html', 'Halcyon Path — AI Wellness & Calorie Studio', 'Halcyon Path', '#5b4fe8', '#f2a93b', '#efeadf', '#1b1b18', false],
+    ['halveta.html', 'Halveta — Generative AI Atelier', 'Halveta', '#4b3df2', '#c8f542', '#eef1f8', '#0d1330', false],
+    ['halvora-v2.html', 'Halvora — AI Automation You Deploy Today', 'Halvora', '#2b3bff', '#f49b38', '#eceef7', '#0f1533', false],
+    ['index (3).html', 'Verya — We Build Multi-Agent AI Ecosystems', 'Verya', '#3fd6c4', '#8b5cf6', '#0b0b0d', '#f4f3ef', true],
+    ['index (4).html', 'Lumora — Vision AI That Sees Clearly', 'Lumora', '#8b5cf6', '#22e5ff', '#06040f', '#f3f1ff', true],
+    ['kindling-landing.html', 'Kindling — Your Own AI Platform, Not Rentware', 'Kindling', '#1e90ff', '#e7b24d', '#f5faff', '#081226', false],
+    ['kyvora-v2.html', 'Kyvora — Build an AI SaaS. Ship Real Workflows.', 'Kyvora V2', '#2f4bff', '#c8f542', '#eef1f6', '#0c2a33', false],
+    ['kyvora-v3.html', 'Kyvora — AI Pipelines That Convert', 'Kyvora V3', '#6b4bff', '#c8f542', '#ffffff', '#0d0d14', false],
+    ['learnary (1).html', 'Learnary — AI Copilots Your Team Actually Loves', 'Learnary', '#3fbf57', '#f2b84b', '#fffcf5', '#2b2a2e', false],
+    ['lucenta-landing.html', 'Lucenta — Think Sharper With AI', 'Lucenta', '#7c3aed', '#ff5ec7', '#f5f2ea', '#0e0e10', false],
+    ['lumen-nova (1).html', 'Lumen Nova — AI Food & Nutrition Intelligence', 'Lumen Nova', '#aa3327', '#f2b35d', '#f3ecd9', '#26241f', false],
+    ['lumora-landing-v3.html', 'Lumora — Dedicated GPU SaaS Studio', 'Lumora Studio', '#ff4720', '#2e8fa6', '#f6f0e2', '#141311', false],
+    ['lunorive-invention-v4.html', 'Lunorive — Applied AI Invention Lab', 'Lunorive', '#ff6546', '#173a32', '#eeeeE9', '#0b0d0d', false],
+    ['nexalearn.html', 'Nexalearn — AI Models That Ship to Production', 'Nexalearn', '#f0b429', '#5b6ef5', '#f7f4ec', '#0e1116', false],
+    ['nimvello-learning.html', 'Nimvello — Adaptive AI Health & Fitness Coach', 'Nimvello', '#cadc57', '#dbe7a3', '#fbfaf7', '#171716', false],
+    ['northlyte-landing.html', 'Aveline — An AI Studio for Modern SaaS', 'Aveline', '#6c4dff', '#ff6f61', '#fff8ec', '#171221', false],
+    ['noventa.html', 'Noventa Studio — AI Products, Designed & Built', 'Noventa', '#c8f03a', '#ff5c39', '#ede8ff', '#17133d', false],
+    ['noviq.html', 'Noviq — Ship the AI Feature. Skip the Glue Code.', 'Noviq', '#a24bff', '#ff4d9e', '#0b0a12', '#faf9ff', true],
+    ['oravel.html', 'Oravel — AI Workflows Teams Finish Deploying', 'Oravel', '#e6c27a', '#6b5cff', '#f6f3ec', '#0d1030', false],
+    ['orrinly-edtech-design2.html', 'Orrinly — AI Systems, With Direction.', 'Orrinly Direction', '#ff3f22', '#ff754f', '#050505', '#f4f4f1', true],
+    ['orrinly-edtech-design3-elegant.html', 'Orrinly — AI Software, Thoughtfully Built.', 'Orrinly Elegant', '#c8ab74', '#5b705e', '#f2ecdf', '#1c211d', false],
+    ['orrinly-edtech-landing-luxury-final.html', 'Orrinly — AI Precision, Without the Friction.', 'Orrinly Luxury', '#5e80ee', '#dce7fb', '#f4efe8', '#171717', false],
+    ['orvane-nova.html', 'Orvane — Where AI Inference Compounds', 'Orvane', '#7c5cff', '#ff9e7a', '#07070b', '#f2eee6', true],
+    ['owen-marsh-portfolio.html', 'Owen Marsh — AI Product Experience Studio', 'Owen Marsh', '#d5622f', '#0f5c47', '#f3efe6', '#171310', false],
+    ['pathlyst-landing.html', 'Pathlyst — AI Engines That Scale Your Startup', 'Pathlyst', '#ff7a52', '#ffc65c', '#0f0b1a', '#f6f2ff', true],
+    ['preview.html', 'Orrinly — AI Precision, Without the Friction. (Preview)', 'Orrinly Preview', '#5e80ee', '#c8ab74', '#f4efe8', '#171717', false],
+    ['quorvane.html', 'QUORVANE — Build AI Boldly', 'Quorvane', '#b8ff5a', '#7a5cff', '#080b16', '#eef1ff', true],
+    ['tarnwick-v4.html', 'Tarnwick — AI Game World & NPC Engine', 'Tarnwick', '#c9a45c', '#0f3329', '#04110d', '#efede6', true],
+    ['taveroa-learning.html', 'TAVEROA — AI Workflows, Reframed', 'Taveroa', '#ff4d2e', '#9fb5ff', '#f7f5ef', '#171717', false],
+    ['tavoria-studio (1).html', 'Tavoria Studio — Design-First AI Product Studio', 'Tavoria Studio', '#0a2a8f', '#19c3c7', '#ffffff', '#141414', false],
+    ['tessara.html', 'Tessara — Compute Faster. Reason Sharper.', 'Tessara', '#2ee6c5', '#ffb454', '#04100f', '#e9fbf7', true],
+    ['thornwell.html', 'Thornwell — AI Signals That Compound', 'Thornwell', '#d6ff3d', '#ff5c72', '#f5f2ea', '#0a0e17', false],
+    ['vantiro-landing (1).html', 'Vantiro — Every User Gets a Personal AI Copilot', 'Vantiro Alternate', '#5a2f96', '#ffb35c', '#fbf7f1', '#1a1230', false],
+    ['vantrel-luxe.html', 'Vantrel — AI Products, Made With Restraint', 'Vantrel Luxe', '#c8a96a', '#9a8460', '#070b16', '#f1ece2', true],
+    ['wayfind-landing-v3.html', 'Wayfind — AI Tools Built Around Real Workflows', 'Wayfind', '#6c4cf1', '#ff6b5b', '#fbf8f3', '#14121c', false],
+    ['wisora.html', 'Wisora — AI Pipelines Built for Measurable ROI', 'Wisora', '#12594e', '#c0562e', '#f7f2e7', '#1c1811', false],
+  ];
+
+  const CORE_TEMPLATES = [
+    { id: 'kyvora', name: 'AI Food Calorie & Macro Vision SaaS', word: 'Calorie AI', sub: 'Snap Meal Photos, Instant Macro Breakdown & AI Diet Coach.', seller: 'Runnerflo Labs', badge: 'SaaS AI Template 01', note: 'Trending', g1: '#0a0a0a', g2: '#1a0505', tag: 'style:Dark & Moody', isLive: true, previewUrl: '/templates/kyvora.html', previewImage: '/template-previews/kyvora.png' },
+    { id: 'talentpulse', name: 'AI Candidate Screening & Recruiting SaaS', word: 'Talent AI', sub: 'Automated Resume Parsing, AI Interviews & Skill Scoring.', seller: 'Runnerflo Labs', badge: 'SaaS AI Template 02', note: 'Top Pick', g1: '#1a1a0a', g2: '#0f0f05', tag: 'style:Bold Typography', isLive: true, previewUrl: '/templates/talentpulse.html', previewImage: '/template-previews/talentpulse.png' },
+    { id: 'lumeo', name: 'AI Agent & Workflow Automation Cloud', word: 'Agent Cloud', sub: 'Deploy Autonomous AI Agents, RAG Pipelines & Custom Tools.', seller: 'Runnerflo Labs', badge: 'SaaS AI Template 03', note: 'Popular', g1: '#1a0a00', g2: '#0a0500', tag: 'style:Colorful', isLive: true, previewUrl: '/templates/lumeo.html', previewImage: '/template-previews/lumeo.png' },
+    { id: 'mentava', name: 'AI Quant & Portfolio Intelligence SaaS', word: 'Quant AI', sub: 'Market Sentiment, Risk Simulation & AI Portfolio Copilot.', seller: 'Runnerflo Labs', badge: 'SaaS AI Template 04', note: 'Marketplace Favorite', g1: '#1a1208', g2: '#0d0b06', tag: 'style:Editorial', isLive: true, previewUrl: '/templates/mentava.html', previewImage: '/template-previews/mentava.png' },
+    { id: 'skillforge', name: 'AI Real-Time Voice & Dubbing SaaS', word: 'Voice AI', sub: 'Multilingual Speech Synthesis, ASR & Live Voice Agents.', seller: 'Runnerflo Labs', badge: 'SaaS AI Template 05', note: 'Top Velocity', g1: '#0a0a14', g2: '#060610', tag: 'style:Dark & Moody', isLive: true, previewUrl: '/templates/skillforge.html', previewImage: '/template-previews/skillforge.png' },
+    { id: 'vantiro', name: 'AI Game Engine & NPC Narrative SaaS', word: 'AI Game', sub: 'Procedural Quests, Dynamic Boss AI & Living NPC Dialogue.', seller: 'Runnerflo Labs', badge: 'SaaS AI Template 06', note: 'Featured AI', g1: '#050a14', g2: '#020508', tag: 'style:Minimal', isLive: true, previewUrl: '/templates/vantiro.html', previewImage: '/template-previews/vantiro.png' }
+  ];
+
+  const EDTECH_TEMPLATES = edtechSources.map(function (row) {
+    const file = row[0], name = row[1], word = row[2], accent = row[3], accent2 = row[4], g1 = row[5], g2 = row[6], dark = row[7];
+    const slug = file.replace(/\.html$/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return {
+      id: 'edtech-' + slug,
+      name: name,
+      word: word,
+      sub: 'SaaS AI landing page — source design preserved, siap dipasangkan ke UI Chat AI.',
+      seller: 'Runnerflo Labs',
+      badge: 'SaaS AI Website Template',
+      note: 'Original design',
+      g1: dark ? g1 : accent,
+      g2: dark ? g2 : accent2,
+      tag: 'style:' + (dark ? 'Dark & Moody' : 'Editorial'),
+      isLive: true,
+      previewUrl: '/edtech-templates/' + encodeURIComponent(file),
+      previewImage: '/template-previews/' + slug + '.png'
+    };
+  });
+
+  const LANDING_TEMPLATES = CORE_TEMPLATES.concat(EDTECH_TEMPLATES);
+
+  const SAAS_AI_AGENTS = [
+    { id: 'lumo', name: 'Lumo — Minimal Clean Workspace UI', word: 'Lumo UI', role: 'Minimal Workspace Chat', description: 'Layout chat minimalist terang/gelap dengan sidebar proyek, histori percakapan, model switcher, dan quick chips.', seller: 'Runnerflo AI UI', badge: 'SaaS Chat UI 01', note: 'Most Popular', g1: '#3f5fd6', g2: '#1e293b', url: '/ai-agents/lumo.html', previewImage: '/agent-previews/lumo.png' },
+    { id: 'nara', name: 'Nara — 3-Column Project & Rubric Chat UI', word: 'Nara UI', role: '3-Column Project Chat', description: 'Antarmuka 3 kolom dengan navigasi kiri, panggung utama + quick cards, dan panel proyek kanan.', seller: 'Runnerflo AI UI', badge: 'SaaS Chat UI 02', note: 'Top Pick', g1: '#6c8cff', g2: '#1e1b4b', url: '/ai-agents/nara-chat.html', previewImage: '/agent-previews/nara-chat.png' },
+    { id: 'narasi', name: 'Narasi — Focused Center Orb Studio UI', word: 'Narasi UI', role: 'Focused Center Orb Chat', description: 'Layout fokus tengah dengan orb animasi, chip topik cepat, dan histori lipat untuk alur kerja cepat.', seller: 'Runnerflo AI UI', badge: 'SaaS Chat UI 03', note: 'Fast UX', g1: '#5b4ee8', g2: '#14162b', url: '/ai-agents/narasi.html', previewImage: '/agent-previews/narasi.png' },
+    { id: 'nova', name: 'Nova — Command Console & Role Matrix UI', word: 'Nova UI', role: 'Command Console Chat', description: 'Konsol AI lengkap dengan rail navigasi kiri, pemilih peran (role), 6 kartu aksi, Projects & Tasks view.', seller: 'Runnerflo AI UI', badge: 'SaaS Chat UI 04', note: 'Full Suite', g1: '#2b5cf0', g2: '#0d1019', url: '/ai-agents/nova-chat.html', previewImage: '/agent-previews/nova-chat.png' },
+    { id: 'lumi', name: 'Lumi — Gradient Orb & Prompt Library UI', word: 'Lumi UI', role: 'Soft Canvas Chat', description: 'Desain modern dengan orb 3D lembut, pustaka prompt, lampiran file, mode Deep Research, dan tema Dark/Light.', seller: 'Runnerflo AI UI', badge: 'SaaS Chat UI 05', note: 'Featured UI', g1: '#8a6fe6', g2: '#16141c', url: '/ai-agents/lumi.html', previewImage: '/agent-previews/lumi.png' }
+  ];
+
+  const FLOW_PILLS = ['All Templates (48)', 'Core SaaS (6)', 'EdTech & Studio (42)', 'Dark & Moody', 'Light & Editorial'];
+  const STYLE_OPTIONS = ['Minimal', 'Bold Typography', 'Editorial', 'Dark & Moody', 'Colorful'];
+  const SORT_OPTIONS = [{ id: 'popular', label: 'Popular' }, { id: 'newest', label: 'Newest' }];
+
+  const params = new URLSearchParams(window.location.search);
+  let step = params.get('step') === '2' ? 2 : 1;
+  let selectedTemplateId = LANDING_TEMPLATES.some(t => t.id === params.get('template')) ? params.get('template') : LANDING_TEMPLATES[0].id;
+  let selectedAgentId = SAAS_AI_AGENTS.some(a => a.id === params.get('agent')) ? params.get('agent') : SAAS_AI_AGENTS[0].id;
+
+  let currentCategory = 'All Templates (48)';
+  let selectedStyles = [];
+  let sortOrder = 'popular';
+  let searchQuery = '';
+  let landingContexts = {};
+  let toastTimer = null;
+
+  // Restore saved flow selection if available
+  try {
+    const savedFlow = localStorage.getItem('runnerflo_flow_choice');
+    if (savedFlow) {
+      const parsed = JSON.parse(savedFlow);
+      if (!params.get('template') && parsed.landingTemplate && LANDING_TEMPLATES.some(t => t.id === parsed.landingTemplate.id)) {
+        selectedTemplateId = parsed.landingTemplate.id;
+      }
+      if (!params.get('agent') && parsed.chatAgent && SAAS_AI_AGENTS.some(a => a.id === parsed.chatAgent.id)) {
+        selectedAgentId = parsed.chatAgent.id;
+      }
+    }
+  } catch (e) {}
+
+  fetch('/landing-contexts.json').then(r => r.ok ? r.json() : {}).then(data => {
+    landingContexts = data || {};
+    renderAll();
+  }).catch(() => {});
+
+  function showToast(msg) {
+    const el = document.getElementById('toastEl');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  function getSelectedTemplate() {
+    return LANDING_TEMPLATES.find(t => t.id === selectedTemplateId) || LANDING_TEMPLATES[0];
+  }
+  function getSelectedAgent() {
+    return SAAS_AI_AGENTS.find(a => a.id === selectedAgentId) || SAAS_AI_AGENTS[0];
+  }
+  function getBrandFor(tmpl) {
+    const ctx = landingContexts[tmpl.id];
+    return (ctx && ctx.brand) ? ctx.brand : tmpl.word;
+  }
+  function getPairedLiveUrl(tmpl, agent) {
+    const base = tmpl.previewUrl || ('/templates/' + tmpl.id + '.html');
+    const sep = base.includes('?') ? '&' : '?';
+    return base + sep + 'agent=' + encodeURIComponent(agent.id) + '&template=' + encodeURIComponent(tmpl.id);
+  }
+
+  function loadTopStoreSummary() {
+    let itemsCount = 0;
+    let uiName = 'Storefront UI';
+    let aiName = 'AI Assistant';
+    try {
+      const storeRaw = localStorage.getItem('runnerflo_store_config');
+      if (storeRaw) {
+        const s = JSON.parse(storeRaw);
+        itemsCount = s.itemCount || (s.items ? s.items.length : 0);
+      }
+    } catch (e) {}
+    try {
+      const uiRaw = localStorage.getItem('runnerflo_ui_choice');
+      if (uiRaw) uiName = JSON.parse(uiRaw).name || 'Storefront UI';
+    } catch (e) {}
+    try {
+      const aiRaw = localStorage.getItem('runnerflo_ai_choice');
+      if (aiRaw) {
+        const parsed = JSON.parse(aiRaw);
+        aiName = (parsed.chosenAI && parsed.chosenAI.name) || parsed.name || 'AI Assistant';
+      }
+    } catch (e) {}
+    document.getElementById('summaryPill').textContent =
+      itemsCount + ' Barang · ' + uiName + ' · ' + aiName.slice(0, 22);
+  }
+
+  function getFilteredTemplates() {
+    let list = LANDING_TEMPLATES.slice();
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase().trim();
+      list = list.filter(t =>
+        t.name.toLowerCase().includes(q) || t.word.toLowerCase().includes(q) || t.sub.toLowerCase().includes(q)
+      );
+    }
+    if (currentCategory === 'Core SaaS (6)') {
+      list = list.filter(t => !t.id.startsWith('edtech-'));
+    } else if (currentCategory === 'EdTech & Studio (42)') {
+      list = list.filter(t => t.id.startsWith('edtech-'));
+    } else if (currentCategory === 'Dark & Moody') {
+      list = list.filter(t => t.tag === 'style:Dark & Moody');
+    } else if (currentCategory === 'Light & Editorial') {
+      list = list.filter(t => t.tag !== 'style:Dark & Moody');
+    }
+    if (selectedStyles.length > 0) {
+      list = list.filter(t => selectedStyles.some(s => t.tag === 'style:' + s));
+    }
+    if (sortOrder === 'newest') list.reverse();
+    return list;
+  }
+
+  function renderPills() {
+    const row = document.getElementById('pillRow');
+    const tpl = getSelectedTemplate();
+    const brand = getBrandFor(tpl);
+    let html = `
+      <button type="button" class="tmpl-pill ${step === 1 ? 'active' : ''}" onclick="window.feSetStep(1)">1. Landing Page (${esc(brand)})</button>
+      <button type="button" class="tmpl-pill ${step === 2 ? 'active' : ''}" onclick="window.feSetStep(2)">2. Pilih 5 UI Chat AI</button>
+    `;
+    if (step === 1) {
+      FLOW_PILLS.forEach(function (pill) {
+        html += `<button type="button" class="tmpl-pill ${currentCategory === pill ? 'active' : ''}" onclick="window.feSetCategory('${esc(pill)}')">${esc(pill)}</button>`;
+      });
+    }
+    row.innerHTML = html;
+  }
+
+  function renderFilterRow() {
+    const row = document.getElementById('filterRow');
+    const tpl = getSelectedTemplate();
+    const brand = getBrandFor(tpl);
+    if (step === 1) {
+      const list = getFilteredTemplates();
+      row.innerHTML = `
+        <div class="tmpl-filter-left">
+          <div class="tmpl-dd" id="ddStyle">
+            <button type="button" class="tmpl-dd-btn" onclick="window.feToggleDD('ddStyle', event)">
+              <span>Style</span>
+              ${selectedStyles.length ? `<span class="tmpl-dd-badge">${selectedStyles.length}</span>` : ''}
+              <span>&#9662;</span>
+            </button>
+            <div class="tmpl-dd-panel" onclick="event.stopPropagation()">
+              ${STYLE_OPTIONS.map(s => `
+                <label class="tmpl-dd-option">
+                  <input type="checkbox" ${selectedStyles.includes(s) ? 'checked' : ''} onchange="window.feToggleStyle('${esc(s)}', this.checked)">
+                  <span>${esc(s)}</span>
+                </label>
+              `).join('')}
+              <button type="button" class="tmpl-btn tmpl-btn-primary tmpl-btn-sm" style="width:100%;margin-top:8px" onclick="document.getElementById('ddStyle').classList.remove('open')">Apply</button>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span class="tmpl-result-count">${list.length} landing templates</span>
+          <div class="tmpl-dd tmpl-sort-dd" id="ddSort">
+            <button type="button" class="tmpl-dd-btn" onclick="window.feToggleDD('ddSort', event)">
+              <span>${SORT_OPTIONS.find(x => x.id === sortOrder).label}</span>
+              <span>&#9662;</span>
+            </button>
+            <div class="tmpl-dd-panel" onclick="event.stopPropagation()">
+              ${SORT_OPTIONS.map(opt => `
+                <div class="tmpl-dd-option" onclick="window.feSetSort('${opt.id}')">${opt.label}</div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      row.innerHTML = `
+        <div class="tmpl-filter-left">
+          <button type="button" class="tmpl-dd-btn" onclick="window.feSetStep(1)">&larr; Ganti Landing Page (${esc(brand)})</button>
+          <a href="${esc(tpl.previewUrl)}" target="_blank" rel="noreferrer" class="tmpl-dd-btn">&#128065; Preview Landing Asli &#8599;</a>
+        </div>
+        <div>
+          <span class="tmpl-result-count">5 UI Chat AI &middot; Konteks otomatis ke ${esc(brand)}</span>
+        </div>
+      `;
+    }
+  }
+
+  function renderGrid() {
+    const grid = document.getElementById('tmplGrid');
+    const tpl = getSelectedTemplate();
+    const agent = getSelectedAgent();
+    const brand = getBrandFor(tpl);
+
+    if (step === 1) {
+      const list = getFilteredTemplates();
+      grid.innerHTML = list.map(function (item, idx) {
+        const picked = item.id === tpl.id;
+        return `
+          <div class="tmpl-card live-ring ${picked ? 'picked' : ''}" onclick="window.feOpenLandingModal('${esc(item.id)}')">
+            <div class="tmpl-card-thumb" style="background:linear-gradient(155deg,${esc(item.g1)},${esc(item.g2)} 75%)">
+              <img src="${esc(item.previewImage)}" alt="${esc(item.name)}" class="tmpl-static-preview" ${idx < 8 ? '' : 'loading="lazy"'}>
+              <div class="tmpl-hover-cta" onclick="event.stopPropagation()">
+                <button type="button" class="tmpl-btn tmpl-btn-primary tmpl-btn-sm" onclick="window.feConfirmLanding('${esc(item.id)}')">&#10003; Pilih (OK)</button>
+                <a href="${esc(item.previewUrl)}" target="_blank" rel="noreferrer" class="tmpl-btn tmpl-btn-secondary tmpl-btn-sm">&#128065; Preview in Browser</a>
+              </div>
+            </div>
+            <div class="tmpl-card-meta">
+              <span class="tmpl-card-name">${esc(item.name)}</span>
+              <span class="tmpl-card-price">${picked ? 'Dipilih' : '48 UI'}</span>
+            </div>
+            <div class="tmpl-card-seller">${esc(item.seller)}</div>
+            <div class="tmpl-card-tag-row">
+              <span class="tmpl-card-badge live">${esc(item.badge)}</span>
+              <span class="tmpl-card-note">${esc(item.note)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    } else {
+      grid.innerHTML = SAAS_AI_AGENTS.map(function (ag) {
+        const picked = ag.id === agent.id;
+        const combinedUrl = getPairedLiveUrl(tpl, ag);
+        return `
+          <div class="tmpl-card live-ring ${picked ? 'picked' : ''}" onclick="window.feOpenAgentModal('${esc(ag.id)}')">
+            <div class="tmpl-card-thumb" style="background:linear-gradient(155deg,${esc(ag.g1)},${esc(ag.g2)} 75%)">
+              <img src="${esc(ag.previewImage)}" alt="${esc(ag.name)}" class="tmpl-static-preview">
+              <div class="tmpl-hover-cta" onclick="event.stopPropagation()">
+                <button type="button" class="tmpl-btn tmpl-btn-primary tmpl-btn-sm" onclick="window.feSelectAndProceed('${esc(ag.id)}')">&#10003; Pilih &amp; Lanjut Aktivasi &rarr;</button>
+                <a href="${esc(combinedUrl)}" target="_blank" rel="noreferrer" class="tmpl-btn tmpl-btn-secondary tmpl-btn-sm">&#10024; Preview Gabungan &#8599;</a>
+              </div>
+            </div>
+            <div class="tmpl-card-meta">
+              <span class="tmpl-card-name">${esc(ag.name)}</span>
+              <span class="tmpl-card-price">${picked ? 'Aktif' : 'Free OSS'}</span>
+            </div>
+            <div class="tmpl-card-seller">${esc(ag.seller)}</div>
+            <div class="tmpl-card-tag-row">
+              <span class="tmpl-card-badge live">${esc(ag.badge)}</span>
+              <span class="tmpl-card-note">${esc(ag.note)}</span>
+            </div>
+            <div class="tmpl-card-purchases">Auto-context: ${esc(brand)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+  }
+
+  function renderHeaderAndDock() {
+    const tpl = getSelectedTemplate();
+    const ag = getSelectedAgent();
+    const brand = getBrandFor(tpl);
+
+    document.getElementById('pageTitle').textContent = step === 1
+      ? 'Step 1: Pilih Landing Page Template (48)'
+      : 'Step 2: Pilih UI Chat AI untuk "' + brand + '"';
+
+    document.getElementById('pageDesc').innerHTML = step === 1
+      ? 'Preview landing page di tab baru atau klik kartu, lalu pilih <b>&ldquo;Pilih (OK)&rdquo;</b> untuk lanjut memilih UI Chat AI.'
+      : 'Semua teks, brand, cepat-aksi, &amp; tema Chat AI otomatis disamakan dengan <b>' + esc(brand) + '</b>. Klik salah satu untuk langsung lanjut ke halaman aktivasi.';
+
+    const chip1 = document.getElementById('chipLanding');
+    const chip2 = document.getElementById('chipAgent');
+    chip1.textContent = '1. Landing: ' + tpl.word;
+    chip2.textContent = '2. Chat AI: ' + ag.word;
+    chip1.classList.toggle('active', step === 1);
+    chip2.classList.toggle('active', step === 2);
+
+    document.getElementById('dockSummary').textContent = tpl.word + ' + ' + ag.word;
+
+    const topBtn = document.getElementById('btnTopStepAction');
+    const dockBtn = document.getElementById('btnDockAction');
+    if (step === 1) {
+      topBtn.innerHTML = 'Gunakan Landing &ldquo;' + esc(tpl.word) + '&rdquo; &rarr;';
+      topBtn.onclick = function () { window.feConfirmLanding(tpl.id); };
+      dockBtn.innerHTML = 'Pilih &ldquo;' + esc(tpl.word) + '&rdquo; &rarr; Lanjut ke UI Chat AI &rarr;';
+      dockBtn.onclick = function () { window.feConfirmLanding(tpl.id); };
+    } else {
+      topBtn.innerHTML = '&#10003; Simpan &amp; Lanjut ke Aktivasi &rarr;';
+      topBtn.onclick = function () { window.feSelectAndProceed(ag.id); };
+      dockBtn.innerHTML = '&#10003; Simpan Combo &amp; Lanjut ke Aktivasi (Step 5) &rarr;';
+      dockBtn.onclick = function () { window.feSelectAndProceed(ag.id); };
+    }
+
+    document.getElementById('btnOpenSearch').style.display = step === 1 ? 'inline-flex' : 'none';
+  }
+
+  function renderAll() {
+    renderHeaderAndDock();
+    renderPills();
+    renderFilterRow();
+    renderGrid();
+  }
+
+  window.feSetStep = function (n) {
+    step = n === 2 ? 2 : 1;
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  window.feSetCategory = function (cat) {
+    currentCategory = cat;
+    renderAll();
+  };
+  window.feToggleDD = function (id, e) {
+    e.stopPropagation();
+    const el = document.getElementById(id);
+    const wasOpen = el.classList.contains('open');
+    document.querySelectorAll('.tmpl-dd.open').forEach(d => d.classList.remove('open'));
+    if (!wasOpen) el.classList.add('open');
+  };
+  window.feToggleStyle = function (style, checked) {
+    if (checked && !selectedStyles.includes(style)) selectedStyles.push(style);
+    if (!checked) selectedStyles = selectedStyles.filter(s => s !== style);
+    renderFilterRow();
+    renderGrid();
+    document.getElementById('ddStyle').classList.add('open');
+  };
+  window.feSetSort = function (id) {
+    sortOrder = id;
+    document.querySelectorAll('.tmpl-dd.open').forEach(d => d.classList.remove('open'));
+    renderFilterRow();
+    renderGrid();
+  };
+
+  window.feOpenLandingModal = function (id) {
+    const item = LANDING_TEMPLATES.find(t => t.id === id);
+    if (!item) return;
+    document.getElementById('modalThumb').innerHTML = `<img src="${esc(item.previewImage)}" alt="${esc(item.name)}" class="tmpl-static-preview">`;
+    document.getElementById('modalBody').innerHTML = `
+      <h3>${esc(item.name)}</h3>
+      <div class="tmpl-modal-seller">by ${esc(item.seller)} &middot; ${esc(item.badge)}</div>
+      <div class="tmpl-modal-desc">${esc(item.sub)} Klik OK untuk lanjut memasangkan template ini dengan 1 dari 5 SaaS AI Chat UI.</div>
+      <div class="tmpl-modal-actions">
+        <button type="button" class="tmpl-btn tmpl-btn-primary" style="flex:1" onclick="window.feClosePreview();window.feConfirmLanding('${esc(item.id)}')">&#10003; Pilih Template (OK) &rarr;</button>
+        <a href="${esc(item.previewUrl)}" target="_blank" rel="noreferrer" class="tmpl-btn tmpl-btn-secondary">&#128065; Preview Browser</a>
+      </div>
+    `;
+    document.getElementById('previewModal').classList.add('open');
+  };
+
+  window.feOpenAgentModal = function (id) {
+    const ag = SAAS_AI_AGENTS.find(a => a.id === id);
+    if (!ag) return;
+    const tpl = getSelectedTemplate();
+    const brand = getBrandFor(tpl);
+    const combinedUrl = getPairedLiveUrl(tpl, ag);
+    document.getElementById('modalThumb').innerHTML = `<img src="${esc(ag.previewImage)}" alt="${esc(ag.name)}" class="tmpl-static-preview">`;
+    document.getElementById('modalBody').innerHTML = `
+      <h3>${esc(brand)} &times; ${esc(ag.word)}</h3>
+      <div class="tmpl-modal-seller">${esc(ag.name)} &middot; Konteks disesuaikan ke ${esc(tpl.word)}</div>
+      <div class="tmpl-modal-desc">${esc(ag.description)}</div>
+      <div class="tmpl-modal-actions">
+        <button type="button" class="tmpl-btn tmpl-btn-primary" style="flex:1" onclick="window.feClosePreview();window.feSelectAndProceed('${esc(ag.id)}')">&#10003; Pilih &amp; Lanjut Aktivasi &rarr;</button>
+        <a href="${esc(combinedUrl)}" target="_blank" rel="noreferrer" class="tmpl-btn tmpl-btn-secondary">&#10024; Preview Gabungan &#8599;</a>
+        <a href="${esc(ag.url)}?template=${encodeURIComponent(tpl.id)}" target="_blank" rel="noreferrer" class="tmpl-btn tmpl-btn-secondary">&#128065; Preview AI UI</a>
+      </div>
+    `;
+    document.getElementById('previewModal').classList.add('open');
+  };
+
+  window.feClosePreview = function () {
+    document.getElementById('previewModal').classList.remove('open');
+  };
+
+  window.feConfirmLanding = function (id) {
+    const tpl = LANDING_TEMPLATES.find(t => t.id === id);
+    if (!tpl) return;
+    selectedTemplateId = tpl.id;
+    step = 2;
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    showToast('✓ Landing "' + tpl.word + '" dipilih — silakan pilih UI Chat AI lalu lanjut aktivasi');
+  };
+
+  window.feSelectAndProceed = async function (agentId) {
+    const tpl = getSelectedTemplate();
+    const ag = SAAS_AI_AGENTS.find(a => a.id === agentId) || getSelectedAgent();
+    selectedAgentId = ag.id;
+    renderAll();
+
+    const tenantId = localStorage.getItem('runnerflo_tenant_id') || ('rf-' + Date.now().toString(36));
+    localStorage.setItem('runnerflo_tenant_id', tenantId);
+
+    const payload = {
+      tenantId: tenantId,
+      landingTemplate: { id: tpl.id, word: tpl.word, name: tpl.name, previewUrl: tpl.previewUrl, previewImage: tpl.previewImage },
+      chatAgent: { id: ag.id, word: ag.word, name: ag.name, url: ag.url, previewImage: ag.previewImage },
+      pairedUrl: getPairedLiveUrl(tpl, ag),
+      selectedAt: new Date().toISOString()
+    };
+    localStorage.setItem('runnerflo_flow_choice', JSON.stringify(payload));
+    showToast('✓ Kombinasi "' + tpl.word + ' + ' + ag.word + '" disimpan! Mengarahkan ke aktivasi...');
+
+    try {
+      await fetch('/api/storage?action=save&paasId=' + encodeURIComponent(tenantId) + '&path=flow_choice.json', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tenantId: tenantId, path: 'flow_choice.json', content: JSON.stringify(payload), projectName: 'Toko Ekspor Global' })
+      });
+    } catch (e) {}
+
+    setTimeout(function () {
+      window.location.href = 'invite.html';
+    }, 500);
+  };
+
+  document.getElementById('previewCloseBtn').onclick = window.feClosePreview;
+  document.getElementById('previewModal').onclick = function (e) { if (e.target === this) window.feClosePreview(); };
+
+  document.getElementById('btnOpenSearch').onclick = function () {
+    document.getElementById('searchInputModal').value = searchQuery;
+    document.getElementById('searchModal').classList.add('open');
+    setTimeout(() => document.getElementById('searchInputModal').focus(), 60);
+  };
+  document.getElementById('searchCloseBtn').onclick = function () { document.getElementById('searchModal').classList.remove('open'); };
+  document.getElementById('searchModal').onclick = function (e) { if (e.target === this) document.getElementById('searchModal').classList.remove('open'); };
+  document.getElementById('btnApplySearch').onclick = function () {
+    searchQuery = document.getElementById('searchInputModal').value || '';
+    document.getElementById('searchModal').classList.remove('open');
+    renderAll();
+  };
+  document.getElementById('btnClearSearch').onclick = function () {
+    searchQuery = '';
+    document.getElementById('searchInputModal').value = '';
+    document.getElementById('searchModal').classList.remove('open');
+    renderAll();
+  };
+  document.getElementById('searchInputModal').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') document.getElementById('btnApplySearch').click();
+  });
+
+  window.addEventListener('click', function () {
+    document.querySelectorAll('.tmpl-dd.open').forEach(d => d.classList.remove('open'));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      window.feClosePreview();
+      document.getElementById('searchModal').classList.remove('open');
+    }
+  });
+
+  loadTopStoreSummary();
+  renderAll();
+})();
+</script>
+</body>
+</html>

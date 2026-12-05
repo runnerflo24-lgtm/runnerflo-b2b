@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Orrinly — AI Precision, Without the Friction.</title>
+  <meta name="description" content="Orrinly — AI Precision, Without the Friction." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+/* Orrinly — original editorial learning landing page
+   Visual direction: warm paper, dark ink, blue study accents.
+   High-level inspiration is the user's reference, but the structure, copy,
+   proportions, imagery, and component system are intentionally distinct. */
+
+:root{
+  --paper:#f4efe8;
+  --paper-2:#ece7df;
+  --ink:#171717;
+  --muted:#67635e;
+  --line:rgba(23,23,23,.12);
+  --card:#ede9e3;
+  --blue:#5e80ee;
+  --blue-soft:#dce7fb;
+  --peach:#f2d5c4;
+  --radius:20px;
+  --max:1220px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"DM Sans",system-ui,sans-serif;
+  line-height:1.45;
+  overflow-x:hidden;
+}
+body:before{
+  content:"";
+  position:fixed; inset:0; pointer-events:none; z-index:50;
+  background-image:radial-gradient(rgba(0,0,0,.11) .55px, transparent .55px);
+  background-size:4px 4px;
+  opacity:.08;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:var(--ink);color:var(--paper)}
+.noise{display:none}
+.site-header{
+  position:sticky; top:0; z-index:40;
+  width:min(var(--max),calc(100% - 40px));
+  margin:0 auto;
+  height:76px;
+  display:flex; align-items:center; justify-content:space-between;
+  background:rgba(244,239,232,.82);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid transparent;
+  transition:.35s ease;
+}
+.site-header.scrolled{height:64px;border-color:var(--line)}
+.brand{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:-.04em;font-size:19px;display:flex;align-items:center;gap:9px}
+.brand-mark{width:11px;height:11px;background:var(--ink);border-radius:50%}
+.nav{display:flex;gap:28px;font-size:13px;color:#4e4a45}
+.nav a{transition:opacity .2s}.nav a:hover{opacity:.52}
+.nav-cta{
+  padding:10px 14px;border:1px solid var(--line);border-radius:999px;
+  font-size:13px;background:#faf7f1;
+}
+.nav-cta span{margin-left:6px}
+.section-pad{width:min(var(--max),calc(100% - 40px));margin:0 auto;padding:110px 0}
+.hero{
+  min-height:720px; display:grid; grid-template-columns:1.15fr .95fr .3fr;
+  gap:28px; align-items:center; padding-top:76px;
+}
+.eyebrow,.small-label,.card-kicker,.showcase-meta,.path-meta{
+  text-transform:uppercase; letter-spacing:.13em; font-size:10px; font-weight:600; color:#6a655f;
+}
+.hero h1{
+  font-family:"Space Grotesk",sans-serif;
+  font-size:clamp(72px,8.2vw,122px);line-height:.84;letter-spacing:-.075em;
+  margin:18px 0 24px;
+}
+.hero h1 span{font-style:italic;font-weight:500}
+.hero-text{max-width:560px;font-size:18px;color:#55514c}
+.hero-actions{display:flex;gap:22px;align-items:center;margin-top:34px}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 17px;border-radius:999px;font-size:13px;font-weight:600;
+}
+.pill.primary{background:var(--ink);color:#fff}
+.pill.primary:hover{transform:translateY(-2px)}
+.pill.light{background:#fff;color:var(--ink)}
+.text-link{font-size:13px;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.text-link span{margin-left:7px}
+.hero-visual-wrap{position:relative}
+.hero-visual{position:relative}
+.hero-visual img{width:100%;border-radius:28px;box-shadow:0 20px 60px rgba(31,37,49,.12)}
+.hero-note{
+  position:absolute;left:18px;bottom:18px;display:flex;gap:10px;align-items:center;
+  background:rgba(255,255,255,.88);backdrop-filter:blur(10px);padding:11px 14px;border-radius:14px;
+  border:1px solid rgba(0,0,0,.08)
+}
+.hero-note strong{display:block;font-size:12px}.hero-note small{display:block;font-size:10px;color:#777}
+.status-dot{width:8px;height:8px;background:#4a82ff;border-radius:50%;box-shadow:0 0 0 5px rgba(74,130,255,.12)}
+.hero-sidecard{
+  align-self:end; background:#e9e4dc; border:1px solid var(--line); border-radius:18px;
+  padding:18px; transform:translateY(28px);
+}
+.hero-sidecard p{font-family:"Space Grotesk",sans-serif;font-size:16px;line-height:1.12;margin:16px 0 40px}
+.mini-stat{padding-top:12px;border-top:1px solid var(--line)} .mini-stat strong{font-size:20px;display:block}.mini-stat span{font-size:10px;color:#78736c}
+
+.section-intro h2,.section-heading h2,.journey-top h2{
+  font-family:"Space Grotesk",sans-serif; font-size:clamp(48px,6vw,82px); line-height:.9; letter-spacing:-.065em;
+  margin:16px 0 0;
+}
+.section-intro h2 em,.journey-top h2 em{font-style:italic;font-weight:500}
+.proof{padding-top:80px}
+.proof-grid{margin-top:46px;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:14px}
+.feature-card,.stat-card,.quote-card{border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative;overflow:hidden}
+.feature-card{min-height:320px;background:#1b1b1b;color:#fff}
+.feature-card .card-kicker{color:#b7b3ad}
+.feature-card h3{font-family:"Space Grotesk",sans-serif;font-size:42px;letter-spacing:-.04em;line-height:.96;max-width:520px;margin:62px 0 12px}
+.feature-card p{max-width:450px;color:#c5c3be;font-size:13px}
+.arrow-bubble{position:absolute;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#111}
+.stat-card{min-height:151px;background:#ede9e2;display:flex;flex-direction:column;justify-content:space-between}
+.stat-card strong{font-family:"Space Grotesk";font-size:48px;letter-spacing:-.06em}
+.stat-card span{font-size:11px;color:#6d6861;max-width:180px}
+.quote-card{grid-column:2/4;background:#f8f4ee;min-height:155px}
+.quote-card p{font-family:"Space Grotesk";font-size:24px;line-height:1.08;max-width:700px;margin:24px 0 18px}
+.quote-card small{color:#7b756e;font-size:11px}
+.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.heading-note{max-width:310px;color:#67635e;font-size:13px;margin:0 0 4px}
+.path-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:46px}
+.path-card{
+  display:grid;grid-template-columns:52px 1fr 34px;gap:18px;align-items:start;
+  padding:24px;border:1px solid var(--line);background:#eee9e2;border-radius:18px;transition:transform .25s ease,background .25s ease;
+}
+.path-card:hover{transform:translateY(-4px);background:#f7f2eb}
+.path-icon{
+  width:44px;height:44px;border-radius:13px;background:#fff;display:grid;place-items:center;
+  font-size:17px;border:1px solid var(--line)
+}
+.path-card h3{font-family:"Space Grotesk";font-size:24px;letter-spacing:-.03em;margin:0 0 8px}
+.path-card p{font-size:13px;color:#6d6861;margin:0 0 14px;max-width:430px}
+.path-card>a{font-size:24px;line-height:1;justify-self:end}
+.path-meta{letter-spacing:.08em}
+
+.journey{background:#efeae3;width:100%;max-width:none;padding-left:max(20px,calc((100% - var(--max))/2));padding-right:max(20px,calc((100% - var(--max))/2))}
+.journey-top{display:flex;align-items:end;justify-content:space-between;gap:20px}
+.journey-badge{border:1px solid var(--line);padding:11px 14px;border-radius:999px;font-size:11px;white-space:nowrap}
+.journey-grid{margin-top:52px;display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
+.image-panel{border-radius:26px;overflow:hidden;min-height:560px;background:#dbe2ed}
+.image-panel img{width:100%;height:100%;object-fit:cover}
+.steps-panel{background:#f9f6f1;border-radius:26px;border:1px solid var(--line);padding:12px}
+.step{display:grid;grid-template-columns:46px 1fr;gap:14px;padding:24px;border-radius:18px;transition:.25s ease}
+.step span{font-family:"Space Grotesk";font-size:11px;color:#7c776f}
+.step h3{font-family:"Space Grotesk";font-size:24px;margin:0 0 7px;letter-spacing:-.03em}
+.step p{font-size:13px;color:#6f6a63;margin:0;max-width:400px}
+.step.is-active{background:#1a1a1a;color:#fff}
+.step.is-active span{color:#bfbcb6}.step.is-active p{color:#b8b6b0}
+
+.showcase{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:46px}
+.showcase-card{background:#ede9e2;border:1px solid var(--line);border-radius:20px;padding:10px 10px 18px}
+.showcase-card img{width:100%;border-radius:14px}
+.showcase-meta{display:flex;justify-content:space-between;margin:16px 4px 8px;font-size:9px}
+.showcase-card h3{font-family:"Space Grotesk";font-size:30px;letter-spacing:-.04em;line-height:1;margin:8px 4px 0}
+.statement{padding-top:130px;padding-bottom:130px;text-align:center}
+.statement p{font-family:"Space Grotesk";font-size:clamp(30px,4.1vw,58px);line-height:1.02;letter-spacing:-.05em;max-width:900px;margin:0 auto}
+.statement span{font-style:italic;font-weight:500}
+.cta{background:#191919;color:#fff}
+.cta-inner{width:min(var(--max),calc(100% - 40px));margin:0 auto;padding:90px 0 68px;display:grid;grid-template-columns:.65fr 1.35fr;gap:80px;align-items:end}
+.cta-profile{align-self:stretch;border-right:1px solid rgba(255,255,255,.13);padding-right:60px;display:flex;flex-direction:column;align-items:flex-start}
+.profile-orb{width:56px;height:56px;border-radius:50%;background:#2c2c2c;display:grid;place-items:center;font-family:"Space Grotesk";font-size:22px;margin-bottom:14px}
+.cta-profile strong{font-family:"Space Grotesk";font-size:16px}.cta-profile small{display:block;color:#9a9792;font-size:10px}
+.cta-profile p{font-size:12px;color:#b4b1ac;max-width:250px;margin:22px 0 auto}
+.cta-message h2{font-family:"Space Grotesk";font-size:clamp(54px,7vw,100px);line-height:.84;letter-spacing:-.075em;margin:14px 0 24px;max-width:850px}
+.cta-message h2 em{font-style:italic;font-weight:500}
+.cta-message p{color:#a9a6a0;max-width:530px;font-size:14px}
+.circle-arrow{width:50px;height:50px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.25);border-radius:50%;margin-top:30px;transition:.25s}
+.circle-arrow:hover{transform:translateY(-3px)}
+.cta .eyebrow{color:#8f8b84}
+.footer{width:min(var(--max),calc(100% - 40px));margin:0 auto;padding:18px 0 24px;display:flex;justify-content:space-between;font-size:11px;color:#757069}
+.footer div{display:flex;gap:18px}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.delay-1{transition-delay:.08s}.delay-2{transition-delay:.16s}
+.floating{animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-9px) rotate(.35deg)}}
+
+@media (max-width: 980px){
+  .nav{display:none}
+  .hero{grid-template-columns:1fr 1fr;align-items:start}
+  .hero-copy{padding-top:30px}.hero-sidecard{grid-column:1/-1;transform:none;max-width:320px}
+  .proof-grid{grid-template-columns:1fr 1fr}.quote-card{grid-column:1/-1}
+  .journey{padding-left:20px;padding-right:20px}.journey-grid{grid-template-columns:1fr}
+  .image-panel{min-height:420px}
+  .cta-inner{grid-template-columns:1fr;gap:50px}.cta-profile{border-right:none;border-bottom:1px solid rgba(255,255,255,.13);padding-right:0;padding-bottom:40px}
+}
+@media (max-width: 680px){
+  .site-header{width:calc(100% - 24px);height:66px}.nav-cta{font-size:11px;padding:9px 12px}
+  .section-pad{width:calc(100% - 24px);padding:84px 0}
+  .hero{grid-template-columns:1fr;gap:36px;padding-top:44px;min-height:auto}
+  .hero h1{font-size:68px}.hero-text{font-size:16px}.hero-sidecard{display:none}
+  .proof-grid,.path-grid,.showcase{grid-template-columns:1fr}
+  .feature-card h3{font-size:35px;margin-top:48px}.quote-card{grid-column:auto}
+  .section-heading,.journey-top{display:block}.heading-note{margin-top:16px}.journey-badge{display:inline-flex;margin-top:18px}
+  .image-panel{min-height:320px}.step{padding:18px}
+  .statement{padding-top:100px;padding-bottom:100px}
+  .cta-inner{width:calc(100% - 24px);padding:70px 0 54px}.cta-message h2{font-size:62px}
+  .footer{width:calc(100% - 24px);display:block}.footer div{margin-top:12px}
+}
+
+
+/* ===== Elegant luxury motion ===== */
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+.site-header{transition:height .45s cubic-bezier(.22,.61,.36,1),background .45s ease,box-shadow .45s ease}
+.site-header.scrolled{box-shadow:0 12px 36px rgba(20,20,20,.06);background:rgba(244,239,232,.92)}
+
+.scroll-progress{position:fixed;top:0;left:0;width:100%;height:2px;z-index:9999;background:transparent;pointer-events:none}
+.scroll-progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#627fe9,#a7b8ff,#ffffff);box-shadow:0 0 12px rgba(98,127,233,.45)}
+
+.ambient-orb{position:fixed;left:0;top:0;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:-1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(89,119,235,.095),transparent 68%);filter:blur(12px)}
+
+.hero-visual-wrap{perspective:1200px}
+.hero-visual{transition:transform .85s cubic-bezier(.22,.61,.36,1);will-change:transform}
+.hero-visual::after{content:"";position:absolute;inset:0;border-radius:28px;pointer-events:none;background:linear-gradient(115deg,transparent 0%,transparent 40%,rgba(255,255,255,.28) 50%,transparent 60%,transparent 100%);background-size:220% 100%;transform:translateX(-120%);transition:transform 1.15s cubic-bezier(.22,.61,.36,1)}
+.hero-visual:hover::after{transform:translateX(120%)}
+.hero::before{content:"";position:absolute;width:620px;height:620px;right:-220px;top:-150px;border-radius:50%;background:radial-gradient(circle,rgba(97,128,239,.11),transparent 67%);filter:blur(18px);animation:lux-orb 11s ease-in-out infinite;pointer-events:none}
+@keyframes lux-orb{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-26px,24px,0) scale(1.06)}}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .85s cubic-bezier(.22,.61,.36,1),transform .85s cubic-bezier(.22,.61,.36,1)}
+.reveal.in{opacity:1;transform:none}
+
+.pill,.nav-cta,.circle-arrow{position:relative;overflow:hidden;transition:transform .35s ease,box-shadow .35s ease}
+.pill::after,.nav-cta::after,.circle-arrow::after{content:"";position:absolute;top:-80%;left:-34%;width:24%;height:260%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:rotate(18deg) translateX(-300%);transition:transform .95s cubic-bezier(.22,.61,.36,1)}
+.pill:hover,.nav-cta:hover,.circle-arrow:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(20,20,20,.10)}
+.pill:hover::after,.nav-cta:hover::after,.circle-arrow:hover::after{transform:rotate(18deg) translateX(700%)}
+
+.path-card,.showcase-card,.stat-card,.feature-card,.quote-card{transition:transform .55s cubic-bezier(.22,.61,.36,1),box-shadow .55s ease,border-color .4s ease}
+.path-card:hover,.showcase-card:hover,.stat-card:hover,.quote-card:hover{box-shadow:0 24px 58px rgba(30,30,30,.10);border-color:rgba(23,23,23,.18)}
+.feature-card::after,.quote-card::after,.showcase-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 18%,rgba(255,255,255,.10) 50%,transparent 82%);transform:translateX(-115%);transition:transform 1.1s ease}
+.feature-card:hover::after,.quote-card:hover::after,.showcase-card:hover::after{transform:translateX(115%)}
+
+.step{position:relative;overflow:hidden}
+.step::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.45),transparent);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.22,.61,.36,1)}
+.step.is-active::after{transform:scaleX(1)}
+
+.image-panel{overflow:hidden}
+.image-panel img{transition:transform 1.15s cubic-bezier(.22,.61,.36,1)}
+.image-panel:hover img{transform:scale(1.035)}
+
+.statement p,.section-heading h2,.journey-top h2,.cta-message h2{transition:transform .8s cubic-bezier(.22,.61,.36,1)}
+
+.cta{position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;right:-170px;top:-230px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(94,126,239,.17),transparent 68%);filter:blur(12px);animation:ctaFloat 10s ease-in-out infinite}
+@keyframes ctaFloat{50%{transform:translate(-28px,28px) scale(1.05)}}
+.profile-orb{position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 22px 54px rgba(0,0,0,.22)}
+.profile-orb::before{content:"";position:absolute;inset:-40%;border-radius:50%;background:conic-gradient(from 0deg,transparent,#8197ff,transparent 32%);animation:orbSpin 5s linear infinite}
+.profile-orb::after{content:"O";position:absolute;inset:3px;border-radius:50%;display:grid;place-items:center;background:#2c2c2c;color:#fff;font-family:"Space Grotesk";font-size:22px}
+@keyframes orbSpin{to{transform:rotate(360deg)}}
+
+@media (pointer:coarse){.ambient-orb{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.hero-visual{transform:none!important}}
+
+</style>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Orrinly home"><span class="brand-mark"></span>Orrinly.</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#story">Why Orrinly</a>
+      <a href="#paths">AI pipelines</a>
+      <a href="#results">Progress</a>
+      <a href="#library">Library</a>
+    </nav>
+    <a class="nav-cta" href="#start">Launch AI app <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero section-pad">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">A calmer way to ship production AI</p>
+        <h1>Ship with<br><span>precision.</span></h1>
+        <p class="hero-text">Structured DAG pipelines, automated GPU failover, and zero-ops deployment — built for engineering teams who want velocity without infrastructure noise.</p>
+        <div class="hero-actions">
+          <a class="pill primary" href="#start">Explore blueprints <span>↗</span></a>
+          <a class="text-link" href="#paths">See how it works <span>↓</span></a>
+        </div>
+        <div data-rf-hero-chat data-align="left" data-theme="light" data-compact="true" data-max-width="520px" data-placeholder="Describe the precision DAG pipeline or API route to deploy…" data-status="Attach JSON schema or UI reference"></div>
+      </div>
+
+      <div class="hero-visual-wrap reveal delay-1">
+        <div class="hero-visual floating">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNzIwIj4KPGRlZnM+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRERFQkZGIi8+CiAgICA8c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iI0Y2RUZFNyIvPgogICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjQkZEN0ZGIi8+CiAgPC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9InBhbmVsIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxMjEyMTIiLz4KICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzMzMzMzMyIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPGZpbHRlciBpZD0ic2hhZG93IiB4PSItMjAlIiB5PSItMjAlIiB3aWR0aD0iMTQwJSIgaGVpZ2h0PSIxNjAlIj4KICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIyNiIgc3RkRGV2aWF0aW9uPSIyNCIgZmxvb2Qtb3BhY2l0eT0iLjE2Ii8+CiAgPC9maWx0ZXI+CiAgPGZpbHRlciBpZD0iZ3JhaW4iPgogICAgPGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGcmVxdWVuY3k9Ii45IiBudW1PY3RhdmVzPSIyIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+CiAgICA8ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIi8+CiAgICA8ZmVDb21wb25lbnRUcmFuc2Zlcj48ZmVGdW5jQSB0eXBlPSJ0YWJsZSIgdGFibGVWYWx1ZXM9IjAgLjA1Ii8+PC9mZUNvbXBvbmVudFRyYW5zZmVyPgogIDwvZmlsdGVyPgo8L2RlZnM+CjxyZWN0IHdpZHRoPSI5MDAiIGhlaWdodD0iNzIwIiByeD0iMzYiIGZpbGw9InVybCgjYmcpIi8+CjxjaXJjbGUgY3g9IjExMCIgY3k9IjEyMCIgcj0iODQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zOCIvPgo8Y2lyY2xlIGN4PSI3NjAiIGN5PSIxMzAiIHI9IjE0MCIgZmlsbD0iIzZCOTVGRiIgb3BhY2l0eT0iLjEzIi8+CjxjaXJjbGUgY3g9IjY5MCIgY3k9IjYzMCIgcj0iMTEwIiBmaWxsPSIjRkZCNDg3IiBvcGFjaXR5PSIuMTQiLz4KPHBhdGggZD0iTTYwIDU3MEMyMDUgNDYwIDMwMiA0MzAgNDIwIDQ5MHMyNTAgNTAgNDIwLTcyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjciLz4KPGcgZmlsdGVyPSJ1cmwoI3NoYWRvdykiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMCA5MCkgcm90YXRlKC00IDM1MCAyNzApIj4KICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNzAwIiBoZWlnaHQ9IjUzMCIgcng9IjI0IiBmaWxsPSIjRjhGNUYwIi8+CiAgPHJlY3QgeD0iMjQiIHk9IjI0IiB3aWR0aD0iNjUyIiBoZWlnaHQ9IjQ4NCIgcng9IjE4IiBmaWxsPSIjRUVFOUUyIi8+CiAgPHJlY3QgeD0iNTAiIHk9IjUyIiB3aWR0aD0iMjUwIiBoZWlnaHQ9IjE4IiByeD0iOSIgZmlsbD0iIzE0MTQxNCIvPgogIDxyZWN0IHg9IjUwIiB5PSI5MCIgd2lkdGg9IjM5MCIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiNCNEIwQUEiLz4KICA8cmVjdCB4PSI1MCIgeT0iMTMwIiB3aWR0aD0iMjUwIiBoZWlnaHQ9IjE1MCIgcng9IjE2IiBmaWxsPSJ1cmwoI3BhbmVsKSIvPgogIDxyZWN0IHg9IjMyMiIgeT0iMTMwIiB3aWR0aD0iMzA0IiBoZWlnaHQ9IjcyIiByeD0iMTYiIGZpbGw9IiNGRkZGRkYiLz4KICA8cmVjdCB4PSIzMjIiIHk9IjIyMCIgd2lkdGg9IjE0NCIgaGVpZ2h0PSI2MCIgcng9IjE2IiBmaWxsPSIjRkZGRkZGIi8+CiAgPHJlY3QgeD0iNDgyIiB5PSIyMjAiIHdpZHRoPSIxNDQiIGhlaWdodD0iNjAiIHJ4PSIxNiIgZmlsbD0iI0ZGRkZGRiIvPgogIDxyZWN0IHg9IjUwIiB5PSIzMDYiIHdpZHRoPSI1NzYiIGhlaWdodD0iMTIwIiByeD0iMTgiIGZpbGw9IiNGRkZGRkYiLz4KICA8cmVjdCB4PSI3NiIgeT0iMzM0IiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iIzE3MTcxNyIvPgogIDxyZWN0IHg9Ijc2IiB5PSIzNTgiIHdpZHRoPSIxMjAiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjQzlDNUJFIi8+CiAgPHJlY3QgeD0iNzYiIHk9IjM4MiIgd2lkdGg9IjkwIiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iI0M5QzVCRSIvPgogIDxwYXRoIGQ9Ik0yODAgNDA1YzQyLTcwIDc5LTExIDExOC02MCA0MS01MCA3NCAzMCAxMTYtMjggMzEtNDMgNTUtMjIgODQtNTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVFODFGNCIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8ZyBvcGFjaXR5PSIuNzYiPgogICAgPHJlY3QgeD0iNTAiIHk9IjQ1MiIgd2lkdGg9IjU3NiIgaGVpZ2h0PSIyNiIgcng9IjEzIiBmaWxsPSIjREZEOUQyIi8+CiAgICA8cmVjdCB4PSI1MCIgeT0iNDUyIiB3aWR0aD0iMzkwIiBoZWlnaHQ9IjI2IiByeD0iMTMiIGZpbGw9IiMxNzE3MTciLz4KICA8L2c+CjwvZz4KPHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI3MjAiIHJ4PSIzNiIgZmlsbD0iIzAwMCIgb3BhY2l0eT0iLjAzNSIgZmlsdGVyPSJ1cmwoI2dyYWluKSIvPgo8L3N2Zz4=" alt="Abstract AI orchestration dashboard illustration" />
+          <div class="hero-note">
+            <span class="status-dot"></span>
+            <div><strong>Cluster active</strong><small>38ms · US-East edge</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-sidecard reveal delay-2">
+        <span class="small-label">Built for real traffic</span>
+        <p>Pick a blueprint. Wire one webhook. Ship without glue code.</p>
+        <div class="mini-stat"><strong>18k+</strong><span>API keys active</span></div>
+      </div>
+    </section>
+
+    <section class="proof section-pad reveal" id="story">
+      <div class="section-intro">
+        <p class="eyebrow">Why it runs smoother</p>
+        <h2>Less glue code.<br><em>More velocity.</em></h2>
+      </div>
+      <div class="proof-grid">
+        <article class="feature-card feature-dark">
+          <span class="card-kicker">01 / Orchestration</span>
+          <h3>A DAG runtime that routes what comes next.</h3>
+          <p>Compile complex multi-model chains into a deterministic sequence, so every webhook hits SLA cleanly.</p>
+          <div class="arrow-bubble">↗</div>
+        </article>
+        <article class="stat-card">
+          <strong>99.9%</strong>
+          <span>of workflow runs resolved on the primary Modal or RunPod tier.</span>
+        </article>
+        <article class="stat-card">
+          <strong>38 ms</strong>
+          <span>edge dispatch overhead before hitting warm GPU workers.</span>
+        </article>
+        <article class="quote-card">
+          <span class="card-kicker">Architect note</span>
+          <p>“We stopped firefighting broken webhook retries and started shipping three new AI features a sprint.”</p>
+          <small>— Mira, staff systems engineer</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="paths section-pad" id="paths">
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow">AI pipelines</p>
+          <h2>Choose a blueprint.</h2>
+        </div>
+        <p class="heading-note">Production workflows ready to invoke via REST.</p>
+      </div>
+      <div class="path-grid">
+        <article class="path-card reveal">
+          <div class="path-icon">✦</div>
+          <div>
+            <h3>Voice Cloning &amp; Dubbing</h3>
+            <p>OmniVoice synthesis, Qwen3-ASR timing, and multi-speaker lip sync in one API.</p>
+            <span class="path-meta">6 nodes · 280ms avg</span>
+          </div>
+          <a href="#start" aria-label="Explore Voice Cloning &amp; Dubbing">→</a>
+        </article>
+        <article class="path-card reveal delay-1">
+          <div class="path-icon">⌁</div>
+          <div>
+            <h3>Vision Extraction &amp; OCR</h3>
+            <p>From unstructured uploads to clean JSON: Qwen3-VL parsing, BiRefNet masks, and SUPIR.</p>
+            <span class="path-meta">8 nodes · typed JSON</span>
+          </div>
+          <a href="#start" aria-label="Explore Vision Extraction &amp; OCR">→</a>
+        </article>
+        <article class="path-card reveal">
+          <div class="path-icon">◌</div>
+          <div>
+            <h3>Video &amp; Remotion Render</h3>
+            <p>Wan 2.2 synthesis wired directly into headless React Remotion rendering on Cloud Run.</p>
+            <span class="path-meta">7 nodes · R2 output</span>
+          </div>
+          <a href="#start" aria-label="Explore Video &amp; Remotion Render">→</a>
+        </article>
+        <article class="path-card reveal delay-1">
+          <div class="path-icon">↳</div>
+          <div>
+            <h3>V8 FaaS &amp; 3D Assets</h3>
+            <p>Hunyuan-3D mesh generation paired with zero-cold-start JavaScript edge transforms.</p>
+            <span class="path-meta">5 nodes · sub-5ms FaaS</span>
+          </div>
+          <a href="#start" aria-label="Explore V8 FaaS &amp; 3D Assets">→</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="journey section-pad" id="results">
+      <div class="journey-top reveal">
+        <div>
+          <p class="eyebrow">A deterministic execution loop, not brittle glue</p>
+          <h2>Ingest → route → infer → deliver.</h2>
+        </div>
+        <div class="journey-badge">3-tier GPU resilience</div>
+      </div>
+
+      <div class="journey-grid">
+        <div class="image-panel reveal">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjIwIj4KPGRlZnM+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJza3kiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0VGRTZEQiIvPgogICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjQ0FEQ0Y3Ii8+CiAgPC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImRlc2siIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzI5MjkyOSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEwMTAxMCIvPgogIDwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjkwMCIgaGVpZ2h0PSI2MjAiIHJ4PSIzMCIgZmlsbD0idXJsKCNza3kpIi8+CjxyZWN0IHg9IjU2IiB5PSI1OCIgd2lkdGg9Ijc4OCIgaGVpZ2h0PSI1MDQiIHJ4PSIyOCIgZmlsbD0iI0ZBRjhGNCIgb3BhY2l0eT0iLjcyIi8+CjxjaXJjbGUgY3g9IjcwMCIgY3k9IjE1NCIgcj0iMTAwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNTUiLz4KPHJlY3QgeD0iOTAiIHk9IjExMCIgd2lkdGg9IjMzMCIgaGVpZ2h0PSIyMTAiIHJ4PSIyMCIgZmlsbD0iIzE4MTgxOCIvPgo8cmVjdCB4PSIxMTYiIHk9IjEzNiIgd2lkdGg9IjI3OCIgaGVpZ2h0PSIxNTgiIHJ4PSIxNCIgZmlsbD0iIzMxMzEzMSIvPgo8Y2lyY2xlIGN4PSIxNTYiIGN5PSIxNzAiIHI9IjE4IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNzUiLz4KPHJlY3QgeD0iMTkwIiB5PSIxNTYiIHdpZHRoPSIxMzAiIGhlaWdodD0iMTIiIHJ4PSI2IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNSIvPgo8cmVjdCB4PSIxOTAiIHk9IjE3OCIgd2lkdGg9IjkyIiBoZWlnaHQ9IjkiIHJ4PSI0LjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yNCIvPgo8cmVjdCB4PSIxMTYiIHk9IjIyMCIgd2lkdGg9Ijk2IiBoZWlnaHQ9IjUwIiByeD0iMTAiIGZpbGw9IiM2Qjk1RkYiLz4KPHJlY3QgeD0iMjI2IiB5PSIyMjAiIHdpZHRoPSI3MiIgaGVpZ2h0PSI1MCIgcng9IjEwIiBmaWxsPSIjRjlDN0E4Ii8+CjxyZWN0IHg9IjMxMiIgeT0iMjIwIiB3aWR0aD0iODIiIGhlaWdodD0iNTAiIHJ4PSIxMCIgZmlsbD0iI0Q1RTFEMSIvPgo8cGF0aCBkPSJNMTI2IDM5Nmg2NDgiIHN0cm9rZT0iIzIwMUYxRCIgc3Ryb2tlLXdpZHRoPSIyMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0xODAgNDA0djEwNU03MTAgNDA0djEwNSIgc3Ryb2tlPSIjMjAxRjFEIiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHJlY3QgeD0iMjYwIiB5PSIzNTAiIHdpZHRoPSIzNjAiIGhlaWdodD0iNjIiIHJ4PSIyNCIgZmlsbD0idXJsKCNkZXNrKSIvPgo8Y2lyY2xlIGN4PSIzMDIiIGN5PSIzODIiIHI9IjExIiBmaWxsPSIjNkI5NUZGIi8+CjxjaXJjbGUgY3g9IjMzNCIgY3k9IjM4MiIgcj0iMTEiIGZpbGw9IiNGOUM3QTgiLz4KPGNpcmNsZSBjeD0iMzY2IiBjeT0iMzgyIiByPSIxMSIgZmlsbD0iI0Q1RTFEMSIvPgo8cmVjdCB4PSI0MzAiIHk9IjM3MiIgd2lkdGg9IjE1NiIgaGVpZ2h0PSIxOCIgcng9IjkiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4xOCIvPgo8cmVjdCB4PSIxMjAiIHk9IjQ1NSIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxNCIgcng9IjciIGZpbGw9IiMxNzE3MTciIG9wYWNpdHk9Ii42OCIvPgo8cmVjdCB4PSIxMjAiIHk9IjQ4MCIgd2lkdGg9IjExNiIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiMxNzE3MTciIG9wYWNpdHk9Ii4yNCIvPgo8cmVjdCB4PSI1OTAiIHk9IjQ1NSIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxNCIgcng9IjciIGZpbGw9IiMxNzE3MTciIG9wYWNpdHk9Ii42OCIvPgo8cmVjdCB4PSI1OTAiIHk9IjQ4MCIgd2lkdGg9Ijk4IiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iIzE3MTcxNyIgb3BhY2l0eT0iLjI0Ii8+Cjwvc3ZnPg==" alt="Abstract distributed GPU console illustration" />
+        </div>
+        <div class="steps-panel reveal delay-1">
+          <div class="step is-active">
+            <span>01</span><div><h3>Validate contracts</h3><p>Enforce strict input schemas at the edge before spending GPU cycles.</p></div>
+          </div>
+          <div class="step">
+            <span>02</span><div><h3>Dispatch parallel</h3><p>Run voice, vision, and FaaS nodes concurrently on Durable Objects.</p></div>
+          </div>
+          <div class="step">
+            <span>03</span><div><h3>Auto-failover</h3><p>Shift excess requests across Modal, RunPod, and Cloud Run with zero drops.</p></div>
+          </div>
+          <div class="step">
+            <span>04</span><div><h3>Deliver &amp; meter</h3><p>Return signed R2 artifacts and log exact unit costs to your D1 ledger.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="library section-pad" id="library">
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow">Inside the registry</p>
+          <h2>Deterministic by design.</h2>
+        </div>
+        <a class="text-link" href="#start">Browse all endpoints <span>↗</span></a>
+      </div>
+      <div class="showcase">
+        <article class="showcase-card reveal">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjIwIj4KPGRlZnM+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJiYXNlIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNFQUU1REYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNENkUyRjkiLz4KICA8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+CjxyZWN0IHdpZHRoPSI5MDAiIGhlaWdodD0iNjIwIiByeD0iMzAiIGZpbGw9InVybCgjYmFzZSkiLz4KPHJlY3QgeD0iNzAiIHk9IjcwIiB3aWR0aD0iNzYwIiBoZWlnaHQ9IjQ4MCIgcng9IjI4IiBmaWxsPSIjRkFGOUY2Ii8+CjxyZWN0IHg9IjEwNCIgeT0iMTA4IiB3aWR0aD0iMjMwIiBoZWlnaHQ9IjE4IiByeD0iOSIgZmlsbD0iIzEzMTMxMyIvPgo8cmVjdCB4PSIxMDQiIHk9IjE0NCIgd2lkdGg9IjE0MCIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiNDMUJEQjYiLz4KPHJlY3QgeD0iMTA0IiB5PSIyMDQiIHdpZHRoPSIyMTYiIGhlaWdodD0iMTI0IiByeD0iMTgiIGZpbGw9IiMxNjE2MTYiLz4KPHJlY3QgeD0iMzYwIiB5PSIyMDQiIHdpZHRoPSIyMTYiIGhlaWdodD0iMTI0IiByeD0iMTgiIGZpbGw9IiNFNkVFRjkiLz4KPHJlY3QgeD0iNjE2IiB5PSIyMDQiIHdpZHRoPSIxODAiIGhlaWdodD0iMTI0IiByeD0iMTgiIGZpbGw9IiNGNEREQ0UiLz4KPHJlY3QgeD0iMTI0IiB5PSIyMzYiIHdpZHRoPSI5MCIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii41NSIvPgo8cmVjdCB4PSIxMjQiIHk9IjI2MCIgd2lkdGg9IjEzMiIgaGVpZ2h0PSI4IiByeD0iNCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+CjxyZWN0IHg9IjM4NiIgeT0iMjM2IiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iIzExMSIvPgo8cmVjdCB4PSIzODYiIHk9IjI2MiIgd2lkdGg9Ijg2IiBoZWlnaHQ9IjgiIHJ4PSI0IiBmaWxsPSIjMTExIiBvcGFjaXR5PSIuMjIiLz4KPHJlY3QgeD0iNjQwIiB5PSIyMzYiIHdpZHRoPSI3NiIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiMxMTEiLz4KPHJlY3QgeD0iNjQwIiB5PSIyNjIiIHdpZHRoPSIxMjQiIGhlaWdodD0iOCIgcng9IjQiIGZpbGw9IiMxMTEiIG9wYWNpdHk9Ii4yMiIvPgo8cmVjdCB4PSIxMDQiIHk9IjM2MCIgd2lkdGg9IjY5MiIgaGVpZ2h0PSIxNTAiIHJ4PSIyMCIgZmlsbD0iI0YxRUZFQiIvPgo8cGF0aCBkPSJNMTMwIDQ2NGM1NS02NiA4NSAxMiAxMzgtNTAgNDYtNTQgNzMgMzkgMTMxLTM1IDQyLTU1IDcyIDE4IDExOC0yMyA0OS00MyA5MSAxIDE1OS00NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNTI3NkU5IiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSIxMzAiIGN5PSI0NjQiIHI9IjgiIGZpbGw9IiM1Mjc2RTkiLz48Y2lyY2xlIGN4PSI3NjgiIGN5PSIzMTAiIHI9IjgiIGZpbGw9IiM1Mjc2RTkiLz4KPC9zdmc+" alt="Abstract latency telemetry illustration" />
+          <div class="showcase-meta"><span>Telemetry</span><span>Real-time logs</span></div>
+          <h3>Inspect every GPU hop clearly.</h3>
+        </article>
+        <article class="showcase-card reveal delay-1">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MDAgNjIwIj4KPGRlZnM+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJwYXBlciIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRkJGN0YwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDlFNEY2Ii8+CiAgPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYyMCIgcng9IjMwIiBmaWxsPSJ1cmwoI3BhcGVyKSIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NiA3NCkgcm90YXRlKC01IDM1MCAyMjApIj4KICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNzAwIiBoZWlnaHQ9IjQxMCIgcng9IjIwIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNFMkRFRDciIHN0cm9rZS13aWR0aD0iMyIvPgogIDxyZWN0IHg9IjM0IiB5PSIzMiIgd2lkdGg9IjI4MCIgaGVpZ2h0PSIxOCIgcng9IjkiIGZpbGw9IiMxNTE1MTUiLz4KICA8cmVjdCB4PSIzNCIgeT0iNjQiIHdpZHRoPSIxOTAiIGhlaWdodD0iOSIgcng9IjQuNSIgZmlsbD0iI0I5QjRBQiIvPgogIDxyZWN0IHg9IjM0IiB5PSIxMTQiIHdpZHRoPSIxOTYiIGhlaWdodD0iMjM4IiByeD0iMTgiIGZpbGw9IiMxQTFBMUEiLz4KPHJlY3QgeD0iMjUyIiB5PSIxMTQiIHdpZHRoPSIxOTYiIGhlaWdodD0iMTA4IiByeD0iMTgiIGZpbGw9IiNEQ0U4RkEiLz4KICA8cmVjdCB4PSIyNTIiIHk9IjI0NCIgd2lkdGg9IjE5NiIgaGVpZ2h0PSIxMDgiIHJ4PSIxOCIgZmlsbD0iI0YzRERDRSIvPgogIDxyZWN0IHg9IjQ3MCIgeT0iMTE0IiB3aWR0aD0iMTk2IiBoZWlnaHQ9IjIzOCIgcng9IjE4IiBmaWxsPSIjRjBFRUU5Ii8+CiAgPGNpcmNsZSBjeD0iNTkwIiBjeT0iMTU2IiByPSI0MCIgZmlsbD0iIzUyNzZFOSIgb3BhY2l0eT0iLjIiLz4KICA8cGF0aCBkPSJNNTMwIDI4MGg3NiIgc3Ryb2tlPSIjMTcxNzE3IiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik01MzAgMzA2aDEwMiIgc3Ryb2tlPSIjMTcxNzE3IiBzdHJva2Utb3BhY2l0eT0iLjIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTgwIDE0MGg5NE04MCAxNzJoMTE2TTgwIDIwNGg4MiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii44NSIvPgogIDxyZWN0IHg9IjM0IiB5PSIzNzQiIHdpZHRoPSI2MzIiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjRDBDQkMyIi8+CjwvZz4KPGNpcmNsZSBjeD0iNzY1IiBjeT0iNTAwIiByPSI3MCIgZmlsbD0iIzUyNzZFOSIgb3BhY2l0eT0iLjExIi8+Cjwvc3ZnPg==" alt="Abstract DAG blueprint illustration" />
+          <div class="showcase-meta"><span>Blueprints</span><span>21 models</span></div>
+          <h3>Compile prompts into live APIs.</h3>
+        </article>
+      </div>
+    </section>
+
+    <section class="statement section-pad reveal">
+      <p>Production AI runs faster when orchestration stays <span>clean.</span> Orrinly turns fragmented GPU endpoints into one resilient API gateway.</p>
+    </section>
+
+    <section class="cta" id="start">
+      <div class="cta-inner">
+        <div class="cta-profile">
+          <div class="profile-orb">O</div>
+          <div><strong>Orrinly.</strong><small>AI Precision Infrastructure</small></div>
+          <p>Launch with one endpoint, three fallback tiers, and sub-200ms edge routing.</p>
+          <a class="pill light" href="mailto:hello@orrinly.example">Talk to engineering <span>↗</span></a>
+        </div>
+        <div class="cta-message">
+          <span class="eyebrow">Ship without friction</span>
+          <h2>Run a production AI stack that feels <em>effortless.</em></h2>
+          <p>No brittle webhook chains. No GPU ops overhead. Just a clean platform built to scale.</p>
+          <a class="circle-arrow" href="#top" aria-label="Back to top">↑</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Orrinly.</span>
+    <div><a href="#top">Top</a><a href="#paths">Paths</a><a href="#library">Library</a></div>
+  </footer>
+
+  <script>
+const header = document.querySelector('.site-header');
+const year = document.getElementById('year');
+if (year) year.textContent = new Date().getFullYear();
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+window.addEventListener('scroll', () => {
+  header?.classList.toggle('scrolled', window.scrollY > 18);
+}, { passive: true });
+
+document.querySelectorAll('.path-card, .showcase-card, .stat-card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const r = card.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width - .5) * 2;
+    const y = ((e.clientY - r.top) / r.height - .5) * 2;
+    card.style.transform = `perspective(900px) rotateX(${y * -1.2}deg) rotateY(${x * 1.2}deg) translateY(-3px)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href');
+    if (!id || id === '#') return;
+    const el = document.querySelector(id);
+    if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+const steps = [...document.querySelectorAll('.step')];
+let stepIndex = 0;
+setInterval(() => {
+  if (!steps.length) return;
+  steps.forEach(s => s.classList.remove('is-active'));
+  steps[stepIndex % steps.length].classList.add('is-active');
+  stepIndex++;
+}, 2800);
+
+</script>
+
+<script>
+(() => {
+  const header = document.querySelector('.site-header');
+  const progress = document.createElement('div');
+  progress.className = 'scroll-progress';
+  progress.innerHTML = '<i></i>';
+  document.body.appendChild(progress);
+
+  const orb = document.createElement('div');
+  orb.className = 'ambient-orb';
+  document.body.appendChild(orb);
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const coarse = window.matchMedia('(pointer: coarse)').matches;
+
+  const updateScroll = () => {
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    progress.firstElementChild.style.width = `${Math.min(100, scrollY / max * 100)}%`;
+    header?.classList.toggle('scrolled', scrollY > 18);
+  };
+  addEventListener('scroll', updateScroll, {passive:true});
+  updateScroll();
+
+  if (!reduce) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    if (!coarse) {
+      let mx = innerWidth/2, my = innerHeight/2, ox = mx, oy = my;
+      addEventListener('pointermove', e => { mx=e.clientX; my=e.clientY; }, {passive:true});
+      const frame = () => {
+        ox += (mx-ox)*.08; oy += (my-oy)*.08;
+        orb.style.left = ox+'px'; orb.style.top = oy+'px';
+        requestAnimationFrame(frame);
+      };
+      frame();
+
+      const hv = document.querySelector('.hero-visual');
+      if (hv) addEventListener('pointermove', e => {
+        const r = hv.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        const px = (e.clientX-innerWidth/2)/innerWidth;
+        const py = (e.clientY-innerHeight/2)/innerHeight;
+        hv.style.transform = `perspective(1200px) rotateX(${py*-2.2}deg) rotateY(${px*3.2}deg) translateY(-4px)`;
+      }, {passive:true});
+
+      document.querySelectorAll('.path-card,.showcase-card,.stat-card').forEach(card => {
+        card.addEventListener('pointermove', e => {
+          const r=card.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+          card.style.transform=`perspective(900px) rotateX(${y*-1.4}deg) rotateY(${x*1.4}deg) translateY(-4px)`;
+        });
+        card.addEventListener('pointerleave', ()=>card.style.transform='');
+      });
+    }
+
+    const targets=[...document.querySelectorAll('.section-heading h2,.journey-top h2,.statement p,.cta-message h2')];
+    addEventListener('scroll',()=>{
+      targets.forEach(el=>{
+        const r=el.getBoundingClientRect();
+        if(r.bottom<-80||r.top>innerHeight+80)return;
+        const y=(r.top-innerHeight*.52)*-.018;
+        el.style.transform=`translateY(${y}px)`;
+      });
+    },{passive:true});
+
+    const steps=[...document.querySelectorAll('.step')];
+    if(steps.length){let i=0;setInterval(()=>{steps.forEach(s=>s.classList.remove('is-active'));steps[i%steps.length].classList.add('is-active');i++},3200)}
+  } else {
+    document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+  }
+})();
+</script>
+<script src="/template-hero-chat.js" defer></script>
+</body>
+</html>

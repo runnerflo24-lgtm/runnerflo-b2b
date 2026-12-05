@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tavoria Studio — Design-First AI Product Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141414; --paper:#ffffff; --orange:#0a2a8f; --orange2:#19c3c7; --sand:#d6ece3;
+  --lilac:#ffd84d; --lilac2:#ffc21a; --lime:#ffe26a; --grey:#e4edfd; --mute:#8a8a8a;
+  --display:'Bebas Neue','Oswald','Arial Narrow',Impact,sans-serif;
+  --body:'DM Sans','Helvetica Neue',Arial,sans-serif;
+  --pad:clamp(20px,5.1vw,84px);
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:#fff;color:var(--ink);font-family:var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid #3b4bff;outline-offset:3px}
+svg{display:block}
+.disp,h1,h2,h3,h4,.hero .sub,.pill,.cta,.tl .yr,.tl .tag,.stp small,.ctr .tg,.tc .p b,.nl button,.nav .logo,.hero .stat b{text-transform:uppercase}
+.fc .pill{text-transform:none}
+
+/* ============ HERO ============ */
+.hero{position:relative;height:min(76vw,max(580px,82vh));min-height:580px;background:linear-gradient(180deg,#0a2384 0%,#1450e6 48%,#19c3c7 100%);color:#fff;overflow:hidden}
+.nav{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;gap:clamp(10px,2.2vw,22px);padding:8px clamp(12px,2.2vw,24px) 0}
+.nav>*{flex:1;border-bottom:1px solid rgba(255,255,255,.42);padding:8px 0 11px;font-size:10px;letter-spacing:.04em;text-transform:uppercase;position:relative;transition:border-color .2s}
+.nav>a:hover{border-color:#fff}
+.nav .logo{flex:0 0 clamp(110px,18.8vw,190px);font-family:var(--display);font-size:20px;letter-spacing:.01em;padding:3px 0 8px}
+.nav .lk{padding-left:17px}
+.nav .lk::before{content:"";position:absolute;left:4px;top:50%;margin-top:-2px;width:5px;height:5px;border:1px solid rgba(255,255,255,.8);border-radius:50%}
+.nav .menu{flex:0 0 clamp(38px,5.5vw,56px);display:grid;place-items:center;padding:4px 0 8px}
+.hero h1{position:absolute;top:clamp(58px,9.6vw,120px);left:0;right:0;text-align:center;white-space:nowrap;line-height:.86;font-family:var(--display);font-weight:400;color:#fff;-webkit-text-stroke:2px #fff;letter-spacing:.005em;z-index:2;padding:0 var(--pad)}
+.hero h1 span{display:inline-block}
+.hero-art{position:absolute;left:50%;bottom:-1%;width:clamp(330px,78%,880px);transform:translateX(-50%);z-index:1}
+.hero .sub{position:absolute;left:var(--pad);top:47.4%;font-family:var(--display);font-size:clamp(34px,6.1vw,74px);line-height:1;z-index:3;-webkit-text-stroke:.6px #fff}
+.hero .blurb,.hero .sub{text-shadow:0 1px 10px rgba(5,20,110,.6)}
+.hero .blurb{position:absolute;left:59.8%;top:48.5%;width:min(32%,420px);font-size:clamp(9.5px,1.7vw,15px);line-height:1.45;text-transform:uppercase;letter-spacing:.01em;z-index:3}
+.hero .follow{position:absolute;left:var(--pad);bottom:12.7%;display:flex;align-items:center;gap:10px;font-size:clamp(10px,1.7vw,13px);z-index:3}
+.hero .follow i{display:block;width:34px;height:1px;background:rgba(255,255,255,.6)}
+.hero .stat{position:absolute;right:var(--pad);bottom:11.4%;display:flex;gap:12px;align-items:center;z-index:3}
+.hero .stat b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(17px,2.9vw,30px);line-height:1}
+.hero .stat small{display:block;font-size:clamp(7.5px,1.25vw,10px);text-transform:uppercase;margin-top:3px}
+
+/* ============ INSIDE ============ */
+.inside{padding:clamp(60px,9vw,120px) var(--pad) 0;position:relative}
+.inside .eyebrow{display:flex;align-items:center;gap:9px;font-size:clamp(15px,2.3vw,20px);font-weight:500}
+.inside .eyebrow::before{content:"";width:15px;height:15px;border-radius:50%;background:#1a1a1a}
+.inside .eyebrow em{font-style:italic;font-weight:500}
+.inside .row{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-top:clamp(22px,3.5vw,44px)}
+.inside h2{font-family:var(--display);font-weight:400;font-size:clamp(34px,5.55vw,84px);line-height:.98;max-width:12.4em;color:#0a1a4a}
+.inside h2 .g1{color:#1450e6}.inside h2 .g2{color:#19a5b8}
+.pin{flex:0 0 clamp(150px,26vw,340px);margin-top:-4px;margin-right:clamp(0px,1.5vw,20px)}
+.pill{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 24px 0 20px;border:1px solid #111;border-radius:40px;font-family:var(--display);font-size:15px;letter-spacing:.02em;transition:background .25s,color .25s;position:relative}
+.pill::before{content:"";width:12px;height:1px;background:currentColor}
+.pill:hover{background:#111;color:#fff}
+.inside .pill{margin-top:clamp(20px,3vw,34px)}
+
+/* ============ TIMELINE ============ */
+.tl{margin-top:clamp(40px,7vw,90px);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.tl::-webkit-scrollbar{display:none}
+.tl-track{display:flex;width:max-content;padding:0 calc(50vw - 162px)}
+.tl-item{flex:0 0 324px;padding-right:0;scroll-snap-align:center}
+.tl .yr{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:18px;padding:0 0 10px 82px;height:100px}
+.tl .yr b{font-family:var(--display);font-weight:400;font-size:88px;line-height:.9;letter-spacing:.005em;-webkit-text-stroke:1px #111}
+.tl .yr i{display:block;width:42px;height:2px;background:#111;margin-bottom:22px}
+.tl .yr .tag{position:absolute;left:135px;bottom:2px;background:#ffe14d;transform:rotate(-8deg);padding:4px 14px 2px;font-family:var(--display);font-size:20px;line-height:1.1}
+.tl .rule{height:1px;background:#555;margin:18px 0 12px 82px}
+.tl p{font-size:12.6px;line-height:1.35;text-indent:82px;width:330px;padding-right:34px;color:#222}
+.tl .thumb{margin-top:22px;width:260px;border-radius:24px;overflow:hidden;aspect-ratio:260/164;background:#f4f4f4}
+.tl .thumb svg{width:100%;height:100%}
+
+/* ============ STEPS ============ */
+.steps{margin:clamp(40px,7vw,80px) 0 0;background:var(--grey);border-radius:clamp(36px,6.5vw,90px);padding:clamp(48px,8vw,110px) clamp(16px,5vw,60px) clamp(50px,9vw,120px)}
+.steps h3{font-family:var(--display);font-weight:400;font-size:clamp(48px,9vw,140px);line-height:.9;color:#111;margin-bottom:clamp(60px,9vw,120px)}
+.stp{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2.3vw,24px);position:relative;align-items:start}
+.stp::before{content:"";position:absolute;left:12.5%;right:12.5%;top:9px;border-top:1px dotted #9a9a9a}
+.stp .it{text-align:center;position:relative}
+.stp .pent{width:19px;height:19px;margin:0 auto 27px;position:relative;z-index:1;background:var(--grey);padding:0 0 0}
+.stp .card{background:#fff;border-radius:clamp(18px,4vw,34px);padding:clamp(14px,2.4vw,26px) 8px 0;position:relative;padding-bottom:22px;transition:padding .35s}
+.stp small{display:block;font-family:var(--display);font-size:clamp(10px,1.9vw,15px);letter-spacing:.02em}
+.stp h4{font-family:var(--display);font-weight:400;font-size:clamp(15px,3vw,28px);line-height:1.1;margin-top:8px}
+.stp .desc{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}
+.stp .desc>div{overflow:hidden;font-size:clamp(11px,1.7vw,14px);line-height:1.4;color:#444;text-align:left}
+.stp .desc p{padding-top:14px}
+.stp .open .desc{grid-template-rows:1fr}
+.stp .chev{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);width:32px;height:32px;border-radius:50%;background:#d9d9d9;display:grid;place-items:center;transition:background .2s}
+.stp .chev svg{transition:transform .3s}
+.stp .open .chev svg{transform:rotate(180deg)}
+.stp .chev:hover{background:#c8c8c8}
+.stp .it{padding-bottom:22px}
+
+/* ============ FEATURED ============ */
+.feat{padding:clamp(70px,10vw,140px) var(--pad) 0;overflow:hidden}
+.feat h3{white-space:nowrap;font-family:var(--display);font-weight:400;line-height:.86;-webkit-text-stroke:1.5px #111;padding-bottom:6px}
+.feat h3 span{display:inline-block}
+.fcards{margin-top:clamp(36px,7vw,70px);display:flex;flex-direction:column;gap:clamp(70px,11vw,150px)}
+.fc{position:relative;display:grid;grid-template-columns:1fr 1fr;border-radius:14px;min-height:clamp(230px,44vw,520px);color:#12122e}
+.fc>div{padding:clamp(18px,4.8vw,72px) clamp(16px,4.6vw,66px)}
+.fc .l{border-radius:14px 0 0 14px;display:flex;flex-direction:column;justify-content:flex-start}
+.fc .r{border-radius:0 14px 14px 0;display:grid;place-items:center;padding:0}
+.fc h4{font-family:var(--display);font-weight:400;font-size:clamp(23px,4.5vw,58px);line-height:1.02;max-width:9em}
+.fc p{font-size:clamp(10.5px,1.75vw,17px);line-height:1.45;margin-top:clamp(12px,2vw,24px);max-width:24em}
+.fc .pill{margin-top:clamp(16px,2.6vw,32px);align-self:flex-start;border-color:#12122e;height:36px;font-family:var(--body);font-size:12px;text-transform:none;letter-spacing:0}
+.fc .pill:hover{background:#12122e}
+.fc.a .l{background:var(--lilac)}.fc.a .r{background:var(--lilac2)}
+.fc.b .l{background:#8fe8d8}.fc.b .r{background:#5fd6c2}
+.fc.c .l{background:#ffa9c2}.fc.c .r{background:#ff86a8}
+.fc::after,.fc::before{content:"";position:absolute;bottom:-11px;height:12px;border-radius:0 0 14px 14px;z-index:-1}
+.fc::before{left:2.3%;right:2.3%;background:linear-gradient(90deg,#5a86ff 50%,#4b78f5 50%)}
+.fc::after{left:4.6%;right:4.6%;bottom:-20px;height:10px;background:linear-gradient(90deg,#2a56d6 50%,#2249c2 50%)}
+.fc.b::before{background:#ffd84d}.fc.b::after{background:#ffc21a}
+.fc.c::before{background:#8fe8d8}.fc.c::after{background:#5fd6c2}
+.fc .r svg{width:min(78%,440px);height:auto}
+
+/* ============ TESTIMONIAL DARK ============ */
+.dark{position:relative;background:#050d1c;height:clamp(346px,50vw,560px);margin-top:clamp(120px,22vw,300px);overflow:hidden;color:#fff;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px}
+.lg{position:absolute;width:clamp(56px,9vw,100px);aspect-ratio:1;background:#08142a;border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:clamp(8px,1.4vw,12px);font-weight:600;color:#bbb}
+.lg svg{width:36%;height:auto}
+.mq{position:absolute;right:0;top:10%;display:flex;gap:0;font-size:clamp(10px,1.6vw,14px);font-weight:600;letter-spacing:.02em;white-space:nowrap;text-transform:uppercase;width:52%;overflow:hidden}
+.mq div{display:flex;animation:mq 12s linear infinite;padding-right:0}
+.mq span{display:inline-flex;align-items:center;gap:18px;padding-right:18px}
+.mq span::after{content:"";width:12px;height:12px;background:radial-gradient(circle,#777 1px,transparent 1.5px) 0 0/4px 4px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.quote{position:absolute;left:18%;top:28%;width:45%;height:72%;background:#08142a;border:1px solid rgba(255,255,255,.08);padding:clamp(16px,3vw,40px) clamp(14px,2.4vw,28px);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%);mask-image:linear-gradient(180deg,transparent 0,#000 18%)}
+.quote p{font-size:clamp(11px,2.3vw,26px);line-height:1.3;font-weight:400;margin-top:clamp(10px,2vw,28px)}
+.quote .who{position:absolute;left:clamp(14px,2.4vw,28px);bottom:clamp(14px,2.6vw,30px);border-left:1px solid rgba(255,255,255,.5);padding-left:12px;font-size:clamp(9px,1.6vw,13px);line-height:1.4}
+.quote .who b{display:block;text-transform:uppercase;font-weight:700}
+.quote .who span{color:#ddd}
+
+/* ============ SERVICES ============ */
+.svc{background:var(--sand);padding:clamp(60px,10vw,140px) var(--pad) clamp(70px,12vw,170px)}
+.svc h3{font-family:var(--display);font-weight:400;font-size:clamp(46px,11.5vw,170px);line-height:.85;margin-bottom:clamp(60px,10vw,140px);color:#141414;-webkit-text-stroke:1.5px #141414}
+.sr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,80px);align-items:center;border-top:1px solid #a89f97;padding:clamp(20px,4.6vw,34px) 0}
+.sr .txt{display:flex;flex-direction:column;gap:clamp(22px,4.5vw,60px)}
+.sr h4{font-family:var(--display);font-weight:400;font-size:clamp(32px,7.4vw,120px);line-height:.86;-webkit-text-stroke:1px #111}
+.sr .inc{font-size:clamp(10px,1.7vw,15px);font-weight:600;margin-bottom:clamp(8px,1.4vw,14px)}
+.tags{display:flex;flex-wrap:wrap;gap:8px 5px;max-width:34em}
+.tags li{list-style:none;background:#fff;border-radius:30px;padding:clamp(5px,1vw,9px) clamp(8px,1.6vw,17px);font-size:clamp(8.5px,1.3vw,12.5px);text-transform:uppercase;letter-spacing:.005em}
+.sr:last-child{border-bottom:0}
+.media{position:relative;border-radius:clamp(20px,4vw,40px);overflow:hidden;aspect-ratio:285/212;background:#fff}
+.media>svg{width:100%;height:100%;object-fit:cover}
+.media .pz{color:#0a1a4a;position:absolute;right:clamp(8px,1.6vw,16px);bottom:clamp(8px,1.6vw,16px);width:clamp(26px,4.4vw,38px);height:clamp(26px,4.4vw,38px);border-radius:50%;background:#efe4d9;display:grid;place-items:center;z-index:2}
+.media .pz .i-play{display:none}.media.paused .pz .i-pause{display:none}.media.paused .pz .i-play{display:block}
+.media.paused *{animation-play-state:paused!important}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.stripes{height:32px;background:repeating-linear-gradient(180deg,var(--sand) 0 4px,#fff 4px 8px,var(--sand) 8px 10px,#fff 10px 15px,var(--sand) 15px 16px,#fff 16px 22px,var(--sand) 22px 23px,#fff 23px 30px);height:31px}
+
+/* ============ SHOWREEL ============ */
+.reel{padding:clamp(70px,14vw,180px) var(--pad);text-align:center}
+.reel h3{font-family:var(--display);font-weight:400;font-size:clamp(40px,9vw,130px);line-height:.9;color:#111;margin-bottom:clamp(30px,6vw,70px)}
+.reel .vid{position:relative;width:min(50%,520px);min-width:280px;aspect-ratio:345/126;margin:0 auto;border-radius:clamp(22px,4vw,34px);overflow:hidden;background:#dff6f1}
+.reel .vid svg{width:100%;height:100%}
+.reel .play{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,255,255,.4);backdrop-filter:blur(6px);display:grid;place-items:center;transition:transform .25s}
+.reel .play:hover{transform:scale(1.1)}
+
+/* ============ TRUSTED ============ */
+.trust{position:relative;max-width:960px;margin:0 auto;container-type:inline-size;aspect-ratio:691/560;margin-top:clamp(20px,6vw,80px)}
+.tile{position:absolute;width:15.6cqw;aspect-ratio:1;border-radius:27%;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.tile svg{width:52%;height:52%}
+.ctr{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);text-align:center;width:60%}
+.ctr .tg{display:inline-block;background:#cfeee6;color:#2f7a6e;font-family:var(--display);font-size:3.2cqw;padding:.5cqw 2.3cqw .1cqw;transform:rotate(-5deg);margin-bottom:-1cqw;position:relative;z-index:2}
+.ctr h3{font-family:var(--display);font-weight:400;font-size:8.6cqw;line-height:1.02;color:#5c6d99;-webkit-text-stroke:.3px #5c6d99}
+.ctr h3 span{display:block;background:linear-gradient(90deg,#1450e6,#19c3c7);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0}
+.ctr .pill{margin-top:3.6cqw;height:6.6cqw;min-height:32px;color:#666;border-color:#888;background:rgba(255,255,255,.7)}
+
+/* ============ TESTIMONIAL FAN ============ */
+.fan{position:relative;max-width:1040px;margin:clamp(30px,8vw,90px) auto 0;container-type:inline-size;aspect-ratio:691/470}
+.tc{position:absolute;width:34cqw;border-radius:4.4cqw;padding:3.6cqw 3.4cqw 3.2cqw;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.tc.g{background:#e6eefd;color:#0a1a4a}.tc.br{background:#24369a;color:#fff}
+.tc .st{color:#ffc21a;font-size:3.6cqw;letter-spacing:.6cqw;line-height:1}
+.tc p{font-size:2.55cqw;line-height:1.36;margin:2.6cqw 0 2.8cqw}
+.tc .p{display:flex;gap:1.6cqw;align-items:center}
+.tc .p svg{width:5.3cqw;height:5.3cqw;flex:none}
+.tc .p b{display:block;font-family:var(--display);font-weight:400;font-size:2.45cqw;text-transform:uppercase;line-height:1}
+.tc .p span{font-size:2cqw;opacity:.8;display:block;margin-top:.5cqw}
+
+/* ============ CONNECT ============ */
+.conn{position:relative;overflow:hidden;padding:clamp(70px,13vw,170px) 0 clamp(40px,7vw,90px);margin-top:clamp(0px,3vw,30px)}
+.mrow{display:flex;width:max-content;white-space:nowrap;font-family:var(--display);font-size:clamp(60px,13.5vw,190px);line-height:.95;text-transform:uppercase;animation:mq 26s linear infinite}
+.mrow span{padding-right:.35em}
+.mrow.s{color:#8b8b8b}
+.mrow.o{color:transparent;-webkit-text-stroke:1px #777;animation-direction:reverse;animation-duration:34s;margin-top:.1em}
+.cta{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:flex;align-items:center;gap:26px;background:var(--lime);border:1px solid #111;border-radius:60px;padding:0 10px 0 clamp(22px,4vw,44px);height:clamp(58px,9vw,96px);font-family:var(--display);font-size:clamp(26px,4.4vw,48px);transition:transform .25s}
+.cta:hover{transform:translate(-50%,-50%) scale(1.04)}
+.cta i{width:clamp(38px,6.2vw,62px);aspect-ratio:1;border-radius:50%;background:#111;display:grid;place-items:center}
+.lines{height:20px;background:repeating-linear-gradient(180deg,#06101f 0 4px,#fff 4px 6px,#06101f 6px 9px,#fff 9px 10px,#06101f 10px 12px,#fff 12px 15px,#06101f 15px 18px,#fff 18px 20px)}
+
+/* ============ FOOTER ============ */
+footer{background:#06101f;color:#fff;padding:clamp(40px,5vw,60px) var(--pad) clamp(50px,7vw,90px)}
+.fg{display:grid;grid-template-columns:1.55fr .82fr .82fr .95fr 1.8fr;gap:clamp(18px,3vw,50px);font-size:12px;line-height:1.5}
+.fg h5{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;margin-bottom:clamp(20px,3vw,32px);color:#fff}
+.fg .c{color:#c8c8c8;display:flex;flex-direction:column;gap:11px}
+.fg .c a{color:#c8c8c8;width:fit-content;transition:color .2s}
+.fg .c a:hover{color:#fff}
+.fg .c p{color:#c8c8c8}
+.fg .c a.u{color:#fff;border-bottom:1px solid #fff;padding-bottom:1px;font-weight:500}
+.fg .c a.u+a.u{margin-top:-3px}
+.nl input{width:100%;height:46px;border-radius:30px;background:#12203d;border:0;color:#fff;padding:0 18px;font:inherit;font-size:12px;margin-bottom:10px}
+.nl input::placeholder{color:#aaa}
+.nl button{width:100%;height:46px;border-radius:30px;background:#fff;color:#000;font-family:var(--display);font-size:16px;letter-spacing:.02em;transition:background .2s}
+.nl button:hover{background:var(--lime)}
+.nl .ok{margin-top:10px;font-size:12px;color:var(--lime);min-height:1em}
+.copy{margin-top:clamp(40px,7vw,80px);display:flex;justify-content:space-between;color:#777;font-size:11px;flex-wrap:wrap;gap:8px}
+
+@media(max-width:560px){
+  .sr{grid-template-columns:1fr}
+  .sr .media{order:2}
+  .fc{grid-template-columns:1fr}
+  .fc .l{border-radius:14px 14px 0 0}.fc .r{border-radius:0 0 14px 14px;padding:24px 0}
+  .stp{grid-template-columns:1fr 1fr;row-gap:26px}
+  .stp::before{display:none}
+  .fg{grid-template-columns:1fr 1fr}
+  .fg>div:first-child,.fg .nl{grid-column:1/-1}
+  .inside .row{flex-direction:column}
+  .pin{flex-basis:auto;width:170px}
+  .nav .lk:nth-child(n+4){display:none}
+}
+@media(prefers-reduced-motion:reduce){.mrow,.mq div{animation:none}}
+</style></head>
+<body>
+<header class="hero" id="top">
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#top">// TAVORIA</a>
+    <a class="lk" href="#about">Studio</a>
+    <a class="lk" href="#works">Projects</a>
+    <a class="lk" href="#services">Craft</a>
+    <a class="lk" href="#contact">Talk</a>
+    <button class="menu" aria-label="Open menu"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="1.6"><path d="M2 8 8 2M2 15 15 2M8 16l8-8"/></svg></button>
+  </nav>
+  <h1 id="fitHero"><span>TAVORIA STUDIO</span></h1>
+  <svg class="hero-art" id="heroArt" viewBox="0 0 560 600" aria-hidden="true"></svg>
+  <div class="sub">CRAFT-LED<br>SAAS AI LAB</div>
+  <p class="blurb">An award-winning team of designers, writers and engineers building playful, measurable SaaS AI products for startups, companies and creators since 2011.</p>
+  <div class="follow">Find us <i></i>
+    <svg width="12" height="12" viewBox="0 0 12 12"><rect width="12" height="12" rx="3" fill="#fff"/><path d="M3 8.5L6 3l3 5.5z" fill="#1450e6"/></svg>
+    <svg width="12" height="12" viewBox="0 0 12 12"><rect width="12" height="12" rx="3" fill="#fff"/><circle cx="6" cy="6" r="2.6" fill="none" stroke="#1450e6" stroke-width="1.2"/></svg>
+  </div>
+  <div class="stat">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="#fff"><path d="M13 2l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></svg>
+    <div><b>48K+</b><small>Workspaces live</small></div>
+  </div>
+</header>
+<div style="background:linear-gradient(180deg,#19c3c7 0%,#0f6ab8 100%);padding:12px var(--pad) 28px">
+  <div data-rf-hero-chat data-align="center" data-theme="light" data-compact="true" data-max-width="700px" data-placeholder="Describe the 3D, voice dubbing, or multiplayer AI product to create…" data-status="Attach design mockup or concept reference" style="margin-top:0"></div>
+</div>
+
+<section class="inside" id="about">
+  <div class="eyebrow">Behind <em>(the)</em> Tavoria Lab</div>
+  <div class="row">
+    <div>
+      <h2>We are a global AI product studio, <span class="g1">shaping every workflow, node and</span> <span class="g2">model response into a tactile SaaS product</span></h2>
+      <a class="pill" href="#works">Explore</a>
+    </div>
+    <svg class="pin" viewBox="0 0 200 200" aria-hidden="true">
+      <g fill="#e9f0ff">
+        <rect x="10" y="88" width="104" height="50" rx="25" transform="rotate(-45 62 113)"/>
+        <rect x="88" y="62" width="104" height="50" rx="25" transform="rotate(45 140 87)"/>
+        <rect x="6" y="96" width="92" height="46" rx="23"/>
+        <rect x="102" y="58" width="92" height="46" rx="23"/>
+        <rect x="80" y="20" width="46" height="100" rx="23" transform="rotate(-45 103 70)"/>
+        <rect x="76" y="100" width="50" height="94" rx="25" transform="rotate(-45 101 147)"/>
+      </g>
+      <path d="M118 30a24 24 0 0 1 46 0c0 14-12 24-24 32z" fill="#ffc21a" transform="translate(-6 8)"/>
+      <path d="M44 138c0-14 12-22 26-18l26 18c-4 22-24 34-38 30a24 24 0 0 1-14-30z" fill="#ff4f8b" transform="translate(-6 8)"/>
+    </svg>
+  </div>
+  <div class="tl" id="tl" style="margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1)"><div class="tl-track" id="tlTrack"></div></div>
+</section>
+
+<section class="steps" aria-labelledby="stepsH">
+  <h3 id="stepsH">Our rhythm</h3>
+  <div class="stp" id="stp"></div>
+</section>
+
+<section class="feat" id="works">
+  <h3 id="fitFeat"><span>SELECTED PROJECTS</span></h3>
+  <div class="fcards">
+    <article class="fc a">
+      <div class="l"><h4>A 3D mesh studio powered by Hunyuan-3D</h4><p>A tactile browser workspace with sunny color blocks, instant UV previews, and one-click GLB export that makes generative 3D effortless.</p><a class="pill" href="#contact">Explore</a></div>
+      <div class="r" id="fa"></div>
+    </article>
+    <article class="fc b">
+      <div class="l"><h4>Multiplayer AI workspaces without latency</h4><p>Shared canvases with quiet interfaces, generous space, and Modal + RunPod GPU routing so teams stay in flow.</p><a class="pill" href="#contact">Explore</a></div>
+      <div class="r" id="fb"></div>
+    </article>
+    <article class="fc c">
+      <div class="l"><h4>A studio copilot for real-time voice dubbing</h4><p>Multi-speaker OmniVoice synthesis, instant ASR alignment, and clean waveform scrubbing built right into your SaaS product.</p><a class="pill" href="#contact">Explore</a></div>
+      <div class="r" id="fc"></div>
+    </article>
+  </div>
+</section>
+
+<section class="dark" aria-label="Partners and testimonial">
+  <div class="mq" aria-hidden="true"><div><span>PARTNERS</span><span>BACKERS</span><span>BUILDERS</span><span>PARTNERS</span><span>BACKERS</span><span>BUILDERS</span></div></div>
+  <div class="lg" style="left:14%;top:9%"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4 18V9a8 8 0 0 1 16 0v9l-4-3-4 3-4-3z"/></svg>Brightlane</div>
+  <div class="lg" style="left:64%;top:19%"><svg viewBox="0 0 24 24" fill="#ddd"><path d="M3 15l9-8 9 4-9 8z"/><path d="M3 9l9-6 9 4-9 5z" opacity=".5"/></svg>Nimbus</div>
+  <div class="lg" style="left:82%;top:19%"><svg viewBox="0 0 24 24" fill="#eee"><path d="M12 3l8 16h-5l-3-6-3 6H4z"/></svg>Ardent</div>
+  <div class="lg" style="left:74%;top:45%"><svg viewBox="0 0 24 24" fill="#eee"><path d="M3 12l9-5 9 5-9 5z"/></svg>Solace</div>
+  <div class="lg" style="left:87%;top:63%"><svg viewBox="0 0 24 24" fill="none" stroke="#ddd" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg>Tandem</div>
+  <div class="lg" style="left:3.5%;top:68%"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M12 3a9 9 0 1 0 9 9M12 8a4 4 0 1 0 4 4"/></svg>Wick</div>
+  <div class="quote">
+    <p>Tavoria listened harder than any vendor we have used, and delivered a product our teams now recommend to each other.</p>
+    <div class="who"><b>Priya Nandakumar</b><span>Head of AI Product @ Brightlane</span></div>
+  </div>
+</section>
+
+<section class="svc" id="services">
+  <h3>Capabilities</h3>
+  <div class="sr">
+    <div class="txt"><h4>Brand &amp; Story</h4><div><div class="inc">What’s inside:</div>
+      <ul class="tags"><li>Naming</li><li>Visual Identity</li><li>Illustration</li><li>Mascot Design</li><li>Print Kits</li><li>Packaging</li></ul></div></div>
+    <div class="media"><svg viewBox="0 0 285 212" preserveAspectRatio="xMidYMid slice"><rect width="285" height="212" fill="#11336b"/><g style="transform-origin:142px 106px;animation:spin 14s linear infinite"><g fill="none" stroke="#c8f03c" stroke-width="2.4"><ellipse cx="142" cy="106" rx="14" ry="46"/><ellipse cx="142" cy="106" rx="14" ry="46" transform="rotate(45 142 106)"/><ellipse cx="142" cy="106" rx="14" ry="46" transform="rotate(90 142 106)"/><ellipse cx="142" cy="106" rx="14" ry="46" transform="rotate(135 142 106)"/></g></g><circle cx="142" cy="106" r="7" fill="#ffc21a"/></svg>
+      <button class="pz" aria-label="Pause animation"><svg class="i-pause" width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></svg><svg class="i-play" width="12" height="12" viewBox="0 0 12 12"><path d="M3 1l8 5-8 5z"/></svg></button></div>
+  </div>
+  <div class="sr">
+    <div class="txt"><h4>Product Design</h4><div><div class="inc">What’s inside:</div>
+      <ul class="tags"><li>Interface Design</li><li>Research</li><li>Prototyping</li><li>Design Systems</li><li>Onboarding</li><li>Accessibility</li></ul></div></div>
+    <div class="media"><svg viewBox="0 0 285 212" preserveAspectRatio="xMidYMid slice"><rect width="285" height="212" fill="#0b6e6e"/><g fill="none" stroke="#fff" stroke-opacity=".45"><ellipse cx="142" cy="106" rx="62" ry="24"/><ellipse cx="142" cy="106" rx="102" ry="40"/></g><circle cx="142" cy="106" r="15" fill="#ffe14d"/><g style="transform-origin:142px 106px;animation:spin 7s linear infinite"><circle cx="204" cy="106" r="9" fill="#ff4f8b"/></g><g style="transform-origin:142px 106px;animation:spin 12s linear infinite reverse"><circle cx="40" cy="106" r="7" fill="#fff"/></g></svg>
+      <button class="pz" aria-label="Pause animation"><svg class="i-pause" width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></svg><svg class="i-play" width="12" height="12" viewBox="0 0 12 12"><path d="M3 1l8 5-8 5z"/></svg></button></div>
+  </div>
+  <div class="sr">
+    <div class="txt"><h4>Engineering</h4><div><div class="inc">What’s inside:</div>
+      <ul class="tags"><li>Web Apps</li><li>Mobile Apps</li><li>Headless CMS</li><li>Realtime</li><li>Integrations</li><li>Data Pipelines</li></ul></div></div>
+    <div class="media"><svg viewBox="0 0 285 212" preserveAspectRatio="xMidYMid slice"><rect width="285" height="212" fill="#ffe3ec"/><g style="animation:bob 5s ease-in-out infinite"><rect x="86" y="50" width="112" height="96" rx="14" fill="#ff4f8b" transform="rotate(-12 142 98)"/><rect x="90" y="56" width="112" height="96" rx="14" fill="#ffc21a" transform="rotate(-2 142 104)"/><rect x="94" y="62" width="112" height="96" rx="14" fill="#1450e6" transform="rotate(9 142 110)"/><path d="M128 100h30M128 116h46M128 132h22" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="rotate(9 142 110)"/></g></svg>
+      <button class="pz" aria-label="Pause animation"><svg class="i-pause" width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></svg><svg class="i-play" width="12" height="12" viewBox="0 0 12 12"><path d="M3 1l8 5-8 5z"/></svg></button></div>
+  </div>
+  <div class="sr">
+    <div class="txt"><h4>Growth</h4><div><div class="inc">What’s inside:</div>
+      <ul class="tags"><li>Search</li><li>Lifecycle Email</li><li>Social Content</li><li>Paid Media</li><li>Analytics</li><li>Speed Tuning</li></ul></div></div>
+    <div class="media"><svg viewBox="0 0 285 212" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1450e6"/><stop offset=".55" stop-color="#19c3c7"/><stop offset="1" stop-color="#ffc21a"/></linearGradient></defs><rect width="285" height="212" fill="#fff"/><rect y="118" width="285" height="94" fill="#d3e6ff"/><g style="transform-origin:142px 100px;animation:spin 9s linear infinite"><circle cx="142" cy="100" r="36" fill="none" stroke="url(#rg)" stroke-width="20" stroke-dasharray="150 76"/></g></svg>
+      <button class="pz" aria-label="Pause animation"><svg class="i-pause" width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></svg><svg class="i-play" width="12" height="12" viewBox="0 0 12 12"><path d="M3 1l8 5-8 5z"/></svg></button></div>
+  </div>
+</section>
+<div class="stripes" aria-hidden="true"></div>
+
+<section class="reel">
+  <h3>Press play on our reel</h3>
+  <div class="vid">
+    <svg viewBox="0 0 345 126" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="w1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e2f7f2"/><stop offset=".5" stop-color="#7fe0d0"/><stop offset="1" stop-color="#1f7ce0"/></linearGradient></defs><rect width="345" height="126" fill="#e2f7f2"/><path d="M110 140C150 60 220 10 345 8V70C260 70 200 100 170 140z" fill="url(#w1)"/><path d="M150 140C190 70 250 30 345 30" fill="none" stroke="#1450e6" stroke-width="3" opacity=".55"/><path d="M175 140C215 80 270 50 345 52" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/></svg>
+    <button class="play" aria-label="Play reel"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 2l12 7-12 7z" fill="#0a1a4a"/></svg></button>
+  </div>
+</section>
+
+<section class="trust" aria-label="Loved by builders">
+  <div id="ring"></div>
+  <div class="ctr"><span class="tg">150+ partners</span><h3>LOVED BY<span>BUILDERS</span></h3><a class="pill" href="#contact">Explore</a></div>
+</section>
+
+<section class="fan" aria-label="Client testimonials" id="fan"></section>
+
+<section class="conn" id="contact">
+  <div class="mrow s" aria-hidden="true"><span>Got an idea? Let’s build it together</span><span>Got an idea? Let’s build it together</span></div>
+  <div class="mrow o" aria-hidden="true"><span>Got an idea? Let’s build it together</span><span>Got an idea? Let’s build it together</span></div>
+  <a class="cta" href="mailto:hello@tavoria.studio">START A PROJECT <i><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2"><path d="M3 10h13M11 4l6 6-6 6"/></svg></i></a>
+</section>
+<div class="lines" aria-hidden="true"></div>
+
+<footer>
+  <div class="fg">
+    <div><h5>Reach us</h5><div class="c"><p>27 Canal Quay, Studio 5<br>3012 KM, Rotterdam<br>The Netherlands</p><a class="u" href="mailto:hello@tavoria.studio">hello@tavoria.studio</a><a class="u" href="mailto:jobs@tavoria.studio">jobs@tavoria.studio</a><p>+31 10 555 0188</p></div></div>
+    <div><h5>Explore</h5><div class="c"><a href="#top">Home</a><a href="#about">Studio</a><a href="#services">Craft</a><a href="#contact">Talk</a></div></div>
+    <div><h5>More</h5><div class="c"><a href="#works">Projects</a><a href="#">Journal</a><a href="#">Journal Post</a><a href="#">Case Study</a></div></div>
+    <div><h5>Legal</h5><div class="c"><a href="#">Style Kit</a><a href="#">Licenses</a><a href="#">Updates</a><a href="#">404</a></div></div>
+    <div class="nl"><h5>Stay in the loop</h5>
+      <form id="nlForm" novalidate><input type="email" id="nlEmail" placeholder="Your email" aria-label="Email address"><button type="submit">JOIN NOW</button><div class="ok" id="nlOk" role="status"></div></form></div>
+  </div>
+  <div class="copy"><span>© 2026 Tavoria Studio. All rights reserved.</span><span>Crafted in Rotterdam</span></div>
+</footer>
+<script>
+(function(){
+  function fit(el,f){var s=el.querySelector('span');if(!s)return;var cs=getComputedStyle(el);var av=(el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))*f;el.style.fontSize='100px';var w=s.getBoundingClientRect().width;if(!w)return;el.style.fontSize=(100*av/w)+'px'}
+  function fitAll(){fit(document.getElementById('fitHero'),1);fit(document.getElementById('fitFeat'),1)}
+
+  /* isometric helpers */
+  function shade(h,a){var n=parseInt(h.slice(1),16),r=(n>>16)+a,g=((n>>8)&255)+a,b=(n&255)+a;function c(v){return Math.max(0,Math.min(255,v))}return '#'+((1<<24)|(c(r)<<16)|(c(g)<<8)|c(b)).toString(16).slice(1)}
+  function cube(cx,cy,s,c){var w=.866*s,h=.5*s;return '<path d="M'+cx+' '+(cy-s)+'L'+(cx+w)+' '+(cy-h)+'L'+cx+' '+cy+'L'+(cx-w)+' '+(cy-h)+'Z" fill="'+shade(c,34)+'"/><path d="M'+(cx-w)+' '+(cy-h)+'L'+cx+' '+cy+'L'+cx+' '+(cy+s)+'L'+(cx-w)+' '+(cy+h)+'Z" fill="'+c+'"/><path d="M'+cx+' '+cy+'L'+(cx+w)+' '+(cy-h)+'L'+(cx+w)+' '+(cy+h)+'L'+cx+' '+(cy+s)+'Z" fill="'+shade(c,-38)+'"/>'}
+  function stack(l,s,ox,oy){return l.slice().sort(function(a,b){return (a[0]+a[1])-(b[0]+b[1])||a[2]-b[2]}).map(function(p){return cube(ox+(p[0]-p[1])*.866*s,oy+(p[0]+p[1])*.5*s-p[2]*s,s,p[3])}).join('')}
+  var Y='#ffc21a',P='#ff4f8b',M='#19c3c7',W='#f4f7ff',B='#1450e6',N='#0a2a8f',L='#c8f03c';
+
+  /* hero art: tower of blocks under a glowing sun */
+  var hero='<defs><radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3a0"/><stop offset=".45" stop-color="#ffc21a"/><stop offset=".8" stop-color="#ff4f8b" stop-opacity=".55"/><stop offset="1" stop-color="#ff4f8b" stop-opacity="0"/></radialGradient></defs>'+
+  '<circle cx="280" cy="250" r="230" fill="url(#sun)" opacity=".9"/>'+
+  '<ellipse cx="280" cy="270" rx="262" ry="66" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2" transform="rotate(-14 280 270)"/>'+
+  '<ellipse cx="280" cy="270" rx="220" ry="42" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.5" transform="rotate(16 280 270)"/>'+
+  '<ellipse cx="280" cy="530" rx="190" ry="34" fill="#061a66" opacity=".35"/>'+
+  stack([[0,0,0,Y],[1,0,0,P],[0,1,0,M],[1,1,0,W],[0,0,1,P],[1,0,1,Y],[0,1,1,W],[1,1,1,B],[0,0,2,M],[1,0,2,W],[0,0,3,Y]],60,280,398)+
+  cube(122,150,26,P)+cube(458,196,30,M)+cube(76,330,20,W)+cube(492,340,22,Y)+cube(400,90,18,L)+
+  '<path d="M420 120l60-30-16 44-18-8-10 18z" fill="#fff" opacity=".95"/><path d="M446 126l18-36" stroke="#1450e6" stroke-width="2" opacity=".5"/>'+
+  '<g fill="#fff"><path d="M60 100l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M500 260l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M180 60l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>';
+  document.getElementById('heroArt').innerHTML=hero;
+
+  /* timeline */
+  function thumb(bg,list){var st='';for(var i=0;i<60;i++)st+='<rect x="'+(i*5)+'" y="0" width="2.4" height="164" fill="#fff" opacity=".28"/>';
+    return '<svg viewBox="0 0 260 164" preserveAspectRatio="xMidYMid slice"><rect width="260" height="164" fill="'+bg+'"/>'+st+stack(list,32,130,84)+'<rect y="128" width="260" height="36" fill="#fff" opacity=".8"/></svg>'}
+  var items=[
+    {y:'2018',t:'DAY ONE',p:'Two product designers and an ML engineer launched Tavoria in Rotterdam, shipping custom WebGL interfaces for early SaaS teams.',bg:'#cfe0ff',l:[[0,0,0,B]]},
+    {y:'2020',t:'DESIGN AWARDS',p:'Our generative workflow builder won an international product design award, and the team expanded into a full AI product studio.',bg:'#ffd7e4',l:[[0,0,0,P],[1,0,0,Y],[0,0,1,W]]},
+    {y:'2023',t:'GOING GLOBAL',p:'We opened an engineering hub in Singapore to ship low-latency voice and vision SaaS products close to global teams.',bg:'#c9f2ea',l:[[0,0,0,M],[1,0,0,B],[0,1,0,W],[0,0,1,Y]]},
+    {y:'2026',t:'48K+ WORKSPACES',p:'Our flagship multi-agent DAG interface reached 48,000+ deployed SaaS workspaces across twelve countries.',bg:'#fff0b8',l:[[0,0,0,N],[1,0,0,M],[0,0,1,P],[1,0,1,W],[0,0,2,Y]]}
+  ];
+  var tr=document.getElementById('tlTrack');
+  tr.innerHTML=items.map(function(o){return '<div class="tl-item"><div class="yr"><b>'+o.y+'</b><i></i><span class="tag">'+o.t+'</span></div><div class="rule"></div><p>'+o.p+'</p><div class="thumb">'+thumb(o.bg,o.l)+'</div></div>'}).join('');
+  var tl=document.getElementById('tl');
+  function centerTl(){var it=tr.children[1];tl.scrollLeft=it.offsetLeft-(tl.clientWidth-it.offsetWidth)/2}
+
+  /* steps */
+  var steps=[['PHASE 01','Discover','We map latency bottlenecks and user friction alongside your product team before touching code.'],['PHASE 02','Prototype','Interactive React Flow canvases and live DAG stubs land within days, grounded in real model outputs.'],['PHASE 03','Ship','UI polish, V8 FaaS transforms, and 3-tier Modal GPU routing ship in one cohesive stack.'],['PHASE 04','Scale','We track per-tenant conversion and p95 latency after launch to keep every interaction snappy.']];
+  var pent='<svg class="pent" viewBox="0 0 19 19"><path d="M9.5 1l8 6-3 10h-10l-3-10z" fill="#0a1a4a"/></svg>';
+  var cv='<svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="#0a1a4a" stroke-width="1.6" stroke-linecap="round"><path d="M1 1.5l5 5 5-5"/></svg>';
+  var stp=document.getElementById('stp');
+  stp.innerHTML=steps.map(function(s){return '<div class="it">'+pent+'<div class="card"><small>'+s[0]+'</small><h4>'+s[1]+'</h4><div class="desc"><div><p>'+s[2]+'</p></div></div><button class="chev" aria-expanded="false" aria-label="Toggle '+s[1]+' details">'+cv+'</button></div></div>'}).join('');
+  stp.addEventListener('click',function(e){var b=e.target.closest('.chev');if(!b)return;var it=b.closest('.it');b.setAttribute('aria-expanded',it.classList.toggle('open'))});
+
+  /* featured art */
+  document.getElementById('fa').innerHTML='<svg viewBox="0 0 320 300" aria-hidden="true"><ellipse cx="160" cy="268" rx="90" ry="12" fill="#b57a00" opacity=".35"/><g transform="translate(160 250)"><g transform="rotate(-24)"><rect x="-56" y="-190" width="112" height="170" rx="16" fill="#ff4f8b"/><circle cx="0" cy="-130" r="24" fill="#fff"/></g><g transform="rotate(24)"><rect x="-56" y="-190" width="112" height="170" rx="16" fill="#0a2a8f"/><path d="M0-160l14 30h-28z" fill="#ffc21a"/><rect x="-22" y="-112" width="44" height="30" fill="#ffc21a"/></g><g><rect x="-56" y="-196" width="112" height="170" rx="16" fill="#1450e6"/><path d="M0-160l10 20 22 3-16 16 4 22-20-11-20 11 4-22-16-16 22-3z" fill="#fff"/><rect x="-30" y="-72" width="60" height="8" rx="4" fill="#fff" opacity=".7"/><rect x="-30" y="-56" width="38" height="8" rx="4" fill="#fff" opacity=".45"/></g></g></svg>';
+  document.getElementById('fb').innerHTML='<svg viewBox="0 0 320 300" aria-hidden="true"><circle cx="160" cy="150" r="104" fill="#e9fffb"/><circle cx="160" cy="150" r="82" fill="none" stroke="#bff0e7" stroke-width="22"/><circle cx="160" cy="150" r="82" fill="none" stroke="#0a2a8f" stroke-width="22" stroke-linecap="round" stroke-dasharray="443 516" transform="rotate(-90 160 150)"/><text x="160" y="166" text-anchor="middle" font-family="Bebas Neue,Impact,sans-serif" font-size="58" fill="#0a2a8f">86%</text><g fill="#ffc21a"><circle cx="62" cy="62" r="10"/><circle cx="268" cy="240" r="14"/></g><circle cx="256" cy="70" r="8" fill="#ff4f8b"/></svg>';
+  document.getElementById('fc').innerHTML='<svg viewBox="0 0 320 300" aria-hidden="true"><ellipse cx="160" cy="262" rx="120" ry="20" fill="#b3335f" opacity=".3"/>'+stack([[0,0,0,N],[1,0,0,W],[2,0,0,Y],[1,1,0,B],[1,0,1,M],[2,0,1,N],[2,0,2,W]],44,160,150)+'<path d="M232 20v74" stroke="#0a1a4a" stroke-width="4"/><path d="M234 22l38 14-38 14z" fill="#1450e6"/></svg>';
+
+  document.querySelectorAll('.media .pz').forEach(function(b){b.addEventListener('click',function(){var m=b.closest('.media');var p=m.classList.toggle('paused');b.setAttribute('aria-label',p?'Play animation':'Pause animation')})});
+
+  /* ring */
+  var glyphs=['<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" fill="#fff" opacity=".9"/>','<path d="M3 18L12 4l9 14h-5l-4-7-4 7z" fill="#fff" opacity=".92"/>','<circle cx="12" cy="12" r="8" fill="none" stroke="#fff" stroke-width="3"/><circle cx="12" cy="12" r="2.5" fill="#fff"/>','<path d="M4 20V8l8-4 8 4v12z" fill="#fff" opacity=".92"/>','<path d="M5 5h14v4H5zM5 11h9v4H5zM5 17h14v3H5z" fill="#fff" opacity=".92"/>'];
+  var cols=[B,P,L,M,N,Y,P,B,N,L];var rots=[-6,20,4,22,-4,-20,14,-8,12,-24];var out='';
+  for(var k=0;k<10;k++){var a=(-90+k*36)*Math.PI/180,cx=50+38*Math.cos(a),cy=46+38*Math.sin(a),c=cols[k],g=glyphs[k%5];
+    if(c===L||c===Y||c===M)g=g.replace(/#fff/g,'#0a1a4a');
+    out+='<div class="tile" style="left:calc('+cx+'% - 7.8cqw);top:calc('+cy+'% - 7.8cqw);background:'+c+';transform:rotate('+rots[k]+'deg)"><svg viewBox="0 0 24 24">'+g+'</svg></div>'}
+  document.getElementById('ring').innerHTML=out;
+
+  /* fan */
+  function av(bg,hair){return '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="'+bg+'"/><circle cx="20" cy="17" r="8" fill="#f0b48a"/><path d="M11 40c0-8 5-12 9-12s9 4 9 12z" fill="#0a1a4a"/><path d="M12 15c0-8 16-8 16 0-4-3-12-3-16 0z" fill="'+hair+'"/><circle cx="17" cy="18" r="1" fill="#222"/><circle cx="23" cy="18" r="1" fill="#222"/></svg>'}
+  var cards=[
+   {c:'g',x:-3,y:31,r:-6,z:1,n:'Amara Osei',ro:'VP of Product',bg:'#ffb400',hr:'#222',t:'Our AI rebuild felt like a true collaboration, not a vendor handoff. Users adopted the copilot workflow in week one.'},
+   {c:'br',x:20,y:4,r:4,z:2,n:'Tomás Reyes',ro:'Product Lead',bg:'#ff4f8b',hr:'#111',t:'Calm, sharp and quick. They untangled our messy DAG UX and shipped an interface we were proud to demo live.'},
+   {c:'g',x:33,y:14,r:-3,z:3,n:'Hana Kobayashi',ro:'Head of AI Ops',bg:'#19c3c7',hr:'#3a2a1a',t:'Teams who resisted AI tooling began deploying custom voice and vision pipelines daily. That says everything about the craft.'},
+   {c:'br',x:60,y:8,r:4,z:4,n:'Oliver Grant',ro:'Staff Engineer',bg:'#c8f03c',hr:'#111',t:'API activation climbed 3× after launch, and Tavoria kept tuning every GPU node transition long after v1 shipped.'}];
+  document.getElementById('fan').innerHTML=cards.map(function(o){return '<figure class="tc '+o.c+'" style="left:'+o.x+'cqw;top:'+o.y+'%;transform:rotate('+o.r+'deg);z-index:'+o.z+'"><div class="st" aria-label="5 out of 5">★★★★★</div><p>'+o.t+'</p><figcaption class="p">'+av(o.bg,o.hr)+'<div><b>'+o.n+'</b><span>'+o.ro+'</span></div></figcaption></figure>'}).join('');
+
+  document.getElementById('nlForm').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('nlEmail'),ok=document.getElementById('nlOk');
+    if(/^\S+@\S+\.\S+$/.test(v.value)){ok.style.color='';ok.textContent='Welcome aboard!';v.value=''}else{ok.textContent='Please enter a valid email.';ok.style.color='#ffb0c0'}});
+
+  function init(){fitAll();centerTl()}
+  window.addEventListener('resize',fitAll);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(init);
+  init();window.addEventListener('load',init);
+})();
+</script>
+<script src="/template-hero-chat.js" defer></script>
+</body>
+</html>

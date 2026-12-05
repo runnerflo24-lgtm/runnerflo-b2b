@@ -396,19 +396,27 @@ html, body {
           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg>
           01 Products
         </a>
+        <a href="ui-select.html" class="step-pill done">
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg>
+          02 Store UI
+        </a>
         <a href="ai-select.html" class="step-pill done">
           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg>
-          02 AI Model
+          03 AI Model
         </a>
-        <span class="step-pill active">03 Activate</span>
+        <a href="flow-engine.html" class="step-pill done">
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6l3 3 5-5"/></svg>
+          04 Flow UI
+        </a>
+        <span class="step-pill active">05 Activate</span>
       </nav>
     </div>
 
     <!-- Page heading -->
     <div class="page-head">
-      <span class="page-eyebrow">Step 3 of 3 · Partner Activation</span>
+      <span class="page-eyebrow">Step 5 of 5 · Partner Activation</span>
       <h1 class="page-title">Activate Your Export Store</h1>
-      <p class="page-desc">Enter the partner activation code provided by the Runnerflo team to unlock your store, AI bundle, and revenue dashboard.</p>
+      <p class="page-desc">Enter the partner activation code provided by the Runnerflo team to unlock your store, UI templates, AI bundle, and revenue dashboard.</p>
     </div>
 
     <!-- Facts row -->
@@ -422,8 +430,16 @@ html, body {
         <div class="fact-value" id="dispProducts">—</div>
       </div>
       <div class="fact-card">
+        <span class="fact-label">Storefront UI</span>
+        <div class="fact-value" id="dispStoreUI">—</div>
+      </div>
+      <div class="fact-card">
         <span class="fact-label">AI Model</span>
         <div class="fact-value" id="dispAI">—</div>
+      </div>
+      <div class="fact-card">
+        <span class="fact-label">Landing + Chat AI UI</span>
+        <div class="fact-value" id="dispFlowUI">—</div>
       </div>
     </div>
 
@@ -510,11 +526,31 @@ html, body {
     } catch (e) {}
 
     try {
+      const uiRaw = localStorage.getItem('runnerflo_ui_choice');
+      if (uiRaw) {
+        const ui = JSON.parse(uiRaw);
+        document.getElementById('dispStoreUI').textContent = ui.name || ui.id || 'Storefront UI';
+      }
+    } catch (e) {}
+
+    try {
       const aiRaw = localStorage.getItem('runnerflo_ai_choice');
       if (aiRaw) {
         const ai = JSON.parse(aiRaw);
         const chosen = ai.chosenAI || ai;
         document.getElementById('dispAI').textContent = chosen.name || 'AI Assistant';
+      }
+    } catch (e) {}
+
+    try {
+      const flowRaw = localStorage.getItem('runnerflo_flow_choice');
+      if (flowRaw) {
+        const fl = JSON.parse(flowRaw);
+        const lpName = (fl.landingTemplate && (fl.landingTemplate.word || fl.landingTemplate.name)) || '';
+        const agName = (fl.chatAgent && (fl.chatAgent.word || fl.chatAgent.name)) || '';
+        if (lpName || agName) {
+          document.getElementById('dispFlowUI').textContent = [lpName, agName].filter(Boolean).join(' + ');
+        }
       }
     } catch (e) {}
 
