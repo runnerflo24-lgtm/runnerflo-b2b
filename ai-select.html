@@ -387,8 +387,9 @@ h1,h2,h3{color:var(--ink);margin:0;text-wrap:balance}
   <div class="sbrand"><em>RUNNERFLO</em> Toko Ekspor Global</div>
   <nav class="steps">
     <a class="step done" href="catalog.html">&#10003; 01 BARANG TOKO</a>
-    <div class="step on">02 PILIH 1 AI</div>
-    <a class="step" href="invite.html">03 AKTIVASI</a>
+    <a class="step done" href="ui-select.html">&#10003; 02 UI/UX TOKO</a>
+    <div class="step on">03 PILIH 1 AI</div>
+    <a class="step" href="invite.html">04 AKTIVASI</a>
   </nav>
 </header>
 
@@ -396,7 +397,7 @@ h1,h2,h3{color:var(--ink);margin:0;text-wrap:balance}
   <div class="in intro">
     <div class="intro-top">
       <div>
-        <p class="eyebrow">Langkah 2 / 3 &middot; Pilih 1 AI Utama Toko</p>
+        <p class="eyebrow">Langkah 3 / 4 &middot; Pilih 1 AI Utama Toko</p>
         <h1>Pilih 1 Kekuatan AI untuk Toko Anda</h1>
         <p>Klik kotak model AI di bawah untuk dipasang ke toko ekspor Anda, lalu klik <b>Simpan &amp; Lanjutkan</b>.</p>
       </div>
@@ -636,8 +637,16 @@ h1,h2,h3{color:var(--ink);margin:0;text-wrap:balance}
       var stObj = JSON.parse(stRaw);
       var cnt = stObj.itemCount || (stObj.items ? stObj.items.length : 0);
       var tot = Number(stObj.totalBudgetUSD || 0).toFixed(2);
+      var uiTxt = "";
+      try {
+        var uRaw = localStorage.getItem("runnerflo_ui_choice");
+        if (uRaw) {
+          var uObj = JSON.parse(uRaw);
+          if (uObj && uObj.name) uiTxt = " · " + uObj.name;
+        }
+      } catch (eu) {}
       var fsEl = $("f-store");
-      if (fsEl) fsEl.textContent = cnt + " Barang ($" + tot + " USD)";
+      if (fsEl) fsEl.textContent = cnt + " Barang ($" + tot + " USD)" + uiTxt;
     }
   } catch (e) {}
   try {

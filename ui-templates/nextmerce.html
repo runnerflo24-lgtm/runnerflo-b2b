@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NextMerce Electronics · Runnerflo Warehouse UI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="warehouse-adapter.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: #3C50E0;
+      --blue-dark: #2538c8;
+      --dark: #1C274C;
+      --slate: #606882;
+      --hero-bg: #E5EAF4;
+      --card-bg: #F6F7FB;
+      --border: #E5E7EB;
+    }
+    body { font-family: 'Inter', sans-serif; color: var(--dark); background: #fff; line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* Header */
+    .hdr-top { border-bottom: 1px solid var(--border); background: #fff; position: sticky; top: 0; z-index: 40; }
+    .hdr-inner {
+      max-width: 1170px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; color: var(--dark); }
+    .logo-mark {
+      width: 34px; height: 34px; border-radius: 8px; background: var(--blue); color: #fff;
+      display: grid; place-items: center; font-size: 18px; font-weight: 800;
+    }
+    .search-group {
+      flex: 1; max-width: 460px; display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+    }
+    .search-group input { flex: 1; border: none; outline: none; padding: 10px 14px; font-size: 13.5px; }
+    .search-group button { background: var(--blue); color: #fff; border: none; padding: 0 18px; font-size: 13px; font-weight: 600; }
+    .hdr-right { display: flex; align-items: center; gap: 14px; }
+    .sync-chip {
+      display: none; background: #EEF2FF; color: var(--blue); border: 1px solid #C7D2FE;
+      padding: 5px 11px; border-radius: 6px; font-size: 12px; font-weight: 700;
+    }
+    .sync-chip.on { display: inline-block; }
+    .cart-trigger {
+      display: inline-flex; align-items: center; gap: 8px; background: #F3F4F6; border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; color: var(--dark);
+    }
+
+    /* Hero Band */
+    .hero-sec { background: var(--hero-bg); padding: 34px 20px 44px; }
+    .wrap { max-width: 1170px; margin: 0 auto; }
+    .hero-grid { display: grid; grid-template-columns: 1.9fr 1fr; gap: 20px; }
+    .hero-main {
+      background: #fff; border-radius: 12px; padding: 38px 42px;
+      display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 24px; min-height: 360px;
+    }
+    .sale-row { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .sale-pct { font-size: 46px; font-weight: 800; color: var(--blue); line-height: 1; }
+    .sale-lbl { font-size: 13px; font-weight: 600; color: var(--dark); line-height: 1.25; }
+    .hero-h1 { font-size: 28px; font-weight: 700; color: var(--dark); line-height: 1.25; margin-bottom: 12px; }
+    .hero-desc { font-size: 14px; color: var(--slate); margin-bottom: 24px; }
+    .btn-dark {
+      display: inline-block; background: var(--dark); color: #fff; padding: 12px 30px; border-radius: 7px;
+      font-size: 13.5px; font-weight: 600; transition: .15s;
+    }
+    .btn-dark:hover { background: var(--blue); }
+    .hero-img { display: grid; place-items: center; }
+    .hero-img img { width: 250px; height: 250px; object-fit: contain; }
+
+    .hero-side { display: flex; flex-direction: column; gap: 20px; }
+    .deal-card {
+      background: #fff; border-radius: 12px; padding: 20px 22px; flex: 1;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .deal-card h3 { font-size: 17px; font-weight: 700; color: var(--dark); margin-bottom: 18px; line-height: 1.3; }
+    .deal-card small { display: block; font-size: 11px; color: var(--slate); text-transform: uppercase; letter-spacing: .04em; }
+    .deal-price { font-size: 21px; font-weight: 800; color: #DC2626; margin-right: 8px; }
+    .deal-old { font-size: 15px; color: #9CA3AF; text-decoration: line-through; }
+    .deal-card img { width: 105px; height: 105px; object-fit: contain; }
+
+    .feature-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
+    .feat-item { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+    .feat-ico { width: 40px; height: 40px; border-radius: 999px; background: #fff; display: grid; place-items: center; font-size: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+
+    /* Categories */
+    .sec { max-width: 1170px; margin: 52px auto; padding: 0 20px; }
+    .sec-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .sec-bar h2 { font-size: 24px; font-weight: 700; }
+    .cat-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin-bottom: 42px; }
+    .cat-tile {
+      border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; background: #fff; transition: .15s;
+    }
+    .cat-tile:hover, .cat-tile.on { border-color: var(--blue); box-shadow: 0 6px 16px rgba(60,80,224,.10); }
+    .cat-tile img { width: 64px; height: 64px; object-fit: contain; margin-bottom: 8px; }
+    .cat-tile div { font-size: 12.5px; font-weight: 600; color: var(--dark); }
+
+    /* Product Cards */
+    .prod-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+    .prod-box { display: flex; flex-direction: column; }
+    .prod-img-box {
+      background: var(--card-bg); border-radius: 10px; height: 240px; display: grid; place-items: center; padding: 16px; position: relative; overflow: hidden;
+    }
+    .prod-img-box img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform .22s; }
+    .prod-box:hover .prod-img-box img { transform: scale(1.06); }
+    .sku-tag {
+      position: absolute; top: 10px; left: 10px; background: #fff; border: 1px solid var(--border);
+      font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px; color: var(--dark);
+    }
+    .prod-name { font-size: 15px; font-weight: 600; margin: 12px 0 4px; color: var(--dark); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .prod-rate { font-size: 12px; color: #F59E0B; margin-bottom: 6px; }
+    .prod-rate span { color: var(--slate); }
+    .prod-price-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .prod-price-row strong { font-size: 17px; font-weight: 700; }
+    .prod-price-row del { font-size: 14px; color: #9CA3AF; }
+    .btn-add {
+      background: var(--blue); color: #fff; border: none; border-radius: 7px; padding: 9px 12px;
+      font-size: 13px; font-weight: 600; transition: .15s;
+    }
+    .btn-add:hover { background: var(--blue-dark); }
+
+    /* Promo Banner */
+    .promo-big {
+      margin-top: 48px; background: #F5F5F7; border-radius: 12px; padding: 36px 46px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .promo-big h3 { font-size: 30px; font-weight: 800; margin: 6px 0 10px; }
+    .promo-big img { width: 190px; height: 190px; object-fit: contain; border-radius: 12px; }
+
+    footer { border-top: 1px solid var(--border); padding: 28px 20px; text-align: center; font-size: 13px; color: var(--slate); margin-top: 40px; }
+
+    /* Drawer */
+    .drawer-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,.45); z-index: 90; }
+    .drawer-bg.on { display: block; }
+    .drawer-box { position: fixed; top: 0; right: 0; width: 370px; max-width: 92vw; height: 100%; background: #fff; padding: 22px; display: flex; flex-direction: column; }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .prod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .feature-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 580px) {
+      .hero-main, .promo-big { grid-template-columns: 1fr; flex-direction: column; padding: 24px; }
+      .prod-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hdr-top">
+    <div class="hdr-inner">
+      <a href="#catalog" class="logo">
+        <span class="logo-mark">N</span>
+        <span id="brandName">NextMerce</span>
+      </a>
+      <div class="search-group">
+        <input type="text" id="searchBox" placeholder="I am shopping for..." />
+        <button type="button" id="searchBtn">Search</button>
+      </div>
+      <div class="hdr-right">
+        <span class="sync-chip" id="syncChip">Warehouse Synced</span>
+        <button type="button" class="cart-trigger" id="cartTrigger">
+          🛒 Cart (<span id="cartQty">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-sec">
+    <div class="wrap">
+      <div class="hero-grid" id="heroGrid"></div>
+      <div class="feature-strip">
+        <div class="feat-item"><div class="feat-ico">🚀</div><div><strong>Direct Dispatch</strong><div style="color:var(--slate)">Runnerflo Warehouse</div></div></div>
+        <div class="feat-item"><div class="feat-ico">🔄</div><div><strong>7 Days Return</strong><div style="color:var(--slate)">Verified SKU Guarantee</div></div></div>
+        <div class="feat-item"><div class="feat-ico">🛡️</div><div><strong>Partner Pricing</strong><div style="color:var(--slate)">Automated Retail Margin</div></div></div>
+        <div class="feat-item"><div class="feat-ico">💬</div><div><strong>AI Concierge</strong><div style="color:var(--slate)">24/7 Shopping Support</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="catalog">
+    <div class="sec-bar">
+      <h2>Browse by Category</h2>
+      <button type="button" onclick="resetCat()" style="border:1px solid var(--border);background:#fff;padding:6px 14px;border-radius:6px;font-size:12.5px;font-weight:600">View All</button>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+
+    <div class="sec-bar">
+      <h2>Warehouse New Arrivals</h2>
+      <span style="font-size:13px;color:var(--slate)" id="gridHint">Populated with Runnerflo Warehouse items</span>
+    </div>
+    <div class="prod-grid" id="prodGrid"></div>
+
+    <div class="promo-big" id="promoBanner"></div>
+  </section>
+
+  <footer>
+    © 2026 <strong id="footName">NextMerce Store</strong> · Runnerflo Warehouse E-Commerce Partner Template.
+  </footer>
+
+  <div class="drawer-bg" id="cartModal">
+    <div class="drawer-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--border)">
+        <strong>Cart Summary</strong>
+        <button type="button" id="closeDrawer" style="border:none;background:none;font-size:20px">✕</button>
+      </div>
+      <div id="drawerItems" style="flex:1;overflow-y:auto;padding:14px 0;display:flex;flex-direction:column;gap:12px"></div>
+      <div style="border-top:1px solid var(--border);padding-top:14px">
+        <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:12px">
+          <span>Total</span><span id="drawerTotal">$0.00</span>
+        </div>
+        <button type="button" onclick="alert('Ready for Runnerflo Store Checkout!')" style="width:100%;padding:12px;border:none;border-radius:8px;background:var(--blue);color:#fff;font-weight:700">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const esc = window.rfEsc;
+    let activeCat = "All";
+    let term = "";
+    const engine = window.rfCreateStoreEngine(render);
+
+    function render(state, cart) {
+      const items = state.items;
+      const chip = document.getElementById("syncChip");
+      if (state.fromUserSelection) {
+        chip.classList.add("on");
+        chip.textContent = "✓ " + items.length + " Items Synced";
+        document.getElementById("gridHint").textContent = "Auto-loaded from your Runnerflo Warehouse cart (" + items.length + " items)";
+      } else {
+        chip.classList.remove("on");
+      }
+
+      if (state.storeName && state.storeName !== "Runnerflo Store") {
+        document.getElementById("brandName").textContent = state.storeName;
+        document.getElementById("footName").textContent = state.storeName;
+      }
+
+      const h1 = items[1] || items[0];
+      const h2 = items[3] || items[0];
+      const h3 = items[2] || items[0];
+      const pPromo = items[items.length - 1] || items[0];
+
+      document.getElementById("heroGrid").innerHTML = `
+        <div class="hero-main">
+          <div>
+            <div class="sale-row">
+              <span class="sale-pct">25%</span>
+              <span class="sale-lbl">Partner<br/>Margin</span>
+            </div>
+            <h1 class="hero-h1">${esc(h1.title)}</h1>
+            <p class="hero-desc">Verified inventory from Runnerflo Warehouse (${esc(h1.sku)}). Instant fulfillment tracking &amp; AI customer support included.</p>
+            <a href="#catalog" class="btn-dark">Shop Now · $${h1.retailPrice.toFixed(2)}</a>
+          </div>
+          <div class="hero-img">
+            <img src="${esc(h1.image)}" alt="${esc(h1.title)}" />
+          </div>
+        </div>
+        <div class="hero-side">
+          <div class="deal-card">
+            <div>
+              <h3>${esc(h2.title.slice(0, 34))}</h3>
+              <small>limited time offer</small>
+              <div><span class="deal-price">$${h2.retailPrice.toFixed(2)}</span><span class="deal-old">$${h2.comparePrice.toFixed(2)}</span></div>
+            </div>
+            <img src="${esc(h2.image)}" alt="${esc(h2.title)}" />
+          </div>
+          <div class="deal-card">
+            <div>
+              <h3>${esc(h3.title.slice(0, 34))}</h3>
+              <small>warehouse direct</small>
+              <div><span class="deal-price">$${h3.retailPrice.toFixed(2)}</span><span class="deal-old">$${h3.comparePrice.toFixed(2)}</span></div>
+            </div>
+            <img src="${esc(h3.image)}" alt="${esc(h3.title)}" />
+          </div>
+        </div>
+      `;
+
+      document.getElementById("catGrid").innerHTML = state.categories.slice(0, 6).map((cat) => {
+        const ref = items.find((i) => i.category === cat) || items[0];
+        return `
+          <button type="button" class="cat-tile ${activeCat === cat ? "on" : ""}" onclick="pickCat('${esc(cat)}')">
+            <img src="${esc(ref.image)}" alt="${esc(cat)}" />
+            <div>${esc(cat)}</div>
+          </button>
+        `;
+      }).join("");
+
+      const filtered = items.filter((p) => (activeCat === "All" || p.category === activeCat) && (!term || p.title.toLowerCase().includes(term) || p.sku.toLowerCase().includes(term)));
+      document.getElementById("prodGrid").innerHTML = filtered.map((p) => `
+        <div class="prod-box">
+          <div class="prod-img-box">
+            <span class="sku-tag">${esc(p.sku)}</span>
+            <img src="${esc(p.image)}" alt="${esc(p.title)}" />
+          </div>
+          <div class="prod-name" title="${esc(p.title)}">${esc(p.title)}</div>
+          <div class="prod-rate">★★★★★ <span>(${p.reviews} reviews · ${p.qty} stock)</span></div>
+          <div class="prod-price-row">
+            <strong>$${p.retailPrice.toFixed(2)}</strong>
+            <del>$${p.comparePrice.toFixed(2)}</del>
+          </div>
+          <button type="button" class="btn-add" onclick="addCart('${esc(p.id)}')">Add to Cart</button>
+        </div>
+      `).join("");
+
+      document.getElementById("promoBanner").innerHTML = `
+        <div>
+          <div style="font-weight:600;color:var(--blue)">${esc(pPromo.category)} · ${esc(pPromo.sku)}</div>
+          <h3>${esc(pPromo.title)}</h3>
+          <p style="color:var(--slate);max-width:480px;margin-bottom:18px">Direct Runnerflo Warehouse supply ready to ship under your custom brand storefront.</p>
+          <button type="button" class="btn-add" onclick="addCart('${esc(pPromo.id)}')" style="padding:11px 28px">Buy Now · $${pPromo.retailPrice.toFixed(2)}</button>
+        </div>
+        <img src="${esc(pPromo.image)}" alt="${esc(pPromo.title)}" />
+      `;
+
+      document.getElementById("cartQty").textContent = cart.reduce((s, c) => s + c.cartQty, 0);
+      document.getElementById("drawerTotal").textContent = "$" + cart.reduce((s, c) => s + c.retailPrice * c.cartQty, 0).toFixed(2);
+      document.getElementById("drawerItems").innerHTML = cart.length
+        ? cart.map((c) => `
+          <div style="display:flex;gap:12px;align-items:center;border:1px solid var(--border);border-radius:10px;padding:10px">
+            <img src="${esc(c.image)}" alt="" style="width:52px;height:52px;object-fit:contain;background:#f8fafc;border-radius:6px;padding:4px" />
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.title)}</div>
+              <div style="font-size:13px;font-weight:700;color:var(--blue)">$${c.retailPrice.toFixed(2)}</div>
+              <div style="display:flex;align-items:center;gap:8px;margin-top:4px">
+                <button type="button" onclick="chgCart('${esc(c.id)}', -1)" style="width:22px;height:22px;border:1px solid var(--border);border-radius:4px;background:#fff">-</button>
+                <span style="font-size:13px;font-weight:600">${c.cartQty}</span>
+                <button type="button" onclick="chgCart('${esc(c.id)}', 1)" style="width:22px;height:22px;border:1px solid var(--border);border-radius:4px;background:#fff">+</button>
+              </div>
+            </div>
+          </div>
+        `).join("")
+        : '<div style="text-align:center;color:var(--slate);padding:38px 10px;font-size:13.5px">Cart is empty.</div>';
+    }
+
+    window.pickCat = (c) => { activeCat = activeCat === c ? "All" : c; render(engine.getState(), engine.cart); };
+    window.resetCat = () => { activeCat = "All"; term = ""; document.getElementById("searchBox").value = ""; render(engine.getState(), engine.cart); };
+    window.addCart = (id) => engine.addToCart(id);
+    window.chgCart = (id, d) => engine.updateCartQty(id, d);
+
+    document.getElementById("searchBox").addEventListener("input", (e) => { term = e.target.value.trim().toLowerCase(); render(engine.getState(), engine.cart); });
+    document.getElementById("searchBtn").addEventListener("click", () => { term = document.getElementById("searchBox").value.trim().toLowerCase(); render(engine.getState(), engine.cart); });
+    document.getElementById("cartTrigger").addEventListener("click", () => document.getElementById("cartModal").classList.add("on"));
+    document.getElementById("closeDrawer").addEventListener("click", () => document.getElementById("cartModal").classList.remove("on"));
+
+    render(engine.getState(), engine.cart);
+  </script>
+</body>
+</html>

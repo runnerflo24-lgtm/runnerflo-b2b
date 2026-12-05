@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Pilih Desain UI/UX Toko | Runnerflo Warehouse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --blue:#0053e2;
+  --blue-dark:#003ea8;
+  --blue-soft:#eff6ff;
+  --ink:#0f172a;
+  --text:#334155;
+  --muted:#64748b;
+  --bg:#f8fafc;
+  --card:#ffffff;
+  --line:#e2e8f0;
+  --green:#16a34a;
+  --sans:'Archivo',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+
+/* Top Blue Strip (matching catalog.html) */
+.top-strip{background:var(--blue-dark);color:#fff;font-size:12px}
+.top-strip-in{max-width:1340px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.strip-info{display:flex;align-items:center;gap:10px;font-weight:500}
+.strip-badge{background:#fff;color:var(--blue-dark);font-family:var(--mono);font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:4px;letter-spacing:.04em}
+.steps-pill{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.step-item{padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:600;background:rgba(255,255,255,.14);color:#dbeafe;transition:.15s}
+.step-item:hover{background:rgba(255,255,255,.24);color:#fff}
+.step-item.done{background:rgba(22,163,74,.25);color:#dcfce7;border:1px solid rgba(134,239,172,.45)}
+.step-item.on{background:#fff;color:var(--blue-dark);font-weight:700}
+
+/* Sticky Subheader */
+.hdr{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hdr-in{max-width:1340px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand-row{display:flex;align-items:center;gap:12px}
+.brand-mark{width:38px;height:38px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.brand-title{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.brand-sub{font-size:12px;color:var(--muted)}
+.summary-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sum-pill{
+  display:inline-flex;align-items:center;gap:8px;background:var(--blue-soft);border:1px solid #bfdbfe;color:var(--blue-dark);
+  padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:700;
+}
+.btn-back{
+  border:1px solid var(--line);background:#fff;color:var(--text);padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:600;transition:.15s;
+}
+.btn-back:hover{border-color:var(--ink);color:var(--ink)}
+
+/* Intro Section */
+.wrap{max-width:1340px;margin:0 auto;padding:28px 24px 64px}
+.intro-box{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--line);
+}
+.eyebrow{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--blue);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.intro-box h1{font-size:clamp(24px,2.8vw,34px);font-weight:800;letter-spacing:-.025em;line-height:1.15}
+.intro-box p{color:var(--muted);font-size:14.5px;max-width:66ch;margin-top:6px}
+
+/* Selected Products Strip */
+.chosen-strip{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:26px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.chosen-thumbs{display:flex;align-items:center;gap:10px;overflow-x:auto;padding:2px 0;scrollbar-width:none}
+.chosen-chip{
+  display:inline-flex;align-items:center;gap:8px;background:#f8fafc;border:1px solid var(--line);
+  border-radius:10px;padding:5px 10px 5px 5px;white-space:nowrap;font-size:12px;font-weight:600;color:var(--ink);
+}
+.chosen-chip img{width:30px;height:30px;border-radius:7px;object-fit:contain;background:#fff;border:1px solid #eef2f7}
+.chosen-chip small{color:var(--blue);font-family:var(--mono);font-size:11px}
+
+/* Webflow-Style Showcase Grid */
+.wf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.wf-card{
+  background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s,border-color .22s;
+  box-shadow:0 4px 16px rgba(15,23,42,.04);cursor:pointer;
+}
+.wf-card:hover{transform:translateY(-4px);border-color:var(--blue);box-shadow:0 20px 38px rgba(0,83,226,.12)}
+.wf-card.picked{border:2px solid var(--blue);box-shadow:0 16px 36px rgba(0,83,226,.16)}
+
+/* Browser Chrome Mockup */
+.wf-chrome{background:#f1f5f9;border-bottom:1px solid var(--line);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wf-dots{display:flex;gap:6px}
+.wf-dots span{width:9px;height:9px;border-radius:999px;background:#cbd5e1}
+.wf-dots span:nth-child(1){background:#f87171}
+.wf-dots span:nth-child(2){background:#fbbf24}
+.wf-dots span:nth-child(3){background:#34d399}
+.wf-url{
+  flex:1;max-width:300px;background:#fff;border:1px solid #e2e8f0;border-radius:6px;
+  padding:3px 10px;font-family:var(--mono);font-size:10.5px;color:var(--muted);text-align:center;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.wf-badge{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#dbeafe;color:var(--blue-dark)}
+
+/* Screenshot Frame */
+.wf-shot-wrap{position:relative;aspect-ratio:16/10;background:#f8fafc;overflow:hidden;border-bottom:1px solid var(--line)}
+.wf-shot-wrap img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .35s ease}
+.wf-card:hover .wf-shot-wrap img{transform:scale(1.025)}
+.wf-hover-veil{
+  position:absolute;inset:0;background:rgba(15,23,42,.52);backdrop-filter:blur(2px);
+  display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;
+}
+.wf-card:hover .wf-hover-veil{opacity:1}
+.wf-veil-btn{
+  background:#fff;color:var(--ink);font-size:13.5px;font-weight:700;padding:12px 22px;border-radius:999px;
+  box-shadow:0 10px 25px rgba(0,0,0,.25);border:none;
+}
+
+.wf-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.wf-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.wf-title{font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.wf-sub{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.45}
+.wf-tags{display:flex;flex-wrap:wrap;gap:6px}
+.wf-tag{font-size:11px;font-weight:600;padding:3px 9px;border-radius:6px;background:#f1f5f9;color:var(--text);border:1px solid #e2e8f0}
+.wf-foot{margin-top:auto;padding-top:12px;border-top:1px solid #f1f5f9;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wf-cta{
+  flex:1;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:11px 16px;
+  font-size:13.5px;font-weight:700;transition:.15s;text-align:center;
+}
+.wf-cta:hover{background:var(--blue-dark)}
+
+/* Fullscreen Interactive Preview Overlay */
+.fs-overlay{display:none;position:fixed;inset:0;z-index:9999;background:#0f172a;flex-direction:column}
+.fs-overlay.open{display:flex}
+.fs-topbar{
+  height:62px;background:#0f172a;color:#fff;border-bottom:1px solid rgba(255,255,255,.12);
+  padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;
+}
+.fs-left{display:flex;align-items:center;gap:12px;min-width:0}
+.fs-back{
+  background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);
+  padding:8px 14px;border-radius:8px;font-size:12.5px;font-weight:600;white-space:nowrap;
+}
+.fs-back:hover{background:rgba(255,255,255,.2)}
+.fs-name{font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fs-sync-badge{
+  background:rgba(22,163,74,.2);color:#86efac;border:1px solid rgba(134,239,172,.35);
+  padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap;
+}
+.fs-mid{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);padding:4px;border-radius:8px}
+.vp-btn{
+  border:none;background:transparent;color:#cbd5e1;padding:5px 11px;border-radius:6px;font-size:12px;font-weight:600;
+}
+.vp-btn.on{background:#fff;color:#0f172a}
+.fs-next{
+  background:var(--blue);color:#fff;border:none;padding:10px 20px;border-radius:9px;
+  font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 6px 20px rgba(0,83,226,.45);transition:.15s;
+}
+.fs-next:hover{background:#1d6eff;transform:translateY(-1px)}
+
+.fs-stage{flex:1;background:#1e293b;display:flex;justify-content:center;align-items:stretch;overflow:hidden;padding:0}
+.fs-stage.mobile{padding:18px;overflow:auto}
+.fs-frame{width:100%;height:100%;border:none;background:#fff;transition:width .25s ease}
+.fs-stage.mobile .fs-frame{width:390px;max-width:100%;border-radius:24px;border:8px solid #020617;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+
+@media (max-width: 960px){
+  .wf-grid{grid-template-columns:1fr}
+  .fs-mid{display:none}
+}
+@media (max-width: 600px){
+  .fs-topbar{padding:0 12px}
+  .fs-sync-badge{display:none}
+  .fs-next{padding:9px 12px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<div class="top-strip">
+  <div class="top-strip-in">
+    <div class="strip-info">
+      <span class="strip-badge">TAHAP 2 DARI 4</span>
+      <span>Pilih Tampilan Etalase Toko · Barang Warehouse Terpasang Otomatis</span>
+    </div>
+    <nav class="steps-pill" aria-label="Tahapan Pembuatan Toko">
+      <a class="step-item done" href="catalog.html">&#10003; 1. Pilih Barang</a>
+      <div class="step-item on">2. Pilih UI/UX Toko</div>
+      <a class="step-item" href="ai-select.html">3. Pilih Asisten AI</a>
+      <a class="step-item" href="invite.html">4. Aktivasi Toko</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="brand-row">
+      <div class="brand-mark">R</div>
+      <div>
+        <div class="brand-title">Runnerflo Storefront Builder</div>
+        <div class="brand-sub">Klik salah satu UI/UX di bawah untuk preview fullscreen dengan barang pilihan Anda</div>
+      </div>
+    </div>
+    <div class="summary-bar">
+      <span class="sum-pill" id="summaryPill">Memuat keranjang warehouse...</span>
+      <a href="catalog.html" class="btn-back">&larr; Ubah Barang di Warehouse</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro-box">
+    <div>
+      <div class="eyebrow">Webflow-Style Storefront Showcase</div>
+      <h1>Pilih 1 Desain UI/UX Toko Anda</h1>
+      <p>Keempat template di bawah sudah diisi contoh produk <b>Runnerflo Warehouse</b>. Begitu Anda klik salah satu kotak UI/UX, seluruh barang yang Anda pilih tadi akan <b>otomatis masuk &amp; menyesuaikan tata letak</b> dalam mode <b>Fullscreen Preview</b> sebelum lanjut memilih Asisten AI.</p>
+    </div>
+  </div>
+
+  <div class="chosen-strip">
+    <span style="font-size:12.5px;font-weight:700;color:var(--text);white-space:nowrap" id="chosenTitle">Barang Siap Sinkronisasi:</span>
+    <div class="chosen-thumbs" id="chosenThumbs"></div>
+  </div>
+
+  <section class="wf-grid" id="templateGrid"></section>
+</main>
+
+<!-- Fullscreen Live Preview Overlay -->
+<div class="fs-overlay" id="fsOverlay" aria-hidden="true">
+  <div class="fs-topbar">
+    <div class="fs-left">
+      <button type="button" class="fs-back" id="fsCloseBtn">&larr; Pilih UI Lain</button>
+      <span class="fs-name" id="fsTemplateName">Preview UI</span>
+      <span class="fs-sync-badge" id="fsSyncBadge">&#10003; Produk Terpasang</span>
+    </div>
+    <div class="fs-mid">
+      <button type="button" class="vp-btn on" id="vpDesktop">Desktop 100%</button>
+      <button type="button" class="vp-btn" id="vpMobile">Mobile 390px</button>
+    </div>
+    <button type="button" class="fs-next" id="fsConfirmBtn">&#10003; Gunakan UI Ini &amp; Lanjut Pilih AI &rarr;</button>
+  </div>
+  <div class="fs-stage" id="fsStage">
+    <iframe class="fs-frame" id="fsFrame" title="Fullscreen UI Preview"></iframe>
+  </div>
+</div>
+
+<script src="ui-templates/warehouse-adapter.js"></script>
+<script>
+(function () {
+  const esc = window.rfEsc;
+
+  const TEMPLATES = [
+    {
+      id: "gocart",
+      name: "GoCart Multi-Vendor UI",
+      badge: "Marketplace Clean",
+      urlLabel: "gocart.runnerflo.store",
+      screenshot: "assets/ui-previews/gocart.png",
+      templateUrl: "ui-templates/gocart.html",
+      desc: "Tampilan marketplace segar beraksen hijau emerald dengan hero grid multi-promo, filter kategori instan, kartu SKU, dan drawer keranjang belanja.",
+      tags: ["Marketplace Grid", "Filter Kategori", "Hero Deal Split"]
+    },
+    {
+      id: "shopco",
+      name: "Runnerflo Fashion Editorial UI",
+      badge: "High-Contrast Editorial",
+      urlLabel: "fashion.runnerflo.store",
+      screenshot: "assets/ui-previews/shopco.png",
+      templateUrl: "ui-templates/shopco.html",
+      desc: "Gaya editorial monokrom tegas terinspirasi butik fashion modern dengan tipografi bold, badge diskon otomatis, dan grid koleksi per gaya.",
+      tags: ["Fashion & Lifestyle", "Bold Typography", "Category Cards"]
+    },
+    {
+      id: "nextmerce",
+      name: "NextMerce Electronics Hub UI",
+      badge: "Pro Retail Store",
+      urlLabel: "electronics.runnerflo.store",
+      screenshot: "assets/ui-previews/nextmerce.png",
+      templateUrl: "ui-templates/nextmerce.html",
+      desc: "Desain toko ritel elektronik & gadget berstruktur rapi dengan 2 kartu flash deal di hero, strip keunggulan gudang, dan banner promo besar.",
+      tags: ["Gadget & Electronics", "Flash Deal Hero", "Search Bar Pro"]
+    },
+    {
+      id: "yournextstore",
+      name: "Your Next Store Architectural UI",
+      badge: "Minimalist SaaS",
+      urlLabel: "minimal.runnerflo.store",
+      screenshot: "assets/ui-previews/yournextstore.png",
+      templateUrl: "ui-templates/yournextstore.html",
+      desc: "Etalase minimalis ala boutique SaaS modern dengan fokus tinggi pada visual produk bersih, filter pill halus, dan checkout drawer cepat.",
+      tags: ["Minimalist Clean", "Curated Goods", "Fast Bag Drawer"]
+    }
+  ];
+
+  let storeState = window.rfLoadWarehouseProducts();
+  let selectedTemplateId = "";
+  let activePreviewTpl = null;
+
+  try {
+    const savedUi = localStorage.getItem("runnerflo_ui_choice");
+    if (savedUi) {
+      const parsed = JSON.parse(savedUi);
+      if (parsed && parsed.id) selectedTemplateId = parsed.id;
+    }
+  } catch (e) {}
+
+  function renderTopSummary() {
+    storeState = window.rfLoadWarehouseProducts();
+    const items = storeState.items;
+    const totalBudget = items.reduce((s, x) => s + (x.costPrice * (x.qty || 1)), 0);
+    const pill = document.getElementById("summaryPill");
+
+    if (storeState.fromUserSelection) {
+      pill.textContent = "✓ " + items.length + " Barang Warehouse Terpilih · Modal $" + totalBudget.toFixed(2);
+      document.getElementById("chosenTitle").textContent = "Barang Anda (" + items.length + " Item Siap Masuk UI):";
+    } else {
+      pill.textContent = "Demo Preview (" + items.length + " SKU Warehouse) · Pilih barang kapan saja";
+      document.getElementById("chosenTitle").textContent = "Contoh Katalog Warehouse (" + items.length + " SKU):";
+    }
+
+    document.getElementById("chosenThumbs").innerHTML = items.slice(0, 10).map((p) => `
+      <div class="chosen-chip">
+        <img src="${esc(p.image)}" alt="${esc(p.title)}" />
+        <span>${esc(p.title.slice(0, 22))}${p.title.length > 22 ? "..." : ""}</span>
+        <small>$${p.retailPrice.toFixed(2)}</small>
+      </div>
+    `).join("") + (items.length > 10 ? `<span style="font-size:12px;color:var(--muted);font-weight:700;padding:0 6px">+${items.length - 10} lainnya</span>` : "");
+  }
+
+  function renderGrid() {
+    const grid = document.getElementById("templateGrid");
+    grid.innerHTML = TEMPLATES.map((tpl) => {
+      const isPicked = selectedTemplateId === tpl.id;
+      return `
+        <article class="wf-card ${isPicked ? "picked" : ""}" onclick="openFullscreenPreview('${tpl.id}')">
+          <div class="wf-chrome">
+            <div class="wf-dots"><span></span><span></span><span></span></div>
+            <div class="wf-url">${esc(tpl.urlLabel)}</div>
+            <span class="wf-badge">${esc(tpl.badge)}</span>
+          </div>
+          <div class="wf-shot-wrap">
+            <img src="${esc(tpl.screenshot)}" alt="${esc(tpl.name)} Screenshot" />
+            <div class="wf-hover-veil">
+              <button type="button" class="wf-veil-btn">👁️ Preview Fullscreen + Sinkron Barang</button>
+            </div>
+          </div>
+          <div class="wf-body">
+            <div class="wf-head">
+              <div>
+                <h2 class="wf-title">${esc(tpl.name)}</h2>
+                <p class="wf-sub">${esc(tpl.desc)}</p>
+              </div>
+            </div>
+            <div class="wf-tags">
+              ${tpl.tags.map((t) => `<span class="wf-tag">${esc(t)}</span>`).join("")}
+            </div>
+            <div class="wf-foot">
+              <button type="button" class="wf-cta">
+                ${isPicked ? "✓ Terpilih — Preview Fullscreen &amp; Lanjut AI →" : "Preview Fullscreen &amp; Pilih UI →"}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  window.openFullscreenPreview = function (tplId) {
+    const tpl = TEMPLATES.find((t) => t.id === tplId);
+    if (!tpl) return;
+    activePreviewTpl = tpl;
+    storeState = window.rfLoadWarehouseProducts();
+
+    document.getElementById("fsTemplateName").textContent = tpl.name;
+    document.getElementById("fsSyncBadge").textContent = storeState.fromUserSelection
+      ? "✓ " + storeState.items.length + " Barang Pilihan Anda Otomatis Terpasang"
+      : "✓ " + storeState.items.length + " SKU Warehouse Siap Tampil";
+
+    const frame = document.getElementById("fsFrame");
+    const overlay = document.getElementById("fsOverlay");
+    overlay.classList.add("open");
+    overlay.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+
+    frame.onload = function () {
+      try {
+        if (frame.contentWindow) {
+          frame.contentWindow.postMessage({
+            type: "RF_SYNC_PRODUCTS",
+            items: storeState.items
+          }, "*");
+        }
+      } catch (e) {}
+    };
+    frame.src = tpl.templateUrl + "?v=" + Date.now();
+  };
+
+  function closeFullscreen() {
+    const overlay = document.getElementById("fsOverlay");
+    overlay.classList.remove("open");
+    overlay.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    document.getElementById("fsFrame").src = "about:blank";
+  }
+
+  document.getElementById("fsCloseBtn").addEventListener("click", closeFullscreen);
+
+  document.getElementById("vpDesktop").addEventListener("click", function () {
+    this.classList.add("on");
+    document.getElementById("vpMobile").classList.remove("on");
+    document.getElementById("fsStage").classList.remove("mobile");
+  });
+
+  document.getElementById("vpMobile").addEventListener("click", function () {
+    this.classList.add("on");
+    document.getElementById("vpDesktop").classList.remove("on");
+    document.getElementById("fsStage").classList.add("mobile");
+  });
+
+  document.getElementById("fsConfirmBtn").addEventListener("click", async function () {
+    if (!activePreviewTpl) return;
+    const btn = this;
+    btn.disabled = true;
+    btn.textContent = "Menyimpan UI & Membuka Pemilihan AI...";
+
+    const storeCode = localStorage.getItem("runnerflo_tenant_id") || ("rf-" + Date.now().toString(36));
+    localStorage.setItem("runnerflo_tenant_id", storeCode);
+
+    const uiPayload = {
+      id: activePreviewTpl.id,
+      name: activePreviewTpl.name,
+      badge: activePreviewTpl.badge,
+      templateUrl: activePreviewTpl.templateUrl,
+      screenshot: activePreviewTpl.screenshot,
+      syncedItemCount: storeState.items.length,
+      selectedAt: new Date().toISOString()
+    };
+    localStorage.setItem("runnerflo_ui_choice", JSON.stringify(uiPayload));
+
+    try {
+      const rawCfg = localStorage.getItem("runnerflo_store_config");
+      const cfgObj = rawCfg ? JSON.parse(rawCfg) : { items: storeState.items };
+      cfgObj.uiTemplate = activePreviewTpl.id;
+      cfgObj.uiTemplateName = activePreviewTpl.name;
+      localStorage.setItem("runnerflo_store_config", JSON.stringify(cfgObj));
+    } catch (e) {}
+
+    try {
+      await fetch("/api/storage?action=save&paasId=" + encodeURIComponent(storeCode) + "&path=ui_choice.json", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          tenantId: storeCode,
+          path: "ui_choice.json",
+          content: JSON.stringify(uiPayload),
+          projectName: "Toko Ekspor Global"
+        })
+      });
+    } catch (e) {}
+
+    window.location.href = "ai-select.html";
+  });
+
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && document.getElementById("fsOverlay").classList.contains("open")) {
+      closeFullscreen();
+    }
+  });
+
+  renderTopSummary();
+  renderGrid();
+})();
+</script>
+</body>
+</html>

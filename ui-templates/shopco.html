@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Runnerflo Fashion · Editorial Storefront UI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="warehouse-adapter.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; color: #000; background: #fff; line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .top-strip {
+      background: #000; color: #fff; font-size: 12px; font-weight: 500; text-align: center; padding: 9px 16px;
+    }
+    .nav {
+      max-width: 1240px; margin: 0 auto; padding: 18px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 22px; border-bottom: 1px solid rgba(0,0,0,.08);
+    }
+    .logo { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; letter-spacing: -0.04em; text-transform: uppercase; }
+    .nav-menu { display: flex; gap: 24px; font-size: 15px; font-weight: 500; }
+    .search-pill {
+      flex: 1; max-width: 420px; background: #f0f0f0; border-radius: 999px; padding: 10px 18px; display: flex; align-items: center; gap: 10px;
+    }
+    .search-pill input { border: none; background: transparent; outline: none; width: 100%; font-size: 14px; }
+    .cart-pill {
+      display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid #000; background: #fff;
+      padding: 8px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    }
+    .sync-tag {
+      display: none; background: #eff6ff; color: #0053e2; border: 1px solid #bfdbfe; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    }
+    .sync-tag.on { display: inline-block; }
+
+    /* Hero */
+    .hero { background: #F2F0F1; }
+    .hero-inner {
+      max-width: 1240px; margin: 0 auto; padding: 54px 24px;
+      display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 36px;
+    }
+    .hero h1 { font-family: 'Syne', sans-serif; font-size: 52px; font-weight: 800; line-height: 1.03; letter-spacing: -0.03em; margin-bottom: 18px; }
+    .hero p { color: rgba(0,0,0,.62); font-size: 15px; max-width: 520px; margin-bottom: 26px; }
+    .btn-black {
+      display: inline-block; background: #000; color: #fff; padding: 14px 44px; border-radius: 999px; font-size: 14px; font-weight: 600; transition: .18s;
+    }
+    .btn-black:hover { opacity: .84; }
+    .stats { display: flex; gap: 28px; margin-top: 34px; flex-wrap: wrap; }
+    .stats div strong { display: block; font-size: 32px; font-weight: 700; line-height: 1.1; }
+    .stats div span { font-size: 13px; color: rgba(0,0,0,.6); }
+    .hero-media {
+      background: #fff; border-radius: 26px; padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+      box-shadow: 0 24px 48px rgba(0,0,0,.06);
+    }
+    .hero-media img { width: 100%; height: 170px; object-fit: cover; border-radius: 16px; background: #f8f8f8; }
+
+    /* Brand Ribbon */
+    .brand-bar { background: #000; color: #fff; padding: 24px; }
+    .brand-bar-inner {
+      max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+      font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: .06em;
+    }
+
+    /* Section */
+    .sec { max-width: 1240px; margin: 56px auto; padding: 0 24px; }
+    .sec-title { font-family: 'Syne', sans-serif; font-size: 36px; font-weight: 800; text-align: center; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .sec-sub { text-align: center; font-size: 14px; color: rgba(0,0,0,.55); margin-bottom: 32px; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+    .card { display: flex; flex-direction: column; }
+    .card-img {
+      background: #F0EEED; border-radius: 20px; height: 245px; overflow: hidden; display: grid; place-items: center; padding: 14px; position: relative;
+    }
+    .card-img img { max-width: 100%; max-height: 100%; object-fit: contain; transition: .25s; }
+    .card:hover .card-img img { transform: scale(1.06); }
+    .disc-badge {
+      position: absolute; top: 12px; right: 12px; background: rgba(255,51,51,.12); color: #ff3333;
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .card-title { font-size: 16px; font-weight: 700; margin: 12px 0 4px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-rate { font-size: 13px; color: #f59e0b; font-weight: 600; margin-bottom: 6px; }
+    .card-rate span { color: rgba(0,0,0,.55); font-weight: 500; margin-left: 4px; }
+    .card-prices { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .card-prices strong { font-size: 20px; font-weight: 800; }
+    .card-prices del { color: rgba(0,0,0,.38); font-size: 16px; font-weight: 600; }
+    .card-btn {
+      border: 1.5px solid #000; background: #fff; color: #000; padding: 9px; border-radius: 999px; font-size: 13px; font-weight: 700; transition: .15s;
+    }
+    .card-btn:hover { background: #000; color: #fff; }
+
+    /* Style Showcase Box */
+    .style-box { background: #F0F0F0; border-radius: 32px; padding: 44px; margin-top: 56px; }
+    .style-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
+    .style-card {
+      background: #fff; border-radius: 20px; padding: 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      border: 1px solid rgba(0,0,0,.06);
+    }
+    .style-card h3 { font-size: 20px; font-weight: 700; }
+    .style-card img { width: 88px; height: 88px; object-fit: contain; border-radius: 12px; background: #f7f7f7; }
+
+    footer { background: #F0F0F0; padding: 36px 24px; text-align: center; font-size: 13px; color: rgba(0,0,0,.6); margin-top: 56px; }
+
+    /* Cart Modal */
+    .cart-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 90; }
+    .cart-overlay.on { display: block; }
+    .cart-panel {
+      position: fixed; right: 0; top: 0; width: 380px; max-width: 92vw; height: 100%; background: #fff; padding: 24px;
+      display: flex; flex-direction: column;
+    }
+
+    @media (max-width: 960px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .style-grid { grid-template-columns: 1fr; }
+      .nav-menu { display: none; }
+    }
+    @media (max-width: 580px) {
+      .hero h1 { font-size: 36px; }
+      .grid-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-strip">Runnerflo Fashion · Direct Warehouse Inventory · Free Worldwide Partner Dispatch</div>
+
+  <nav class="nav">
+    <a href="#arrivals" class="logo" id="shopcoLogo">RUNNERFLO</a>
+    <div class="nav-menu">
+      <a href="#arrivals">New Arrivals</a>
+      <a href="#arrivals">Apparel &amp; Carry</a>
+      <a href="#styles">Collections</a>
+    </div>
+    <div class="search-pill">
+      <span>🔍</span>
+      <input type="text" id="q" placeholder="Search for curated warehouse goods..." />
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span class="sync-tag" id="syncBadge">Synced</span>
+      <button type="button" class="cart-pill" id="cartOpen">Bag (<span id="bagCount">0</span>)</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner" id="heroContent"></div>
+  </header>
+
+  <div class="brand-bar">
+    <div class="brand-bar-inner">
+      <span>RUNNERFLO</span>
+      <span>WAREHOUSE DIRECT</span>
+      <span>GLOBAL LOGISTICS</span>
+      <span>VERIFIED QUALITY</span>
+      <span>AI READY</span>
+    </div>
+  </div>
+
+  <section class="sec" id="arrivals">
+    <h2 class="sec-title">CURATED COLLECTION</h2>
+    <p class="sec-sub" id="secSub">Stocked from Runnerflo Warehouse with live partner margin pricing</p>
+    <div class="grid-4" id="catalogGrid"></div>
+
+    <div class="style-box" id="styles">
+      <h2 class="sec-title" style="margin-bottom:6px">BROWSE BY CATEGORY</h2>
+      <p class="sec-sub" style="margin-bottom:0">Organized automatically from your selected warehouse inventory</p>
+      <div class="style-grid" id="catCards"></div>
+    </div>
+  </section>
+
+  <footer>
+    <strong style="color:#000" id="footerBrand">RUNNERFLO FASHION</strong> · Curated Editorial Storefront UI · Connected to Runnerflo Warehouse.
+  </footer>
+
+  <div class="cart-overlay" id="bagDrawer">
+    <div class="cart-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #eee">
+        <strong style="font-size:18px">Shopping Bag</strong>
+        <button type="button" id="cartClose" style="border:none;background:none;font-size:20px">✕</button>
+      </div>
+      <div id="bagList" style="flex:1;overflow-y:auto;padding:14px 0;display:flex;flex-direction:column;gap:12px"></div>
+      <div style="border-top:1px solid #eee;padding-top:14px">
+        <div style="display:flex;justify-content:space-between;font-weight:700;font-size:17px;margin-bottom:12px">
+          <span>Total</span>
+          <span id="bagTotal">$0.00</span>
+        </div>
+        <button type="button" onclick="alert('Order synced with Runnerflo Warehouse fulfillment!')" style="width:100%;padding:13px;border:none;border-radius:999px;background:#000;color:#fff;font-weight:700">Checkout Now</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const esc = window.rfEsc;
+    let query = "";
+    const engine = window.rfCreateStoreEngine(render);
+
+    function render(state, cart) {
+      const items = state.items;
+      const b = document.getElementById("syncBadge");
+      if (state.fromUserSelection) {
+        b.classList.add("on");
+        b.textContent = "✓ " + items.length + " Synced";
+        document.getElementById("secSub").textContent = "Auto-populated from your Runnerflo Warehouse selection (" + items.length + " items)";
+      } else {
+        b.classList.remove("on");
+      }
+
+      if (state.storeName && state.storeName !== "Runnerflo Store") {
+        document.getElementById("shopcoLogo").textContent = state.storeName.toUpperCase().slice(0, 18);
+        document.getElementById("footerBrand").textContent = state.storeName.toUpperCase();
+      }
+
+      const top4 = [items[0], items[1] || items[0], items[2] || items[0], items[3] || items[0]];
+      document.getElementById("heroContent").innerHTML = `
+        <div>
+          <h1>FIND PIECES THAT MATCH YOUR BRAND</h1>
+          <p>Explore curated outerwear, watches, lifestyle accessories, and audio gear — automatically fulfilled from Runnerflo Warehouse with live stock tracking.</p>
+          <a href="#arrivals" class="btn-black">Shop Collection</a>
+          <div class="stats">
+            <div><strong>${items.length}+</strong><span>Active Warehouse SKUs</span></div>
+            <div><strong>24h</strong><span>Express Dispatch</span></div>
+            <div><strong>100%</strong><span>Verified Sourcing</span></div>
+          </div>
+        </div>
+        <div class="hero-media">
+          ${top4.map((p) => `<img src="${esc(p.image)}" alt="${esc(p.title)}" />`).join("")}
+        </div>
+      `;
+
+      const filtered = items.filter((p) => !query || p.title.toLowerCase().includes(query) || p.category.toLowerCase().includes(query));
+      document.getElementById("catalogGrid").innerHTML = filtered.map((p) => `
+        <div class="card">
+          <div class="card-img">
+            <span class="disc-badge">-20%</span>
+            <img src="${esc(p.image)}" alt="${esc(p.title)}" />
+          </div>
+          <div class="card-title" title="${esc(p.title)}">${esc(p.title)}</div>
+          <div class="card-rate">★★★★★ <span>${p.rating}/5 · ${esc(p.category)}</span></div>
+          <div class="card-prices">
+            <strong>$${p.retailPrice.toFixed(2)}</strong>
+            <del>$${p.comparePrice.toFixed(2)}</del>
+          </div>
+          <button type="button" class="card-btn" onclick="addBag('${esc(p.id)}')">Add to Bag</button>
+        </div>
+      `).join("");
+
+      const catGroups = state.categories.slice(0, 6).map((cat) => {
+        const sample = items.find((i) => i.category === cat) || items[0];
+        return { cat, img: sample.image, count: items.filter((i) => i.category === cat).length };
+      });
+      document.getElementById("catCards").innerHTML = catGroups.map((g) => `
+        <div class="style-card">
+          <div>
+            <h3>${esc(g.cat)}</h3>
+            <span style="font-size:12px;color:rgba(0,0,0,.55)">${g.count} product(s)</span>
+          </div>
+          <img src="${esc(g.img)}" alt="${esc(g.cat)}" />
+        </div>
+      `).join("");
+
+      document.getElementById("bagCount").textContent = cart.reduce((s, c) => s + c.cartQty, 0);
+      document.getElementById("bagTotal").textContent = "$" + cart.reduce((s, c) => s + c.retailPrice * c.cartQty, 0).toFixed(2);
+      document.getElementById("bagList").innerHTML = cart.length
+        ? cart.map((c) => `
+          <div style="display:flex;gap:12px;align-items:center;border:1px solid #eee;border-radius:14px;padding:10px">
+            <img src="${esc(c.image)}" alt="" style="width:54px;height:54px;object-fit:contain;border-radius:10px;background:#f5f5f5;padding:4px" />
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.title)}</div>
+              <div style="font-size:13px;font-weight:700">$${c.retailPrice.toFixed(2)}</div>
+              <div style="display:flex;align-items:center;gap:8px;margin-top:4px">
+                <button type="button" onclick="chgBag('${esc(c.id)}', -1)" style="width:24px;height:24px;border-radius:999px;border:1px solid #ccc;background:#fff">-</button>
+                <span style="font-size:13px;font-weight:700">${c.cartQty}</span>
+                <button type="button" onclick="chgBag('${esc(c.id)}', 1)" style="width:24px;height:24px;border-radius:999px;border:1px solid #ccc;background:#fff">+</button>
+              </div>
+            </div>
+          </div>
+        `).join("")
+        : '<div style="text-align:center;color:#999;padding:40px 10px;font-size:14px">Your bag is empty.</div>';
+    }
+
+    window.addBag = (id) => engine.addToCart(id);
+    window.chgBag = (id, d) => engine.updateCartQty(id, d);
+    document.getElementById("q").addEventListener("input", (e) => { query = e.target.value.trim().toLowerCase(); render(engine.getState(), engine.cart); });
+    document.getElementById("cartOpen").addEventListener("click", () => document.getElementById("bagDrawer").classList.add("on"));
+    document.getElementById("cartClose").addEventListener("click", () => document.getElementById("bagDrawer").classList.remove("on"));
+
+    render(engine.getState(), engine.cart);
+  </script>
+</body>
+</html>

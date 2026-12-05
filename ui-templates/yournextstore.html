@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Next Store · Minimalist Architectural UI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="warehouse-adapter.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Instrument Sans', sans-serif; color: #09090B; background: #FFFFFF; line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* Navbar */
+    .hdr { border-bottom: 1px solid #E4E4E7; position: sticky; top: 0; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); z-index: 40; }
+    .hdr-in {
+      max-width: 1240px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; letter-spacing: -0.02em; }
+    .brand-dot { width: 22px; height: 22px; border-radius: 6px; background: #09090B; color: #fff; display: grid; place-items: center; font-size: 12px; }
+    .links { display: flex; gap: 20px; font-size: 14px; color: #52525B; font-weight: 500; }
+    .links a:hover { color: #09090B; }
+    .controls { display: flex; align-items: center; gap: 12px; }
+    .search {
+      border: 1px solid #E4E4E7; border-radius: 8px; padding: 7px 12px; font-size: 13px; width: 210px; outline: none; background: #FAFAFA;
+    }
+    .bag-btn {
+      background: #09090B; color: #fff; border: none; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 600;
+    }
+    .sync-tag {
+      display: none; background: #F4F4F5; border: 1px solid #D4D4D8; color: #18181B;
+      padding: 5px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 600;
+    }
+    .sync-tag.on { display: inline-block; }
+
+    /* Hero Split */
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+    .hero {
+      padding: 46px 0 42px; border-bottom: 1px solid #E4E4E7;
+      display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 40px;
+    }
+    .kicker { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: #71717A; font-weight: 600; margin-bottom: 12px; }
+    .hero h1 { font-size: 46px; font-weight: 700; line-height: 1.07; letter-spacing: -0.03em; margin-bottom: 16px; }
+    .hero p { font-size: 15.5px; color: #52525B; max-width: 470px; margin-bottom: 24px; }
+    .cta-row { display: flex; gap: 12px; align-items: center; }
+    .btn-dark { background: #09090B; color: #fff; padding: 12px 24px; border-radius: 9px; font-size: 13.5px; font-weight: 600; border: none; }
+    .btn-ghost { background: #fff; color: #09090B; border: 1px solid #D4D4D8; padding: 12px 22px; border-radius: 9px; font-size: 13.5px; font-weight: 600; }
+
+    .hero-frame {
+      background: #F4F4F5; border-radius: 18px; padding: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; border: 1px solid #E4E4E7;
+    }
+    .mini-showcase {
+      background: #fff; border-radius: 12px; padding: 14px; border: 1px solid #ECECEE;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .mini-showcase img { width: 100%; height: 130px; object-fit: contain; }
+    .mini-showcase span { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Filters + Products */
+    .sec { padding: 44px 0; }
+    .bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 26px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      border: 1px solid #E4E4E7; background: #fff; color: #3F3F46; border-radius: 999px; padding: 6px 14px; font-size: 12.5px; font-weight: 600;
+    }
+    .pill.on { background: #09090B; color: #fff; border-color: #09090B; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+    .item-card { border: 1px solid #ECECEE; border-radius: 14px; overflow: hidden; background: #fff; transition: .18s; display: flex; flex-direction: column; }
+    .item-card:hover { border-color: #A1A1AA; transform: translateY(-2px); }
+    .item-media { background: #F4F4F5; height: 245px; display: grid; place-items: center; padding: 18px; position: relative; }
+    .item-media img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .item-sku { position: absolute; top: 12px; left: 12px; font-size: 10px; font-weight: 600; background: #fff; border: 1px solid #E4E4E7; padding: 3px 8px; border-radius: 6px; color: #52525B; }
+    .item-body { padding: 16px 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .item-cat { font-size: 11px; color: #71717A; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+    .item-name { font-size: 15.5px; font-weight: 600; color: #09090B; }
+    .item-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid #F4F4F5; }
+    .item-foot strong { font-size: 16px; font-weight: 700; }
+    .add-sm { border: 1px solid #09090B; background: #fff; color: #09090B; padding: 6px 14px; border-radius: 7px; font-size: 12.5px; font-weight: 600; }
+    .add-sm:hover { background: #09090B; color: #fff; }
+
+    footer { border-top: 1px solid #E4E4E7; padding: 30px 24px; text-align: center; font-size: 12.5px; color: #71717A; margin-top: 24px; }
+
+    /* Drawer */
+    .bg-fade { display: none; position: fixed; inset: 0; background: rgba(9,9,11,.45); z-index: 90; }
+    .bg-fade.on { display: block; }
+    .sheet { position: fixed; top: 0; right: 0; width: 370px; max-width: 92vw; height: 100%; background: #fff; padding: 24px; display: flex; flex-direction: column; }
+
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .links { display: none; }
+    }
+    @media (max-width: 580px) {
+      .hero h1 { font-size: 34px; }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="hdr-in">
+      <a href="#objects" class="brand">
+        <span class="brand-dot">R</span>
+        <span id="ynsStoreName">Runnerflo Store</span>
+      </a>
+      <div class="links">
+        <a href="#objects">Catalog</a>
+        <a href="#objects">Featured</a>
+        <a href="#objects">Collections</a>
+      </div>
+      <div class="controls">
+        <span class="sync-tag" id="syncLabel">Warehouse Sync</span>
+        <input class="search" type="text" id="filterInput" placeholder="Filter objects..." />
+        <button type="button" class="bag-btn" id="openSheet">Bag (<span id="bagCnt">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="heroBlock"></section>
+
+    <section class="sec" id="objects">
+      <div class="bar">
+        <div>
+          <h2 style="font-size:24px;font-weight:700;letter-spacing:-0.02em">Selected Warehouse Goods</h2>
+          <p id="subCopy" style="font-size:13.5px;color:#71717A">Curated essentials from Runnerflo Warehouse</p>
+        </div>
+        <div class="pills" id="catPills"></div>
+      </div>
+      <div class="grid-3" id="cardsGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 <span id="footStore">Runnerflo Store</span> — Minimalist SaaS Storefront UI powered by Runnerflo Warehouse.
+  </footer>
+
+  <div class="bg-fade" id="bagBg">
+    <div class="sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #E4E4E7">
+        <strong>Your Bag</strong>
+        <button type="button" id="closeSheet" style="border:none;background:none;font-size:19px">✕</button>
+      </div>
+      <div id="bagRows" style="flex:1;overflow-y:auto;padding:14px 0;display:flex;flex-direction:column;gap:12px"></div>
+      <div style="border-top:1px solid #E4E4E7;padding-top:14px">
+        <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:12px">
+          <span>Subtotal</span><span id="bagAmt">$0.00</span>
+        </div>
+        <button type="button" onclick="alert('Runnerflo Checkout Configured!')" style="width:100%;padding:12px;border:none;border-radius:9px;background:#09090B;color:#fff;font-weight:600">Continue to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const esc = window.rfEsc;
+    let activeCat = "All";
+    let term = "";
+    const engine = window.rfCreateStoreEngine(render);
+
+    function render(state, cart) {
+      const items = state.items;
+      const lbl = document.getElementById("syncLabel");
+      if (state.fromUserSelection) {
+        lbl.classList.add("on");
+        lbl.textContent = "✓ " + items.length + " Synced";
+        document.getElementById("subCopy").textContent = "Automatically adapted from the " + items.length + " warehouse product(s) you selected.";
+      } else {
+        lbl.classList.remove("on");
+      }
+
+      if (state.storeName && state.storeName !== "Runnerflo Store") {
+        document.getElementById("ynsStoreName").textContent = state.storeName;
+        document.getElementById("footStore").textContent = state.storeName;
+      }
+
+      const f2 = [items[0], items[1] || items[0]];
+      document.getElementById("heroBlock").innerHTML = `
+        <div>
+          <div class="kicker">RUNNERFLO WAREHOUSE EDITION</div>
+          <h1>Thoughtful objects. Ready to launch.</h1>
+          <p>Clean architectural storefront UI pre-wired with real warehouse pricing, verified product photography, and automated fulfillment.</p>
+          <div class="cta-row">
+            <a href="#objects" class="btn-dark">Explore ${items.length} Objects</a>
+            <button type="button" class="btn-ghost" onclick="addIt('${esc(items[0].id)}')">Quick Add Lead Item</button>
+          </div>
+        </div>
+        <div class="hero-frame">
+          ${f2.map((p) => `
+            <div class="mini-showcase">
+              <img src="${esc(p.image)}" alt="${esc(p.title)}" />
+              <span>${esc(p.title)}</span>
+              <strong style="font-size:13px">$${p.retailPrice.toFixed(2)}</strong>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      const cats = ["All", ...state.categories];
+      document.getElementById("catPills").innerHTML = cats.map((c) => `
+        <button type="button" class="pill ${c === activeCat ? "on" : ""}" onclick="setCat('${esc(c)}')">${esc(c)}</button>
+      `).join("");
+
+      const list = items.filter((p) => (activeCat === "All" || p.category === activeCat) && (!term || p.title.toLowerCase().includes(term) || p.category.toLowerCase().includes(term)));
+      document.getElementById("cardsGrid").innerHTML = list.map((p) => `
+        <article class="item-card">
+          <div class="item-media">
+            <span class="item-sku">${esc(p.sku)}</span>
+            <img src="${esc(p.image)}" alt="${esc(p.title)}" />
+          </div>
+          <div class="item-body">
+            <div>
+              <div class="item-cat">${esc(p.category)}</div>
+              <div class="item-name">${esc(p.title)}</div>
+            </div>
+            <div class="item-foot">
+              <strong>$${p.retailPrice.toFixed(2)}</strong>
+              <button type="button" class="add-sm" onclick="addIt('${esc(p.id)}')">Add to Bag</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      document.getElementById("bagCnt").textContent = cart.reduce((s, c) => s + c.cartQty, 0);
+      document.getElementById("bagAmt").textContent = "$" + cart.reduce((s, c) => s + c.retailPrice * c.cartQty, 0).toFixed(2);
+      document.getElementById("bagRows").innerHTML = cart.length
+        ? cart.map((c) => `
+          <div style="display:flex;gap:12px;align-items:center;border:1px solid #ECECEE;border-radius:10px;padding:10px">
+            <img src="${esc(c.image)}" alt="" style="width:52px;height:52px;object-fit:contain;background:#F4F4F5;border-radius:6px;padding:4px" />
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.title)}</div>
+              <div style="font-size:13px;font-weight:700">$${c.retailPrice.toFixed(2)}</div>
+              <div style="display:flex;align-items:center;gap:8px;margin-top:4px">
+                <button type="button" onclick="chgIt('${esc(c.id)}', -1)" style="width:22px;height:22px;border:1px solid #D4D4D8;border-radius:4px;background:#fff">-</button>
+                <span style="font-size:13px;font-weight:600">${c.cartQty}</span>
+                <button type="button" onclick="chgIt('${esc(c.id)}', 1)" style="width:22px;height:22px;border:1px solid #D4D4D8;border-radius:4px;background:#fff">+</button>
+              </div>
+            </div>
+          </div>
+        `).join("")
+        : '<div style="text-align:center;color:#71717A;padding:38px 10px;font-size:13.5px">Your bag is empty.</div>';
+    }
+
+    window.setCat = (c) => { activeCat = c; render(engine.getState(), engine.cart); };
+    window.addIt = (id) => engine.addToCart(id);
+    window.chgIt = (id, d) => engine.updateCartQty(id, d);
+
+    document.getElementById("filterInput").addEventListener("input", (e) => { term = e.target.value.trim().toLowerCase(); render(engine.getState(), engine.cart); });
+    document.getElementById("openSheet").addEventListener("click", () => document.getElementById("bagBg").classList.add("on"));
+    document.getElementById("closeSheet").addEventListener("click", () => document.getElementById("bagBg").classList.remove("on"));
+
+    render(engine.getState(), engine.cart);
+  </script>
+</body>
+</html>
