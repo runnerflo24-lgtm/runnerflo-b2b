@@ -3345,14 +3345,17 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el))}catch(e){document.d
 <style>
 #rfFloatingPreviewRoot {
   position: fixed;
-  top: 78px;
-  left: 18px;
+  top: 74px;
+  left: 14px;
   z-index: 100020;
   font-family: 'Archivo', system-ui, -apple-system, sans-serif;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 10px;
+}
+@media (max-width: 1430px) {
+  #rf-enterprise-dashboard .edb-header { margin-left: 78px; }
 }
 body.fs-view-active #rfFloatingPreviewRoot {
   display: none !important;
@@ -3513,8 +3516,8 @@ body.fs-view-active #rfFloatingPreviewRoot {
 .rf-fp-btn-sec:hover { border-color: #0f172a; color: #0f172a; }
 .rf-fab-btn {
   position: relative;
-  width: 76px;
-  height: 76px;
+  width: 70px;
+  height: 70px;
   padding: 0;
   display: flex;
   flex-direction: column;
@@ -3530,27 +3533,28 @@ body.fs-view-active #rfFloatingPreviewRoot {
   letter-spacing: 0.03em;
   line-height: 1;
   cursor: pointer;
-  box-shadow: 0 14px 32px rgba(0, 62, 168, 0.45), 0 0 0 3px rgba(0, 83, 226, 0.22);
+  box-shadow: 0 12px 28px rgba(0, 62, 168, 0.42), 0 0 0 3px rgba(0, 83, 226, 0.2);
   transition: transform 0.18s, box-shadow 0.18s;
 }
 .rf-fab-btn:hover {
   transform: translateY(-2px) scale(1.03);
-  box-shadow: 0 18px 38px rgba(0, 62, 168, 0.56), 0 0 0 4px rgba(0, 83, 226, 0.3);
+  box-shadow: 0 16px 36px rgba(0, 62, 168, 0.54), 0 0 0 4px rgba(0, 83, 226, 0.28);
 }
 .rf-fab-dot {
   position: absolute;
-  top: 7px;
-  right: 7px;
-  width: 9px;
-  height: 9px;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: #4ade80;
   box-shadow: 0 0 8px #4ade80;
 }
 @media (max-width: 768px) {
+  #rf-enterprise-dashboard .edb-header { margin-left: 66px; }
   #rfFloatingPreviewRoot { top: 64px; left: 10px; }
-  .rf-fab-btn { width: 62px; height: 62px; border-radius: 14px; font-size: 10px; gap: 3px; }
-  .rf-fab-btn svg { width: 24px; height: 24px; }
+  .rf-fab-btn { width: 58px; height: 58px; border-radius: 14px; font-size: 10px; gap: 3px; }
+  .rf-fab-btn svg { width: 23px; height: 23px; }
 }
 </style>
 
