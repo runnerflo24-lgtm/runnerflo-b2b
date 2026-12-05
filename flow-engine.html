@@ -810,16 +810,20 @@ button{font-family:inherit;cursor:pointer}
     showToast('✓ Kombinasi "' + tpl.word + ' + ' + ag.word + '" disimpan! Mengarahkan ke aktivasi...');
 
     try {
-      await fetch('/api/storage?action=save&paasId=' + encodeURIComponent(tenantId) + '&path=flow_choice.json', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ tenantId: tenantId, path: 'flow_choice.json', content: JSON.stringify(payload), projectName: 'Toko Ekspor Global' })
-      });
+      await Promise.race([
+        fetch('/api/storage?action=save&paasId=' + encodeURIComponent(tenantId) + '&path=flow_choice.json', {
+          method: 'POST',
+          keepalive: true,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tenantId: tenantId, path: 'flow_choice.json', content: JSON.stringify(payload), projectName: 'Toko Ekspor Global' })
+        }),
+        new Promise(function (resolve) { setTimeout(resolve, 1200); })
+      ]);
     } catch (e) {}
 
     setTimeout(function () {
       window.location.href = 'invite.html';
-    }, 500);
+    }, 400);
   };
 
   document.getElementById('previewCloseBtn').onclick = window.feClosePreview;

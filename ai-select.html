@@ -1031,21 +1031,25 @@ h1,h2,h3{color:var(--ink);margin:0;text-wrap:balance}
     }
 
     try {
-      await fetch("/api/storage?action=save&paasId=" + encodeURIComponent(storeCode) + "&path=ai_choice.json", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          tenantId: storeCode,
-          path: "ai_choice.json",
-          content: JSON.stringify(aiPayload),
-          projectName: "Toko Ekspor Global"
-        })
-      });
+      await Promise.race([
+        fetch("/api/storage?action=save&paasId=" + encodeURIComponent(storeCode) + "&path=ai_choice.json", {
+          method: "POST",
+          keepalive: true,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            tenantId: storeCode,
+            path: "ai_choice.json",
+            content: JSON.stringify(aiPayload),
+            projectName: "Toko Ekspor Global"
+          })
+        }),
+        new Promise(function(resolve){ setTimeout(resolve, 1200); })
+      ]);
     } catch (e) {}
 
     setTimeout(function() {
       window.location.href = "flow-engine.html";
-    }, 600);
+    }, 450);
   };
 })();
 </script>
