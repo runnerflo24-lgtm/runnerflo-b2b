@@ -3345,20 +3345,20 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el))}catch(e){document.d
 <style>
 #rfFloatingPreviewRoot {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
+  top: 78px;
+  left: 18px;
   z-index: 100020;
   font-family: 'Archivo', system-ui, -apple-system, sans-serif;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 12px;
+  align-items: flex-start;
+  gap: 10px;
 }
 body.fs-view-active #rfFloatingPreviewRoot {
   display: none !important;
 }
 .rf-fab-panel {
-  width: min(390px, calc(100vw - 28px));
+  width: min(390px, calc(100vw - 24px));
   background: #ffffff;
   color: #0f172a;
   border: 1px solid #cbd5e1;
@@ -3373,7 +3373,7 @@ body.fs-view-active #rfFloatingPreviewRoot {
   animation: rfFabIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 @keyframes rfFabIn {
-  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  from { opacity: 0; transform: translateY(-8px) scale(0.96); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 .rf-fab-head {
@@ -3512,47 +3512,54 @@ body.fs-view-active #rfFloatingPreviewRoot {
 }
 .rf-fp-btn-sec:hover { border-color: #0f172a; color: #0f172a; }
 .rf-fab-btn {
-  display: inline-flex;
+  position: relative;
+  width: 76px;
+  height: 76px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 10px;
-  border: 1.5px solid rgba(255,255,255,0.22);
+  justify-content: center;
+  gap: 5px;
+  border: 2px solid rgba(255,255,255,0.92);
   background: linear-gradient(135deg, #0053e2 0%, #003ea8 100%);
   color: #ffffff;
-  padding: 12px 18px;
-  border-radius: 999px;
-  font-size: 13px;
+  border-radius: 16px;
+  font-size: 11px;
   font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1;
   cursor: pointer;
-  box-shadow: 0 14px 34px rgba(0, 62, 168, 0.42), 0 0 0 3px rgba(0, 83, 226, 0.18);
+  box-shadow: 0 14px 32px rgba(0, 62, 168, 0.45), 0 0 0 3px rgba(0, 83, 226, 0.22);
   transition: transform 0.18s, box-shadow 0.18s;
 }
 .rf-fab-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 18px 40px rgba(0, 62, 168, 0.52), 0 0 0 4px rgba(0, 83, 226, 0.25);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 18px 38px rgba(0, 62, 168, 0.56), 0 0 0 4px rgba(0, 83, 226, 0.3);
 }
 .rf-fab-dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
   width: 9px;
   height: 9px;
   border-radius: 50%;
   background: #4ade80;
   box-shadow: 0 0 8px #4ade80;
-  flex-shrink: 0;
 }
-.rf-fab-pill {
-  background: rgba(255,255,255,0.18);
-  color: #ffffff;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px;
-  padding: 2px 7px;
-  border-radius: 999px;
-}
-@media (max-width: 600px) {
-  #rfFloatingPreviewRoot { right: 14px; bottom: 14px; }
-  .rf-fab-btn { padding: 11px 14px; font-size: 12px; gap: 8px; }
+@media (max-width: 768px) {
+  #rfFloatingPreviewRoot { top: 64px; left: 10px; }
+  .rf-fab-btn { width: 62px; height: 62px; border-radius: 14px; font-size: 10px; gap: 3px; }
+  .rf-fab-btn svg { width: 24px; height: 24px; }
 }
 </style>
 
 <div id="rfFloatingPreviewRoot">
+  <button type="button" class="rf-fab-btn" id="rfFloatingPreviewFab" aria-label="Preview" aria-expanded="false" aria-controls="rfFloatingPreviewPanel">
+    <span class="rf-fab-dot" aria-hidden="true"></span>
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+    <span>Preview</span>
+  </button>
   <div class="rf-fab-panel" id="rfFloatingPreviewPanel" role="dialog" aria-label="Preview Pilihan SaaS + Chat AI dan UI Toko">
     <div class="rf-fab-head">
       <div>
@@ -3563,12 +3570,6 @@ body.fs-view-active #rfFloatingPreviewRoot {
     </div>
     <div class="rf-fab-body" id="rfFloatingPanelBody"></div>
   </div>
-  <button type="button" class="rf-fab-btn" id="rfFloatingPreviewFab" aria-expanded="false" aria-controls="rfFloatingPreviewPanel">
-    <span class="rf-fab-dot" aria-hidden="true"></span>
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-    <span>Preview SaaS+AI &amp; UI Toko</span>
-    <span class="rf-fab-pill" id="rfFabCountBadge">2</span>
-  </button>
 </div>
 
 <script>
