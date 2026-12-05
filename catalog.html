@@ -2072,10 +2072,16 @@ button { cursor: pointer; }
 
       let incoming = (d && d.ok && Array.isArray(d.products)) ? d.products : [];
 
-      // If strict category ID lookup returned 0 on page 1 and we have a safe keyword fallback, retry cleanly
-      if (page === 1 && incoming.length === 0 && !activeQuery && fallbackQuery) {
-        const fbParams = new URLSearchParams({ page: '1', size: '80', q: fallbackQuery });
-        d = await fetchJsonRetry('/api/cj?' + fbParams.toString(), 1);
+      // If strict category ID lookup or transient QPS returned 0 on page 1, retry once cleanly after backoff / keyword fallback
+      if (page === 1 && incoming.length === 0 && (fallbackQuery || activeQuery || activeLv2 || activeLv3)) {
+        await new Promise(r => setTimeout(r, 950));
+        if (tokenId !== fetchToken) return;
+        if (!activeQuery && fallbackQuery) {
+          const fbParams = new URLSearchParams({ page: '1', size: '80', q: fallbackQuery });
+          d = await fetchJsonRetry('/api/cj?' + fbParams.toString(), 1);
+        } else {
+          d = await fetchJsonRetry('/api/cj?' + params.toString(), 1);
+        }
         if (tokenId !== fetchToken) return;
         incoming = (d && d.ok && Array.isArray(d.products)) ? d.products : [];
       }

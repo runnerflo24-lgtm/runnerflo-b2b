@@ -511,8 +511,9 @@ html, body {
   localStorage.setItem('runnerflo_tenant_id', tenantId);
   const friendlyCode = tenantId.toUpperCase().replace(/^TENANT_/, 'RF-').replace(/^RF-/, 'RF-').slice(0, 12);
 
-  window.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('dispTenant').textContent = friendlyCode;
+  function populateInviteFacts() {
+    var tEl = document.getElementById('dispTenant');
+    if (tEl) tEl.textContent = friendlyCode;
 
     try {
       const storeRaw = localStorage.getItem('runnerflo_store_config');
@@ -553,6 +554,12 @@ html, body {
         }
       }
     } catch (e) {}
+  }
+
+  populateInviteFacts();
+
+  window.addEventListener('DOMContentLoaded', () => {
+    populateInviteFacts();
 
     document.getElementById('inviteCodeInput').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') verifyInvitation();
