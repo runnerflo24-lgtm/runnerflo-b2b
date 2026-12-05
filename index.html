@@ -164,36 +164,38 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .slide {
   position: absolute;
   inset: 0;
-  left: 28px;
-  right: -28px;
   min-width: 0;
   max-width: 100%;
   opacity: 0;
   visibility: hidden;
+  transform: translate3d(24px, 0, 0);
   transition:
-    opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    left 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    right 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0s linear 0.42s;
+    opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.35s;
   pointer-events: none;
 }
 .slide.active {
   opacity: 1;
   visibility: visible;
-  left: 0;
-  right: 0;
+  transform: translate3d(0, 0, 0);
   pointer-events: auto;
   z-index: 3;
   transition:
-    opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    left 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    right 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     visibility 0s linear 0s;
 }
 .slide.exit-left {
-  left: -28px;
-  right: 28px;
+  transform: translate3d(-24px, 0, 0);
 }
+#slide0:not(.active) .bob,
+#slide0:not(.active) .bob2,
+#slide0:not(.active) .flow {
+  animation-play-state: paused !important;
+}
+body.has-fullscreen .edge-arrow { display: none !important; }
+body.has-fullscreen .portal-win { z-index: 9998; }
 
 /* SLIDE 1: CORE INTRO + EXACT ORIGINAL EARTH GLOBE & CARGO SHIP */
 .intro-grid {
@@ -533,8 +535,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .seg.done .seg-fill { width: 100% !important; background: #94A3B8; }
 .seg.active .seg-fill { background: var(--accent); }
 
-/* MOBILE VIEW OPTIMIZATION */
-@media (max-width: 859px) {
+/* MOBILE & TABLET VIEW OPTIMIZATION */
+@media (max-width: 1024px) {
   body {
     display: block;
     padding: 0;
@@ -547,6 +549,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
     height: 100dvh;
     border: 0;
     box-shadow: none;
+  }
+  .slide.active {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
   .win-head {
     height: 44px;
@@ -777,12 +783,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
               <button type="button" class="fs-x-btn" id="fsCloseQuiz" onclick="exitFrameFullscreen()" aria-label="Close Fullscreen">&times;</button>
             </div>
           </div>
-          <iframe id="quizIframe" src="https://kuis-game-3d-console.pages.dev/" title="SaaS AI Quiz" allow="fullscreen; autoplay" loading="lazy"></iframe>
+          <iframe id="quizIframe" src="about:blank" data-src="https://kuis-game-3d-console.pages.dev/" title="SaaS AI Quiz" allow="fullscreen; autoplay"></iframe>
         </div>
       </div>
     </section>
 
-    <!-- SLIDE 3: EXAMPLE 1x SETUP — CARD ARENA 3D (Auto-Start + Auto Fullscreen 5s) + FINAL WAREHOUSE CTA -->
+    <!-- SLIDE 3: EXAMPLE 1x SETUP — CARD ARENA 3D + FINAL WAREHOUSE CTA -->
     <section class="slide" id="slide2" aria-label="Card Arena 3D">
       <div class="game-layout">
         <div class="game-head">
@@ -801,11 +807,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
           <div class="fs-top-bar">
             <span>Example: Card Arena 3D (1&times; Setup Bundle Demo)</span>
             <div class="fs-right">
-              <span class="fs-timer" id="arenaFsTimer">Auto exit in 5s</span>
+              <span class="fs-timer" id="arenaFsTimer">Fullscreen</span>
               <button type="button" class="fs-x-btn" id="fsCloseArena" onclick="exitFrameFullscreen()" aria-label="Close Fullscreen">&times;</button>
             </div>
           </div>
-          <iframe id="arenaIframe" src="about:blank" data-src="/game/card-arena.html?auto=1" title="Card Arena 3D" allow="fullscreen; autoplay"></iframe>
+          <iframe id="arenaIframe" src="about:blank" data-src="/game/card-arena.html" title="Card Arena 3D" allow="fullscreen; autoplay"></iframe>
         </div>
       </div>
     </section>
@@ -824,7 +830,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   var current = 0;
   var total = 3;
   var paused = false;
-  var manualStopped = false;
+  var manualStopped = true;
   var DURATION = 9000;
   var elapsed = 0;
   var TICK = 100;
@@ -833,38 +839,27 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
   window.exitFrameFullscreen = function() {
     if (fsInterval) { clearInterval(fsInterval); fsInterval = null; }
+    document.body.classList.remove('has-fullscreen');
     var q = document.getElementById('quizFrameBox');
     var a = document.getElementById('arenaFrameBox');
     if (q) q.classList.remove('is-fullscreen');
     if (a) a.classList.remove('is-fullscreen');
   };
 
-  function enterFrameFullscreen(boxId, timerId, isManual) {
+  function enterFrameFullscreen(boxId, timerId) {
     window.exitFrameFullscreen();
     var box = document.getElementById(boxId);
     var tmr = document.getElementById(timerId);
     if (!box) return;
+    document.body.classList.add('has-fullscreen');
     box.classList.add('is-fullscreen');
-    if (isManual) {
-      if (tmr) tmr.textContent = 'Fullscreen';
-      return;
-    }
-    fsRemaining = 5;
-    if (tmr) tmr.textContent = 'Auto exit in ' + fsRemaining + 's';
-    fsInterval = setInterval(function() {
-      fsRemaining--;
-      if (fsRemaining <= 0) {
-        window.exitFrameFullscreen();
-      } else if (tmr) {
-        tmr.textContent = 'Auto exit in ' + fsRemaining + 's';
-      }
-    }, 1000);
+    if (tmr) tmr.textContent = 'Fullscreen Preview';
   }
 
   window.openGameFullscreen = function(slideIdx) {
     manualStopped = true;
-    if (slideIdx === 1) enterFrameFullscreen('quizFrameBox', 'quizFsTimer', true);
-    else if (slideIdx === 2) enterFrameFullscreen('arenaFrameBox', 'arenaFsTimer', true);
+    if (slideIdx === 1) enterFrameFullscreen('quizFrameBox', 'quizFsTimer');
+    else if (slideIdx === 2) enterFrameFullscreen('arenaFrameBox', 'arenaFsTimer');
   };
 
   function renderSlideState() {
@@ -910,20 +905,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
         sl0.classList.add('play-intro');
       }
     } else if (current === 1) {
-      enterFrameFullscreen('quizFrameBox', 'quizFsTimer');
+      manualStopped = true;
+      var qf = document.getElementById('quizIframe');
+      if (qf) {
+        var qCur = qf.getAttribute('src');
+        var qWant = qf.getAttribute('data-src') || 'https://kuis-game-3d-console.pages.dev/';
+        if (!qCur || qCur === 'about:blank') qf.setAttribute('src', qWant);
+      }
     } else if (current === 2) {
       manualStopped = true;
       var af = document.getElementById('arenaIframe');
       if (af) {
         var curSrc = af.getAttribute('src');
-        var wantSrc = af.getAttribute('data-src') || '/game/card-arena.html?auto=1';
+        var wantSrc = af.getAttribute('data-src') || '/game/card-arena.html';
         if (!curSrc || curSrc === 'about:blank') {
           af.setAttribute('src', wantSrc);
-        } else {
-          try { af.contentWindow.postMessage('START_ARENA', '*'); } catch (e) {}
         }
       }
-      enterFrameFullscreen('arenaFrameBox', 'arenaFsTimer');
     }
 
     var activeFill = document.getElementById('fill' + current);
