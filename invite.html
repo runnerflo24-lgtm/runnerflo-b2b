@@ -342,17 +342,17 @@ html, body {
 }
 .modal-card p { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
 
-/* ── Terms & Conditions Gate ── */
+/* ── Terms & Conditions Gate (Clean Bank/Startup Checkbox Style) ── */
 .tc-stack {
-  display: flex; flex-direction: column; gap: 12px;
-  padding: 16px;
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 14px 16px;
   background: var(--surface-soft);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
 }
 .tc-header {
-  font-size: 12px; font-weight: 700; color: var(--ink);
-  font-family: var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+  font-size: 11.5px; font-weight: 700; color: var(--muted);
+  font-family: var(--mono); letter-spacing: 0.05em; text-transform: uppercase;
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
 .tc-req-badge {
@@ -360,45 +360,114 @@ html, body {
   background: #fef3c7; border: 1px solid #fde68a;
   padding: 2px 8px; border-radius: 999px;
 }
-.tc-doc {
+.tc-row {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px;
   background: var(--surface);
   border: 1.5px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 13px 15px;
   transition: border-color 0.15s, background 0.15s;
 }
-.tc-doc.checked {
+.tc-row.checked {
   border-color: #10b981;
   background: #f0fdf4;
 }
-.tc-doc.needs-check {
+.tc-row.needs-check {
   border-color: #ef4444;
   background: #fff5f5;
 }
-.tc-doc-title {
-  font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 6px;
-}
-.tc-doc-body {
-  font-size: 12px; color: var(--ink-2); line-height: 1.6;
-  max-height: 112px; overflow-y: auto;
-  padding-right: 6px; margin-bottom: 10px;
-  border-bottom: 1px dashed var(--border); padding-bottom: 9px;
-}
-.tc-check-row {
-  display: flex; align-items: flex-start; gap: 9px;
-  font-size: 12.5px; font-weight: 600; color: var(--ink);
-  cursor: pointer; user-select: none; line-height: 1.45;
-}
-.tc-check-row input[type="checkbox"] {
+.tc-row input[type="checkbox"] {
   width: 17px; height: 17px; margin-top: 2px; flex-shrink: 0;
   accent-color: var(--rail-blue); cursor: pointer;
 }
-.skip-link.locked {
-  opacity: 0.55;
+.tc-row-text {
+  font-size: 12.8px; color: var(--ink-2); line-height: 1.5;
+  flex: 1;
 }
-.btn-verify.locked {
-  opacity: 0.6;
+.tc-row-text label { cursor: pointer; }
+.tc-doc-link {
+  color: var(--rail-blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  background: none; border: none; padding: 0; font: inherit;
+  text-align: left; display: inline;
 }
+.tc-doc-link:hover { color: var(--rail-blue-deep); }
+.skip-link.locked { opacity: 0.55; }
+.btn-verify.locked { opacity: 0.6; }
+
+/* ── Legal Document Modal (1-Page Multi-Article Reader) ── */
+.legal-overlay {
+  position: fixed; inset: 0; z-index: 10000;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(4px);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.legal-overlay.open { display: flex; }
+.legal-modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  max-width: 720px; width: 100%;
+  max-height: 86vh;
+  display: flex; flex-direction: column;
+  box-shadow: 0 28px 70px rgba(15, 23, 42, 0.28);
+  overflow: hidden;
+}
+.legal-modal-head {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-soft);
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+}
+.legal-modal-ref {
+  font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+  color: var(--rail-blue); letter-spacing: 0.06em; text-transform: uppercase;
+  margin-bottom: 4px; display: block;
+}
+.legal-modal-head h3 {
+  font-size: 16px; font-weight: 800; color: var(--ink); line-height: 1.35;
+}
+.legal-close-x {
+  width: 34px; height: 34px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--ink-2); font-size: 18px; line-height: 1;
+  cursor: pointer; flex-shrink: 0; display: grid; place-items: center;
+}
+.legal-close-x:hover { background: #e2e8f0; color: var(--ink); }
+.legal-modal-body {
+  padding: 22px 26px;
+  overflow-y: auto;
+  font-size: 13px; color: var(--ink-2); line-height: 1.72;
+}
+.legal-modal-body h4 {
+  font-size: 13.5px; font-weight: 800; color: var(--ink);
+  margin: 18px 0 6px; padding-top: 10px; border-top: 1px solid #f1f5f9;
+}
+.legal-modal-body h4:first-of-type { margin-top: 8px; padding-top: 0; border-top: none; }
+.legal-modal-body p { margin-bottom: 10px; text-align: justify; }
+.legal-modal-body ul { margin: 6px 0 12px 20px; }
+.legal-modal-body li { margin-bottom: 5px; }
+.legal-modal-foot {
+  padding: 14px 24px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-soft);
+  display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap;
+}
+.btn-legal-sec {
+  height: 40px; padding: 0 18px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--ink-2); font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.btn-legal-pri {
+  height: 40px; padding: 0 20px; border-radius: 12px;
+  border: none; background: var(--rail-blue);
+  color: #fff; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.btn-legal-pri:hover { background: var(--rail-blue-deep); }
 
 /* ── Mobile ── */
 @media (max-width: 680px) {
@@ -504,31 +573,24 @@ html, body {
 
         <div class="tc-stack" id="tcSection">
           <div class="tc-header">
-            <span>Syarat &amp; Ketentuan Partner Undangan (2 Dokumen)</span>
-            <span class="tc-req-badge">Wajib Dicentang Keduanya</span>
+            <span>Persetujuan Syarat &amp; Ketentuan Partner</span>
+            <span class="tc-req-badge">Wajib Dicentang</span>
           </div>
 
-          <div class="tc-doc" id="tcBox1">
-            <div class="tc-doc-title">Dokumen 1 — Ketentuan Kuota Etalase $1,000 USD &amp; AI Gratis Tanpa Deposit</div>
-            <div class="tc-doc-body">
-              <strong>1. Fasilitas Kuota $1,000 USD:</strong> Nilai <strong>$1,000 USD</strong> yang diberikan merupakan batas nilai kapasitas untuk memposting produk/etalase di toko ekspor Anda, dan <strong>bukan</strong> berupa barang fisik maupun dana tunai senilai $1,000 USD yang dapat diambil atau dicairkan.<br>
-              <strong>2. Definisi AI Gratis Tanpa Deposit:</strong> Mitra penerima undangan tidak perlu melakukan deposit API AI di awal karena pembayaran ditanggung oleh <em>end-user</em> (pelanggan akhir). Pemanggilan API AI hanya aktif dan dapat dijalankan apabila sudah ada <strong>transaksi pembayaran dari end-user</strong>; apabila tidak ada pembayaran end-user, maka API AI tidak akan dipanggil.
+          <div class="tc-row" id="tcBox1">
+            <input type="checkbox" id="tcDoc1" onchange="syncTermsState()">
+            <div class="tc-row-text">
+              <label for="tcDoc1">Saya telah membaca, memahami, dan menyetujui </label>
+              <button type="button" class="tc-doc-link" onclick="openTermsModal(1)">Syarat &amp; Ketentuan Kuota Etalase Ekspor $1,000 USD &amp; Kebijakan Layanan AI Gratis Tanpa Deposit (Dokumen 1)</button>.
             </div>
-            <label class="tc-check-row" for="tcDoc1">
-              <input type="checkbox" id="tcDoc1" onchange="syncTermsState()">
-              <span>Saya telah membaca, memahami, dan menyetujui <strong>Dokumen 1</strong> (Kuota Posting $1,000 USD &amp; Kebijakan AI Gratis Tanpa Deposit).</span>
-            </label>
           </div>
 
-          <div class="tc-doc" id="tcBox2">
-            <div class="tc-doc-title">Dokumen 2 — Ketentuan Mengikat Kemitraan Terbatas &amp; Kebijakan Runnerflo</div>
-            <div class="tc-doc-body">
-              Ketentuan dalam halaman aktivasi ini bersifat <strong>mengikat</strong> bagi seluruh penerima undangan. Startup dan mitra yang bekerja sama dengan Runnerflo selama masa undangan <strong>tidak dapat diganggu gugat (diklaim maupun dituntut secara hukum/finansial)</strong> terkait mekanisme akses AI maupun kuota layanan, karena pelanggan/end-user membayar layanan milik startup mitra yang bekerja sama dengan Runnerflo, dan <strong>bukan membayar kepada Runnerflo</strong> secara langsung. Runnerflo memberikan akses undangan secara terbatas sesuai kuota yang tersedia dan sepenuhnya mengikuti kebijakan resmi Runnerflo.
+          <div class="tc-row" id="tcBox2">
+            <input type="checkbox" id="tcDoc2" onchange="syncTermsState()">
+            <div class="tc-row-text">
+              <label for="tcDoc2">Saya telah membaca, memahami, dan menyetujui </label>
+              <button type="button" class="tc-doc-link" onclick="openTermsModal(2)">Perjanjian Kemitraan Terbatas Masa Undangan &amp; Ketentuan Mengikat Ekosistem Startup Runnerflo (Dokumen 2)</button>.
             </div>
-            <label class="tc-check-row" for="tcDoc2">
-              <input type="checkbox" id="tcDoc2" onchange="syncTermsState()">
-              <span>Saya telah membaca, memahami, dan menyetujui <strong>Dokumen 2</strong> (Ketentuan Mengikat Kemitraan Terbatas &amp; Kebijakan Runnerflo).</span>
-            </label>
           </div>
         </div>
 
@@ -575,6 +637,24 @@ html, body {
     <div class="modal-spinner"></div>
     <h3 id="modalTitle">Verifying Code</h3>
     <p id="modalSub">Checking your activation code…</p>
+  </div>
+</div>
+
+<!-- Legal Terms Reader Modal -->
+<div class="legal-overlay" id="legalDocModal" role="dialog" aria-modal="true" aria-labelledby="legalDocTitle" onclick="if(event.target===this) closeTermsModal()">
+  <div class="legal-modal">
+    <div class="legal-modal-head">
+      <div>
+        <span class="legal-modal-ref" id="legalDocRef">DOKUMEN KETENTUAN RESMI</span>
+        <h3 id="legalDocTitle">Syarat &amp; Ketentuan</h3>
+      </div>
+      <button type="button" class="legal-close-x" onclick="closeTermsModal()" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="legal-modal-body" id="legalDocBody"></div>
+    <div class="legal-modal-foot">
+      <button type="button" class="btn-legal-sec" onclick="closeTermsModal()">Tutup</button>
+      <button type="button" class="btn-legal-pri" id="legalAgreeBtn" onclick="acceptCurrentDocModal()">Saya Mengerti &amp; Centang Dokumen Ini</button>
+    </div>
   </div>
 </div>
 
@@ -629,6 +709,110 @@ html, body {
   }
 
   populateInviteFacts();
+
+  const LEGAL_DOCS = {
+    1: {
+      ref: 'DOKUMEN 1 · NOMOR REFERENSI: RF-TC-QUOTA-01/2026',
+      title: 'Syarat & Ketentuan Kuota Etalase Ekspor $1,000 USD & Kebijakan Layanan AI Gratis Tanpa Deposit',
+      html: `
+        <p><strong>PERHATIAN:</strong> Dokumen ini mengatur ketentuan khusus penggunaan fasilitas Kuota Etalase Produk sebesar <strong>$1,000 USD</strong> dan skema pembiayaan <strong>Layanan AI Gratis Tanpa Deposit</strong> bagi seluruh Mitra Undangan pada platform ekspor B2B Runnerflo. Dengan mencentang kotak persetujuan pada halaman aktivasi, Mitra menyatakan tunduk pada seluruh pasal berikut:</p>
+
+        <h4>Pasal 1 — Definisi dan Ketentuan Umum</h4>
+        <p>Dalam dokumen ini, istilah-istilah berikut memiliki pengertian hukum sebagai berikut:</p>
+        <ul>
+          <li><strong>Runnerflo</strong> adalah penyedia infrastruktur ekosistem toko ekspor, katalog warehouse, dan integrasi modul AI berbasis undangan terbatas.</li>
+          <li><strong>Mitra Undangan (Partner)</strong> adalah individu, pelaku usaha, atau startup yang menerima kode/akses undangan untuk mengaktifkan toko digital ekspor beserta bundel AI pada platform Runnerflo.</li>
+          <li><strong>Kuota Etalase Gratis $1,000 USD</strong> adalah pagu nilai nominal barang maksimum yang dapat diposting atau ditampilkan ke dalam etalase toko Mitra selama masa undangan.</li>
+          <li><strong>End-User (Pelanggan Akhir)</strong> adalah pembeli atau pengguna jasa berbayar yang bertransaksi pada toko ekspor atau aplikasi SaaS berbasis AI yang dikelola Mitra.</li>
+        </ul>
+
+        <h4>Pasal 2 — Hakikat dan Batasan Kuota Posting Barang $1,000 USD</h4>
+        <p><strong>2.1.</strong> Fasilitas gratis senilai <strong>$1,000 USD (seribu dolar Amerika Serikat)</strong> yang diberikan kepada Mitra sepenuhnya merupakan <strong>batas nilai kapasitas posting katalog barang</strong> pada etalase toko digital Mitra (misalnya kemampuan memilih dan menayangkan produk warehouse hingga batas total harga dasar $1,000 USD).</p>
+        <p><strong>2.2.</strong> Kuota tersebut <strong>bukan</strong> merupakan pemberian barang fisik gratis yang dikirim kepada Mitra, <strong>bukan</strong> hadiah tunai, <strong>bukan</strong> saldo rekening yang dapat dicairkan (withdraw), dan tidak memiliki nilai tukar tunai di luar mekanisme posting etalase toko.</p>
+        <p><strong>2.3.</strong> Mitra tidak berhak menuntut penyerahan fisik produk maupun konversi dana senilai $1,000 USD secara cuma-cuma kepada pihak mana pun.</p>
+
+        <h4>Pasal 3 — Definisi Program AI Gratis Tanpa Deposit Mitra</h4>
+        <p><strong>3.1.</strong> Selama masa undangan terbatas, Mitra dibebaskan dari kewajiban menyetor deposit dana di muka (<em>zero upfront deposit</em>) untuk mendapatkan integrasi modul Kecerdasan Buatan (AI) di toko maupun platform SaaS Mitra.</p>
+        <p><strong>3.2.</strong> Pembebasan deposit di muka berlaku karena seluruh beban biaya komputasi dan pemanggilan API AI dialihkan ke skema berbasis transaksi nyata yang dibayarkan oleh <strong>End-User</strong>.</p>
+
+        <h4>Pasal 4 — Mekanisme Eksekusi &amp; Pemanggilan API AI Berdasarkan Pembayaran End-User</h4>
+        <p><strong>4.1.</strong> API AI (termasuk pemrosesan teks, visual, suara, 3D, maupun agen otomatis) <strong>hanya akan dipanggil dan dijalankan oleh sistem apabila terdapat pembayaran nyata dari End-User</strong> yang masuk dan terverifikasi pada alur layanan Mitra.</p>
+        <p><strong>4.2.</strong> Apabila belum ada atau tidak terdapat pembayaran dari End-User, maka sistem <strong>tidak akan mengeksekusi atau memanggil API AI</strong> dalam bentuk apa pun. Ketiadaan respons API AI akibat belum adanya pembayaran End-User bukan merupakan gangguan teknis maupun wanprestasi Runnerflo.</p>
+        <p><strong>4.3.</strong> Penentuan porsi biaya API AI, komisi platform mitra, serta biaya pemrosesan transaksi pada setiap pembayaran End-User mengikuti parameter perhitungan otomatis yang ditampilkan pada Dashboard Mitra.</p>
+
+        <h4>Pasal 5 — Larangan Penyalahgunaan, Simulasi Fiktif, dan Manipulasi Akses</h4>
+        <p><strong>5.1.</strong> Mitra dilarang melakukan pemanggilan berulang menggunakan skrip otomasi, simulasi transaksi fiktif tanpa penyelesaian pembayaran riil, ataupun upaya memintas verifikasi gerbang pembayaran demi memicu eksekusi API AI secara tidak sah.</p>
+        <p><strong>5.2.</strong> Pelanggaran terhadap pasal ini memberi hak mutlak bagi Runnerflo untuk menghentikan layanan AI, membekukan etalase toko, serta mencabut hak akses masa undangan secara seketika tanpa pemberitahuan sebelumnya.</p>
+
+        <h4>Pasal 6 — Pemeliharaan Sistem, Penyesuaian Model AI, dan Kapasitas</h4>
+        <p>Runnerflo berhak sewaktu-waktu melakukan pembaruan versi model AI, penggantian penyedia komputasi cadangan, atau pembatasan kecepatan akses (<em>rate limit</em>) demi menjaga keandalan sistem secara menyeluruh bagi seluruh Mitra Undangan.</p>
+
+        <h4>Pasal 7 — Pernyataan Pemahaman Mitra</h4>
+        <p>Dengan memberikan tanda centang pada Dokumen 1, Mitra mengakui telah membaca seluruh isi Pasal 1 hingga Pasal 7 secara sadar, tanpa paksaan, dan menyepakati batasan makna fasilitas $1,000 USD serta syarat aktifnya pemanggilan API AI berbasis pembayaran End-User.</p>
+      `
+    },
+    2: {
+      ref: 'DOKUMEN 2 · NOMOR REFERENSI: RF-TC-PARTNER-02/2026',
+      title: 'Perjanjian Kemitraan Terbatas Masa Undangan & Ketentuan Mengikat Ekosistem Startup Runnerflo',
+      html: `
+        <p><strong>PERJANJIAN MENGIKAT:</strong> Dokumen 2 ini merupakan kesepakatan hukum yang mengikat antara <strong>Runnerflo</strong>, pihak penerima undangan (<strong>Mitra</strong>), serta hubungannya dengan startup mitra dalam ekosistem Runnerflo selama masa undangan terbatas yang berlaku hingga <strong>31 Maret 2027</strong>.</p>
+
+        <h4>Pasal 1 — Sifat Akses Undangan Terbatas (Invitation-Only Program)</h4>
+        <p><strong>1.1.</strong> Runnerflo menyediakan akses program kemitraan ini secara sangat terbatas hanya bagi pihak yang memperoleh undangan selama kuota tersedia dan sebelum periode undangan berakhir.</p>
+        <p><strong>1.2.</strong> Keikutsertaan Mitra dalam masa undangan tidak membentuk hubungan ketenagakerjaan, persekutuan perdata, pengalihan kepemilikan hak kekayaan intelektual Runnerflo, maupun perwakilan hukum atas nama Runnerflo.</p>
+
+        <h4>Pasal 2 — Struktur Hukum Pembayaran End-User Kepada Startup Mitra</h4>
+        <p><strong>2.1.</strong> Mitra memahami dan mengakui sepenuhnya bahwa pelanggan akhir (<em>End-User</em>) melakukan transaksi pembayaran untuk memperoleh layanan dari <strong>startup atau mitra pelaksana yang bekerja sama dengan Runnerflo</strong>, dan <strong>bukan melakukan pembayaran secara langsung kepada Runnerflo</strong> sebagai penjual ritel atau penyedia jasa langsung kepada konsumen.</p>
+        <p><strong>2.2.</strong> Runnerflo berperan sebagai penyedia infrastruktur teknologi, katalog gudang ekspor, serta penyedia akses platform undangan terbatas sesuai kebijakan internal Runnerflo.</p>
+
+        <h4>Pasal 3 — Sifat Mengikat &amp; Klausul Tidak Dapat Diganggu Gugat</h4>
+        <p><strong>3.1.</strong> Seluruh ketentuan dalam Dokumen 1 dan Dokumen 2 bersifat <strong>mengikat penuh secara hukum</strong> sejak saat Mitra mencentang persetujuan dan/atau melanjutkan aktivasi akun.</p>
+        <p><strong>3.2.</strong> Startup yang bekerja sama dengan Runnerflo dalam masa undangan ini, beserta Runnerflo sebagai pemberi akses undangan, <strong>tidak dapat diganggu gugat, tidak dapat diajukan tuntutan hukum perdata maupun pidana, serta dibebaskan dari segala klaim ganti rugi finansial atau gugatan dalam bentuk apa pun</strong> terkait mekanisme akses AI gratis tanpa deposit, aturan pemanggilan API berbasis pembayaran End-User, maupun batas nilai etalase $1,000 USD.</p>
+        <p><strong>3.3.</strong> Pembebasan tuntutan pada Ayat 3.2 berlaku mutlak mengingat pelanggan akhir melakukan pembayaran atas layanan startup yang bekerja sama dengan Runnerflo, bukan membayar kepada Runnerflo secara langsung, sedangkan akses Mitra merupakan fasilitas undangan terbatas yang tunduk pada kebijakan Runnerflo.</p>
+
+        <h4>Pasal 4 — Kebijakan Penuh Runnerflo &amp; Hak Evaluasi Masa Undangan</h4>
+        <p><strong>4.1.</strong> Pemberian akses undangan, penentuan daftar template UI/UX, ketersediaan stok barang ekspor, hingga penetapan batas akhir masa undangan (saat ini ditetapkan pada 31 Maret 2027) sepenuhnya berada di bawah kebijakan resmi Runnerflo.</p>
+        <p><strong>4.2.</strong> Runnerflo berhak melakukan tinjauan (<em>Human-in-the-Loop review</em>), meminta verifikasi identitas dan rekening pencairan Mitra yang valid, menunda aktivasi jika ditemukan ketidaksesuaian data, atau mencabut slot undangan tanpa kewajiban kompensasi apa pun.</p>
+
+        <h4>Pasal 5 — Kewajiban Hukum, Konten, dan Kepatuhan Pajak Mitra</h4>
+        <p>Mitra bertanggung jawab penuh atas legalitas materi pemasaran yang ditambahkan sendiri di luar template standar, ketaatan terhadap hukum setempat di wilayah operasionalnya, serta pelaporan kewajiban pajak atas pendapatan bersih yang dicairkan ke rekening Mitra sesuai peraturan perundang-undangan yang berlaku.</p>
+
+        <h4>Pasal 6 — Masa Berlaku, Pembaruan Ketentuan, dan Akhir Undangan</h4>
+        <p><strong>6.1.</strong> Perjanjian ini berlaku seketika saat persetujuan dicentang hingga berakhirnya masa undangan atau pengakhiran akun Mitra.</p>
+        <p><strong>6.2.</strong> Setelah masa undangan berakhir pada <strong>31 Maret 2027</strong>, fitur lanjutan tertentu (seperti domain kustom mandiri dan gerbang pembayaran komersial penuh) akan tunduk pada tarif dan ketentuan komersial terbaru yang diumumkan resmi oleh Runnerflo.</p>
+
+        <h4>Pasal 7 — Penyelesaian Perselisihan &amp; Hukum Yang Berlaku</h4>
+        <p>Perjanjian ini ditafsirkan dan dilaksanakan menurut hukum yang berlaku di Republik Indonesia. Apabila timbul perbedaan penafsiran di antara para pihak, penyelesaian ditempuh terlebih dahulu secara musyawarah mufakat dengan mengacu pada catatan elektronik persetujuan dan kebijakan tertulis resmi Runnerflo.</p>
+      `
+    }
+  };
+
+  let activeLegalDocNum = 1;
+
+  function openTermsModal(docNum) {
+    activeLegalDocNum = docNum;
+    const doc = LEGAL_DOCS[docNum];
+    if (!doc) return;
+    document.getElementById('legalDocRef').textContent = doc.ref;
+    document.getElementById('legalDocTitle').textContent = doc.title;
+    const bodyEl = document.getElementById('legalDocBody');
+    bodyEl.innerHTML = doc.html;
+    bodyEl.scrollTop = 0;
+    document.getElementById('legalDocModal').classList.add('open');
+  }
+
+  function closeTermsModal() {
+    document.getElementById('legalDocModal').classList.remove('open');
+  }
+
+  function acceptCurrentDocModal() {
+    const cb = document.getElementById('tcDoc' + activeLegalDocNum);
+    if (cb) {
+      cb.checked = true;
+      syncTermsState();
+    }
+    closeTermsModal();
+  }
 
   function checkTermsAccepted() {
     const c1 = document.getElementById('tcDoc1');
@@ -690,6 +874,9 @@ html, body {
 
     document.getElementById('inviteCodeInput').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') verifyInvitation();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeTermsModal();
     });
   });
 
