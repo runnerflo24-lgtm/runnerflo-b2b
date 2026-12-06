@@ -100,7 +100,7 @@ svg { display: block; flex: none; }
 /* workspace */
 .work {
   display: grid;
-  grid-template-columns: var(--chat-width, minmax(320px, 42%)) 12px minmax(0, 1fr);
+  grid-template-columns: var(--chat-width, minmax(360px, 40%)) 12px minmax(0, 1fr);
   gap: 0;
   padding: 12px max(12px, env(safe-area-inset-right, 0px)) 12px max(12px, env(safe-area-inset-left, 0px));
   min-height: 0;
@@ -448,7 +448,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
   z-index: 9998 !important;
   background: var(--bg) !important;
   display: grid !important;
-  grid-template-columns: var(--chat-width-stage1, var(--chat-width, 380px)) 12px minmax(0, 1fr) !important;
+  grid-template-columns: var(--chat-width-stage1, var(--chat-width, minmax(360px, 40%))) 12px minmax(0, 1fr) !important;
   gap: 0 !important;
   padding: 12px !important;
   width: 100vw !important;
@@ -2160,7 +2160,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
                 newP.totalumProjectId = rp.paasId;
                 newP.claudePreviewHtml = fileData.content;
                 newP.msgs = [
-                  { role: 'agent', text: '☁️ **Restored from Cloudflare R2** (`tenants/' + rp.paasId + '/index.html`).\nProject synced from central cloud storage across all sessions.' }
+                  { role: 'agent', text: '☁️ **Restored from Cloud Runnerflo** (`tenants/' + rp.paasId + '/index.html`).\nProject synced from central cloud storage across all sessions.' }
                 ];
                 state.projects.unshift(newP);
                 if (state.open.indexOf(newP.id) < 0) state.open.push(newP.id);
@@ -2172,7 +2172,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
           if (results.some(Boolean)) {
             try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
             render();
-            toast('☁️ Synced ' + results.filter(Boolean).length + ' projects from Cloudflare R2');
+            toast('☁️ Synced ' + results.filter(Boolean).length + ' projects from Cloud Runnerflo');
           }
         });
       })
@@ -3163,7 +3163,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
     var h = '<div style="margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:var(--bg);border-radius:6px;border:1px solid var(--line);font-size:11.5px">' +
       '<span style="display:flex;align-items:center;gap:6px">' +
       '<span style="width:7px;height:7px;border-radius:50%;background:#10b981"></span>' +
-      '<span>Connected: <b>Cloudflare D1 SQLite</b> (' + dbCurrentEnv.toUpperCase() + ')</span>' +
+      '<span>Connected: <b>Database Cloud Runnerflo</b> (' + dbCurrentEnv.toUpperCase() + ')</span>' +
       '</span>' +
       '<span style="color:var(--muted)">' + tables.length + ' application tables</span>' +
       '</div>';
@@ -3827,7 +3827,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
             })
           }).then(function(r){ return r.json(); }).then(function(r2Data){
             if (r2Data && r2Data.savedToR2) {
-              m.steps.push({ label: '☁️ Synced to Cloudflare R2 (tenants/' + projSlug + '/index.html)', done: true });
+              m.steps.push({ label: '☁️ Synced to Cloud Runnerflo (tenants/' + projSlug + '/index.html)', done: true });
               renderIf(p);
             }
           }).catch(function(){});
@@ -6598,7 +6598,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
 
     // Default code for generic files
     if (f.endsWith('page.tsx')) {
-      return '// src/app/page.tsx\nimport React from "react";\n\nexport default function Page() {\n  return (\n    <main className="min-h-screen bg-slate-950 text-white p-8">\n      <h1 className="text-3xl font-bold">Welcome to ' + (p ? p.name : 'Your Platform') + '</h1>\n      <p className="mt-2 text-slate-400">Autonomous full-stack application compiled on Next.js 14 and Cloudflare D1 Edge.</p>\n    </main>\n  );\n}';
+      return '// src/app/page.tsx\nimport React from "react";\n\nexport default function Page() {\n  return (\n    <main className="min-h-screen bg-slate-950 text-white p-8">\n      <h1 className="text-3xl font-bold">Welcome to ' + (p ? p.name : 'Your Platform') + '</h1>\n      <p className="mt-2 text-slate-400">Autonomous full-stack application compiled on Next.js 14 and Cloud Runnerflo Edge.</p>\n    </main>\n  );\n}';
     }
     if (f.endsWith('d1-schema.ts') || f.endsWith('schema.ts')) {
       return '// src/lib/d1-schema.ts\nimport { sqliteTable, text, integer } from "drizzle-orm/sqlite-core";\n\nexport const users = sqliteTable("users", {\n  id: text("id").primaryKey(),\n  email: text("email").notNull(),\n  name: text("name"),\n  createdAt: integer("created_at").notNull()\n});';
@@ -7688,7 +7688,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         work.style.setProperty('--chat-width-stage1', newW + 'px');
       } else {
         work.style.setProperty('--chat-width', newW + 'px');
-        try { localStorage.setItem('rf_chat_w', newW + 'px'); } catch(err) {}
+        try { localStorage.setItem('rf_chat_w_v2', newW + 'px'); } catch(err) {}
       }
     });
 
@@ -7707,12 +7707,12 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         work.style.removeProperty('--chat-width-stage1');
       } else {
         work.style.removeProperty('--chat-width');
-        try { localStorage.removeItem('rf_chat_w'); } catch(err) {}
+        try { localStorage.removeItem('rf_chat_w_v2'); } catch(err) {}
       }
     });
 
     try {
-      var savedW = localStorage.getItem('rf_chat_w');
+      var savedW = localStorage.getItem('rf_chat_w_v2');
       if (savedW) work.style.setProperty('--chat-width', savedW);
     } catch(err) {}
   })();

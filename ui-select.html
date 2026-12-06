@@ -66,23 +66,19 @@ button{font-family:inherit;cursor:pointer}
 
 /* Roadmap & Urgency Callout */
 .roadmap-banner{
-  background:linear-gradient(135deg,#eff6ff 0%,#fffbeb 100%);
-  border:1.5px solid #93c5fd;border-radius:16px;padding:16px 20px;margin-bottom:22px;
+  background:linear-gradient(135deg,#003ea8 0%,#0053e2 60%,#1d4ed8 100%);
+  border:2px solid #93c5fd;border-radius:14px;padding:14px 20px;margin-bottom:18px;
   display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  box-shadow:0 6px 20px rgba(0,83,226,.06);
+  box-shadow:0 10px 26px rgba(0,83,226,.18);color:#fff;
 }
-.rb-left{display:flex;flex-direction:column;gap:5px;flex:1;min-width:260px}
-.rb-kicker{
-  display:inline-flex;align-items:center;gap:8px;width:fit-content;
-  background:#0053e2;color:#fff;font-family:var(--mono);font-size:10.5px;font-weight:700;
-  padding:4px 10px;border-radius:999px;letter-spacing:.04em;
-}
-.rb-title{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
-.rb-desc{font-size:13.5px;color:var(--text);line-height:1.55}
+.rb-left{display:flex;flex-direction:column;gap:4px;flex:1;min-width:240px}
+.rb-title{font-size:15.5px;font-weight:800;color:#fff;letter-spacing:-.01em}
+.rb-desc{font-size:13px;color:#dbeafe;line-height:1.45}
 .rb-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
 .rb-urgency-pill{
-  background:#fef3c7;border:1px solid #f59e0b;color:#92400e;
-  font-size:12px;font-weight:800;padding:8px 14px;border-radius:10px;white-space:nowrap;
+  background:#ffc220;border:2px solid #fde68a;color:#0f172a;
+  font-size:12.5px;font-weight:800;padding:9px 15px;border-radius:10px;white-space:nowrap;
+  box-shadow:0 4px 12px rgba(0,0,0,.18);
 }
 @media (max-width:760px){
   .rb-right{align-items:flex-start;width:100%}
@@ -232,23 +228,21 @@ button{font-family:inherit;cursor:pointer}
   </div>
 </header>
 
-<main class="wrap">
-  <div class="intro-box">
+<main class="wrap" style="padding-top:18px">
+  <div class="intro-box" style="margin-bottom:14px;padding-bottom:12px">
     <div>
-      <div class="eyebrow">Webflow-Style Storefront Showcase · Rilis Perdana</div>
-      <h1>Pilih 1 Desain UI/UX Toko Anda</h1>
-      <p>Keempat template di bawah sudah diisi contoh produk <b>Runnerflo Warehouse</b>. Begitu Anda klik salah satu kotak UI/UX, seluruh barang yang Anda pilih tadi akan <b>otomatis masuk &amp; menyesuaikan tata letak</b> dalam mode <b>Fullscreen Preview</b> sebelum lanjut memilih Asisten AI.</p>
+      <h1>Pilih UI/UX Toko Anda</h1>
+      <p style="margin-top:3px;font-size:13px">Klik salah satu template untuk preview fullscreen otomatis dengan barang pilihan Anda.</p>
     </div>
   </div>
 
-  <div class="roadmap-banner" role="region" aria-label="Informasi Update Ribuan UI/UX Toko">
+  <div class="roadmap-banner" role="region" aria-label="Update Ribuan UI/UX Toko">
     <div class="rb-left">
-      <span class="rb-kicker">ROADMAP EKSPANSI · TERUS DIUPDATE HINGGA RIBUAN UI/UX</span>
-      <div class="rb-title">Mengapa saat ini tampil 4 template UI/UX toko? Akan terus diupdate hingga berjumlah ribuan!</div>
-      <div class="rb-desc">Keempat desain di bawah ini adalah paket perdana siap pakai. Koleksi <b>UI/UX toko akan terus diupdate secara rutin hingga berjumlah ribuan template</b> untuk berbagai industri &amp; gaya brand. Setelah memilih Asisten AI nanti, Anda juga langsung mendapatkan akses ke <b>Flow Engine (48 Landing Page + 5 UI Chat AI)</b>.</div>
+      <div class="rb-title">🚀 Koleksi UI/UX Akan Terus Diupdate Hingga Ribuan Template!</div>
+      <div class="rb-desc">Nama toko pada preview otomatis mengikuti kode Tenant Anda setelah dipilih. Nikmati akses masa undangan sebelum seluruh fitur resmi berbayar.</div>
     </div>
     <div class="rb-right">
-      <div class="rb-urgency-pill">&#9203; Segera booking sekarang selama masa undangan (Gratis), sebelum semuanya berbayar!</div>
+      <div class="rb-urgency-pill">&#9889; Booking Sekarang Sebelum Semuanya Berbayar!</div>
     </div>
   </div>
 
@@ -287,9 +281,9 @@ button{font-family:inherit;cursor:pointer}
   const TEMPLATES = [
     {
       id: "gocart",
-      name: "GoCart Multi-Vendor UI",
+      name: "Runnerflo Marketplace UI",
       badge: "Marketplace Clean",
-      urlLabel: "gocart.runnerflo.store",
+      urlLabel: "toko-1.runnerflo.store",
       screenshot: "assets/ui-previews/gocart.png",
       templateUrl: "ui-templates/gocart.html",
       desc: "Tampilan marketplace segar beraksen hijau emerald dengan hero grid multi-promo, filter kategori instan, kartu SKU, dan drawer keranjang belanja.",
@@ -299,7 +293,7 @@ button{font-family:inherit;cursor:pointer}
       id: "shopco",
       name: "Runnerflo Fashion Editorial UI",
       badge: "High-Contrast Editorial",
-      urlLabel: "fashion.runnerflo.store",
+      urlLabel: "toko-2.runnerflo.store",
       screenshot: "assets/ui-previews/shopco.png",
       templateUrl: "ui-templates/shopco.html",
       desc: "Gaya editorial monokrom tegas terinspirasi butik fashion modern dengan tipografi bold, badge diskon otomatis, dan grid koleksi per gaya.",
@@ -307,9 +301,9 @@ button{font-family:inherit;cursor:pointer}
     },
     {
       id: "nextmerce",
-      name: "NextMerce Electronics Hub UI",
+      name: "Runnerflo Electronics Hub UI",
       badge: "Pro Retail Store",
-      urlLabel: "electronics.runnerflo.store",
+      urlLabel: "toko-3.runnerflo.store",
       screenshot: "assets/ui-previews/nextmerce.png",
       templateUrl: "ui-templates/nextmerce.html",
       desc: "Desain toko ritel elektronik & gadget berstruktur rapi dengan 2 kartu flash deal di hero, strip keunggulan gudang, dan banner promo besar.",
@@ -317,12 +311,12 @@ button{font-family:inherit;cursor:pointer}
     },
     {
       id: "yournextstore",
-      name: "Your Next Store Architectural UI",
+      name: "Runnerflo Minimalist Architectural UI",
       badge: "Minimalist SaaS",
-      urlLabel: "minimal.runnerflo.store",
+      urlLabel: "toko-4.runnerflo.store",
       screenshot: "assets/ui-previews/yournextstore.png",
       templateUrl: "ui-templates/yournextstore.html",
-      desc: "Etalase minimalis ala boutique SaaS modern dengan fokus tinggi pada visual produk bersih, filter pill halus, dan checkout drawer cepat.",
+      desc: "Etalase minimalis modern dengan fokus tinggi pada visual produk bersih, filter pill halus, dan checkout drawer cepat.",
       tags: ["Minimalist Clean", "Curated Goods", "Fast Bag Drawer"]
     }
   ];

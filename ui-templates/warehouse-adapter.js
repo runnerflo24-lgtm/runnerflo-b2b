@@ -173,7 +173,7 @@
   function rfLoadWarehouseProducts() {
     let items = null;
     let fromUserSelection = false;
-    let storeName = "Runnerflo Store";
+    let storeName = "Runnerflo";
 
     if (Array.isArray(window.__RF_INJECTED_ITEMS__) && window.__RF_INJECTED_ITEMS__.length > 0) {
       items = window.__RF_INJECTED_ITEMS__;
@@ -190,8 +190,9 @@
           if (parsed && parsed.storeName) storeName = String(parsed.storeName);
         }
         const tenantId = localStorage.getItem("runnerflo_tenant_id");
-        if (tenantId && tenantId.trim() && storeName === "Runnerflo Store") {
-          storeName = tenantId.trim().replace(/[-_]+/g, " ").replace(/\b\w/g, (m) => m.toUpperCase());
+        if (tenantId && tenantId.trim() && storeName === "Runnerflo") {
+          const cleanCode = tenantId.trim().replace(/^(TENANT_|RF-)/i, "").replace(/[^a-z0-9]/gi, "").toUpperCase().slice(0, 8);
+          if (cleanCode) storeName = "Tenant " + cleanCode;
         }
       } catch (err) {
         console.warn("Runnerflo storage read fallback:", err);

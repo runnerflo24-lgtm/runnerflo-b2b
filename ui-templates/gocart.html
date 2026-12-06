@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GoCart Marketplace · Runnerflo Warehouse UI</title>
+  <title>Runnerflo Marketplace · Warehouse Storefront UI</title>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="warehouse-adapter.js"></script>
   <style>
@@ -200,8 +200,8 @@
   <div class="nav-wrap">
     <nav class="nav">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-        <a href="#catalog" class="brand">
-          <span class="go">go</span><span id="storeTitle">cart</span><span class="dot">.</span>
+        <a href="#catalog" class="brand" id="gocartBrandLink">
+          <span class="go">runner</span><span id="storeTitle">flo</span><span class="dot">.</span>
         </a>
         <span class="brand-tag" id="warehouseTag">Runnerflo Warehouse</span>
       </div>
@@ -256,7 +256,7 @@
   </main>
 
   <footer>
-    © 2026 <span id="footerStoreName">GoCart · Runnerflo Partner Store</span> — Powered by Runnerflo Warehouse B2B.
+    © 2026 <span id="footerStoreName">Runnerflo · Partner Store</span> — Powered by Runnerflo Warehouse B2B.
   </footer>
 
   <div class="drawer-backdrop" id="cartModal">
@@ -299,8 +299,13 @@
           "Showing " + items.length + " verified Runnerflo Warehouse SKUs ready for instant launch";
       }
 
-      if (state.storeName && state.storeName !== "Runnerflo Store") {
-        document.getElementById("footerStoreName").textContent = state.storeName + " · GoCart UI";
+      if (state.storeName && state.storeName !== "Runnerflo") {
+        const parts = state.storeName.split(" ");
+        const brandEl = document.getElementById("gocartBrandLink");
+        if (brandEl) {
+          brandEl.innerHTML = `<span class="go">${esc(parts[0] || "Tenant")}</span><span id="storeTitle">${esc(parts.slice(1).join("") || "Store")}</span><span class="dot">.</span>`;
+        }
+        document.getElementById("footerStoreName").textContent = state.storeName + " · Runnerflo Partner Store";
       }
 
       const p1 = items[0];

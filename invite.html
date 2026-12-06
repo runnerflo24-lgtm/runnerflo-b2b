@@ -342,6 +342,64 @@ html, body {
 }
 .modal-card p { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
 
+/* ── Terms & Conditions Gate ── */
+.tc-stack {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 16px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.tc-header {
+  font-size: 12px; font-weight: 700; color: var(--ink);
+  font-family: var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.tc-req-badge {
+  font-size: 10px; font-weight: 700; color: #b45309;
+  background: #fef3c7; border: 1px solid #fde68a;
+  padding: 2px 8px; border-radius: 999px;
+}
+.tc-doc {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 13px 15px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.tc-doc.checked {
+  border-color: #10b981;
+  background: #f0fdf4;
+}
+.tc-doc.needs-check {
+  border-color: #ef4444;
+  background: #fff5f5;
+}
+.tc-doc-title {
+  font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 6px;
+}
+.tc-doc-body {
+  font-size: 12px; color: var(--ink-2); line-height: 1.6;
+  max-height: 112px; overflow-y: auto;
+  padding-right: 6px; margin-bottom: 10px;
+  border-bottom: 1px dashed var(--border); padding-bottom: 9px;
+}
+.tc-check-row {
+  display: flex; align-items: flex-start; gap: 9px;
+  font-size: 12.5px; font-weight: 600; color: var(--ink);
+  cursor: pointer; user-select: none; line-height: 1.45;
+}
+.tc-check-row input[type="checkbox"] {
+  width: 17px; height: 17px; margin-top: 2px; flex-shrink: 0;
+  accent-color: var(--rail-blue); cursor: pointer;
+}
+.skip-link.locked {
+  opacity: 0.55;
+}
+.btn-verify.locked {
+  opacity: 0.6;
+}
+
 /* ── Mobile ── */
 @media (max-width: 680px) {
   .shell { margin: 0; border-radius: 0; grid-template-columns: 60px 1fr; min-height: 100vh; }
@@ -364,23 +422,7 @@ html, body {
 
   <!-- ── Purple Side Rail ── -->
   <aside class="side-rail">
-    <a href="home.html" class="rail-logo">R</a>
-    <nav class="rail-nav">
-
-      <a href="home.html" class="rail-item" title="Home">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 12L12 3l9 9"/><path d="M9 21V12h6v9"/>
-        </svg>
-      </a>
-
-      <a href="dashboard.html" class="rail-item" title="Dashboard">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/>
-          <rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>
-        </svg>
-      </a>
-
-    </nav>
+    <span class="rail-logo" aria-label="Runnerflo">R</span>
   </aside>
 
   <!-- ── Main Content ── -->
@@ -460,12 +502,42 @@ html, body {
 
       <div class="card-body">
 
+        <div class="tc-stack" id="tcSection">
+          <div class="tc-header">
+            <span>Syarat &amp; Ketentuan Partner Undangan (2 Dokumen)</span>
+            <span class="tc-req-badge">Wajib Dicentang Keduanya</span>
+          </div>
+
+          <div class="tc-doc" id="tcBox1">
+            <div class="tc-doc-title">Dokumen 1 — Ketentuan Kuota Etalase $1,000 USD &amp; AI Gratis Tanpa Deposit</div>
+            <div class="tc-doc-body">
+              <strong>1. Fasilitas Kuota $1,000 USD:</strong> Nilai <strong>$1,000 USD</strong> yang diberikan merupakan batas nilai kapasitas untuk memposting produk/etalase di toko ekspor Anda, dan <strong>bukan</strong> berupa barang fisik maupun dana tunai senilai $1,000 USD yang dapat diambil atau dicairkan.<br>
+              <strong>2. Definisi AI Gratis Tanpa Deposit:</strong> Mitra penerima undangan tidak perlu melakukan deposit API AI di awal karena pembayaran ditanggung oleh <em>end-user</em> (pelanggan akhir). Pemanggilan API AI hanya aktif dan dapat dijalankan apabila sudah ada <strong>transaksi pembayaran dari end-user</strong>; apabila tidak ada pembayaran end-user, maka API AI tidak akan dipanggil.
+            </div>
+            <label class="tc-check-row" for="tcDoc1">
+              <input type="checkbox" id="tcDoc1" onchange="syncTermsState()">
+              <span>Saya telah membaca, memahami, dan menyetujui <strong>Dokumen 1</strong> (Kuota Posting $1,000 USD &amp; Kebijakan AI Gratis Tanpa Deposit).</span>
+            </label>
+          </div>
+
+          <div class="tc-doc" id="tcBox2">
+            <div class="tc-doc-title">Dokumen 2 — Ketentuan Mengikat Kemitraan Terbatas &amp; Kebijakan Runnerflo</div>
+            <div class="tc-doc-body">
+              Ketentuan dalam halaman aktivasi ini bersifat <strong>mengikat</strong> bagi seluruh penerima undangan. Startup dan mitra yang bekerja sama dengan Runnerflo selama masa undangan <strong>tidak dapat diganggu gugat (diklaim maupun dituntut secara hukum/finansial)</strong> terkait mekanisme akses AI maupun kuota layanan, karena pelanggan/end-user membayar layanan milik startup mitra yang bekerja sama dengan Runnerflo, dan <strong>bukan membayar kepada Runnerflo</strong> secara langsung. Runnerflo memberikan akses undangan secara terbatas sesuai kuota yang tersedia dan sepenuhnya mengikuti kebijakan resmi Runnerflo.
+            </div>
+            <label class="tc-check-row" for="tcDoc2">
+              <input type="checkbox" id="tcDoc2" onchange="syncTermsState()">
+              <span>Saya telah membaca, memahami, dan menyetujui <strong>Dokumen 2</strong> (Ketentuan Mengikat Kemitraan Terbatas &amp; Kebijakan Runnerflo).</span>
+            </label>
+          </div>
+        </div>
+
         <div>
           <label class="field-label" for="inviteCodeInput">Partner Activation Code</label>
           <div class="input-row">
             <input type="text" id="inviteCodeInput" class="code-input"
               placeholder="e.g. RF-XXXX-XXXX" autocomplete="off" spellcheck="false">
-            <button type="button" class="btn-verify" onclick="verifyInvitation()">
+            <button type="button" id="verifyBtn" class="btn-verify locked" onclick="verifyInvitation()">
               Verify &amp; Activate →
             </button>
           </div>
@@ -489,7 +561,7 @@ html, body {
           Back to product selection
         </a>
 
-        <div style="border-top:1px solid #e2e8f0;padding-top:16px;text-align:center;position:relative;z-index:10"><a href="home.html" onclick="localStorage.setItem('runnerflo_invite_status',JSON.stringify({skipped:true,skippedAt:new Date().toISOString()}))" style="font-size:13px;color:#64748b;text-decoration:underline;text-underline-offset:3px;cursor:pointer;display:inline-block;padding:4px 8px;">Skip for now — continue to dashboard →</a></div>
+        <div style="border-top:1px solid #e2e8f0;padding-top:16px;text-align:center;position:relative;z-index:10"><a href="home.html" id="skipBtn" class="skip-link locked" onclick="return handleSkipActivation(event)" style="font-size:13px;color:#64748b;text-decoration:underline;text-underline-offset:3px;cursor:pointer;display:inline-block;padding:4px 8px;">Skip for now — continue to dashboard →</a></div>
 
       </div>
     </div>
@@ -558,20 +630,77 @@ html, body {
 
   populateInviteFacts();
 
+  function checkTermsAccepted() {
+    const c1 = document.getElementById('tcDoc1');
+    const c2 = document.getElementById('tcDoc2');
+    const box1 = document.getElementById('tcBox1');
+    const box2 = document.getElementById('tcBox2');
+    const alertEl = document.getElementById('statusAlert');
+    const ok1 = !!(c1 && c1.checked);
+    const ok2 = !!(c2 && c2.checked);
+    if (box1) box1.classList.toggle('needs-check', !ok1);
+    if (box2) box2.classList.toggle('needs-check', !ok2);
+    if (ok1 && ok2) return true;
+    if (alertEl) {
+      alertEl.className = 'status-box error';
+      alertEl.textContent = 'Wajib membaca dan mencentang kedua dokumen Syarat & Ketentuan (Dokumen 1 & Dokumen 2) terlebih dahulu sebelum melanjutkan.';
+    }
+    const target = !ok1 ? box1 : box2;
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return false;
+  }
+
+  function syncTermsState() {
+    const c1 = document.getElementById('tcDoc1');
+    const c2 = document.getElementById('tcDoc2');
+    const box1 = document.getElementById('tcBox1');
+    const box2 = document.getElementById('tcBox2');
+    const vBtn = document.getElementById('verifyBtn');
+    const sBtn = document.getElementById('skipBtn');
+    const alertEl = document.getElementById('statusAlert');
+    const ok1 = !!(c1 && c1.checked);
+    const ok2 = !!(c2 && c2.checked);
+    const both = ok1 && ok2;
+    if (box1) { box1.classList.toggle('checked', ok1); if (ok1) box1.classList.remove('needs-check'); }
+    if (box2) { box2.classList.toggle('checked', ok2); if (ok2) box2.classList.remove('needs-check'); }
+    if (vBtn) vBtn.classList.toggle('locked', !both);
+    if (sBtn) sBtn.classList.toggle('locked', !both);
+    if (both && alertEl && alertEl.classList.contains('error')) {
+      alertEl.className = 'status-box';
+      alertEl.textContent = '';
+    }
+  }
+
+  function handleSkipActivation(e) {
+    if (!checkTermsAccepted()) {
+      if (e) e.preventDefault();
+      return false;
+    }
+    localStorage.setItem('runnerflo_invite_status', JSON.stringify({
+      skipped: true,
+      termsAccepted: { doc1: true, doc2: true },
+      skippedAt: new Date().toISOString()
+    }));
+    return true;
+  }
+
   window.addEventListener('DOMContentLoaded', () => {
     populateInviteFacts();
+    syncTermsState();
 
     document.getElementById('inviteCodeInput').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') verifyInvitation();
     });
-    var skipEl = document.getElementById('skipBtn');
-    if (skipEl) skipEl.addEventListener('click', skipActivation);
   });
 
   async function verifyInvitation() {
     const input = document.getElementById('inviteCodeInput');
     const code = input.value.trim();
     const alertEl = document.getElementById('statusAlert');
+
+    if (!checkTermsAccepted()) {
+      return;
+    }
 
     if (!code) {
       alertEl.className = 'status-box error';
@@ -590,6 +719,7 @@ html, body {
       tenantId,
       inviteCode: code,
       authType: 'partner_invitation',
+      termsAccepted: { doc1: true, doc2: true },
       verified: true,
       verifiedAt: new Date().toISOString()
     };

@@ -384,7 +384,7 @@
       <button type="button" id="rf-toggle-preview" title="Sembunyikan toolbar & border untuk pratinjau bersih">
         <span>👁️ Pratinjau Bersih</span>
       </button>
-      <button type="button" class="rf-btn-cloud" id="rf-btn-publish" title="Simpan ke Cloudflare R2 & D1 untuk live website multitenant">
+      <button type="button" class="rf-btn-cloud" id="rf-btn-publish" title="Simpan ke Cloud Runnerflo untuk publikasi live">
         <span>🚀 Simpan & Deploy Cloud</span>
       </button>
       <button type="button" class="rf-btn-save" id="rf-download-html" title="Unduh file HTML lengkap dengan semua editan Anda">
@@ -398,7 +398,7 @@
     modal.innerHTML = `
       <div class="rf-modal-card">
         <h3>🚀 Simpan & Publikasikan ke Cloud</h3>
-        <p>Halaman akan disimpan ke <strong>Cloudflare R2</strong> (Unlimited HTML) dan dicatat di <strong>Cloudflare D1</strong> untuk sistem multitenansi.</p>
+        <p>Halaman akan disimpan aman di <strong>Cloud Runnerflo</strong> dan langsung aktif untuk toko Anda.</p>
         <div class="rf-modal-field">
           <label>Nama / Judul Halaman</label>
           <input type="text" id="rf-modal-title" placeholder="Contoh: TOEFL iBT Exam Simulator" />
@@ -805,10 +805,10 @@
       localStorage.setItem('rf_tenant_id', tenantId);
 
       modalSubmit.disabled = true;
-      modalSubmit.textContent = 'Menyimpan ke Cloud R2 & D1...';
+      modalSubmit.textContent = 'Menyimpan ke Cloud...';
       modalStatus.style.display = 'block';
       modalStatus.style.color = '#38bdf8';
-      modalStatus.textContent = 'Mengunggah HTML ke Cloudflare R2...';
+      modalStatus.textContent = 'Mengunggah halaman ke Cloud...';
 
       var cleanHtml = getCleanHtmlString();
 

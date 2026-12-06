@@ -3354,8 +3354,8 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el))}catch(e){document.d
   align-items: flex-start;
   gap: 10px;
 }
-@media (max-width: 1430px) {
-  #rf-enterprise-dashboard .edb-header { margin-left: 78px; }
+@media (max-width: 1430px) and (min-width: 769px) {
+  #rf-enterprise-dashboard .edb-wrap { padding-left: 98px; }
 }
 body.fs-view-active #rfFloatingPreviewRoot {
   display: none !important;
@@ -3551,17 +3551,17 @@ body.fs-view-active #rfFloatingPreviewRoot {
   box-shadow: 0 0 8px #4ade80;
 }
 @media (max-width: 768px) {
-  #rf-enterprise-dashboard .edb-header { margin-left: 66px; }
-  #rfFloatingPreviewRoot { top: 64px; left: 10px; }
+  #rf-enterprise-dashboard .edb-wrap { padding-top: 76px; }
+  #rfFloatingPreviewRoot { top: 64px; left: 12px; }
   .rf-fab-btn { width: 58px; height: 58px; border-radius: 14px; font-size: 10px; gap: 3px; }
-  .rf-fab-btn svg { width: 23px; height: 23px; }
+  .rf-fab-btn svg { width: 22px; height: 22px; }
 }
 </style>
 
 <div id="rfFloatingPreviewRoot">
   <button type="button" class="rf-fab-btn" id="rfFloatingPreviewFab" aria-label="Preview" aria-expanded="false" aria-controls="rfFloatingPreviewPanel">
     <span class="rf-fab-dot" aria-hidden="true"></span>
-    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18"/><path d="M9 21V9"/><path d="M13.5 13l4 2.5-4 2.5V13Z" fill="currentColor" stroke="none"/></svg>
     <span>Preview</span>
   </button>
   <div class="rf-fab-panel" id="rfFloatingPreviewPanel" role="dialog" aria-label="Preview Pilihan SaaS + Chat AI dan UI Toko">
@@ -3642,7 +3642,7 @@ body.fs-view-active #rfFloatingPreviewRoot {
 
     // 2. Storefront UI
     var uiUrl = hasUi ? st.ui.templateUrl : 'ui-templates/gocart.html';
-    var uiName = hasUi ? st.ui.name : 'GoCart Multi-Vendor UI (Default)';
+    var uiName = hasUi ? st.ui.name : 'Runnerflo Marketplace UI (Default)';
     var uiThumb = hasUi ? (st.ui.screenshot || 'assets/ui-previews/gocart.png') : 'assets/ui-previews/gocart.png';
     var itemCnt = (st.store && st.store.items) ? st.store.items.length : 0;
 

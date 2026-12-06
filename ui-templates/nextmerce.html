@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NextMerce Electronics · Runnerflo Warehouse UI</title>
+  <title>Runnerflo Electronics Hub · Warehouse UI</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="warehouse-adapter.js"></script>
   <style>
@@ -151,8 +151,8 @@
   <header class="hdr-top">
     <div class="hdr-inner">
       <a href="#catalog" class="logo">
-        <span class="logo-mark">N</span>
-        <span id="brandName">NextMerce</span>
+        <span class="logo-mark">R</span>
+        <span id="brandName">Runnerflo</span>
       </a>
       <div class="search-group">
         <input type="text" id="searchBox" placeholder="I am shopping for..." />
@@ -196,7 +196,7 @@
   </section>
 
   <footer>
-    © 2026 <strong id="footName">NextMerce Store</strong> · Runnerflo Warehouse E-Commerce Partner Template.
+    © 2026 <strong id="footName">Runnerflo Store</strong> · Runnerflo Warehouse E-Commerce Partner Template.
   </footer>
 
   <div class="drawer-bg" id="cartModal">
@@ -232,7 +232,7 @@
         chip.classList.remove("on");
       }
 
-      if (state.storeName && state.storeName !== "Runnerflo Store") {
+      if (state.storeName && state.storeName !== "Runnerflo") {
         document.getElementById("brandName").textContent = state.storeName;
         document.getElementById("footName").textContent = state.storeName;
       }

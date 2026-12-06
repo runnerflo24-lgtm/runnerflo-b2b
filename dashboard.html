@@ -177,6 +177,58 @@ html, body {
 }
 .col-left, .col-right { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 
+/* BOOKING CONFIRMATION FRONT BANNER (31 MARET 2027) */
+.booking-confirm-banner {
+  background: linear-gradient(135deg, #0C1633 0%, #172554 100%);
+  color: #fff;
+  border-radius: 22px;
+  padding: 20px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border: 1px solid #1e3a8a;
+  box-shadow: 0 14px 32px rgba(12, 22, 51, 0.16);
+}
+.bcb-left { flex: 1 1 380px; min-width: 0; }
+.bcb-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #065F46; color: #fff; border: 1px solid rgba(255,255,255,0.28);
+  font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+  padding: 4px 11px; border-radius: 999px; letter-spacing: 0.04em; margin-bottom: 8px;
+}
+.bcb-left h2 {
+  font-size: 18px; font-weight: 800; color: #fff; margin: 0 0 6px; letter-spacing: -0.015em;
+}
+.bcb-left p {
+  font-size: 12.8px; line-height: 1.55; color: #DBEAFE; margin: 0;
+}
+.bcb-left strong { color: #FDE047; }
+.bcb-right {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 10px; flex-shrink: 0;
+}
+.bcb-cd {
+  display: flex; gap: 8px;
+}
+.bcb-cd-box {
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 12px; padding: 7px 10px; min-width: 52px; text-align: center;
+}
+.bcb-cd-box b { display: block; font-family: var(--mono); font-size: 16px; color: #fff; line-height: 1.1; }
+.bcb-cd-box span { font-family: var(--mono); font-size: 9px; color: #BFDBFE; letter-spacing: 0.05em; }
+.bcb-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #FFD33D; color: #0C1633;
+  font-size: 12.5px; font-weight: 800; text-decoration: none;
+  padding: 9px 16px; border-radius: 999px;
+  transition: transform 0.15s;
+}
+.bcb-btn:hover { transform: translateY(-1px); }
+@media (max-width: 760px) {
+  .bcb-right { align-items: flex-start; width: 100%; }
+}
+
 /* WARM PEACH WELCOME BANNER */
 .welcome-card {
   background: linear-gradient(125deg, #FDE7C6 0%, #FCE0B8 60%, #FAD6A5 100%);
@@ -558,12 +610,30 @@ table.ledger td {
 
     <!-- TAB 1: OVERVIEW -->
     <section class="tab-panel active" id="tab-overview">
+      <!-- KONFIRMASI BOOKING MASA UNDANGAN (S/D 31 MARET 2027) -->
+      <div class="booking-confirm-banner" id="bookingConfirmFront">
+        <div class="bcb-left">
+          <span class="bcb-pill">✓ BOOKING TERKONFIRMASI · HINGGA 31 MARET 2027</span>
+          <h2>Slot Booking Anda Sudah Terkonfirmasi — Gratis Biaya Komersial Rp 18 Juta</h2>
+          <p>Halaman ini mengonfirmasi bahwa Anda sudah melakukan booking di masa undangan (berakhir pada <strong>31 Maret 2027</strong>), sehingga biaya aktivasi komersial normal senilai <strong>Rp 18.000.000 (18 juta rupiah)</strong> tidak perlu Anda bayar.</p>
+        </div>
+        <div class="bcb-right">
+          <div class="bcb-cd" aria-label="Hitung mundur hingga 31 Maret 2027">
+            <div class="bcb-cd-box"><b id="bcbD">00</b><span>HARI</span></div>
+            <div class="bcb-cd-box"><b id="bcbH">00</b><span>JAM</span></div>
+            <div class="bcb-cd-box"><b id="bcbM">00</b><span>MNT</span></div>
+            <div class="bcb-cd-box"><b id="bcbS">00</b><span>DTK</span></div>
+          </div>
+          <a href="index%20platform.html" class="bcb-btn">Lihat Konfirmasi Domain &amp; 26 Platform →</a>
+        </div>
+      </div>
+
       <div class="content-grid">
         <div class="col-left">
           <section class="welcome-card" aria-label="Partner Overview">
             <div>
               <h1 id="dashGreet">Hello, Partner!</h1>
-              <p id="dashSubtitle">Track your live export storefront orders, Runnerflo 7-day build progress, and 100% transparent partner payouts synced from Cloudflare Storage.</p>
+              <p id="dashSubtitle">Track your live export storefront orders, Runnerflo 7-day build progress, and 100% transparent partner payouts synced from Cloud Runnerflo.</p>
               <div class="welcome-metrics">
                 <div class="wm-item"><b id="wmNetPayout">$0.00</b><span>100% Net Partner Share</span></div>
                 <div class="wm-item"><b id="wmBundleBadge">0 Products</b><span id="wmAiBadge">No AI Selected</span></div>
@@ -1410,6 +1480,23 @@ table.ledger td {
   }
   const initialHash = (location.hash || '').replace(/^#/, '');
   if (initialHash) switchTab(initialHash);
+
+  // Boot countdown to 31 Maret 2027 for booking confirmation banner
+  (function initBookingBannerCountdown() {
+    const endTs = new Date('2027-03-31T23:59:59+07:00').getTime();
+    function tickBcb() {
+      const dEl = document.getElementById('bcbD');
+      if (!dEl) return;
+      const diff = Math.max(0, endTs - Date.now());
+      const p2 = n => String(n).padStart(2, '0');
+      dEl.textContent = p2(Math.floor(diff / 86400000));
+      document.getElementById('bcbH').textContent = p2(Math.floor(diff / 3600000) % 24);
+      document.getElementById('bcbM').textContent = p2(Math.floor(diff / 60000) % 60);
+      document.getElementById('bcbS').textContent = p2(Math.floor(diff / 1000) % 60);
+    }
+    tickBcb();
+    setInterval(tickBcb, 1000);
+  })();
 
   // Boot: fetch real R2/D1 list; auto-select existing partner if user already saved one or allow picking from real list
   loadPartnerList().then(() => loadPartnerSummary());
