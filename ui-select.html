@@ -142,6 +142,11 @@ button{font-family:inherit;cursor:pointer}
 .wf-sub{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.45}
 .wf-tags{display:flex;flex-wrap:wrap;gap:6px}
 .wf-tag{font-size:11px;font-weight:600;padding:3px 9px;border-radius:6px;background:#f1f5f9;color:var(--text);border:1px solid #e2e8f0}
+.wf-1k-banner{
+  background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;
+  border-radius:10px;padding:8px 11px;font-size:11.5px;line-height:1.45;font-weight:500;
+}
+.wf-1k-banner strong{color:#003ea8;font-weight:800;}
 .wf-foot{margin-top:auto;padding-top:12px;border-top:1px solid #f1f5f9;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .wf-cta{
   flex:1;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:11px 16px;
@@ -365,7 +370,7 @@ button{font-family:inherit;cursor:pointer}
           <div class="wf-chrome">
             <div class="wf-dots"><span></span><span></span><span></span></div>
             <div class="wf-url">${esc(tpl.urlLabel)}</div>
-            <span class="wf-badge">${esc(tpl.badge)}</span>
+            <span class="wf-badge">1.000+ Template · ${esc(tpl.badge)}</span>
           </div>
           <div class="wf-shot-wrap">
             <img src="${esc(tpl.screenshot)}" alt="${esc(tpl.name)} Screenshot" />
@@ -383,6 +388,7 @@ button{font-family:inherit;cursor:pointer}
             <div class="wf-tags">
               ${tpl.tags.map((t) => `<span class="wf-tag">${esc(t)}</span>`).join("")}
             </div>
+            <div class="wf-1k-banner">🔥 <strong>Template 1.000+ segera diupdate</strong> — silahkan booking terlebih dahulu sebelum masa undangan berakhir.</div>
             <div class="wf-foot">
               <button type="button" class="wf-cta">
                 ${isPicked ? "✓ Terpilih — Preview Fullscreen &amp; Lanjut AI →" : "Preview Fullscreen &amp; Pilih UI →"}

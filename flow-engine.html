@@ -162,6 +162,12 @@ button{font-family:inherit;cursor:pointer}
 .tmpl-card-badge.live{font-size:11.5px;font-weight:700;color:#059669}
 .tmpl-card-note{font-size:11.5px;color:var(--muted)}
 .tmpl-card-purchases{font-size:11.5px;color:var(--blue-dark);font-weight:600;margin-top:3px}
+.tmpl-1k-notice{
+  margin-top:8px;padding:7px 10px;border-radius:9px;
+  background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;
+  font-size:11px;line-height:1.4;font-weight:500;
+}
+.tmpl-1k-notice strong{color:#003ea8;font-weight:800;}
 
 /* Floating Search CTA */
 .tmpl-floating-cta{
@@ -267,10 +273,10 @@ button{font-family:inherit;cursor:pointer}
     <span class="sep">/</span>
     <a href="ai-select.html">Asisten AI</a>
     <span class="sep">/</span>
-    <span class="current">Flow Engine (5 &times; 48)</span>
+    <span class="current">Flow Engine (1.000+ Template)</span>
   </div>
 
-  <h1 class="tmpl-page-title" id="pageTitle">Step 1: Pilih Landing Page Template (48)</h1>
+  <h1 class="tmpl-page-title" id="pageTitle">Step 1: Pilih Landing Page (1.000+ Template)</h1>
   <p class="tmpl-page-desc" id="pageDesc">Preview landing page di tab baru atau klik kartu untuk melihat detail, lalu klik <b>&ldquo;Pilih (OK)&rdquo;</b> untuk memasangkannya dengan 1 dari 5 SaaS AI Chat UI sebelum masuk ke halaman aktivasi.</p>
 
   <div class="flow-stage-bar">
@@ -426,7 +432,7 @@ button{font-family:inherit;cursor:pointer}
     { id: 'lumi', name: 'Lumi — Gradient Orb & Prompt Library UI', word: 'Lumi UI', role: 'Soft Canvas Chat', description: 'Desain modern dengan orb 3D lembut, pustaka prompt, lampiran file, mode Deep Research, dan tema Dark/Light.', seller: 'Runnerflo AI UI', badge: 'SaaS Chat UI 05', note: 'Featured UI', g1: '#8a6fe6', g2: '#16141c', url: '/ai-agents/lumi.html', previewImage: '/agent-previews/lumi.png' }
   ];
 
-  const FLOW_PILLS = ['All Templates (48)', 'Core SaaS (6)', 'EdTech & Studio (42)', 'Dark & Moody', 'Light & Editorial'];
+  const FLOW_PILLS = ['Semua (1.000+ Template)', 'Core SaaS', 'EdTech & Studio', 'Dark & Moody', 'Light & Editorial'];
   const STYLE_OPTIONS = ['Minimal', 'Bold Typography', 'Editorial', 'Dark & Moody', 'Colorful'];
   const SORT_OPTIONS = [{ id: 'popular', label: 'Popular' }, { id: 'newest', label: 'Newest' }];
 
@@ -435,7 +441,7 @@ button{font-family:inherit;cursor:pointer}
   let selectedTemplateId = LANDING_TEMPLATES.some(t => t.id === params.get('template')) ? params.get('template') : LANDING_TEMPLATES[0].id;
   let selectedAgentId = SAAS_AI_AGENTS.some(a => a.id === params.get('agent')) ? params.get('agent') : SAAS_AI_AGENTS[0].id;
 
-  let currentCategory = 'All Templates (48)';
+  let currentCategory = 'Semua (1.000+ Template)';
   let selectedStyles = [];
   let sortOrder = 'popular';
   let searchQuery = '';
@@ -519,9 +525,9 @@ button{font-family:inherit;cursor:pointer}
         t.name.toLowerCase().includes(q) || t.word.toLowerCase().includes(q) || t.sub.toLowerCase().includes(q)
       );
     }
-    if (currentCategory === 'Core SaaS (6)') {
+    if (currentCategory === 'Core SaaS') {
       list = list.filter(t => !t.id.startsWith('edtech-'));
-    } else if (currentCategory === 'EdTech & Studio (42)') {
+    } else if (currentCategory === 'EdTech & Studio') {
       list = list.filter(t => t.id.startsWith('edtech-'));
     } else if (currentCategory === 'Dark & Moody') {
       list = list.filter(t => t.tag === 'style:Dark & Moody');
@@ -541,7 +547,7 @@ button{font-family:inherit;cursor:pointer}
     const brand = getBrandFor(tpl);
     let html = `
       <button type="button" class="tmpl-pill ${step === 1 ? 'active' : ''}" onclick="window.feSetStep(1)">1. Landing Page (${esc(brand)})</button>
-      <button type="button" class="tmpl-pill ${step === 2 ? 'active' : ''}" onclick="window.feSetStep(2)">2. Pilih 5 UI Chat AI</button>
+      <button type="button" class="tmpl-pill ${step === 2 ? 'active' : ''}" onclick="window.feSetStep(2)">2. Pilih UI Chat AI (1.000+)</button>
     `;
     if (step === 1) {
       FLOW_PILLS.forEach(function (pill) {
@@ -577,7 +583,7 @@ button{font-family:inherit;cursor:pointer}
           </div>
         </div>
         <div style="display:flex;align-items:center;gap:12px">
-          <span class="tmpl-result-count">${list.length} landing templates</span>
+          <span class="tmpl-result-count">1.000+ landing templates (${list.length} siap pakai)</span>
           <div class="tmpl-dd tmpl-sort-dd" id="ddSort">
             <button type="button" class="tmpl-dd-btn" onclick="window.feToggleDD('ddSort', event)">
               <span>${SORT_OPTIONS.find(x => x.id === sortOrder).label}</span>
@@ -598,7 +604,7 @@ button{font-family:inherit;cursor:pointer}
           <a href="${esc(tpl.previewUrl)}" target="_blank" rel="noreferrer" class="tmpl-dd-btn">&#128065; Preview Landing Asli &#8599;</a>
         </div>
         <div>
-          <span class="tmpl-result-count">5 UI Chat AI &middot; Konteks otomatis ke ${esc(brand)}</span>
+          <span class="tmpl-result-count">1.000+ UI Chat AI &middot; Konteks otomatis ke ${esc(brand)}</span>
         </div>
       `;
     }
@@ -625,13 +631,14 @@ button{font-family:inherit;cursor:pointer}
             </div>
             <div class="tmpl-card-meta">
               <span class="tmpl-card-name">${esc(item.name)}</span>
-              <span class="tmpl-card-price">${picked ? 'Dipilih' : '48 UI'}</span>
+              <span class="tmpl-card-price">${picked ? 'Dipilih' : '1.000+'}</span>
             </div>
             <div class="tmpl-card-seller">${esc(item.seller)}</div>
             <div class="tmpl-card-tag-row">
               <span class="tmpl-card-badge live">${esc(item.badge)}</span>
               <span class="tmpl-card-note">${esc(item.note)}</span>
             </div>
+            <div class="tmpl-1k-notice">🚀 <strong>Template 1.000+ segera diupdate</strong> — silahkan booking terlebih dahulu sebelum masa undangan berakhir.</div>
           </div>
         `;
       }).join('');
@@ -650,7 +657,7 @@ button{font-family:inherit;cursor:pointer}
             </div>
             <div class="tmpl-card-meta">
               <span class="tmpl-card-name">${esc(ag.name)}</span>
-              <span class="tmpl-card-price">${picked ? 'Aktif' : 'Free OSS'}</span>
+              <span class="tmpl-card-price">${picked ? 'Aktif' : '1.000+ UI'}</span>
             </div>
             <div class="tmpl-card-seller">${esc(ag.seller)}</div>
             <div class="tmpl-card-tag-row">
@@ -658,6 +665,7 @@ button{font-family:inherit;cursor:pointer}
               <span class="tmpl-card-note">${esc(ag.note)}</span>
             </div>
             <div class="tmpl-card-purchases">Auto-context: ${esc(brand)}</div>
+            <div class="tmpl-1k-notice">🚀 <strong>Template 1.000+ segera diupdate</strong> — silahkan booking terlebih dahulu sebelum masa undangan berakhir.</div>
           </div>
         `;
       }).join('');
@@ -670,8 +678,8 @@ button{font-family:inherit;cursor:pointer}
     const brand = getBrandFor(tpl);
 
     document.getElementById('pageTitle').textContent = step === 1
-      ? 'Step 1: Pilih Landing Page Template (48)'
-      : 'Step 2: Pilih UI Chat AI untuk "' + brand + '"';
+      ? 'Step 1: Pilih Landing Page (1.000+ Template)'
+      : 'Step 2: Pilih UI Chat AI untuk "' + brand + '" (1.000+ Template)';
 
     document.getElementById('pageDesc').innerHTML = step === 1
       ? 'Preview landing page di tab baru atau klik kartu, lalu pilih <b>&ldquo;Pilih (OK)&rdquo;</b> untuk lanjut memilih UI Chat AI.'

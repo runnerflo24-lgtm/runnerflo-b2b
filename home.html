@@ -3124,9 +3124,10 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el))}catch(e){document.d
       } catch(e){}
     }
 
-    window.rfVerify = function() {
+    window.rfVerify = async function() {
       const codeInput = document.getElementById('gCode');
       const statusEl = document.getElementById('gStatus');
+      const verifyBtn = document.querySelector('.rf-gate-btn-verify');
       const val = (codeInput ? codeInput.value : '').trim();
 
       if (!val) {
@@ -3138,20 +3139,70 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el))}catch(e){document.d
         return;
       }
 
+      if (verifyBtn) {
+        verifyBtn.disabled = true;
+        verifyBtn.textContent = 'VERIFYING…';
+      }
+      if (statusEl) {
+        statusEl.className = 'rf-gate-status';
+        statusEl.textContent = 'Memeriksa kode undangan di Cloudflare (1 kode = 1 akun)...';
+      }
+
+      let redeemData = null;
+      try {
+        const res = await fetch('/api/invite?action=redeem', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            tenantId: tenantId,
+            inviteCode: val,
+            source: 'home_gate_modal'
+          })
+        });
+        redeemData = await res.json().catch(() => null);
+        if (!res.ok || !redeemData || !redeemData.ok) {
+          if (statusEl) {
+            statusEl.className = 'rf-gate-status error';
+            statusEl.textContent = (redeemData && redeemData.error)
+              ? redeemData.error
+              : 'Kode undangan tidak valid atau sudah digunakan oleh akun lain.';
+          }
+          if (verifyBtn) {
+            verifyBtn.disabled = false;
+            verifyBtn.innerHTML = 'VERIFY &amp; ACTIVATE &rarr;';
+          }
+          if (codeInput) codeInput.focus();
+          return;
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.className = 'rf-gate-status error';
+          statusEl.textContent = 'Gagal terhubung ke Cloudflare untuk verifikasi kode. Coba lagi.';
+        }
+        if (verifyBtn) {
+          verifyBtn.disabled = false;
+          verifyBtn.innerHTML = 'VERIFY &amp; ACTIVATE &rarr;';
+        }
+        return;
+      }
+
       const payload = {
         verified: true,
         inviteCode: val,
+        inviteCodeMasked: redeemData.codeMasked || '',
+        activationProof: redeemData.activationProof || '',
         authType: 'partner_invitation',
         feeWaiver: 'partner program',
-        verifiedAt: new Date().toISOString(),
-        tenantId: tenantId
+        singleUseLocked: true,
+        verifiedAt: redeemData.verifiedAt || new Date().toISOString(),
+        tenantId: redeemData.tenantId || tenantId
       };
       localStorage.setItem('runnerflo_invite_status', JSON.stringify(payload));
       saveStatusToR2(payload);
 
       if (statusEl) {
         statusEl.className = 'rf-gate-status success';
-        statusEl.textContent = 'Activation successful! Opening your partner dashboard...';
+        statusEl.textContent = 'Activation successful! Kode terkunci untuk akun Anda. Opening dashboard...';
       }
 
       setTimeout(function() {

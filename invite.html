@@ -900,34 +900,57 @@ html, body {
     const sub = document.getElementById('modalSub');
     modal.style.display = 'flex';
     title.textContent = 'Verifying Activation Code';
-    sub.textContent = `Checking partner slot for "${code}"…`;
+    sub.textContent = `Memeriksa keaslian & ketersediaan 1-akun untuk kode "${code}" di Cloudflare…`;
 
-    const payload = {
-      tenantId,
-      inviteCode: code,
-      authType: 'partner_invitation',
-      termsAccepted: { doc1: true, doc2: true },
-      verified: true,
-      verifiedAt: new Date().toISOString()
-    };
-
-    localStorage.setItem('runnerflo_invite_status', JSON.stringify(payload));
-
+    let redeemData = null;
     try {
-      await fetch(`/api/storage?action=save&paasId=${tenantId}&path=license.json`, {
+      const res = await fetch('/api/invite?action=redeem', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           tenantId,
-          path: 'license.json',
-          content: JSON.stringify(payload, null, 2),
-          projectName: 'Global Export Store'
+          inviteCode: code,
+          requireTerms: true,
+          termsAccepted: { doc1: true, doc2: true },
+          source: 'invite_page'
         })
       });
-    } catch (err) {}
+      redeemData = await res.json().catch(() => null);
+      if (!res.ok || !redeemData || !redeemData.ok) {
+        modal.style.display = 'none';
+        alertEl.className = 'status-box error';
+        alertEl.textContent = (redeemData && redeemData.error)
+          ? redeemData.error
+          : 'Kode undangan tidak valid atau sudah terpakai oleh akun lain.';
+        input.focus();
+        return;
+      }
+    } catch (err) {
+      modal.style.display = 'none';
+      alertEl.className = 'status-box error';
+      alertEl.textContent = 'Gagal menghubungi server verifikasi Cloudflare. Silakan coba beberapa saat lagi.';
+      return;
+    }
+
+    const payload = {
+      tenantId: redeemData.tenantId || tenantId,
+      inviteCode: code,
+      inviteCodeMasked: redeemData.codeMasked || '',
+      activationProof: redeemData.activationProof || '',
+      authType: 'partner_invitation',
+      termsAccepted: { doc1: true, doc2: true },
+      verified: true,
+      singleUseLocked: true,
+      verifiedAt: redeemData.verifiedAt || new Date().toISOString()
+    };
+
+    localStorage.setItem('runnerflo_invite_status', JSON.stringify(payload));
+    if (redeemData.tenantId) {
+      localStorage.setItem('runnerflo_tenant_id', redeemData.tenantId);
+    }
 
     title.textContent = 'Store Activated!';
-    sub.textContent = 'Opening your partner dashboard…';
+    sub.textContent = 'Kode terkunci untuk akun Anda. Membuka partner dashboard…';
 
     setTimeout(() => { window.location.href = 'home.html'; }, 700);
   }
