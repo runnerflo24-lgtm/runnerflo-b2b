@@ -169,6 +169,35 @@ button{font-family:inherit;cursor:pointer}
 }
 .tmpl-1k-notice strong{color:#003ea8;font-weight:800;}
 
+/* Coming-Soon Card Wireframe inside .tmpl-card-thumb (exact same card size) */
+.tmpl-soon-art{
+  position:absolute;inset:0;padding:14px;display:flex;flex-direction:column;gap:9px;
+}
+.tmpl-soon-top{height:14px;border-radius:5px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:space-between;padding:0 8px;}
+.tmpl-soon-top i{display:inline-block;width:30px;height:5px;border-radius:99px;background:rgba(255,255,255,.5);}
+.tmpl-soon-hero{flex:1.1;border-radius:10px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);padding:12px;display:flex;flex-direction:column;justify-content:center;gap:6px;}
+.tmpl-soon-line{height:8px;border-radius:99px;background:rgba(255,255,255,.48);width:74%;}
+.tmpl-soon-line.sm{height:6px;width:48%;opacity:.75;}
+.tmpl-soon-grid2{flex:.8;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.tmpl-soon-blk{border-radius:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);}
+.tmpl-soon-chat{flex:1;display:grid;grid-template-columns:30% 1fr;gap:8px;}
+.tmpl-soon-sb{border-radius:8px;background:rgba(255,255,255,.15);padding:8px;display:flex;flex-direction:column;gap:5px;}
+.tmpl-soon-sb i{display:block;height:5px;border-radius:99px;background:rgba(255,255,255,.42);}
+.tmpl-soon-main{border-radius:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;}
+.tmpl-soon-bub{height:18px;border-radius:7px;background:rgba(255,255,255,.32);width:78%;}
+.tmpl-soon-bub.r{align-self:flex-end;width:62%;background:rgba(255,255,255,.5);}
+.tmpl-soon-inp{height:20px;border-radius:7px;background:rgba(255,255,255,.26);border:1px solid rgba(255,255,255,.35);}
+.tmpl-soon-badge{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
+  background:rgba(15,23,42,.86);color:#fff;border:1px solid rgba(255,255,255,.3);
+  padding:7px 14px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.03em;
+  white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.28);
+}
+.tmpl-loadmore-wrap{
+  margin:28px 0 12px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;
+}
+.tmpl-loadmore-meta{font-size:12.5px;color:var(--muted);font-weight:600;}
+
 /* Floating Search CTA */
 .tmpl-floating-cta{
   position:fixed;right:24px;bottom:84px;z-index:55;box-shadow:0 12px 30px rgba(0,83,226,.35);padding:11px 18px;font-size:13px;
@@ -295,6 +324,7 @@ button{font-family:inherit;cursor:pointer}
   <div class="tmpl-filter-row" id="filterRow"></div>
 
   <div class="tmpl-grid" id="tmplGrid"></div>
+  <div class="tmpl-loadmore-wrap" id="flowLoadMore"></div>
 </main>
 
 <button type="button" class="tmpl-btn tmpl-btn-primary tmpl-floating-cta" id="btnOpenSearch">
@@ -422,15 +452,76 @@ button{font-family:inherit;cursor:pointer}
     };
   });
 
-  const LANDING_TEMPLATES = CORE_TEMPLATES.concat(EDTECH_TEMPLATES);
+  const LANDING_BASE = CORE_TEMPLATES.concat(EDTECH_TEMPLATES);
 
-  const SAAS_AI_AGENTS = [
+  const COMING_LANDING_NICHES = [
+    ['HealthTech AI SaaS', 'Health AI', '#1d4ed8', '#0f172a', 'Editorial'],
+    ['FinTech Risk Copilot', 'FinTech AI', '#0f766e', '#042f2e', 'Dark & Moody'],
+    ['E-Commerce Merchandising', 'Shop AI', '#4338ca', '#1e1b4b', 'Bold Typography'],
+    ['Supply Chain & Export', 'Logistics AI', '#b45309', '#451a03', 'Minimal'],
+    ['Voice & Video Dubbing', 'Media AI', '#be123c', '#4c0519', 'Colorful'],
+    ['Legal & Contract Copilot', 'Legal AI', '#334155', '#0f172a', 'Editorial'],
+    ['Real Estate Tour AI', 'PropTech AI', '#0369a1', '#082f49', 'Minimal'],
+    ['EdTech Quiz & Tutor', 'Edu AI', '#6d28d9', '#2e1065', 'Colorful']
+  ];
+  const COMING_LANDING = [];
+  for (let i = LANDING_BASE.length + 1; i <= 1000; i++) {
+    const n = COMING_LANDING_NICHES[(i - 1) % COMING_LANDING_NICHES.length];
+    const code = String(i).padStart(4, '0');
+    COMING_LANDING.push({
+      id: 'soon-lp-' + code,
+      name: n[0] + ' Template #' + code,
+      word: n[1] + ' #' + code,
+      sub: 'Landing page SaaS AI khusus segmen ' + n[0] + ' — segera hadir dalam update 1.000+ template.',
+      seller: 'Runnerflo Labs',
+      badge: 'Segera Hadir · #' + code,
+      note: 'Antrean 1.000+',
+      g1: n[2],
+      g2: n[3],
+      tag: 'style:' + n[4],
+      isLive: false,
+      comingSoon: true
+    });
+  }
+  const LANDING_TEMPLATES = LANDING_BASE.concat(COMING_LANDING);
+
+  const SAAS_AI_BASE = [
     { id: 'lumo', name: 'Lumo — Minimal Clean Workspace UI', word: 'Lumo UI', role: 'Minimal Workspace Chat', description: 'Layout chat minimalist terang/gelap dengan sidebar proyek, histori percakapan, model switcher, dan quick chips.', seller: 'Runnerflo AI UI', badge: 'SaaS Chat UI 01', note: 'Most Popular', g1: '#3f5fd6', g2: '#1e293b', url: '/ai-agents/lumo.html', previewImage: '/agent-previews/lumo.png' },
     { id: 'nara', name: 'Nara — 3-Column Project & Rubric Chat UI', word: 'Nara UI', role: '3-Column Project Chat', description: 'Antarmuka 3 kolom dengan navigasi kiri, panggung utama + quick cards, dan panel proyek kanan.', seller: 'Runnerflo AI UI', badge: 'SaaS Chat UI 02', note: 'Top Pick', g1: '#6c8cff', g2: '#1e1b4b', url: '/ai-agents/nara-chat.html', previewImage: '/agent-previews/nara-chat.png' },
     { id: 'narasi', name: 'Narasi — Focused Center Orb Studio UI', word: 'Narasi UI', role: 'Focused Center Orb Chat', description: 'Layout fokus tengah dengan orb animasi, chip topik cepat, dan histori lipat untuk alur kerja cepat.', seller: 'Runnerflo AI UI', badge: 'SaaS Chat UI 03', note: 'Fast UX', g1: '#5b4ee8', g2: '#14162b', url: '/ai-agents/narasi.html', previewImage: '/agent-previews/narasi.png' },
     { id: 'nova', name: 'Nova — Command Console & Role Matrix UI', word: 'Nova UI', role: 'Command Console Chat', description: 'Konsol AI lengkap dengan rail navigasi kiri, pemilih peran (role), 6 kartu aksi, Projects & Tasks view.', seller: 'Runnerflo AI UI', badge: 'SaaS Chat UI 04', note: 'Full Suite', g1: '#2b5cf0', g2: '#0d1019', url: '/ai-agents/nova-chat.html', previewImage: '/agent-previews/nova-chat.png' },
     { id: 'lumi', name: 'Lumi — Gradient Orb & Prompt Library UI', word: 'Lumi UI', role: 'Soft Canvas Chat', description: 'Desain modern dengan orb 3D lembut, pustaka prompt, lampiran file, mode Deep Research, dan tema Dark/Light.', seller: 'Runnerflo AI UI', badge: 'SaaS Chat UI 05', note: 'Featured UI', g1: '#8a6fe6', g2: '#16141c', url: '/ai-agents/lumi.html', previewImage: '/agent-previews/lumi.png' }
   ];
+  const COMING_CHAT_NICHES = [
+    ['Customer Support Concierge Chat UI', 'Support Chat', '#2563eb', '#0f172a'],
+    ['Sales Closer & Quote Chat UI', 'Sales Chat', '#0284c7', '#082f49'],
+    ['Medical & Nutrition Triage Chat UI', 'Health Chat', '#059669', '#022c22'],
+    ['Visual Product Finder Chat UI', 'Catalog Chat', '#7c3aed', '#2e1065'],
+    ['Multi-Agent War Room Console UI', 'Agent Console', '#4f46e5', '#1e1b4b'],
+    ['Voice + Document Analysis Chat UI', 'Voice Chat', '#db2777', '#500724']
+  ];
+  const COMING_AGENTS = [];
+  for (let i = SAAS_AI_BASE.length + 1; i <= 1000; i++) {
+    const n = COMING_CHAT_NICHES[(i - 1) % COMING_CHAT_NICHES.length];
+    const code = String(i).padStart(4, '0');
+    COMING_AGENTS.push({
+      id: 'soon-chat-' + code,
+      name: n[0] + ' #' + code,
+      word: n[1] + ' #' + code,
+      role: n[0],
+      description: 'Desain antarmuka ' + n[0].toLowerCase() + ' dengan konteks otomatis — segera hadir dalam pembaruan 1.000+ template.',
+      seller: 'Runnerflo AI UI',
+      badge: 'Segera Hadir · #' + code,
+      note: 'Antrean 1.000+',
+      g1: n[2],
+      g2: n[3],
+      comingSoon: true
+    });
+  }
+  const SAAS_AI_AGENTS = SAAS_AI_BASE.concat(COMING_AGENTS);
+
+  let visibleLandingCount = 148; // 48 aktif + 100 segera (>100 kartu langsung)
+  let visibleAgentCount = 125;   // 5 aktif + 120 segera (>100 kartu langsung)
 
   const FLOW_PILLS = ['Semua (1.000+ Template)', 'Core SaaS', 'EdTech & Studio', 'Dark & Moody', 'Light & Editorial'];
   const STYLE_OPTIONS = ['Minimal', 'Bold Typography', 'Editorial', 'Dark & Moody', 'Colorful'];
@@ -618,7 +709,38 @@ button{font-family:inherit;cursor:pointer}
 
     if (step === 1) {
       const list = getFilteredTemplates();
-      grid.innerHTML = list.map(function (item, idx) {
+      const visibleList = list.slice(0, visibleLandingCount);
+      grid.innerHTML = visibleList.map(function (item, idx) {
+        if (item.comingSoon) {
+          return `
+            <div class="tmpl-card" onclick="window.feOpenSoonModal('landing', '${esc(item.id)}')">
+              <div class="tmpl-card-thumb" style="background:linear-gradient(155deg,${esc(item.g1)},${esc(item.g2)} 80%)">
+                <div class="tmpl-soon-art">
+                  <div class="tmpl-soon-top"><i></i><i></i></div>
+                  <div class="tmpl-soon-hero">
+                    <div class="tmpl-soon-line"></div>
+                    <div class="tmpl-soon-line sm"></div>
+                  </div>
+                  <div class="tmpl-soon-grid2">
+                    <div class="tmpl-soon-blk"></div>
+                    <div class="tmpl-soon-blk"></div>
+                  </div>
+                </div>
+                <span class="tmpl-soon-badge">&#9203; SEGERA HADIR</span>
+              </div>
+              <div class="tmpl-card-meta">
+                <span class="tmpl-card-name">${esc(item.name)}</span>
+                <span class="tmpl-card-price">Segera</span>
+              </div>
+              <div class="tmpl-card-seller">${esc(item.seller)}</div>
+              <div class="tmpl-card-tag-row">
+                <span class="tmpl-card-badge live">${esc(item.badge)}</span>
+                <span class="tmpl-card-note">${esc(item.note)}</span>
+              </div>
+              <div class="tmpl-1k-notice">🚀 <strong>Template 1.000+ segera diupdate</strong> — silahkan booking terlebih dahulu sebelum masa undangan berakhir.</div>
+            </div>
+          `;
+        }
         const picked = item.id === tpl.id;
         return `
           <div class="tmpl-card live-ring ${picked ? 'picked' : ''}" onclick="window.feOpenLandingModal('${esc(item.id)}')">
@@ -642,8 +764,53 @@ button{font-family:inherit;cursor:pointer}
           </div>
         `;
       }).join('');
+
+      const lm = document.getElementById('flowLoadMore');
+      if (lm) {
+        const rem = list.length - visibleList.length;
+        lm.innerHTML = rem > 0
+          ? `<div class="tmpl-loadmore-meta">Menampilkan <strong>${visibleList.length}</strong> dari <strong>${list.length.toLocaleString('id-ID')}</strong> template Landing Page</div>
+             <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+               <button type="button" class="tmpl-btn tmpl-btn-secondary" onclick="window.feLoadMore(1, 200)">Muat +200 Template Lagi (${Math.min(list.length, visibleList.length + 200)} / ${list.length})</button>
+               <button type="button" class="tmpl-btn tmpl-btn-primary" onclick="window.feLoadMore(1, 1000)">Tampilkan Semua ${list.length} Template</button>
+             </div>`
+          : `<div class="tmpl-loadmore-meta">✓ Menampilkan seluruh <strong>${list.length}</strong> kotak template Landing Page</div>`;
+      }
     } else {
-      grid.innerHTML = SAAS_AI_AGENTS.map(function (ag) {
+      const visibleAgents = SAAS_AI_AGENTS.slice(0, visibleAgentCount);
+      grid.innerHTML = visibleAgents.map(function (ag) {
+        if (ag.comingSoon) {
+          return `
+            <div class="tmpl-card" onclick="window.feOpenSoonModal('agent', '${esc(ag.id)}')">
+              <div class="tmpl-card-thumb" style="background:linear-gradient(155deg,${esc(ag.g1)},${esc(ag.g2)} 80%)">
+                <div class="tmpl-soon-art">
+                  <div class="tmpl-soon-top"><i></i><i></i></div>
+                  <div class="tmpl-soon-chat">
+                    <div class="tmpl-soon-sb"><i></i><i></i><i></i><i></i></div>
+                    <div class="tmpl-soon-main">
+                      <div class="tmpl-soon-bub"></div>
+                      <div class="tmpl-soon-bub r"></div>
+                      <div class="tmpl-soon-bub"></div>
+                      <div class="tmpl-soon-inp"></div>
+                    </div>
+                  </div>
+                </div>
+                <span class="tmpl-soon-badge">&#9203; SEGERA HADIR</span>
+              </div>
+              <div class="tmpl-card-meta">
+                <span class="tmpl-card-name">${esc(ag.name)}</span>
+                <span class="tmpl-card-price">Segera</span>
+              </div>
+              <div class="tmpl-card-seller">${esc(ag.seller)}</div>
+              <div class="tmpl-card-tag-row">
+                <span class="tmpl-card-badge live">${esc(ag.badge)}</span>
+                <span class="tmpl-card-note">${esc(ag.note)}</span>
+              </div>
+              <div class="tmpl-card-purchases">Auto-context: ${esc(brand)}</div>
+              <div class="tmpl-1k-notice">🚀 <strong>Template 1.000+ segera diupdate</strong> — silahkan booking terlebih dahulu sebelum masa undangan berakhir.</div>
+            </div>
+          `;
+        }
         const picked = ag.id === agent.id;
         const combinedUrl = getPairedLiveUrl(tpl, ag);
         return `
@@ -669,6 +836,18 @@ button{font-family:inherit;cursor:pointer}
           </div>
         `;
       }).join('');
+
+      const lm = document.getElementById('flowLoadMore');
+      if (lm) {
+        const rem = SAAS_AI_AGENTS.length - visibleAgents.length;
+        lm.innerHTML = rem > 0
+          ? `<div class="tmpl-loadmore-meta">Menampilkan <strong>${visibleAgents.length}</strong> dari <strong>${SAAS_AI_AGENTS.length.toLocaleString('id-ID')}</strong> template UI Chat AI</div>
+             <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+               <button type="button" class="tmpl-btn tmpl-btn-secondary" onclick="window.feLoadMore(2, 200)">Muat +200 UI Chat AI Lagi (${Math.min(SAAS_AI_AGENTS.length, visibleAgents.length + 200)} / 1.000)</button>
+               <button type="button" class="tmpl-btn tmpl-btn-primary" onclick="window.feLoadMore(2, 1000)">Tampilkan Semua 1.000 UI Chat AI</button>
+             </div>`
+          : `<div class="tmpl-loadmore-meta">✓ Menampilkan seluruh <strong>1.000</strong> kotak template UI Chat AI</div>`;
+      }
     }
   }
 
@@ -786,6 +965,30 @@ button{font-family:inherit;cursor:pointer}
 
   window.feClosePreview = function () {
     document.getElementById('previewModal').classList.remove('open');
+  };
+
+  window.feLoadMore = function (whichStep, inc) {
+    if (whichStep === 1) visibleLandingCount = Math.min(LANDING_TEMPLATES.length, visibleLandingCount + (inc || 200));
+    else visibleAgentCount = Math.min(SAAS_AI_AGENTS.length, visibleAgentCount + (inc || 200));
+    renderGrid();
+  };
+
+  window.feOpenSoonModal = function (kind, id) {
+    const item = kind === 'landing'
+      ? LANDING_TEMPLATES.find(t => t.id === id)
+      : SAAS_AI_AGENTS.find(a => a.id === id);
+    if (!item) return;
+    document.getElementById('modalThumb').innerHTML = `<div style="width:100%;height:100%;background:linear-gradient(135deg,${esc(item.g1)},${esc(item.g2)});display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px">&#9203; SEGERA HADIR DALAM UPDATE 1.000+</div>`;
+    document.getElementById('modalBody').innerHTML = `
+      <h3>${esc(item.name)}</h3>
+      <div class="tmpl-modal-seller">by ${esc(item.seller)} &middot; ${esc(item.badge)}</div>
+      <div class="tmpl-modal-desc">${esc(item.sub || item.description)} Silahkan booking terlebih dahulu sebelum masa undangan berakhir, atau pilih salah satu template aktif di baris paling atas agar bisa langsung preview &amp; lanjut aktivasi sekarang.</div>
+      <div class="tmpl-modal-actions">
+        <button type="button" class="tmpl-btn tmpl-btn-primary" style="flex:1" onclick="window.feClosePreview();window.scrollTo({top:0,behavior:'smooth'})">&#8593; Pilih Template Aktif di Atas</button>
+        <button type="button" class="tmpl-btn tmpl-btn-secondary" onclick="window.feClosePreview()">Tutup</button>
+      </div>
+    `;
+    document.getElementById('previewModal').classList.add('open');
   };
 
   window.feConfirmLanding = function (id) {

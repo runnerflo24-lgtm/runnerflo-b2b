@@ -153,6 +153,38 @@ button{font-family:inherit;cursor:pointer}
   font-size:13.5px;font-weight:700;transition:.15s;text-align:center;
 }
 .wf-cta:hover{background:var(--blue-dark)}
+.wf-cta.soon{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;}
+.wf-cta.soon:hover{background:#e2e8f0;color:#0f172a;}
+
+/* Coming-Soon Storefront Wireframe Artwork inside .wf-shot-wrap (exact same box size) */
+.wf-soon-art{
+  width:100%;height:100%;padding:16px 18px;display:flex;flex-direction:column;gap:10px;
+  position:relative;overflow:hidden;
+}
+.wf-soon-nav{height:18px;border-radius:6px;background:rgba(255,255,255,.78);display:flex;align-items:center;justify-content:space-between;padding:0 10px;}
+.wf-soon-nav i{display:inline-block;width:44px;height:6px;border-radius:99px;background:rgba(15,23,42,.2);}
+.wf-soon-hero{flex:1.15;border-radius:10px;background:rgba(255,255,255,.68);padding:12px;display:flex;flex-direction:column;justify-content:center;gap:6px;border:1px solid rgba(255,255,255,.75);}
+.wf-soon-bar{height:10px;border-radius:99px;background:rgba(15,23,42,.18);width:62%;}
+.wf-soon-bar.sm{height:7px;width:42%;opacity:.75;}
+.wf-soon-row{flex:.85;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.wf-soon-tile{border-radius:8px;background:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.8);padding:8px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;}
+.wf-soon-tile span{display:block;height:6px;border-radius:99px;background:rgba(15,23,42,.16);width:78%;}
+.wf-soon-pill{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  background:rgba(15,23,42,.88);color:#fff;border:1px solid rgba(255,255,255,.28);
+  padding:8px 16px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.03em;
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  box-shadow:0 10px 24px rgba(15,23,42,.22);
+}
+.wf-loadmore-wrap{
+  margin:26px 0 10px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;
+}
+.wf-loadmore-btn{
+  background:#fff;color:var(--blue-dark);border:1.5px solid var(--blue);border-radius:12px;
+  padding:12px 24px;font-size:13.5px;font-weight:800;cursor:pointer;transition:.15s;
+}
+.wf-loadmore-btn:hover{background:#eff6ff;}
+.wf-loadmore-meta{font-size:12.5px;color:var(--muted);font-weight:600;}
 
 /* Fullscreen Interactive Preview Overlay */
 .fs-overlay{display:none;position:fixed;inset:0;z-index:9999;background:#0f172a;flex-direction:column}
@@ -257,6 +289,7 @@ button{font-family:inherit;cursor:pointer}
   </div>
 
   <section class="wf-grid" id="templateGrid"></section>
+  <div class="wf-loadmore-wrap" id="loadMoreWrap"></div>
 </main>
 
 <!-- Fullscreen Live Preview Overlay -->
@@ -326,6 +359,41 @@ button{font-family:inherit;cursor:pointer}
     }
   ];
 
+  const COMING_NICHES = [
+    ["Sneakers & Footwear", "Fashion Footwear", "#dbeafe", "#bfdbfe"],
+    ["Skincare & Glow Lab", "Beauty & Care", "#fce7f3", "#fbcfe8"],
+    ["Smart Electronics Hub", "Consumer Tech", "#e0f2fe", "#bae6fd"],
+    ["Minimalist Living Decor", "Home & Living", "#ecfdf5", "#a7f3d0"],
+    ["Outdoor & Camping Pro", "Outdoor Gear", "#fef3c7", "#fde68a"],
+    ["Streetwear & Hoodie Drop", "Apparel Drop", "#ede9fe", "#ddd6fe"],
+    ["Watch & Horology Club", "Luxury Accessories", "#f1f5f9", "#cbd5e1"],
+    ["Pet Care & Accessories", "Pet Marketplace", "#ffedd5", "#fed7aa"],
+    ["Kitchen & Barista Tools", "Culinary Store", "#fef9c3", "#fde047"],
+    ["Gaming & RGB Setup", "Gaming Gear", "#e0e7ff", "#c7d2fe"],
+    ["Modest & Hijab Boutique", "Modest Fashion", "#fae8ff", "#f5d0fe"],
+    ["Wholesale B2B Express", "Bulk Catalog", "#dcfce7", "#bbf7d0"]
+  ];
+
+  const EXTRA_TEMPLATES = [];
+  for (let i = 5; i <= 1000; i++) {
+    const n = COMING_NICHES[(i - 5) % COMING_NICHES.length];
+    const codeNum = String(i).padStart(4, "0");
+    EXTRA_TEMPLATES.push({
+      id: "soon-store-" + codeNum,
+      name: "Runnerflo " + n[0] + " #" + codeNum,
+      badge: n[1] + " · Segera",
+      urlLabel: "toko-" + i + ".runnerflo.store",
+      comingSoon: true,
+      c1: n[2],
+      c2: n[3],
+      desc: "Template etalase " + n[0].toLowerCase() + " otomatis terhubung ke Runnerflo Warehouse. Segera hadir dalam pembaruan 1.000+ template.",
+      tags: [n[1], "Auto Warehouse", "Segera Hadir"]
+    });
+  }
+
+  const ALL_TEMPLATES = TEMPLATES.concat(EXTRA_TEMPLATES);
+  let visibleCount = 120; // >100 kartu tampil langsung sejak awal
+
   let storeState = window.rfLoadWarehouseProducts();
   let selectedTemplateId = "";
   let activePreviewTpl = null;
@@ -361,9 +429,61 @@ button{font-family:inherit;cursor:pointer}
     `).join("") + (items.length > 10 ? `<span style="font-size:12px;color:var(--muted);font-weight:700;padding:0 6px">+${items.length - 10} lainnya</span>` : "");
   }
 
+  window.showComingSoonNotice = function (tplName) {
+    alert("⏳ " + tplName + "\n\nTemplate ini SEGERA hadir dalam pembaruan 1.000+ UI/UX Runnerflo. Silahkan booking terlebih dahulu sebelum masa undangan berakhir, dan gunakan salah satu dari 4 template aktif di baris teratas untuk preview & aktivasi toko sekarang.");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  window.loadMoreStoreTemplates = function (stepSize) {
+    visibleCount = Math.min(ALL_TEMPLATES.length, visibleCount + (stepSize || 200));
+    renderGrid();
+  };
+
   function renderGrid() {
     const grid = document.getElementById("templateGrid");
-    grid.innerHTML = TEMPLATES.map((tpl) => {
+    const slice = ALL_TEMPLATES.slice(0, visibleCount);
+    grid.innerHTML = slice.map((tpl) => {
+      if (tpl.comingSoon) {
+        return `
+          <article class="wf-card" onclick="showComingSoonNotice('${esc(tpl.name)}')">
+            <div class="wf-chrome">
+              <div class="wf-dots"><span></span><span></span><span></span></div>
+              <div class="wf-url">${esc(tpl.urlLabel)}</div>
+              <span class="wf-badge">${esc(tpl.badge)}</span>
+            </div>
+            <div class="wf-shot-wrap" style="background:linear-gradient(135deg,${tpl.c1},${tpl.c2})">
+              <div class="wf-soon-art">
+                <div class="wf-soon-nav"><i></i><i></i></div>
+                <div class="wf-soon-hero">
+                  <div class="wf-soon-bar"></div>
+                  <div class="wf-soon-bar sm"></div>
+                </div>
+                <div class="wf-soon-row">
+                  <div class="wf-soon-tile"><span></span></div>
+                  <div class="wf-soon-tile"><span></span></div>
+                  <div class="wf-soon-tile"><span></span></div>
+                </div>
+              </div>
+              <span class="wf-soon-pill">&#9203; SEGERA HADIR</span>
+            </div>
+            <div class="wf-body">
+              <div class="wf-head">
+                <div>
+                  <h2 class="wf-title">${esc(tpl.name)}</h2>
+                  <p class="wf-sub">${esc(tpl.desc)}</p>
+                </div>
+              </div>
+              <div class="wf-tags">
+                ${tpl.tags.map((t) => `<span class="wf-tag">${esc(t)}</span>`).join("")}
+              </div>
+              <div class="wf-1k-banner">🔥 <strong>Template 1.000+ segera diupdate</strong> — silahkan booking terlebih dahulu sebelum masa undangan berakhir.</div>
+              <div class="wf-foot">
+                <button type="button" class="wf-cta soon">&#9203; Segera Hadir — Pilih Template Aktif di Atas ↑</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
       const isPicked = selectedTemplateId === tpl.id;
       return `
         <article class="wf-card ${isPicked ? "picked" : ""}" onclick="openFullscreenPreview('${tpl.id}')">
@@ -398,6 +518,18 @@ button{font-family:inherit;cursor:pointer}
         </article>
       `;
     }).join("");
+
+    const lm = document.getElementById("loadMoreWrap");
+    if (lm) {
+      const rem = ALL_TEMPLATES.length - visibleCount;
+      lm.innerHTML = rem > 0
+        ? `<div class="wf-loadmore-meta">Menampilkan <strong>${visibleCount}</strong> dari <strong>${ALL_TEMPLATES.length.toLocaleString("id-ID")}</strong> template toko</div>
+           <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+             <button type="button" class="wf-loadmore-btn" onclick="loadMoreStoreTemplates(220)">Muat +220 Template Lagi (${Math.min(ALL_TEMPLATES.length, visibleCount + 220)} / 1.000)</button>
+             <button type="button" class="wf-loadmore-btn" onclick="loadMoreStoreTemplates(1000)">Tampilkan Semua 1.000 Template</button>
+           </div>`
+        : `<div class="wf-loadmore-meta">✓ Menampilkan seluruh <strong>1.000</strong> kotak template UI/UX Toko Runnerflo</div>`;
+    }
   }
 
   window.openFullscreenPreview = function (tplId) {
