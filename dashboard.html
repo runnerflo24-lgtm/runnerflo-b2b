@@ -555,7 +555,7 @@ table.ledger td {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
         <span class="rail-lbl-mob">Store</span>
       </button>
-      <button type="button" class="rail-item" data-tab="account" title="Data Diri, KTP &amp; Rekening Pencairan">
+      <button type="button" class="rail-item" data-tab="account" title="Data Diri &amp; Rekening Pencairan">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         <span class="rail-lbl-mob">Data &amp; Bank</span>
       </button>
@@ -948,21 +948,20 @@ table.ledger td {
       </div>
     </section>
 
-    <!-- TAB 5: DATA DIRI, KTP, REKENING PENCAIRAN & PARTNER ID SWITCHER -->
+    <!-- TAB 5: DATA DIRI, REKENING PENCAIRAN & PARTNER ID SWITCHER -->
     <section class="tab-panel" id="tab-account">
       <div class="sec-row">
-        <h2>Data Diri, KTP &amp; Rekening Pencairan Dana Penjualan</h2>
+        <h2>Data Diri &amp; Rekening Pencairan Dana Penjualan</h2>
         <span class="profile-code" id="accStorageStatus">R2: checking &middot; D1: checking</span>
       </div>
 
       <div class="card-box">
         <div class="sec-row" style="margin-bottom:14px;">
-          <h2>Partner Identity (KYC) &amp; Payout Account</h2>
+          <h2>Partner Profile &amp; Payout Account</h2>
           <span class="save-msg" id="profSaveMsg"></span>
         </div>
         <form id="partnerProfileForm" class="form-grid">
-          <div class="field"><label for="pfName">Full Legal Name (Sesuai KTP)</label><input id="pfName" type="text" placeholder="Full name as on ID"></div>
-          <div class="field"><label for="pfKtp">National ID / KTP Number</label><input id="pfKtp" type="text" placeholder="16-digit ID number"></div>
+          <div class="field"><label for="pfName">Full Name</label><input id="pfName" type="text" placeholder="Full name"></div>
           <div class="field"><label for="pfPhone">Active WhatsApp / Phone</label><input id="pfPhone" type="text" placeholder="+62812..."></div>
           <div class="field"><label for="pfCity">City &amp; Postal Code</label><input id="pfCity" type="text" placeholder="Jakarta, 12190"></div>
           <div class="field full"><label for="pfAddress">Full Business / Warehouse Address</label><textarea id="pfAddress" rows="2" placeholder="Street address, district, province"></textarea></div>
@@ -1275,7 +1274,6 @@ table.ledger td {
     const apiProf = data.profile || {};
     const prof = {
       name: apiProf.name || localProf.name || '',
-      ktp: apiProf.ktp || localProf.ktp || '',
       phone: apiProf.phone || localProf.phone || '',
       city: apiProf.city || localProf.city || '',
       address: apiProf.address || localProf.address || '',
@@ -1310,7 +1308,6 @@ table.ledger td {
     // Hydrate Account Form Inputs
     document.getElementById('partnerInput').value = activeTenantId || data.paasId || '';
     document.getElementById('pfName').value = prof.name || '';
-    document.getElementById('pfKtp').value = prof.ktp || '';
     document.getElementById('pfPhone').value = prof.phone || '';
     document.getElementById('pfCity').value = prof.city || '';
     document.getElementById('pfAddress').value = prof.address || '';
@@ -1438,7 +1435,6 @@ table.ledger td {
     const payload = {
       paasId: activeTenantId,
       name: document.getElementById('pfName').value.trim(),
-      ktp: document.getElementById('pfKtp').value.trim(),
       phone: document.getElementById('pfPhone').value.trim(),
       city: document.getElementById('pfCity').value.trim(),
       address: document.getElementById('pfAddress').value.trim(),

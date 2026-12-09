@@ -3631,7 +3631,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
       bundling: 'Buatkan bagan strategi bundling AI SaaS untuk toko saya. Tampilkan kategori produk ekspor saya dan rekomendasi AI SaaS yang paling sesuai beserta nilai jualnya ke pembeli global.',
       marketplace: 'Buat infografis strategi distribusi marketplace global Runnerflo: marketplace mana yang akan dimasuki, timeline pentahapan, dan proyeksi jangkauan pembeli internasional.',
       revenue: 'Buat proyeksi revenue dan struktur profit untuk toko ekspor Runnerflo saya: breakdown $1.000 USD modal stok, biaya server AI, margin per produk, dan estimasi profit bulanan.',
-      timeline: 'Buat infografis timeline 7 hari Human-in-the-Loop Runnerflo: apa yang dikerjakan tim + AI di setiap hari, dari verifikasi data KTP hingga toko ekspor + AI SaaS go-live.'
+      timeline: 'Buat infografis timeline 7 hari Human-in-the-Loop Runnerflo: apa yang dikerjakan tim + AI di setiap hari, dari verifikasi data rekening pencairan hingga toko ekspor + AI SaaS go-live.'
     };
     ta.value = prompts[type] || '';
     ta.dispatchEvent(new Event('input'));
@@ -5902,27 +5902,11 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
       try {
         var invRaw = localStorage.getItem('runnerflo_invite_status');
         var inv = invRaw ? JSON.parse(invRaw) : null;
-        if (!inv || !inv.verified || !inv.verifiedAt) {
+        if (!inv || !inv.verified) {
           return {
             allowed: false,
             reason: 'not_verified',
-            message: '🔒 **Masukkan Kode Undangan Terlebih Dahulu**\n\nFitur **Diskusi Arsitektur Bisnis** dengan Runnerflo AI terbuka minimal **1 × 24 jam** setelah Anda memasukkan kode undangan resmi dan terverifikasi. Silakan masukkan kode undangan Anda di halaman /home atau invite.html.'
-          };
-        }
-        var verifiedMs = new Date(inv.verifiedAt).getTime();
-        if (!Number.isFinite(verifiedMs)) return { allowed: true };
-        var elapsedMs = Date.now() - verifiedMs;
-        var requiredMs = 24 * 60 * 60 * 1000; // 1 x 24 jam
-        if (elapsedMs < requiredMs) {
-          var remMs = requiredMs - elapsedMs;
-          var remHrs = Math.floor(remMs / 3600000);
-          var remMins = Math.max(1, Math.ceil((remMs % 3600000) / 60000));
-          return {
-            allowed: false,
-            reason: 'waiting_24h',
-            remHrs: remHrs,
-            remMins: remMins,
-            message: '⏳ **Verifikasi Awal 1 × 24 Jam Sedang Berjalan**\n\nTerima kasih telah memasukkan kode undangan! Sistem dan tim Runnerflo (human-in-the-loop) sedang memverifikasi aktivasi akun toko ekspor Anda.\n\n**Diskusi Arsitektur Bisnis** akan otomatis terbuka dalam **' + remHrs + ' jam ' + remMins + ' menit**. Selama menunggu, Anda dapat melengkapi **Data Diri, KTP & Rekening Pencairan** di /home atau Dashboard.'
+            message: '🔒 **Masukkan Kode Undangan Terlebih Dahulu**\n\nFitur **Diskusi Arsitektur Bisnis** dengan Runnerflo AI akan **segera tersedia** setelah Anda memasukkan kode undangan resmi. Silakan aktivasi akun Anda melalui /invite atau /home, serta lengkapi **Data Diri & Rekening Pencairan** di Dashboard.'
           };
         }
         return { allowed: true };
@@ -5937,7 +5921,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         save();
       }
 
-      // 1x24 jam gate & langsung ke Diskusi Arsitektur Bisnis saat mode Diskusi aktif
+      // Gate aktivasi ke Diskusi Arsitektur Bisnis saat mode Diskusi aktif
       if (state.engineMode === 'totalum') {
         var gate = check24hInviteGate();
         if (!gate.allowed) {
@@ -7823,17 +7807,10 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         : 'HUMAN-IN-THE-LOOP · HARI ' + elapsedDay + ' / 7';
     }
     var discussStatusHtml = '';
-    if (!inv || !inv.verified || !inv.verifiedAt) {
-      discussStatusHtml = ' &middot; <span style="color:#b45309;font-weight:700">Diskusi AI terbuka 1&times;24 jam setelah kode undangan</span>';
+    if (!inv || !inv.verified) {
+      discussStatusHtml = ' &middot; <span style="color:#b45309;font-weight:700">Diskusi AI segera tersedia setelah aktivasi kode undangan</span>';
     } else {
-      var vDiff = Date.now() - new Date(inv.verifiedAt).getTime();
-      if (vDiff < 86400000) {
-        var rH = Math.floor((86400000 - vDiff) / 3600000);
-        var rM = Math.max(1, Math.ceil(((86400000 - vDiff) % 3600000) / 60000));
-        discussStatusHtml = ' &middot; <span style="color:#b45309;font-weight:700">Diskusi AI aktif dalam ' + rH + 'j ' + rM + 'm</span>';
-      } else {
-        discussStatusHtml = ' &middot; <span style="color:#047857;font-weight:700">&#10003; Diskusi Arsitektur Bisnis Aktif</span>';
-      }
+      discussStatusHtml = ' &middot; <span style="color:#047857;font-weight:700">&#10003; Diskusi Arsitektur Bisnis Aktif</span>';
     }
     if (summary) {
       summary.innerHTML = 'Bundle: ' + bundleText + ' &middot; <strong>Proses verifikasi &plusmn;7 hari</strong>' + discussStatusHtml + '.';

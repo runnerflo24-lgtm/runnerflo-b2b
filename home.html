@@ -1554,15 +1554,14 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 
       <section class="edb-card edb-kyc-card" id="rfKycBox" aria-label="Formulir Data Diri dan Pencairan Partner">
         <div class="edb-card-head">
-          <h2 class="edb-card-title">1. DATA DIRI, KTP &amp; REKENING PENCAIRAN DANA PENJUALAN</h2>
+          <h2 class="edb-card-title">1. DATA DIRI &amp; REKENING PENCAIRAN DANA PENJUALAN</h2>
           <span class="edb-pill-warn" id="rfKycSavedTag">BELUM DILENGKAPI</span>
         </div>
-        <p class="edb-desc">Barang toko dan AI SaaS Anda sudah tercatat. Lengkapi identitas resmi (KTP) dan rekening/e-wallet tujuan pencairan agar tim Runnerflo dapat memverifikasi dan menyalurkan hasil penjualan ekspor Anda.</p>
+        <p class="edb-desc">Barang toko dan AI SaaS Anda sudah tercatat. Cukup lengkapi data diri dan rekening/e-wallet tujuan pencairan agar tim Runnerflo dapat menyalurkan hasil penjualan ekspor Anda (tanpa perlu nomor KTP).</p>
 
         <form id="rfKycForm" onsubmit="return window.rfSaveOwnerProfile(event)">
           <div class="edb-fields">
-            <label class="edb-fw"><span class="edb-lbl">NAMA LENGKAP (SESUAI KTP)</span><input class="edb-input" id="kycName" type="text" required placeholder="Contoh: Budi Santoso"></label>
-            <label class="edb-fw"><span class="edb-lbl">NOMOR KTP / NIK (16 DIGIT)</span><input class="edb-input" id="kycKtp" type="text" inputmode="numeric" maxlength="16" required placeholder="Contoh: 3273xxxxxxxxxxxx"></label>
+            <label class="edb-fw"><span class="edb-lbl">NAMA LENGKAP</span><input class="edb-input" id="kycName" type="text" required placeholder="Contoh: Budi Santoso"></label>
             <label class="edb-fw"><span class="edb-lbl">NOMOR WHATSAPP AKTIF</span><input class="edb-input" id="kycPhone" type="tel" required placeholder="Contoh: 0812xxxxxxxx"></label>
             <label class="edb-fw"><span class="edb-lbl">KOTA &amp; KODE POS</span><input class="edb-input" id="kycCity" type="text" required placeholder="Contoh: Bandung, 40115"></label>
             <label class="edb-fw edb-span2"><span class="edb-lbl">ALAMAT LENGKAP (DOMISILI / GUDANG PARTNER)</span><textarea class="edb-input edb-textarea" id="kycAddress" rows="2" required placeholder="Nama jalan, RT/RW, kelurahan, kecamatan..."></textarea></label>
@@ -3252,7 +3251,6 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el))}catch(e){document.d
     window.rfSaveOwnerProfile = function(e) {
       if (e) e.preventDefault();
       const name = (document.getElementById('kycName')?.value || '').trim();
-      const ktp = (document.getElementById('kycKtp')?.value || '').replace(/\D+/g, '');
       const phone = (document.getElementById('kycPhone')?.value || '').trim();
       const city = (document.getElementById('kycCity')?.value || '').trim();
       const address = (document.getElementById('kycAddress')?.value || '').trim();
@@ -3260,10 +3258,10 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el))}catch(e){document.d
       const accHolder = (document.getElementById('kycAccHolder')?.value || '').trim();
       const statusEl = document.getElementById('kycStatus');
 
-      if (!name || ktp.length < 16 || !phone || !address || !accNo || !accHolder) {
+      if (!name || !phone || !address || !accNo || !accHolder) {
         if (statusEl) {
           statusEl.className = 'rf-kyc-status err';
-          statusEl.textContent = 'Mohon lengkapi nama, NIK KTP 16 digit, alamat, dan detail rekening pencairan.';
+          statusEl.textContent = 'Mohon lengkapi nama, WhatsApp, alamat, dan detail rekening pencairan.';
         }
         return false;
       }
@@ -3272,7 +3270,6 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el))}catch(e){document.d
         tenantId,
         paasId: tenantId,
         name,
-        ktp,
         phone,
         city,
         address,
@@ -3330,7 +3327,6 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el))}catch(e){document.d
       if (profRaw) {
         const p = JSON.parse(profRaw);
         if (p.name && document.getElementById('kycName')) document.getElementById('kycName').value = p.name;
-        if (p.ktp && document.getElementById('kycKtp')) document.getElementById('kycKtp').value = p.ktp;
         if (p.phone && document.getElementById('kycPhone')) document.getElementById('kycPhone').value = p.phone;
         if (p.city && document.getElementById('kycCity')) document.getElementById('kycCity').value = p.city;
         if (p.address && document.getElementById('kycAddress')) document.getElementById('kycAddress').value = p.address;
