@@ -22,9 +22,8 @@ input{font-family:inherit}
 .in{padding:0 clamp(20px,5vw,80px)}
 nav.in{padding-top:22px;padding-bottom:10px}
 nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
-.mark{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:30px;height:30px}
-.mark i{display:block;border-radius:50% 50% 50% 4px}.mark i:nth-child(1){background:var(--pink)}.mark i:nth-child(2){background:var(--yellow);border-radius:50% 50% 4px 50%}.mark i:nth-child(3){background:var(--cyan)}.mark i:nth-child(4){background:var(--navy);border-radius:4px 50% 50% 50%}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;letter-spacing:-.03em}
+.logo i{width:26px;height:26px;border-radius:6px;background:#000000;color:#ffffff;display:grid;place-items:center;font-style:normal}
 .nav-right{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .partner-pill{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:999px;padding:4px 14px 4px 5px;background:#fff;font-size:13px;font-weight:700}
 .partner-av{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;letter-spacing:.03em}
@@ -136,7 +135,7 @@ footer{text-align:center;font-size:13.5px;color:#5A6480;border-top:1px solid #E2
 <body>
 <div class="frame" id="top">
 <nav class="in">
-  <a class="logo" href="#home" data-view-link="home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Runnerflo</a>
+  <a class="logo" href="#home" data-view-link="home"><i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg></i>Runnerflo</a>
   <div class="nav-right">
     <div class="partner-pill" aria-label="Akun partner">
       <span class="partner-av" id="navPartnerAv">PT</span>

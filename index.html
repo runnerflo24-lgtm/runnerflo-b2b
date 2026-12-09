@@ -152,10 +152,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: var(--ink);
 }
 .brand-sq {
-  width: 18px;
-  height: 18px;
-  background: var(--ink);
-  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px !important;
+  background: #000000;
+  color: #ffffff;
+  display: inline-grid;
+  place-items: center;
   flex: none;
 }
 .step-count {
@@ -678,7 +681,7 @@ body.has-fullscreen .portal-win { z-index: 9998; }
 <main class="portal-win" id="portalWin">
   <header class="win-head">
     <div class="brand">
-      <span class="brand-sq"></span>
+      <span class="brand-sq" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg></span>
       <span>Runnerflo</span>
     </div>
     <span class="step-count" id="stepCount">01 / 03</span>

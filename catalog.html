@@ -117,16 +117,14 @@ button { cursor: pointer; }
   flex-shrink: 0;
 }
 .brand-mark {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: #ffc220;
-  color: #0f172a;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #000000;
+  color: #ffffff;
   display: grid;
   place-items: center;
-  font-weight: 800;
-  font-size: 17px;
-  box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  border: 1px solid rgba(255,255,255,.22);
 }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
 .brand-name { font-size: 16px; font-weight: 800; letter-spacing: -.02em; }
@@ -1217,7 +1215,7 @@ button { cursor: pointer; }
 <header class="header-sticky">
   <div class="hdr-main">
     <a class="brand-link" href="#top" onclick="selectCategoryKey('all');return false;">
-      <div class="brand-mark">R</div>
+      <div class="brand-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg></div>
       <div class="brand-text">
         <span class="brand-name">Runnerflo Warehouse</span>
         <span class="brand-sub" id="fSrc">Memuat Katalog...</span>

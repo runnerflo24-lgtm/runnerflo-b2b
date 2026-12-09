@@ -311,7 +311,8 @@ h1,h2,h3{color:var(--ink);margin:0;text-wrap:balance}
 /* Checkout Stepper + Single AI Selection Dock (Pure Formal Squares) */
 *{border-radius:0!important}
 .stepnav{position:sticky;top:0;z-index:250;border-bottom:1px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 var(--gut);height:54px}
-.sbrand{font-weight:700;font-size:16px;letter-spacing:-.02em;color:var(--ink);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.sbrand{font-weight:800;font-size:16px;letter-spacing:-.02em;color:var(--ink);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.sbrand-sq{width:26px;height:26px;border-radius:6px!important;background:#000000;color:#ffffff;display:grid;place-items:center;flex:none}
 .sbrand em{font-style:normal;font-family:var(--mono);font-size:10px;background:var(--panel);border:1px solid var(--line);padding:2px 6px;color:var(--muted)}
 .steps{display:flex;border:1px solid var(--line)}
 .step{padding:5px 12px;font-family:var(--mono);font-size:11px;color:var(--muted);border-right:1px solid var(--line);white-space:nowrap;text-decoration:none}
@@ -384,7 +385,7 @@ h1,h2,h3{color:var(--ink);margin:0;text-wrap:balance}
 <body>
 
 <header class="stepnav">
-  <div class="sbrand"><em>RUNNERFLO</em> Toko Ekspor Global</div>
+  <div class="sbrand"><span class="sbrand-sq" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg></span>Runnerflo <em>Toko Ekspor Global</em></div>
   <nav class="steps">
     <a class="step done" href="catalog.html">&#10003; 01 BARANG TOKO</a>
     <a class="step done" href="ui-select.html">&#10003; 02 UI/UX TOKO</a>

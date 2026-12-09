@@ -59,13 +59,17 @@ html, body {
   gap: 10px;
 }
 .rail-logo {
-  width: 44px; height: 44px; border-radius: 14px;
-  background: rgba(255,255,255,0.2);
-  color: #fff; font-weight: 800; font-size: 18px;
+  width: 40px; height: 40px; border-radius: 10px;
+  background: #000000;
+  color: #ffffff;
   display: grid; place-items: center;
   margin-bottom: 14px; text-decoration: none;
-  border: 1px solid rgba(255,255,255,0.25);
-  letter-spacing: -1px;
+  border: 1px solid rgba(255,255,255,0.22);
+}
+.brand-sq-sm {
+  width: 26px; height: 26px; border-radius: 6px;
+  background: #000000; color: #ffffff;
+  display: inline-grid; place-items: center; flex: none;
 }
 .rail-nav {
   display: flex; flex-direction: column; gap: 8px;
@@ -491,7 +495,7 @@ html, body {
 
   <!-- ── Purple Side Rail ── -->
   <aside class="side-rail">
-    <span class="rail-logo" aria-label="Runnerflo">R</span>
+    <span class="rail-logo" aria-label="Runnerflo"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg></span>
   </aside>
 
   <!-- ── Main Content ── -->
@@ -500,6 +504,7 @@ html, body {
     <!-- Top bar -->
     <div class="topbar">
       <div class="brand-name">
+        <span class="brand-sq-sm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg></span>
         Runnerflo <span class="brand-badge">Export Partner</span>
       </div>
       <nav class="step-pills">
