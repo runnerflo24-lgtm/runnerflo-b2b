@@ -1402,16 +1402,16 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
     <span class="me-av" aria-hidden="true">NW</span>
   </header>
 
-  <!-- Standalone Read-Only 7-Day Human-in-the-Loop Verification Strip -->
-  <section class="rf-hitl-strip" id="rfHitlStrip" aria-label="Status Verifikasi 7 Hari">
+  <!-- Standalone Read-Only Human-in-the-Loop Verification Strip -->
+  <section class="rf-hitl-strip" id="rfHitlStrip" aria-label="Status Penyiapan Segera">
     <div class="rf-hitl-left">
-      <span class="rf-hitl-badge" id="rfHitlWsBadge">HUMAN-IN-THE-LOOP &middot; HARI 1 / 7</span>
+      <span class="rf-hitl-badge" id="rfHitlWsBadge">PENYIAPAN TIM &middot; SEGERA HADIR</span>
       <span class="rf-hitl-summary" id="rfHitlWsSummary">
         Memuat ringkasan bundling toko ekspor + AI SaaS Anda...
       </span>
     </div>
     <div class="rf-hitl-actions">
-      <button type="button" class="rf-hitl-btn" id="rfHitlBtnDetail">Detail Progres &plusmn;7 Hari</button>
+      <button type="button" class="rf-hitl-btn" id="rfHitlBtnDetail">Detail Status Penyiapan</button>
       <a href="home.html" class="rf-hitl-btn" style="text-decoration:none">&larr; Ringkasan /home</a>
       <button type="button" class="rf-hitl-close" id="rfHitlBtnHide" title="Sembunyikan banner" aria-label="Sembunyikan">&times;</button>
     </div>
@@ -1436,7 +1436,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
             <button type="button" class="sq-chip" onclick="window.insertDiscussPrompt('bundling')">🤝 Bundling AI SaaS</button>
             <button type="button" class="sq-chip" onclick="window.insertDiscussPrompt('marketplace')">🌍 Strategi Marketplace Global</button>
             <button type="button" class="sq-chip" onclick="window.insertDiscussPrompt('revenue')">💰 Proyeksi Revenue &amp; Profit</button>
-            <button type="button" class="sq-chip" onclick="window.insertDiscussPrompt('timeline')">📅 Timeline 7 Hari HITL</button>
+            <button type="button" class="sq-chip" onclick="window.insertDiscussPrompt('timeline')">📅 Tahapan Penyiapan (Segera)</button>
           </div>
         </div>
         <!-- Queued Messages Box (Sends after agent finishes working) -->
@@ -1483,7 +1483,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
           <button type="button" data-m="workflow" aria-pressed="false"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.8l6.8-4M8.6 13.2l6.8 4"/></svg>Workflow</button>
         </div>
         <span class="spacer"></span>
-        <button class="rf-hitl-btn" id="rfHitlSbarBtn" type="button" title="Status Verifikasi Human-in-the-Loop 7 Hari" style="border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700;cursor:pointer">Human-in-the-Loop &middot; Hari 1/7</button>
+        <button class="rf-hitl-btn" id="rfHitlSbarBtn" type="button" title="Status Penyiapan Human-in-the-Loop (Segera)" style="border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700;cursor:pointer">Status Penyiapan &middot; Segera &middot; Detail</button>
         <button class="rf-publish-btn" id="btnPublish" type="button" title="Publish Website Live">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09zM12 15l-3-3M22 2l-7.5 7.5M9.5 14.5L14 10M17 7l2 2"/></svg>
           <span>Publish</span>
@@ -2029,7 +2029,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
   function greet() {
     return {
       role: 'agent',
-      text: 'Halo! Selamat datang di **Runnerflo · Diskusi Arsitektur Bisnis** 🚀\n\nSelama masa penyiapan ±7 hari kerja, Anda dapat berdiskusi langsung dengan **Runnerflo AI** (Gemini & Claude) mengenai arsitektur toko ekspor global Anda.\n\nMulailah dengan memilih topik diskusi di bawah, atau ketik pertanyaan langsung:',
+      text: 'Halo! Selamat datang di **Runnerflo · Diskusi Arsitektur Bisnis** 🚀\n\nFitur workspace penuh akan **segera hadir**, dan sambil dipersiapkan oleh tim, Anda sudah dapat mulai berdiskusi langsung dengan **Runnerflo AI** (Gemini & Claude) mengenai arsitektur toko ekspor global Anda.\n\nMulailah dengan memilih topik diskusi di bawah, atau ketik pertanyaan langsung:',
       steps: [],
       actionHtml: '<div class="rf-clarify-box" style="background:var(--panel);border:1.5px solid #10b981;border-radius:12px;padding:16px;margin-top:10px;box-shadow:0 4px 14px rgba(37, 99, 235,0.12)">' +
         '<div style="font-size:12.5px;color:var(--fg);margin-bottom:12px;line-height:1.6">' +
@@ -2095,6 +2095,13 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         if (typeof p.totalumLiveUrl === 'undefined') p.totalumLiveUrl = '';
         if (typeof p.totalumPublished === 'undefined') p.totalumPublished = false;
         if (typeof p.totalumCreditsSpent === 'undefined') p.totalumCreditsSpent = 0;
+        if (Array.isArray(p.msgs)) {
+          p.msgs.forEach(function (m) {
+            if (m && typeof m.text === 'string' && m.text.indexOf('±7 hari kerja') !== -1) {
+              m.text = m.text.replace(/Selama masa penyiapan ±7 hari kerja,\s*/i, 'Fitur workspace penuh akan **segera hadir**, dan sambil dipersiapkan oleh tim, ');
+            }
+          });
+        }
       });
       if (s.active === 'home' || !s.active) {
         s.active = (s.projects[0] && s.projects[0].id) || 'project-1';
@@ -3631,7 +3638,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
       bundling: 'Buatkan bagan strategi bundling AI SaaS untuk toko saya. Tampilkan kategori produk ekspor saya dan rekomendasi AI SaaS yang paling sesuai beserta nilai jualnya ke pembeli global.',
       marketplace: 'Buat infografis strategi distribusi marketplace global Runnerflo: marketplace mana yang akan dimasuki, timeline pentahapan, dan proyeksi jangkauan pembeli internasional.',
       revenue: 'Buat proyeksi revenue dan struktur profit untuk toko ekspor Runnerflo saya: breakdown $1.000 USD modal stok, biaya server AI, margin per produk, dan estimasi profit bulanan.',
-      timeline: 'Buat infografis timeline 7 hari Human-in-the-Loop Runnerflo: apa yang dikerjakan tim + AI di setiap hari, dari verifikasi data rekening pencairan hingga toko ekspor + AI SaaS go-live.'
+      timeline: 'Buat infografis tahapan penyiapan Human-in-the-Loop Runnerflo (segera hadir): apa yang dikerjakan tim + AI di setiap tahap, dari verifikasi data rekening pencairan hingga toko ekspor + AI SaaS go-live.'
     };
     ta.value = prompts[type] || '';
     ta.dispatchEvent(new Event('input'));
@@ -3766,7 +3773,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'generate-ui',
-          input: { prompt: 'Kamu adalah Runnerflo AI — konsultan bisnis ekspor global untuk mitra Runnerflo. Runnerflo adalah platform all-in-one: toko ekspor global (barang dari gudang China) + AI SaaS bundling sesuai produk (Health & Fitness → AI Kalori, Skincare → AI Skin Analyzer, Edu → AI Quiz/3D Game). Model bisnis: modal stok $1.000 USD + AI gratis untuk mitra, tanpa deposit, tanpa bayar server/tools, dibangun 7 hari oleh Runnerflo AI Agent + tim (human-in-the-loop), profit 100% mitra setelah potong HPP+server, opsi Fully Managed ada. Tugasmu: bantu mitra diskusi arsitektur toko ekspor + bundling AI mereka. Output WAJIB dalam HTML lengkap dengan CSS inline, visual diagram/bagan/chart profesional, aksen warna #0053e2. Pertanyaan mitra: \n\n' + text },
+          input: { prompt: 'Kamu adalah Runnerflo AI — konsultan bisnis ekspor global untuk mitra Runnerflo. Runnerflo adalah platform all-in-one: toko ekspor global (barang dari gudang China) + AI SaaS bundling sesuai produk (Health & Fitness → AI Kalori, Skincare → AI Skin Analyzer, Edu → AI Quiz/3D Game). Model bisnis: modal stok $1.000 USD + AI gratis untuk mitra, tanpa deposit, tanpa bayar server/tools, dibangun bertahap oleh Runnerflo AI Agent + tim (human-in-the-loop) hingga segera go-live, profit 100% mitra setelah potong HPP+server, opsi Fully Managed ada. Tugasmu: bantu mitra diskusi arsitektur toko ekspor + bundling AI mereka. Output WAJIB dalam HTML lengkap dengan CSS inline, visual diagram/bagan/chart profesional, aksen warna #0053e2. Pertanyaan mitra: \n\n' + text },
           projectName: p.name || projSlug,
           paasId: projSlug,
           endUserId: localStorage.getItem('rf_end_user_id') || 'usr_dev',
@@ -3884,7 +3891,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'edit-code',
-          input: { prompt: 'Kamu adalah Runnerflo AI — konsultan bisnis ekspor global untuk mitra Runnerflo. Runnerflo adalah platform all-in-one: toko ekspor global (barang dari gudang China) + AI SaaS bundling sesuai produk (Health & Fitness → AI Kalori, Skincare → AI Skin Analyzer, Edu → AI Quiz/3D Game). Model bisnis: modal stok $1.000 USD + AI gratis untuk mitra, tanpa deposit, tanpa bayar server/tools, dibangun 7 hari oleh Runnerflo AI Agent + tim (human-in-the-loop), profit 100% mitra setelah potong HPP+server, opsi Fully Managed ada. Tugasmu: bantu mitra diskusi arsitektur toko ekspor + bundling AI mereka. Output WAJIB dalam HTML lengkap dengan CSS inline, visual diagram/bagan/chart profesional, aksen warna #0053e2. Pertanyaan mitra: \n\n' + text },
+          input: { prompt: 'Kamu adalah Runnerflo AI — konsultan bisnis ekspor global untuk mitra Runnerflo. Runnerflo adalah platform all-in-one: toko ekspor global (barang dari gudang China) + AI SaaS bundling sesuai produk (Health & Fitness → AI Kalori, Skincare → AI Skin Analyzer, Edu → AI Quiz/3D Game). Model bisnis: modal stok $1.000 USD + AI gratis untuk mitra, tanpa deposit, tanpa bayar server/tools, dibangun bertahap oleh Runnerflo AI Agent + tim (human-in-the-loop) hingga segera go-live, profit 100% mitra setelah potong HPP+server, opsi Fully Managed ada. Tugasmu: bantu mitra diskusi arsitektur toko ekspor + bundling AI mereka. Output WAJIB dalam HTML lengkap dengan CSS inline, visual diagram/bagan/chart profesional, aksen warna #0053e2. Pertanyaan mitra: \n\n' + text },
           projectName: p.name || projSlug,
           paasId: projSlug,
           endUserId: localStorage.getItem('rf_end_user_id') || 'usr_dev',
@@ -7754,21 +7761,21 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
 })();
 </script>
 
-<!-- Standalone Read-Only 7-Day Human-in-the-Loop Detail Modal (Zero impact on Workspace backend/AI) -->
+<!-- Standalone Read-Only Human-in-the-Loop Detail Modal (Segera Hadir) -->
 <div id="rfHitlModal" class="rf-modal-backdrop" hidden style="align-items:flex-start;padding:12px;overflow-y:auto;-webkit-overflow-scrolling:touch">
   <div class="rf-modal-card" style="margin:auto;width:100%;max-width:500px;max-height:calc(100dvh - 24px);overflow-y:auto;padding:16px;border-radius:0;color:var(--fg);box-sizing:border-box">
 
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;border-bottom:1px solid var(--line);padding-bottom:10px">
       <div>
-        <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.06em">Timeline Penyiapan Bundling Toko + AI SaaS</div>
-        <h3 style="margin:2px 0 0;font-size:17px">Verifikasi &amp; Human-in-the-Loop (&plusmn; 7 Hari Kerja)</h3>
+        <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.06em">Tahapan Penyiapan Bundling Toko + AI SaaS</div>
+        <h3 style="margin:2px 0 0;font-size:17px">Verifikasi &amp; Human-in-the-Loop (Segera Hadir)</h3>
       </div>
       <button type="button" id="rfHitlModalClose" style="font-size:20px;color:var(--muted);padding:4px 8px" aria-label="Tutup">&times;</button>
     </div>
     <div id="rfHitlModalBundle" style="padding:10px 12px;background:var(--bg);border:1px solid var(--line);margin-bottom:12px;font-size:12.5px;line-height:1.5"></div>
     <div id="rfHitlModalTimeline" style="display:grid;gap:8px;margin-bottom:14px"></div>
     <div style="padding:10px 12px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);font-size:12px;line-height:1.5;color:var(--fg)">
-      <b>Anda tidak perlu menunggu halaman tetap terbuka:</b> Peninjauan komoditas ekspor, API AI, dan QA <i>human-in-the-loop</i> oleh tim Runnerflo berjalan selama <b>&plusmn; 1 minggu (7 hari kerja)</b>. Anda dapat menutup tab ini dan kembali kapan saja, atau menulis catatan tambahan di chat Workspace di bawah.
+      <b>Fitur penyiapan lengkap segera hadir:</b> Peninjauan komoditas ekspor, API AI, dan QA <i>human-in-the-loop</i> oleh tim Runnerflo sedang dipersiapkan bertahap. Anda tidak perlu menunggu tab tetap terbuka — tutup atau kembali kapan saja.
     </div>
   </div>
 </div>
@@ -7781,12 +7788,6 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
     var storeCfg = storeRaw ? JSON.parse(storeRaw) : null;
     var aiChoice = aiRaw ? JSON.parse(aiRaw) : null;
     var inv = invRaw ? JSON.parse(invRaw) : null;
-
-    var elapsedDay = 1;
-    if (inv && inv.verifiedAt) {
-      var diffMs = Math.max(0, Date.now() - new Date(inv.verifiedAt).getTime());
-      elapsedDay = Math.min(7, Math.max(1, Math.floor(diffMs / 86400000) + 1));
-    }
 
     var badge = document.getElementById('rfHitlWsBadge');
     var summary = document.getElementById('rfHitlWsSummary');
@@ -7802,9 +7803,9 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
       : '<strong>Toko Ekspor Global + ' + aiLabel + '</strong>';
 
     if (badge) {
-      badge.textContent = elapsedDay >= 7
-        ? 'VERIFIKASI SELESAI · HARI 7 / 7'
-        : 'HUMAN-IN-THE-LOOP · HARI ' + elapsedDay + ' / 7';
+      badge.textContent = (inv && inv.verified)
+        ? 'PENYIAPAN AKTIF · SEGERA HADIR'
+        : 'PENYIAPAN TIM · SEGERA HADIR';
     }
     var discussStatusHtml = '';
     if (!inv || !inv.verified) {
@@ -7813,7 +7814,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
       discussStatusHtml = ' &middot; <span style="color:#047857;font-weight:700">&#10003; Diskusi Arsitektur Bisnis Aktif</span>';
     }
     if (summary) {
-      summary.innerHTML = 'Bundle: ' + bundleText + ' &middot; <strong>Proses verifikasi &plusmn;7 hari</strong>' + discussStatusHtml + '.';
+      summary.innerHTML = 'Bundle: ' + bundleText + ' &middot; <strong>Fitur penyiapan lengkap segera hadir</strong>' + discussStatusHtml + '.';
     }
 
     function renderModalData() {
@@ -7824,19 +7825,17 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         modalBundle.innerHTML = '<div><b>Barang Toko Ekspor:</b> ' + names + '</div><div><b>Bundling AI SaaS:</b> ' + aiLabel + '</div>';
       }
       if (modalTimeline) {
+        var isVer = Boolean(inv && inv.verified);
         var phases = [
-          { day: 1, title: 'Hari 1 · Konfigurasi Toko & AI Diterima', desc: 'Daftar komoditas ekspor dan model AI SaaS pilihan Anda tersimpan.' },
-          { day: 2, title: 'Hari 1–2 · Penyiapan Agen & Bundling SaaS', desc: 'Agen menyusun kerangka etalase ekspor + modul AI SaaS khusus segmen produk Anda.' },
-          { day: 4, title: 'Hari 3–5 · Review Human-in-the-Loop Tim Runnerflo', desc: 'Tim Runnerflo melakukan verifikasi kelayakan ekspor, keamanan API AI, dan uji checkout.' },
-          { day: 7, title: 'Hari 6–7 · QA Final & Go-Live Domain', desc: 'Pengujian akhir & serah terima toko online + bundling AI SaaS siap berjualan.' }
+          { step: 1, title: 'Tahap 1 · Konfigurasi Toko & AI Diterima', desc: 'Daftar komoditas ekspor dan model AI SaaS pilihan Anda tersimpan.', status: isVer ? 'TERCATAT' : 'MENUNGGU AKTIVASI' },
+          { step: 2, title: 'Tahap 2 · Penyiapan Agen & Bundling SaaS', desc: 'Agen menyusun kerangka etalase ekspor + modul AI SaaS khusus segmen produk Anda.', status: 'SEGERA' },
+          { step: 3, title: 'Tahap 3 · Review Human-in-the-Loop Tim Runnerflo', desc: 'Tim Runnerflo melakukan verifikasi kelayakan ekspor, keamanan API AI, dan uji checkout.', status: 'SEGERA' },
+          { step: 4, title: 'Tahap 4 · QA Final & Go-Live Domain', desc: 'Pengujian akhir & serah terima toko online + bundling AI SaaS siap berjualan.', status: 'SEGERA' }
         ];
         modalTimeline.innerHTML = phases.map(function(ph) {
-          var isDone = elapsedDay > ph.day || elapsedDay >= 7;
-          var isAct = !isDone && ((ph.day === 1 && elapsedDay === 1) || (ph.day === 2 && elapsedDay <= 2) || (ph.day === 4 && elapsedDay >= 3 && elapsedDay <= 5) || (ph.day === 7 && elapsedDay >= 6));
-          var borderCol = isDone ? '#16a35f' : (isAct ? 'var(--accent)' : 'var(--line)');
-          var statusLbl = isDone ? 'SELESAI' : (isAct ? 'TAHAP AKTIF' : 'TERJADWAL');
+          var borderCol = ph.status === 'TERCATAT' ? '#16a35f' : 'var(--line)';
           return '<div style="padding:8px 10px;border:1px solid ' + borderCol + ';background:var(--bg)">' +
-            '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-family:var(--font-mono);font-size:10.5px;font-weight:700;margin-bottom:3px"><span style="flex:1;min-width:0">' + ph.title + '</span><span style="flex:none;white-space:nowrap">' + statusLbl + '</span></div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-family:var(--font-mono);font-size:10.5px;font-weight:700;margin-bottom:3px"><span style="flex:1;min-width:0">' + ph.title + '</span><span style="flex:none;white-space:nowrap">' + ph.status + '</span></div>' +
             '<div style="font-size:11.5px;color:var(--muted);line-height:1.4">' + ph.desc + '</div></div>';
         }).join('');
       }
@@ -7846,7 +7845,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
     var btnClose = document.getElementById('rfHitlModalClose');
     var btnHide = document.getElementById('rfHitlBtnHide');
     var sbarBtn = document.getElementById('rfHitlSbarBtn');
-    if (sbarBtn) { sbarBtn.textContent = (elapsedDay >= 7 ? 'Verifikasi Selesai · 7/7' : 'Review Tim · Hari ' + elapsedDay + '/7') + ' · Detail'; sbarBtn.addEventListener('click', function() { renderModalData(); if (modal) modal.hidden = false; }); }
+    if (sbarBtn) { sbarBtn.textContent = 'Status Penyiapan · Segera · Detail'; sbarBtn.addEventListener('click', function() { renderModalData(); if (modal) modal.hidden = false; }); }
     if (btnDetail) btnDetail.addEventListener('click', function() { renderModalData(); if (modal) modal.hidden = false; });
     if (btnClose) btnClose.addEventListener('click', function() { if (modal) modal.hidden = true; });
     if (modal) modal.addEventListener('click', function(e) { if (e.target === modal) modal.hidden = true; });
