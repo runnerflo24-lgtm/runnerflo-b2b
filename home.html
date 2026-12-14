@@ -1545,7 +1545,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
     <header class="edb-header">
       <h1 class="edb-h1">PUSAT DATA DIRI, PENCAIRAN &amp; TOKO EKSPOR ANDA</h1>
       <div class="edb-header-right">
-        <span class="edb-pill-green" id="rfDbStagePill">&#9632; HUMAN-IN-THE-LOOP &middot; HARI 1 / 7</span>
+        <span class="edb-pill-green" id="rfDbStagePill">&#10003; BOOKING TERKONFIRMASI &middot; HINGGA 31 MARET 2027</span>
         <span class="edb-pill-code" id="rfDbTenant">KODE TOKO: -</span>
       </div>
     </header>
@@ -1603,14 +1603,14 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
         </form>
       </section>
 
-      <section class="edb-card edb-hitl-card" aria-label="Status Penyiapan 7 Hari dan Human-in-the-Loop">
-        <h2 class="edb-card-title">PROGRES VERIFIKASI &amp; BUNDLING SAAS AI (&plusmn; 7 HARI KERJA &middot; HUMAN-IN-THE-LOOP)</h2>
-        <p class="edb-desc" id="rfHitlNote">Barang fisik ekspor Anda sedang digabungkan dengan modul AI SaaS pilihan Anda. Proses verifikasi komoditas ekspor, API AI, serta review langsung (<em>human-in-the-loop</em>) oleh tim Runnerflo memakan waktu <strong style="color:#0f172a">&plusmn; 1 minggu (7 hari kerja)</strong>. Anda tidak perlu menunggu halaman tetap terbuka &mdash; cek status kapan saja di sini atau di Agent Workspace.</p>
+      <section class="edb-card edb-hitl-card" aria-label="Status Konfirmasi Booking dan Peluncuran Fitur Runnerflo">
+        <h2 class="edb-card-title">SLOT BOOKING ANDA SUDAH TERKONFIRMASI &mdash; GRATIS BIAYA KOMERSIAL $100 USD (RP 1,8 JUTA)</h2>
+        <p class="edb-desc" id="rfHitlNote">Halaman ini mengonfirmasi bahwa Anda sudah melakukan booking di masa undangan (berakhir pada <strong style="color:#0f172a">31 Maret 2027</strong>), sehingga biaya aktivasi komersial normal senilai <strong style="color:#0f172a">$100 USD (Rp 1.800.000 / 1,8 juta rupiah)</strong> tidak perlu Anda bayar. Toko dan AI SaaS Anda sudah tercatat sambil menunggu peluncuran lengkap seluruh fitur Runnerflo &mdash; pantau status kapan saja di Dashboard atau Agent Workspace.</p>
         <div class="edb-steps" id="rfHitlSteps">
-          <div class="rf-hitl-step done" data-day="1"><strong>HARI 1 &middot; SELESAI</strong>Data barang ekspor &amp; kekuatan AI dikunci</div>
-          <div class="rf-hitl-step active" data-day="2"><strong>HARI 1&ndash;2 &middot; BERJALAN</strong>Agen menyusun draf toko &amp; bundling SaaS AI</div>
-          <div class="rf-hitl-step" data-day="4"><strong>HARI 3&ndash;5 &middot; REVIEW TIM</strong>Human-in-the-loop tim Runnerflo memverifikasi sistem</div>
-          <div class="rf-hitl-step" data-day="7"><strong>HARI 6&ndash;7 &middot; GO-LIVE</strong>QC akhir &amp; toko + AI SaaS resmi dirilis</div>
+          <div class="rf-hitl-step done"><strong>BOOKING &middot; TERKONFIRMASI</strong>Slot undangan, barang ekspor &amp; AI dikunci</div>
+          <div class="rf-hitl-step done"><strong>BEBAS BIAYA &middot; AKTIF</strong>Gratis biaya normal $100 USD (Rp 1,8 juta)</div>
+          <div class="rf-hitl-step active"><strong>FITUR RUNNERFLO &middot; SEGERA</strong>Menunggu rilis penuh seluruh fitur sistem</div>
+          <div class="rf-hitl-step"><strong>GO-LIVE &middot; OTOMATIS</strong>Toko + AI SaaS beroperasi penuh saat rilis</div>
         </div>
         <a href="dashboard.html" class="edb-btn-dark">Buka Dashboard Mitra &amp; Payout &rarr;</a>
         <a href="Agent%20Workspace.html" class="edb-btn-primary">Pantau di Agent Workspace &rarr;</a>
@@ -1649,7 +1649,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 
   </div>
 </section>
-<script>try{var _ri=JSON.parse(localStorage.getItem('runnerflo_invite_status')||'null');if(_ri&&(_ri.verified||_ri.skipped)){var _db=document.getElementById('rf-enterprise-dashboard');if(_db)_db.style.display='block';}}catch(e){}</script>
+<script>try{var _ri=JSON.parse(localStorage.getItem('runnerflo_invite_status')||'null');if(_ri&&_ri.verified){var _db=document.getElementById('rf-enterprise-dashboard');if(_db)_db.style.display='block';}}catch(e){}</script>
 
 <section class="hero" id="top">
   <canvas id="cv" role="img" aria-label="Over 3,500 application logos streaming data to a central AI agent"></canvas>
@@ -3029,33 +3029,10 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el))}catch(e){document.d
       if (dbTenant) dbTenant.textContent = 'KODE TOKO: ' + friendlyCode;
 
       try {
-        const invRaw = localStorage.getItem('runnerflo_invite_status');
-        const inv = invRaw ? JSON.parse(invRaw) : null;
-        let elapsedDay = 1;
-        if (inv && inv.verifiedAt) {
-          const diffMs = Math.max(0, Date.now() - new Date(inv.verifiedAt).getTime());
-          elapsedDay = Math.min(7, Math.max(1, Math.floor(diffMs / 86400000) + 1));
-        }
         const stagePill = document.getElementById('rfDbStagePill');
         if (stagePill) {
-          stagePill.textContent = elapsedDay >= 7
-            ? 'VERIFIKASI SELESAI · TOKO AKTIF'
-            : 'HUMAN-IN-THE-LOOP · HARI ' + elapsedDay + ' / 7';
+          stagePill.textContent = '✓ BOOKING TERKONFIRMASI · HINGGA 31 MARET 2027';
         }
-        document.querySelectorAll('#rfHitlSteps .rf-hitl-step').forEach(function(stepEl) {
-          const targetDay = Number(stepEl.getAttribute('data-day') || 1);
-          stepEl.classList.remove('done', 'active');
-          if (elapsedDay > targetDay || elapsedDay >= 7) {
-            stepEl.classList.add('done');
-          } else if (
-            (targetDay === 1 && elapsedDay === 1) ||
-            (targetDay === 2 && elapsedDay >= 1 && elapsedDay <= 2) ||
-            (targetDay === 4 && elapsedDay >= 3 && elapsedDay <= 5) ||
-            (targetDay === 7 && elapsedDay >= 6)
-          ) {
-            stepEl.classList.add('active');
-          }
-        });
       } catch(e){}
 
       if (aiChoice) {
