@@ -1288,7 +1288,7 @@ button { cursor: pointer; }
       <div>
         <div class="hero-kicker"><span class="hero-dot"></span> Katalog Gudang Pemasok Internasional Live</div>
         <h1 class="hero-title">Stok Jutaan Barang Siap Jual ke Seluruh Dunia</h1>
-        <p class="hero-sub">Pilih barang langsung dari 14 departemen, 89 grup &amp; 578 sub-kategori pemasok global. Atur jumlah stok tiap item hingga kuota modal $1,000 USD.</p>
+        <p class="hero-sub">Pilih barang langsung dari 14 departemen, 89 grup &amp; 578 sub-kategori pemasok global. Atur jumlah stok tiap item hingga kuota modal $100 USD.</p>
       </div>
       <div class="hero-cta-row">
         <button type="button" class="hero-btn-primary" onclick="openMegaMenu()">
@@ -1316,7 +1316,7 @@ button { cursor: pointer; }
         <div class="wallet-stats">
           <div>
             <div class="ws-num" id="heroTotal">$0.00</div>
-            <div class="ws-lbl">Terpakai dari $1,000</div>
+            <div class="ws-lbl">Terpakai dari $100</div>
           </div>
           <div style="text-align:right">
             <div class="ws-num" style="color:#fff" id="heroCount">0 Item</div>
@@ -1390,12 +1390,12 @@ button { cursor: pointer; }
       </div>
       <div class="dock-grp">
         <span class="dk-label">Modal Belanja</span>
-        <span class="dk-val"><span id="dkTotal" style="color:var(--brand)">$0.00</span> / $1,000</span>
+        <span class="dk-val"><span id="dkTotal" style="color:var(--brand)">$0.00</span> / $100</span>
         <div class="prog-wrap"><div class="prog-fill" id="dkProg"></div></div>
       </div>
       <div class="dock-grp">
         <span class="dk-label">Sisa Kuota</span>
-        <span class="dk-val" id="dkLeft">$1,000.00</span>
+        <span class="dk-val" id="dkLeft">$100.00</span>
       </div>
     </div>
     <button type="button" class="btn-save" id="btnSave" onclick="openModal()" disabled>
@@ -1456,7 +1456,7 @@ button { cursor: pointer; }
 
 <script>
 (function(){
-  const MAX = 1000;
+  const MAX = 100;
   let products = [];
   let seenIds = new Set();
   let selected = {};
@@ -2210,7 +2210,7 @@ button { cursor: pointer; }
     obs.observe(sentinel);
   }
 
-  // ===== QTY × PRICE & $1,000 LIMIT LOGIC =====
+  // ===== QTY × PRICE & $100 LIMIT LOGIC =====
   function totalWithout(excludeId) {
     let sum = 0;
     Object.values(selected).forEach(function(s){
@@ -2229,10 +2229,10 @@ button { cursor: pointer; }
       if (otherTotal + (p.price * qty) > MAX) {
         const maxAllow = Math.floor((MAX - otherTotal) / p.price);
         if (maxAllow < 1) {
-          alert('Batas maksimal belanja keseluruhan adalah $1,000 USD!');
+          alert('Batas maksimal belanja keseluruhan adalah $100 USD!');
           qty = selected[id].qty;
         } else {
-          alert('Maksimal stok yang muat di kuota $1,000 USD untuk barang ini adalah ' + maxAllow + ' pcs.');
+          alert('Maksimal stok yang muat di kuota $100 USD untuk barang ini adalah ' + maxAllow + ' pcs.');
           qty = maxAllow;
         }
       }
@@ -2272,7 +2272,7 @@ button { cursor: pointer; }
       const left = MAX - curTotal;
       const maxQty = Math.floor(left / p.price);
       if (maxQty < 1) {
-        alert('Total belanja sudah mencapai batas maksimal $1,000 USD! Kurangi stok atau batalkan barang lain terlebih dahulu.');
+        alert('Total belanja sudah mencapai batas maksimal $100 USD! Kurangi stok atau batalkan barang lain terlebih dahulu.');
         return;
       }
       alert('Sisa kuota hanya $' + left.toFixed(2) + ' USD. Stok disesuaikan menjadi ' + maxQty + ' pcs.');

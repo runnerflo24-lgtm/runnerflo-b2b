@@ -586,7 +586,7 @@ html, body {
             <input type="checkbox" id="tcDoc1" onchange="syncTermsState()">
             <div class="tc-row-text">
               <label for="tcDoc1">Saya telah membaca, memahami, dan menyetujui </label>
-              <button type="button" class="tc-doc-link" onclick="openTermsModal(1)">Syarat &amp; Ketentuan Kuota Etalase Ekspor $1,000 USD &amp; Kebijakan Layanan AI Gratis Tanpa Deposit (Dokumen 1)</button>
+              <button type="button" class="tc-doc-link" onclick="openTermsModal(1)">Syarat &amp; Ketentuan Kuota Etalase Ekspor $100 USD &amp; Kebijakan Layanan AI Gratis Tanpa Deposit (Dokumen 1)</button>
             </div>
           </div>
 
@@ -627,8 +627,6 @@ html, body {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
           Back to product selection
         </a>
-
-        <div style="border-top:1px solid #e2e8f0;padding-top:16px;text-align:center;position:relative;z-index:10"><a href="home.html" id="skipBtn" class="skip-link locked" onclick="return handleSkipActivation(event)" style="font-size:13px;color:#64748b;text-decoration:underline;text-underline-offset:3px;cursor:pointer;display:inline-block;padding:4px 8px;">Skip for now — continue to dashboard →</a></div>
 
       </div>
     </div>
@@ -718,23 +716,23 @@ html, body {
   const LEGAL_DOCS = {
     1: {
       ref: 'DOKUMEN 1 · NOMOR REFERENSI: RF-TC-QUOTA-01/2026',
-      title: 'Syarat & Ketentuan Kuota Etalase Ekspor $1,000 USD & Kebijakan Layanan AI Gratis Tanpa Deposit',
+      title: 'Syarat & Ketentuan Kuota Etalase Ekspor $100 USD & Kebijakan Layanan AI Gratis Tanpa Deposit',
       html: `
-        <p><strong>PERHATIAN:</strong> Dokumen ini mengatur ketentuan khusus penggunaan fasilitas Kuota Etalase Produk sebesar <strong>$1,000 USD</strong> dan skema pembiayaan <strong>Layanan AI Gratis Tanpa Deposit</strong> bagi seluruh Mitra Undangan pada platform ekspor B2B Runnerflo. Dengan mencentang kotak persetujuan pada halaman aktivasi, Mitra menyatakan tunduk pada seluruh pasal berikut:</p>
+        <p><strong>PERHATIAN:</strong> Dokumen ini mengatur ketentuan khusus penggunaan fasilitas Kuota Etalase Produk sebesar <strong>$100 USD</strong> dan skema pembiayaan <strong>Layanan AI Gratis Tanpa Deposit</strong> bagi seluruh Mitra Undangan pada platform ekspor B2B Runnerflo. Dengan mencentang kotak persetujuan pada halaman aktivasi, Mitra menyatakan tunduk pada seluruh pasal berikut:</p>
 
         <h4>Pasal 1 — Definisi dan Ketentuan Umum</h4>
         <p>Dalam dokumen ini, istilah-istilah berikut memiliki pengertian hukum sebagai berikut:</p>
         <ul>
           <li><strong>Runnerflo</strong> adalah penyedia infrastruktur ekosistem toko ekspor, katalog warehouse, dan integrasi modul AI berbasis undangan terbatas.</li>
           <li><strong>Mitra Undangan (Partner)</strong> adalah individu, pelaku usaha, atau startup yang menerima kode/akses undangan untuk mengaktifkan toko digital ekspor beserta bundel AI pada platform Runnerflo.</li>
-          <li><strong>Kuota Etalase Gratis $1,000 USD</strong> adalah pagu nilai nominal barang maksimum yang dapat diposting atau ditampilkan ke dalam etalase toko Mitra selama masa undangan.</li>
+          <li><strong>Kuota Etalase Gratis $100 USD</strong> adalah pagu nilai nominal barang maksimum yang dapat diposting atau ditampilkan ke dalam etalase toko Mitra selama masa undangan.</li>
           <li><strong>End-User (Pelanggan Akhir)</strong> adalah pembeli atau pengguna jasa berbayar yang bertransaksi pada toko ekspor atau aplikasi SaaS berbasis AI yang dikelola Mitra.</li>
         </ul>
 
-        <h4>Pasal 2 — Hakikat dan Batasan Kuota Posting Barang $1,000 USD</h4>
-        <p><strong>2.1.</strong> Fasilitas gratis senilai <strong>$1,000 USD (seribu dolar Amerika Serikat)</strong> yang diberikan kepada Mitra sepenuhnya merupakan <strong>batas nilai kapasitas posting katalog barang</strong> pada etalase toko digital Mitra (misalnya kemampuan memilih dan menayangkan produk warehouse hingga batas total harga dasar $1,000 USD).</p>
+        <h4>Pasal 2 — Hakikat dan Batasan Kuota Posting Barang $100 USD</h4>
+        <p><strong>2.1.</strong> Fasilitas gratis senilai <strong>$100 USD (seratus dolar Amerika Serikat)</strong> yang diberikan kepada Mitra sepenuhnya merupakan <strong>batas nilai kapasitas posting katalog barang</strong> pada etalase toko digital Mitra (misalnya kemampuan memilih dan menayangkan produk warehouse hingga batas total harga dasar $100 USD).</p>
         <p><strong>2.2.</strong> Kuota tersebut <strong>bukan</strong> merupakan pemberian barang fisik gratis yang dikirim kepada Mitra, <strong>bukan</strong> hadiah tunai, <strong>bukan</strong> saldo rekening yang dapat dicairkan (withdraw), dan tidak memiliki nilai tukar tunai di luar mekanisme posting etalase toko.</p>
-        <p><strong>2.3.</strong> Mitra tidak berhak menuntut penyerahan fisik produk maupun konversi dana senilai $1,000 USD secara cuma-cuma kepada pihak mana pun.</p>
+        <p><strong>2.3.</strong> Mitra tidak berhak menuntut penyerahan fisik produk maupun konversi dana senilai $100 USD secara cuma-cuma kepada pihak mana pun.</p>
 
         <h4>Pasal 3 — Definisi Program AI Gratis Tanpa Deposit Mitra</h4>
         <p><strong>3.1.</strong> Selama masa undangan terbatas, Mitra dibebaskan dari kewajiban menyetor deposit dana di muka (<em>zero upfront deposit</em>) untuk mendapatkan integrasi modul Kecerdasan Buatan (AI) di toko maupun platform SaaS Mitra.</p>
@@ -753,7 +751,7 @@ html, body {
         <p>Runnerflo berhak sewaktu-waktu melakukan pembaruan versi model AI, penggantian penyedia komputasi cadangan, atau pembatasan kecepatan akses (<em>rate limit</em>) demi menjaga keandalan sistem secara menyeluruh bagi seluruh Mitra Undangan.</p>
 
         <h4>Pasal 7 — Pernyataan Pemahaman Mitra</h4>
-        <p>Dengan memberikan tanda centang pada Dokumen 1, Mitra mengakui telah membaca seluruh isi Pasal 1 hingga Pasal 7 secara sadar, tanpa paksaan, dan menyepakati batasan makna fasilitas $1,000 USD serta syarat aktifnya pemanggilan API AI berbasis pembayaran End-User.</p>
+        <p>Dengan memberikan tanda centang pada Dokumen 1, Mitra mengakui telah membaca seluruh isi Pasal 1 hingga Pasal 7 secara sadar, tanpa paksaan, dan menyepakati batasan makna fasilitas $100 USD serta syarat aktifnya pemanggilan API AI berbasis pembayaran End-User.</p>
       `
     },
     2: {
@@ -772,7 +770,7 @@ html, body {
 
         <h4>Pasal 3 — Sifat Mengikat &amp; Klausul Tidak Dapat Diganggu Gugat</h4>
         <p><strong>3.1.</strong> Seluruh ketentuan dalam Dokumen 1 dan Dokumen 2 bersifat <strong>mengikat penuh secara hukum</strong> sejak saat Mitra mencentang persetujuan dan/atau melanjutkan aktivasi akun.</p>
-        <p><strong>3.2.</strong> Startup yang bekerja sama dengan Runnerflo dalam masa undangan ini, beserta Runnerflo sebagai pemberi akses undangan, <strong>tidak dapat diganggu gugat, tidak dapat diajukan tuntutan hukum perdata maupun pidana, serta dibebaskan dari segala klaim ganti rugi finansial atau gugatan dalam bentuk apa pun</strong> terkait mekanisme akses AI gratis tanpa deposit, aturan pemanggilan API berbasis pembayaran End-User, maupun batas nilai etalase $1,000 USD.</p>
+        <p><strong>3.2.</strong> Startup yang bekerja sama dengan Runnerflo dalam masa undangan ini, beserta Runnerflo sebagai pemberi akses undangan, <strong>tidak dapat diganggu gugat, tidak dapat diajukan tuntutan hukum perdata maupun pidana, serta dibebaskan dari segala klaim ganti rugi finansial atau gugatan dalam bentuk apa pun</strong> terkait mekanisme akses AI gratis tanpa deposit, aturan pemanggilan API berbasis pembayaran End-User, maupun batas nilai etalase $100 USD.</p>
         <p><strong>3.3.</strong> Pembebasan tuntutan pada Ayat 3.2 berlaku mutlak mengingat pelanggan akhir melakukan pembayaran atas layanan startup yang bekerja sama dengan Runnerflo, bukan membayar kepada Runnerflo secara langsung, sedangkan akses Mitra merupakan fasilitas undangan terbatas yang tunduk pada kebijakan Runnerflo.</p>
 
         <h4>Pasal 4 — Kebijakan Penuh Runnerflo &amp; Hak Evaluasi Masa Undangan</h4>
@@ -845,7 +843,6 @@ html, body {
     const box1 = document.getElementById('tcBox1');
     const box2 = document.getElementById('tcBox2');
     const vBtn = document.getElementById('verifyBtn');
-    const sBtn = document.getElementById('skipBtn');
     const alertEl = document.getElementById('statusAlert');
     const ok1 = !!(c1 && c1.checked);
     const ok2 = !!(c2 && c2.checked);
@@ -853,24 +850,10 @@ html, body {
     if (box1) { box1.classList.toggle('checked', ok1); if (ok1) box1.classList.remove('needs-check'); }
     if (box2) { box2.classList.toggle('checked', ok2); if (ok2) box2.classList.remove('needs-check'); }
     if (vBtn) vBtn.classList.toggle('locked', !both);
-    if (sBtn) sBtn.classList.toggle('locked', !both);
     if (both && alertEl && alertEl.classList.contains('error')) {
       alertEl.className = 'status-box';
       alertEl.textContent = '';
     }
-  }
-
-  function handleSkipActivation(e) {
-    if (!checkTermsAccepted()) {
-      if (e) e.preventDefault();
-      return false;
-    }
-    localStorage.setItem('runnerflo_invite_status', JSON.stringify({
-      skipped: true,
-      termsAccepted: { doc1: true, doc2: true },
-      skippedAt: new Date().toISOString()
-    }));
-    return true;
   }
 
   window.addEventListener('DOMContentLoaded', () => {

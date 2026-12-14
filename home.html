@@ -1637,7 +1637,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 
       <section class="edb-card edb-prod-card">
         <div class="edb-panel-label">
-          <span id="rfProdLabel">BARANG TOKO EKSPOR ($0 / $1,000 USD &middot; 0 JENIS)</span>
+          <span id="rfProdLabel">BARANG TOKO EKSPOR ($0 / $100 USD &middot; 0 JENIS)</span>
           <a class="edb-link" href="catalog.html">KELOLA BARANG &rarr;</a>
         </div>
         <div class="edb-prod-scroll" id="rfProdScroll">
@@ -3001,7 +3001,7 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el))}catch(e){document.d
       const invRaw = localStorage.getItem('runnerflo_invite_status');
       if (invRaw) {
         const inv = JSON.parse(invRaw);
-        if (inv && (inv.verified || inv.skipped)) isVerified = true;
+        if (inv && inv.verified) isVerified = true;
       }
     } catch(e){}
 
@@ -3075,7 +3075,7 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el))}catch(e){document.d
         const count = items.length;
         const units = storeConfig.totalUnits || count;
         if (prodLabel) {
-          prodLabel.textContent = `BARANG TOKO EKSPOR ($${Number(total).toLocaleString()} / $1,000 USD · ${count} JENIS · ${units} PCS)`;
+          prodLabel.textContent = `BARANG TOKO EKSPOR ($${Number(total).toLocaleString()} / $100 USD · ${count} JENIS · ${units} PCS)`;
         }
         if (items.length > 0) {
           prodScroll.innerHTML = items.map(function(item) {
@@ -3213,13 +3213,13 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el))}catch(e){document.d
     };
 
     window.rfPayDirect = function() {
-      if (!confirm('Lanjutkan pembayaran lisensi resmi Runnerflo Enterprise sebesar $1,000 USD?')) {
+      if (!confirm('Lanjutkan pembayaran lisensi resmi Runnerflo Enterprise sebesar $100 USD?')) {
         return;
       }
       const payload = {
         verified: true,
         authType: 'direct_payment',
-        amountUSD: 1000,
+        amountUSD: 100,
         verifiedAt: new Date().toISOString(),
         tenantId: tenantId
       };

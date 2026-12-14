@@ -3637,7 +3637,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
       arsitektur: 'Buatkan diagram arsitektur lengkap toko ekspor global saya di Runnerflo, mulai dari gudang di China, proses pengiriman, marketplace global, hingga pencairan dana ke rekening saya.',
       bundling: 'Buatkan bagan strategi bundling AI SaaS untuk toko saya. Tampilkan kategori produk ekspor saya dan rekomendasi AI SaaS yang paling sesuai beserta nilai jualnya ke pembeli global.',
       marketplace: 'Buat infografis strategi distribusi marketplace global Runnerflo: marketplace mana yang akan dimasuki, timeline pentahapan, dan proyeksi jangkauan pembeli internasional.',
-      revenue: 'Buat proyeksi revenue dan struktur profit untuk toko ekspor Runnerflo saya: breakdown $1.000 USD modal stok, biaya server AI, margin per produk, dan estimasi profit bulanan.',
+      revenue: 'Buat proyeksi revenue dan struktur profit untuk toko ekspor Runnerflo saya: breakdown $100 USD modal stok, biaya server AI, margin per produk, dan estimasi profit bulanan.',
       timeline: 'Buat infografis tahapan penyiapan Human-in-the-Loop Runnerflo (segera hadir): apa yang dikerjakan tim + AI di setiap tahap, dari verifikasi data rekening pencairan hingga toko ekspor + AI SaaS go-live.'
     };
     ta.value = prompts[type] || '';
@@ -3773,7 +3773,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'generate-ui',
-          input: { prompt: 'Kamu adalah Runnerflo AI — konsultan bisnis ekspor global untuk mitra Runnerflo. Runnerflo adalah platform all-in-one: toko ekspor global (barang dari gudang China) + AI SaaS bundling sesuai produk (Health & Fitness → AI Kalori, Skincare → AI Skin Analyzer, Edu → AI Quiz/3D Game). Model bisnis: modal stok $1.000 USD + AI gratis untuk mitra, tanpa deposit, tanpa bayar server/tools, dibangun bertahap oleh Runnerflo AI Agent + tim (human-in-the-loop) hingga segera go-live, profit 100% mitra setelah potong HPP+server, opsi Fully Managed ada. Tugasmu: bantu mitra diskusi arsitektur toko ekspor + bundling AI mereka. Output WAJIB dalam HTML lengkap dengan CSS inline, visual diagram/bagan/chart profesional, aksen warna #0053e2. Pertanyaan mitra: \n\n' + text },
+          input: { prompt: 'Kamu adalah Runnerflo AI — konsultan bisnis ekspor global untuk mitra Runnerflo. Runnerflo adalah platform all-in-one: toko ekspor global (barang dari gudang China) + AI SaaS bundling sesuai produk (Health & Fitness → AI Kalori, Skincare → AI Skin Analyzer, Edu → AI Quiz/3D Game). Model bisnis: modal stok $100 USD + AI gratis untuk mitra, tanpa deposit, tanpa bayar server/tools, dibangun bertahap oleh Runnerflo AI Agent + tim (human-in-the-loop) hingga segera go-live, profit 100% mitra setelah potong HPP+server, opsi Fully Managed ada. Tugasmu: bantu mitra diskusi arsitektur toko ekspor + bundling AI mereka. Output WAJIB dalam HTML lengkap dengan CSS inline, visual diagram/bagan/chart profesional, aksen warna #0053e2. Pertanyaan mitra: \n\n' + text },
           projectName: p.name || projSlug,
           paasId: projSlug,
           endUserId: localStorage.getItem('rf_end_user_id') || 'usr_dev',
@@ -3891,7 +3891,7 @@ body.ws-stage-2-active .topbar, body.ws-stage-1-active .rf-hitl-strip, body.ws-s
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'edit-code',
-          input: { prompt: 'Kamu adalah Runnerflo AI — konsultan bisnis ekspor global untuk mitra Runnerflo. Runnerflo adalah platform all-in-one: toko ekspor global (barang dari gudang China) + AI SaaS bundling sesuai produk (Health & Fitness → AI Kalori, Skincare → AI Skin Analyzer, Edu → AI Quiz/3D Game). Model bisnis: modal stok $1.000 USD + AI gratis untuk mitra, tanpa deposit, tanpa bayar server/tools, dibangun bertahap oleh Runnerflo AI Agent + tim (human-in-the-loop) hingga segera go-live, profit 100% mitra setelah potong HPP+server, opsi Fully Managed ada. Tugasmu: bantu mitra diskusi arsitektur toko ekspor + bundling AI mereka. Output WAJIB dalam HTML lengkap dengan CSS inline, visual diagram/bagan/chart profesional, aksen warna #0053e2. Pertanyaan mitra: \n\n' + text },
+          input: { prompt: 'Kamu adalah Runnerflo AI — konsultan bisnis ekspor global untuk mitra Runnerflo. Runnerflo adalah platform all-in-one: toko ekspor global (barang dari gudang China) + AI SaaS bundling sesuai produk (Health & Fitness → AI Kalori, Skincare → AI Skin Analyzer, Edu → AI Quiz/3D Game). Model bisnis: modal stok $100 USD + AI gratis untuk mitra, tanpa deposit, tanpa bayar server/tools, dibangun bertahap oleh Runnerflo AI Agent + tim (human-in-the-loop) hingga segera go-live, profit 100% mitra setelah potong HPP+server, opsi Fully Managed ada. Tugasmu: bantu mitra diskusi arsitektur toko ekspor + bundling AI mereka. Output WAJIB dalam HTML lengkap dengan CSS inline, visual diagram/bagan/chart profesional, aksen warna #0053e2. Pertanyaan mitra: \n\n' + text },
           projectName: p.name || projSlug,
           paasId: projSlug,
           endUserId: localStorage.getItem('rf_end_user_id') || 'usr_dev',
