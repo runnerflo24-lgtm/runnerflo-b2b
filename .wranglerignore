@@ -2,3 +2,5 @@ modul ajar/
 node_modules/
 .wrangler/
 .git/
+sistem agent/
+scratch/
