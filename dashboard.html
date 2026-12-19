@@ -187,7 +187,7 @@ html, body {
 }
 .col-left, .col-right { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 
-/* BOOKING CONFIRMATION FRONT BANNER (31 MARET 2027) */
+/* BOOKING CONFIRMATION FRONT BANNER (30 JUNI 2027) */
 .booking-confirm-banner {
   background: linear-gradient(135deg, #0C1633 0%, #172554 100%);
   color: #fff;
@@ -621,15 +621,15 @@ table.ledger td {
 
     <!-- TAB 1: OVERVIEW -->
     <section class="tab-panel active" id="tab-overview">
-      <!-- KONFIRMASI BOOKING MASA UNDANGAN (S/D 31 MARET 2027) -->
+      <!-- KONFIRMASI BOOKING MASA UNDANGAN (S/D 30 JUNI 2027) -->
       <div class="booking-confirm-banner" id="bookingConfirmFront">
         <div class="bcb-left">
-          <span class="bcb-pill">✓ BOOKING TERKONFIRMASI · HINGGA 31 MARET 2027</span>
+          <span class="bcb-pill">✓ BOOKING TERKONFIRMASI · HINGGA 30 JUNI 2027</span>
           <h2>Slot Booking Anda Sudah Terkonfirmasi — Gratis Biaya Komersial $100 USD (Rp 1,8 Juta)</h2>
-          <p>Halaman ini mengonfirmasi bahwa Anda sudah melakukan booking di masa undangan (berakhir pada <strong>31 Maret 2027</strong>), sehingga biaya aktivasi komersial normal senilai <strong>$100 USD (Rp 1.800.000 / 1,8 juta rupiah)</strong> tidak perlu Anda bayar.</p>
+          <p>Halaman ini mengonfirmasi bahwa Anda sudah melakukan booking di masa undangan (berakhir pada <strong>30 Juni 2027</strong>), sehingga biaya aktivasi komersial normal senilai <strong>$100 USD (Rp 1.800.000 / 1,8 juta rupiah)</strong> tidak perlu Anda bayar.</p>
         </div>
         <div class="bcb-right">
-          <div class="bcb-cd" aria-label="Hitung mundur hingga 31 Maret 2027">
+          <div class="bcb-cd" aria-label="Hitung mundur hingga 30 Juni 2027">
             <div class="bcb-cd-box"><b id="bcbD">00</b><span>HARI</span></div>
             <div class="bcb-cd-box"><b id="bcbH">00</b><span>JAM</span></div>
             <div class="bcb-cd-box"><b id="bcbM">00</b><span>MNT</span></div>
@@ -1488,9 +1488,9 @@ table.ledger td {
   const initialHash = (location.hash || '').replace(/^#/, '');
   if (initialHash) switchTab(initialHash);
 
-  // Boot countdown to 31 Maret 2027 for booking confirmation banner
+  // Boot countdown to 30 Juni 2027 for booking confirmation banner
   (function initBookingBannerCountdown() {
-    const endTs = new Date('2027-03-31T23:59:59+07:00').getTime();
+    const endTs = new Date('2027-06-30T23:59:59+07:00').getTime();
     function tickBcb() {
       const dEl = document.getElementById('bcbD');
       if (!dEl) return;

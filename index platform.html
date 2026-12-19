@@ -250,7 +250,7 @@ footer{text-align:center;font-size:13.5px;color:#5A6480;border-top:1px solid #E2
     <section>
       <div class="end">
         <h2>Slot booking Anda sudah terkonfirmasi</h2>
-        <p>Semua 26 platform tersedia untuk pengajuan selama masa undangan hingga 31 Maret 2027 (bebas biaya $100 USD / Rp 1,8 juta).</p>
+        <p>Semua 26 platform tersedia untuk pengajuan selama masa undangan hingga 30 Juni 2027 (bebas biaya $100 USD / Rp 1,8 juta).</p>
         <button type="button" class="btn ink" id="toBookingBtn">Lihat konfirmasi booking</button>
       </div>
     </section>
@@ -426,7 +426,7 @@ window.addEventListener('hashchange', () => {
 });
 
 /* Booking & Countdown (Domain - Segera Hadir, Tanpa Kotak Chat) */
-const END = new Date('2027-03-31T23:59:59+07:00').getTime();
+const END = new Date('2027-06-30T23:59:59+07:00').getTime();
 
 (function syncPartnerIdentity() {
   try {
@@ -456,19 +456,19 @@ function renderBooking() {
   bookingPanel.innerHTML =
     '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">' +
       '<span style="display:inline-flex;align-items:center;gap:8px;background:#065F46;color:#fff;font-family:var(--mono);font-size:11.5px;font-weight:700;padding:6px 14px;border-radius:999px;border:1.5px solid #fff">✓ BOOKING ANDA SUDAH TERKONFIRMASI · ' + esc(tenantCode) + '</span>' +
-      '<span style="font-family:var(--mono);font-size:12px;font-weight:700;color:#FFD33D">BERLAKU HINGGA 31 MARET 2027</span>' +
+      '<span style="font-family:var(--mono);font-size:12px;font-weight:700;color:#FFD33D">BERLAKU HINGGA 30 JUNI 2027</span>' +
     '</div>' +
     '<div>' +
       '<h2>Konfirmasi Booking Resmi — Gratis Biaya Komersial $100 USD (Rp 1,8 Juta)</h2>' +
-      '<p class="b-lead">Halaman ini memastikan bahwa slot undangan Anda <strong>sudah resmi terkonfirmasi untuk booking</strong>. Langkah ini wajib diselesaikan agar Anda tetap masuk akses undangan dan <strong>tidak perlu membayar biaya aktivasi komersial $100 USD (Rp 1.800.000 / 1,8 juta rupiah)</strong>. Masa undangan berakhir pada <strong>31 Maret 2027</strong> — setelah tanggal tersebut pembayaran, domain sendiri, dan fitur lanjutan hadir dan layanan bagi non-booking dikenakan tarif $100 USD (Rp 1,8 juta).</p>' +
+      '<p class="b-lead">Halaman ini memastikan bahwa slot undangan Anda <strong>sudah resmi terkonfirmasi untuk booking</strong>. Langkah ini wajib diselesaikan agar Anda tetap masuk akses undangan dan <strong>tidak perlu membayar biaya aktivasi komersial $100 USD (Rp 1.800.000 / 1,8 juta rupiah)</strong>. Masa undangan berakhir pada <strong>30 Juni 2027</strong> — setelah tanggal tersebut pembayaran, domain sendiri, dan fitur lanjutan hadir dan layanan bagi non-booking dikenakan tarif $100 USD (Rp 1,8 juta).</p>' +
     '</div>' +
-    '<div class="cd-grid" role="timer" aria-label="Hitung mundur masa undangan hingga 31 Maret 2027">' +
+    '<div class="cd-grid" role="timer" aria-label="Hitung mundur masa undangan hingga 30 Juni 2027">' +
       '<div class="cd-item"><div class="cd-val" id="cdD">00</div><div class="cd-lbl">HARI</div></div>' +
       '<div class="cd-item"><div class="cd-val" id="cdH">00</div><div class="cd-lbl">JAM</div></div>' +
       '<div class="cd-item"><div class="cd-val" id="cdM">00</div><div class="cd-lbl">MENIT</div></div>' +
       '<div class="cd-item"><div class="cd-val" id="cdS">00</div><div class="cd-lbl">DETIK</div></div>' +
     '</div>' +
-    '<div class="cd-ended" id="cdEnded" hidden>Masa undangan telah berakhir pada 31 Maret 2027.</div>' +
+    '<div class="cd-ended" id="cdEnded" hidden>Masa undangan telah berakhir pada 30 Juni 2027.</div>' +
     '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:4px">' +
       '<a href="dashboard.html" class="btn" style="background:var(--yellow);color:var(--ink);font-weight:800">Lanjut ke Dashboard Mitra →</a>' +
       '<button type="button" class="btn soft" onclick="showView(\'platform\')">Lihat 26 Platform Penjualan →</button>' +
